@@ -1,0 +1,1050 @@
+{
+  "contract_set": "NXS-CAMERA-CONTRACTS",
+  "version": "1.0.0-proposed",
+  "authority": "proposed; approval required before implementation",
+  "current_api_evidence": "isp_management_abstraction/cmd/camera-platform/main.go -> internal/cameraapi/http.go (camera-only); isp_management_abstraction/cmd/server/main.go -> internal/api/http.go (combined ISP)",
+  "operations": [
+    {
+      "id": "IF-001",
+      "method": "GET",
+      "path": "/api/v1/cameras",
+      "status": "EXISTING_LAB_API",
+      "purpose": "camera inventory",
+      "principal": "current implementation has no subscriber auth; target requires authenticated tenant principal",
+      "request": "query limit 1..100, cursor opaque",
+      "response": "{items:[Camera],next_cursor?,partial?,warnings?}",
+      "errors": [
+        400,
+        404,
+        501,
+        502,
+        503
+      ],
+      "requirements": [
+        "CAM-04-FR-002",
+        "CAM-22-FR-001",
+        "CAM-29-FR-001"
+      ],
+      "source_behavior": "Handler returns 200 (including partial inventory), 400 for invalid limit/cursor, or camera-source read errors 404/501/502/503."
+    },
+    {
+      "id": "IF-002",
+      "method": "GET",
+      "path": "/api/v1/cameras/{cameraId}",
+      "status": "EXISTING_LAB_API",
+      "purpose": "camera detail",
+      "principal": "none in current lab handler; subscriber authentication is not applied",
+      "target_principal": "proposed: authenticated tenant principal derived from trusted server context",
+      "request": "canonical camera ID path",
+      "response": "Camera",
+      "errors": [
+        400,
+        404,
+        501,
+        502,
+        503
+      ],
+      "requirements": [
+        "CAM-04-FR-001",
+        "CAM-16-FR-001"
+      ],
+      "source_behavior": "Handler returns 200, 400 for invalid canonical ID, or camera-source read errors 404/501/502/503."
+    },
+    {
+      "id": "IF-003",
+      "method": "GET",
+      "path": "/api/v1/cameras/{cameraId}/profiles",
+      "status": "EXISTING_LAB_API",
+      "purpose": "camera media profiles",
+      "principal": "none in current lab handler; subscriber authentication is not applied",
+      "target_principal": "proposed: authenticated tenant principal derived from trusted server context",
+      "request": "canonical camera ID path",
+      "response": "{items:[CameraProfile]}",
+      "errors": [
+        400,
+        404,
+        501,
+        502,
+        503
+      ],
+      "requirements": [
+        "CAM-04-FR-001",
+        "CAM-08-FR-002"
+      ],
+      "source_behavior": "Handler returns 200, 400 for invalid canonical ID, or camera-source read errors 404/501/502/503."
+    },
+    {
+      "id": "IF-004",
+      "method": "GET",
+      "path": "/api/v1/cameras/{cameraId}/capabilities",
+      "status": "EXISTING_LAB_API",
+      "purpose": "capability and limitation discovery",
+      "principal": "none in current lab handler; subscriber authentication is not applied",
+      "target_principal": "proposed: authenticated tenant principal derived from trusted server context",
+      "request": "canonical camera ID path",
+      "response": "{items:[{feature,device_support,middleware_read_support,limitations,evaluated_at}]}",
+      "errors": [
+        400,
+        404,
+        501,
+        502,
+        503
+      ],
+      "requirements": [
+        "CAM-04-FR-001",
+        "CAM-05-FR-001"
+      ],
+      "source_behavior": "Handler returns 200, 400 for invalid canonical ID, or camera-source read errors 404/501/502/503."
+    },
+    {
+      "id": "IF-005",
+      "method": "GET",
+      "path": "/api/v1/demo-subscribers/{subscriberId}/cameras",
+      "status": "EXISTING_DEMO_ONLY",
+      "purpose": "static configured camera assignments",
+      "principal": "caller-supplied demo ID; explicitly not authenticated identity",
+      "request": "demo subscriber path; optional limit/cursor",
+      "response": "{items:[{camera,assignment_type}],next_cursor?,partial?}",
+      "errors": [
+        400,
+        503
+      ],
+      "requirements": [
+        "CAM-16-FR-001"
+      ],
+      "replacement": "authenticated /api/v1/me/cameras or equivalent deriving principal from token",
+      "source_behavior": "Handler returns 200 (including partial assignment inventory) or 400 for invalid subscriber/limit/cursor; an empty/unassigned demo ID returns an empty list, not 403."
+    },
+    {
+      "id": "IF-006",
+      "method": "POST",
+      "path": "/api/v1/cameras/{cameraId}/media-sessions",
+      "status": "EXISTING_DEMO_ONLY",
+      "purpose": "issue WebRTC playback URL and in-memory session record",
+      "principal": "body.demo_subscriber_id is caller supplied; no trusted auth",
+      "request": {
+        "demo_subscriber_id": "string",
+        "profile_id": "string",
+        "preferred_protocol": "WEBRTC"
+      },
+      "response": {
+        "session_id": "opaque random id",
+        "camera_id": "canonical id",
+        "profile_id": "canonical id",
+        "protocol": "WEBRTC",
+        "status": "ISSUED",
+        "playback_url": "MediaMTX URL",
+        "created_at": "RFC3339",
+        "expires_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        403,
+        404,
+        410,
+        501,
+        503
+      ],
+      "requirements": [
+        "CAM-09-FR-001",
+        "CAM-16-FR-002"
+      ],
+      "target": "authenticated subject/tenant comes from verified server context; request contains camera_id/profile_id and optional client request idempotency key; response grant is scoped and media-validated",
+      "source_behavior": "Handler returns 201; malformed input/unsupported protocol/invalid profile 400; unassigned demo subscriber 403; missing camera/session 404; expired session 410; source/media unavailable 503. No 409 is emitted by the current handler.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-006"
+    },
+    {
+      "id": "IF-007",
+      "method": "GET",
+      "path": "/api/v1/media-sessions/{sessionId}",
+      "status": "EXISTING_LAB_API",
+      "purpose": "read session grant record",
+      "principal": "none in current lab handler; no subscriber/session authentication middleware is applied",
+      "target_principal": "proposed: authenticated session owner or explicitly authorized operator, derived from verified server context",
+      "request": "opaque session ID",
+      "response": "media session record",
+      "errors": [
+        404,
+        410
+      ],
+      "requirements": [
+        "CAM-09-FR-003",
+        "CAM-28-FR-001"
+      ],
+      "limitation": "expiry of this Go record currently does not revoke MediaMTX path access",
+      "source_behavior": "Handler returns 200, 404 when no record exists, or 410 when the in-memory record is expired.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-007"
+    },
+    {
+      "id": "IF-008",
+      "method": "GET",
+      "path": "/api/v1/demo-subscribers/{subscriberId}/cameras/{cameraId}/runtime",
+      "status": "EXISTING_DEMO_ONLY",
+      "purpose": "camera runtime status",
+      "principal": "caller-supplied demo ID checked against static configured allowlist",
+      "request": "demo subscriber and camera IDs",
+      "response": "device/lab runtime JSON",
+      "errors": [
+        400,
+        403,
+        503
+      ],
+      "requirements": [
+        "CAM-03-FR-003",
+        "CAM-25-FR-001"
+      ],
+      "replacement": "authenticated principal and tenant-scope derived by middleware",
+      "source_behavior": "Handler returns 200, 400 for malformed IDs, 403 for absent static demo assignment, or 503 when runtime status fails."
+    },
+    {
+      "id": "IF-009",
+      "method": "POST",
+      "path": "/api/v1/demo-subscribers/{subscriberId}/cameras/{cameraId}/commands",
+      "status": "EXISTING_DEMO_ONLY",
+      "purpose": "status/capability/start/stop/ping lab device commands",
+      "principal": "caller-supplied demo ID checked against static configured allowlist",
+      "request": {
+        "command": "get_status|get_capabilities|start_stream|stop_stream|ping"
+      },
+      "response": "device control result JSON",
+      "errors": [
+        400,
+        403,
+        503
+      ],
+      "requirements": [
+        "CAM-05-FR-001",
+        "CAM-05-FR-002"
+      ],
+      "limitation": "camera-wide stream commands are not a per-viewer teardown mechanism",
+      "source_behavior": "Handler returns 200, 400 for malformed/unsupported command, 403 for absent static demo assignment, or 503 when command execution fails; camera-wide stop_stream remains a publisher command."
+    },
+    {
+      "id": "IF-010",
+      "method": "POST",
+      "path": "/api/v1/device-claims",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "purpose": "create single-use device claim",
+      "principal": "authenticated subscriber; rate-limited",
+      "request": {
+        "device_claim_proof": "one-time secret"
+      },
+      "resolved_context": "tenant_id and subscriber_id derive from the authenticated principal; neither is caller-supplied in body",
+      "headers": {
+        "Idempotency-Key": "required opaque request key"
+      },
+      "response": {
+        "claim_id": "opaque",
+        "camera_id": "canonical id",
+        "state": "PENDING|CLAIMED",
+        "expires_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        401,
+        403,
+        404,
+        409,
+        410,
+        429
+      ],
+      "requirements": [
+        "CAM-02-FR-001",
+        "CAM-16-FR-001"
+      ],
+      "source_behavior": "CAM-OWN-05A implements POST /api/v1/cameras/{cameraId}/claim with claim_secret, BFF-derived principal/tenant, PostgreSQL tenant-bound atomic claim, replay denial, and rate limiting. The target /api/v1/device-claims response/idempotency contract is not fully implemented. Tenant binding is set by the protected device-admin claim-secret endpoint.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-010"
+    },
+    {
+      "id": "IF-011",
+      "method": "POST",
+      "path": "/api/v1/cameras/{cameraId}/commands",
+      "status": "PROPOSED",
+      "purpose": "typed, capability/role-gated device command",
+      "principal": "verified subject/tenant plus CAM-16 action permission and reported device capability",
+      "request": {
+        "operation": "GET_STATUS|GET_CAPABILITIES|PTZ_MOVE|SNAPSHOT|PRIVACY_MODE_SET|REBOOT",
+        "parameters": {
+          "GET_STATUS": {},
+          "GET_CAPABILITIES": {},
+          "PTZ_MOVE": {
+            "direction": "PAN_LEFT|PAN_RIGHT|TILT_UP|TILT_DOWN|ZOOM_IN|ZOOM_OUT",
+            "duration_ms": "integer 1..device capability maximum"
+          },
+          "SNAPSHOT": {
+            "profile_id": "camera profile ID"
+          },
+          "PRIVACY_MODE_SET": {
+            "enabled": "boolean"
+          },
+          "REBOOT": {}
+        },
+        "request_id": "opaque",
+        "idempotency_key": "required for mutating operation",
+        "expires_at": "RFC3339"
+      },
+      "response": {
+        "operation_id": "opaque",
+        "status": "ACCEPTED|COMPLETED|UNKNOWN|FAILED",
+        "accepted_at": "RFC3339",
+        "observed_at": "RFC3339 when completion is observed",
+        "result": "operation-specific; acceptance is not physical completion"
+      },
+      "errors": [
+        400,
+        401,
+        403,
+        404,
+        409,
+        410,
+        422,
+        429,
+        503,
+        504
+      ],
+      "requirements": [
+        "CAM-05-FR-001",
+        "CAM-05-FR-002",
+        "CAM-29-FR-002"
+      ],
+      "rule": "viewer stop uses IF-012; it never invokes camera-wide publisher stop"
+    },
+    {
+      "id": "IF-012",
+      "method": "DELETE",
+      "path": "/api/v1/media-sessions/{sessionId}",
+      "status": "PROPOSED",
+      "purpose": "terminate one viewer's session and media reader",
+      "principal": "verified current viewer-session owner; assignment/device/session revocation is initiated by trusted owner services, not this browser route",
+      "request": "session ID; request ID",
+      "response": {
+        "status": "CLOSED",
+        "closed_at": "RFC3339",
+        "media_cleanup": "CONFIRMED|PENDING"
+      },
+      "errors": [
+        401,
+        403,
+        404,
+        409,
+        410,
+        503,
+        504
+      ],
+      "requirements": [
+        "CAM-09-FR-003",
+        "CAM-11-FR-001",
+        "CAM-16-FR-003"
+      ],
+      "invariant": "must not issue camera-wide publisher stop",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-012"
+    },
+    {
+      "id": "IF-013",
+      "method": "POST",
+      "path": "/api/v1/cameras/{cameraId}/shares",
+      "status": "PROPOSED",
+      "purpose": "create household share invitation",
+      "principal": "authenticated camera owner",
+      "request": {
+        "invitee_subject_id": "verified identity reference",
+        "role": "VIEWER|CONTROLLER",
+        "expires_at": "RFC3339",
+        "idempotency_key": "opaque"
+      },
+      "response": {
+        "share_id": "opaque",
+        "state": "PENDING_INVITATION",
+        "created_at": "RFC3339",
+        "expires_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        401,
+        403,
+        404,
+        409,
+        422,
+        429
+      ],
+      "requirements": [
+        "CAM-16-FR-003"
+      ],
+      "authorization_matrix": "CAM-16 role/action matrix",
+      "accept_endpoint": "IF-023"
+    },
+    {
+      "id": "IF-014",
+      "method": "DELETE",
+      "path": "/api/v1/cameras/{cameraId}/shares/{shareId}",
+      "status": "PROPOSED",
+      "purpose": "revoke one household share and its active media access",
+      "principal": "authenticated camera owner",
+      "request": {
+        "request_id": "opaque"
+      },
+      "response": {
+        "state": "REVOKED",
+        "active_sessions_closed": "integer >= 0",
+        "revocation_latency_ms": "measured non-negative integer",
+        "target_ms": "configured approved policy target"
+      },
+      "errors": [
+        401,
+        403,
+        404,
+        409,
+        503,
+        504
+      ],
+      "requirements": [
+        "CAM-16-FR-003",
+        "CAM-09-FR-003"
+      ]
+    },
+    {
+      "id": "IF-015A",
+      "method": "POST",
+      "path": "/device/v1/enroll",
+      "status": "EXISTING_PROTOTYPE",
+      "purpose": "exchange provisioned enrollment credential for short-lived WebSocket connection token",
+      "principal": "provisioned device credential; insecure development mode is separate",
+      "request": {
+        "device_id": "configured stable ID",
+        "enrollment_credential": "secret; never log"
+      },
+      "response": {
+        "device_id": "configured ID",
+        "camera_id": "configured ID",
+        "connection_token": "short-lived secret",
+        "expires_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        401,
+        403,
+        426,
+        429,
+        500
+      ],
+      "source": "isp_management_abstraction/internal/camera/connectivity/server.go Handler/enroll",
+      "source_behavior": "Handler returns 201 on enrollment; 426 if production transport is not TLS, 403 for browser Origin, 400 malformed/oversized request, 401 invalid/revoked/expired credential, 429 ticket capacity, or 500 token generation failure.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-015A"
+    },
+    {
+      "id": "IF-015B",
+      "protocol": "WebSocket over TLS",
+      "path": "GET /device/v1/connect?device_id={deviceId} (Bearer token in Authorization header; never in URL)",
+      "status": "EXISTING_PROTOTYPE",
+      "purpose": "consume enrollment token and maintain device heartbeat/control channel",
+      "principal": "short-lived one-time connection token",
+      "message": {
+        "version": 1,
+        "type": "heartbeat|heartbeat_ack|command|command_ack|command_result",
+        "device_id": "stable",
+        "camera_id": "stable",
+        "request_id": "required when command-scoped",
+        "timestamp": "RFC3339",
+        "command": "allowlisted enum",
+        "success": "boolean when result",
+        "payload": "bounded JSON object",
+        "error": {
+          "code": "string",
+          "message": "safe summary"
+        }
+      },
+      "limits": {
+        "max_message_bytes": 16384,
+        "heartbeat_timeout": "configured; default 45s"
+      },
+      "source": "isp_management_abstraction/internal/camera/connectivity/server.go Handler/connect; internal/camera/connectivity/protocol.go",
+      "requirements": [
+        "CAM-01-FR-002",
+        "CAM-03-FR-001",
+        "CAM-05-FR-002"
+      ],
+      "request": {
+        "device_id": "configured stable ID query parameter",
+        "authorization": "Bearer one-time connection_token from IF-015A",
+        "origin": "must be absent for device client"
+      },
+      "sequence": "POST enrollment then consume bearer token once on the TLS WebSocket handshake; the token is not placed in the URL.",
+      "errors": [
+        400,
+        401,
+        403,
+        426
+      ],
+      "source_behavior": "Handshake rejects non-TLS production transport with 426, browser Origin with 403, invalid/expired/reused token or identity with 401; malformed upgrade may be rejected by WebSocket handshake. Duplicate active device/capacity are WebSocket close outcomes after upgrade, not HTTP status codes.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-015B"
+    },
+    {
+      "id": "IF-015C",
+      "protocol": "WebSocket signaling with WebRTC SDP",
+      "path": "GET /v1/camera/session?camera_id={cameraId}",
+      "status": "EXISTING_PROTOTYPE",
+      "purpose": "camera-originated WebRTC signaling and camera control data channel; distinct from device enrollment/control WebSocket",
+      "principal": "configured camera bearer token in Authorization header; camera_id is a selector, not proof of identity",
+      "request": {
+        "camera_id": "configured camera identifier query parameter",
+        "authorization": "Bearer camera token in Authorization header",
+        "origin": "browser Origin is rejected",
+        "first_websocket_message": "WebRTC SDP offer JSON"
+      },
+      "response": {
+        "first_websocket_message": "WebRTC SDP answer JSON",
+        "subsequent_control": "versioned control-v1 data-channel messages"
+      },
+      "errors": [
+        400,
+        401,
+        403,
+        409,
+        500,
+        503
+      ],
+      "source": "isp_management_abstraction/internal/camera/signaling/server.go Handler/handleCameraSession; internal/camera/signaling/protocol.go",
+      "requirements": [
+        "CAM-01-FR-002",
+        "CAM-03-FR-001",
+        "CAM-08-FR-001"
+      ],
+      "limits": {
+        "max_message_bytes": 16384,
+        "maximum_camera_sessions": 64,
+        "offer_read_deadline": "15s",
+        "answer_gathering_deadline": "15s"
+      },
+      "message_protocol": {
+        "version": 1,
+        "types": "heartbeat|status|command|command_response",
+        "commands": "get_status|get_capabilities|start_stream|stop_stream|ping",
+        "required_camera_id": "configured camera identifier",
+        "request_id": "required for command and command_response",
+        "source": "isp_management_abstraction/internal/camera/signaling/protocol.go"
+      },
+      "limitations": "in-memory camera session; configured lab bearer token; not subscriber authorization, device enrollment, or production media authorization",
+      "source_behavior": "Handler requires a valid configured camera ID and constant-time Bearer token match; duplicate camera session or session-capacity rejection returns 409/503; browser Origin is rejected with 403; peer creation failure returns 500; malformed WebSocket/SDP fails handshake or closes/removes the in-memory session. Server does not issue a subscriber grant."
+    },
+    {
+      "id": "IF-016",
+      "protocol": "WHIP",
+      "status": "STANDARD_FOR_INGEST",
+      "purpose": "WebRTC media ingestion via HTTP SDP exchange",
+      "reference": "RFC 9725",
+      "requirements": [
+        "CAM-08-FR-001"
+      ],
+      "constraint": "media grant/publisher auth and device identity are separate from WHIP"
+    },
+    {
+      "id": "IF-017",
+      "protocol": "WHEP",
+      "status": "ACTIVE_IETF_DRAFT_AT_2026_10_12",
+      "purpose": "WebRTC media egress via HTTP",
+      "reference": "draft-ietf-wish-whep-04 per IETF WISH documents page at inspection",
+      "requirements": [
+        "CAM-09-FR-002"
+      ],
+      "constraint": "pin implementation/version; do not claim RFC status",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-017"
+    },
+    {
+      "id": "IF-018",
+      "protocol": "ICE/STUN/TURN",
+      "status": "TARGET_CONTRACT",
+      "purpose": "peer connectivity discovery and relay",
+      "requirements": [
+        "CAM-10-FR-001",
+        "CAM-10-FR-002"
+      ],
+      "fields": [
+        "selected candidate pair class",
+        "relay bytes",
+        "credential expiry",
+        "failure reason"
+      ],
+      "constraint": "TURN is not media fan-out; credentials are short-lived and redacted"
+    },
+    {
+      "id": "IF-019",
+      "method": "POST",
+      "path": "/api/v1/auth/sessions",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "purpose": "begin subscriber authentication without an existing session",
+      "principal": "anonymous caller; rate-limited; identity and tenant are untrusted until validated",
+      "request": {
+        "tenant_domain": "untrusted tenant-domain hint resolved only against the server-configured allowlist",
+        "issuer_id": "allowlisted issuer hint",
+        "return_uri": "pre-registered exact URI"
+      },
+      "response": {
+        "flow_id": "opaque",
+        "flow_state": "REDIRECT_REQUIRED",
+        "authorization_url": "allowlisted issuer URL containing state and PKCE challenge; never a token",
+        "expires_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        404,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-15-FR-001"
+      ],
+      "source_behavior": "Configured OIDC/BFF login and server-side session validation are implemented and covered by tests. Provider operations, broader account recovery, and native-client lifecycle are not fully implemented.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-019"
+    },
+    {
+      "id": "IF-020",
+      "method": "POST",
+      "path": "/api/v1/auth/sessions/{flowId}/complete",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "purpose": "validate credential or trusted federation response and issue tenant-bound session",
+      "principal": "anonymous flow holder plus proof; tenant/issuer resolved from allowlist, never body authority",
+      "request": {
+        "authorization_code": "single-use code",
+        "state": "single-use anti-replay value",
+        "code_verifier": "PKCE verifier"
+      },
+      "response": {
+        "status": 204,
+        "body": "none",
+        "Set-Cookie": "opaque server-session credential; Secure; HttpOnly; SameSite=Lax; Path=/"
+      },
+      "errors": [
+        400,
+        401,
+        404,
+        409,
+        410,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-15-FR-001",
+        "CAM-15-FR-002"
+      ],
+      "source_behavior": "Configured OIDC/BFF completion derives the principal and tenant from verified identity and creates the server-side session; tests cover successful and rejected flows. Full federation/account lifecycle remains incomplete.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-020"
+    },
+    {
+      "id": "IF-021",
+      "method": "POST",
+      "path": "/api/v1/auth/recovery-flows",
+      "status": "PROPOSED",
+      "purpose": "begin account recovery with no active session",
+      "principal": "anonymous caller; rate-limited; no camera/account existence disclosure",
+      "request": {
+        "account_hint": "non-authoritative lookup hint",
+        "tenant_domain": "untrusted tenant-domain hint resolved only against the server-configured allowlist"
+      },
+      "response": {
+        "flow_id": "opaque",
+        "challenge": "opaque non-authorizing challenge",
+        "expires_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-15-FR-003"
+      ]
+    },
+    {
+      "id": "IF-022",
+      "method": "POST",
+      "path": "/api/v1/auth/recovery-flows/{flowId}/complete",
+      "status": "PROPOSED",
+      "purpose": "verify subscriber-owned recovery factor and rotate/revoke credentials",
+      "principal": "anonymous flow holder plus single-use proof",
+      "request": {
+        "proof": "one-time recovery factor",
+        "state": "single-use anti-replay value"
+      },
+      "response": {
+        "state": "RECOVERED|REJECTED",
+        "session_issued": false,
+        "expires_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        401,
+        403,
+        409,
+        410,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-15-FR-003"
+      ]
+    },
+    {
+      "id": "IF-023",
+      "method": "POST",
+      "path": "/api/v1/shares/{shareId}/accept",
+      "status": "PROPOSED",
+      "purpose": "accept a camera share invitation",
+      "principal": "authenticated invitee; subject must match recipient and tenant must match invitation",
+      "request": {
+        "invitation_proof": "single-use recipient-bound proof",
+        "idempotency_key": "opaque"
+      },
+      "response": {
+        "share_id": "opaque",
+        "state": "ACTIVE",
+        "role": "VIEWER|CONTROLLER",
+        "expires_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        401,
+        403,
+        404,
+        409,
+        410,
+        429
+      ],
+      "requirements": [
+        "CAM-16-FR-003"
+      ]
+    },
+    {
+      "id": "IF-024",
+      "method": "POST",
+      "path": "/api/v1/auth/sessions/{sessionId}/refresh",
+      "status": "PROPOSED",
+      "purpose": "rotate a valid refresh credential and issue a replacement short-lived access credential",
+      "principal": "session-bound refresh proof; tenant and subject are resolved from the stored session, not request fields",
+      "request": {
+        "refresh_token": "secret in protected request body or secure same-site cookie; never URL/log",
+        "idempotency_key": "required to safely reconcile an ambiguous rotation result"
+      },
+      "response": {
+        "access_token": "new short-lived secret",
+        "refresh_token": "rotated secret; old token invalidated",
+        "expires_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        401,
+        409,
+        410,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-15-FR-002"
+      ],
+      "compatibility": "single-use rotation; replay/reuse handling requires an approved token-family policy"
+    },
+    {
+      "id": "IF-025",
+      "method": "DELETE",
+      "path": "/api/v1/auth/sessions/{sessionId}",
+      "status": "PROPOSED",
+      "purpose": "logout and revoke the selected subscriber session and its refresh credentials",
+      "principal": "authenticated subject bound to the session or approved recovery/security action",
+      "request": {
+        "request_id": "opaque audit correlation reference"
+      },
+      "response": {
+        "state": "REVOKED",
+        "revoked_at": "RFC3339"
+      },
+      "errors": [
+        401,
+        403,
+        404,
+        409,
+        503
+      ],
+      "requirements": [
+        "CAM-15-FR-002",
+        "CAM-15-FR-003"
+      ],
+      "limitation": "session revocation must invalidate later API/media authorization; active media termination is owned by CAM-16/CAM-09 and requires separate evidence"
+    },
+    {
+      "id": "IF-026",
+      "method": "GET",
+      "path": "/api/v1/cameras/{cameraId}/runtime",
+      "status": "PROPOSED",
+      "purpose": "authorized camera connectivity, freshness, assignment and publisher availability",
+      "principal": "verified subscriber owner or authorized tenant support principal; derived server-side",
+      "request": "canonical camera ID path; no body",
+      "response": "camera availability with distinct device_connection_state and publisher_state",
+      "errors": [
+        400,
+        401,
+        404,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-03-FR-003",
+        "CAM-22-FR-002",
+        "CAM-25-FR-001"
+      ],
+      "source_behavior": "Target route; existing IF-008 is demo-subscriber-only and must not be treated as authenticated runtime API.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-026"
+    },
+    {
+      "id": "IF-027",
+      "method": "DELETE",
+      "path": "/api/v1/cameras/{cameraId}/assignment",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "purpose": "revoke current subscriber camera assignment and its active grants",
+      "principal": "verified current assignment owner; tenant-admin and support mutation are excluded pending an approved role/action decision",
+      "request": {
+        "if_match": "required current assignment version",
+        "idempotency_key": "required"
+      },
+      "response": "204 only when assignment and active grants are effectively revoked; 202 while revocation is pending",
+      "errors": [
+        400,
+        401,
+        404,
+        409,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-02-FR-003",
+        "CAM-09-FR-003",
+        "CAM-16-FR-002",
+        "CAM-16-FR-003"
+      ],
+      "source_behavior": "CAM-OWN-05A implements DELETE /api/v1/cameras/{cameraId}/ownership for current-owner release. It denies subsequent camera API access, revokes camera media grants, and attempts active MediaMTX viewer termination. The target /assignment versioned transfer/revocation contract is not fully implemented.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-027"
+    },
+    {
+      "id": "IF-028",
+      "method": "POST",
+      "path": "/api/v1/cameras/{cameraId}/talkback-sessions",
+      "status": "PROPOSED",
+      "purpose": "authorize and reserve one camera-scoped talkback lease",
+      "principal": "verified subscriber principal with active assignment and talkback permission",
+      "request": {
+        "codec": "camera-supported audio codec"
+      },
+      "headers": {
+        "Idempotency-Key": "required opaque request key"
+      },
+      "response": "talkback lease ID, READY state, short-lived scoped WHIP endpoint/grant, expiry",
+      "errors": [
+        400,
+        401,
+        404,
+        409,
+        410,
+        422,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-12-FR-002",
+        "CAM-16-FR-002"
+      ],
+      "source_behavior": "No subscriber authorization or talkback session route exists; AUD-02B is a local synthetic browser transport proof.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-028"
+    },
+    {
+      "id": "IF-029",
+      "method": "POST",
+      "path": "/api/v1/talkback-sessions/{sessionId}/talk",
+      "status": "PROPOSED",
+      "purpose": "start one authorized talk interval under the active lease",
+      "principal": "session owner derived from authenticated session cookie",
+      "request": "empty JSON object; idempotency key required",
+      "response": "204 after lease and media admission are confirmed",
+      "errors": [
+        400,
+        401,
+        404,
+        409,
+        410,
+        422,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-12-FR-002",
+        "CAM-12-FR-003"
+      ],
+      "source_behavior": "No route exists; local AUD-02B state is not global talker ownership.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-029"
+    },
+    {
+      "id": "IF-030",
+      "method": "DELETE",
+      "path": "/api/v1/talkback-sessions/{sessionId}/talk",
+      "status": "PROPOSED",
+      "purpose": "release talk interval while retaining READY lease and optional WHIP transport",
+      "principal": "verified talkback-session owner",
+      "request": "empty body; owner-bound session ID",
+      "response": "204 No Content after sender gate is off; server remains RELEASING until receiver silence is observed",
+      "errors": [
+        400,
+        401,
+        404,
+        409,
+        410,
+        503
+      ],
+      "requirements": [
+        "CAM-12-FR-003"
+      ],
+      "source_behavior": "No route exists. Ordinary release must not be conflated with WHIP session deletion.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-030"
+    },
+    {
+      "id": "IF-031",
+      "method": "DELETE",
+      "path": "/api/v1/talkback-sessions/{sessionId}",
+      "status": "PROPOSED",
+      "purpose": "terminate talkback session, revoke publisher grant, close publisher and release exclusive lease",
+      "principal": "verified talkback-session owner; trusted assignment/device/session revokers invoke the coordinator boundary, not the browser route",
+      "request": "empty body; idempotency key required",
+      "response": "204 after grant, media resource and lease cleanup are confirmed; 202 while cleanup is pending",
+      "errors": [
+        400,
+        401,
+        404,
+        409,
+        410,
+        503
+      ],
+      "requirements": [
+        "CAM-12-FR-003",
+        "CAM-02-FR-003"
+      ],
+      "source_behavior": "No route exists; must not stop video publisher.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-031"
+    },
+    {
+      "id": "IF-032",
+      "protocol": "internal Go interface",
+      "operation": "DeviceCredentialAuthority.RevokeDeviceCredential",
+      "status": "PROPOSED",
+      "purpose": "atomically revoke a device credential and invalidate tickets/control connection",
+      "principal": "authenticated platform security actor supplied by trusted service context",
+      "request": {
+        "device_id": "canonical device id",
+        "credential_version": "monotonic version",
+        "reason_code": "approved enum",
+        "idempotency_key": "required"
+      },
+      "response": {
+        "state": "REVOKED",
+        "revoked_at": "RFC3339",
+        "correlation_id": "opaque"
+      },
+      "errors": [
+        "INVALID",
+        "UNAUTHENTICATED",
+        "FORBIDDEN",
+        "NOT_FOUND",
+        "CONFLICT",
+        "UNAVAILABLE",
+        "TIMEOUT"
+      ],
+      "requirements": [
+        "CAM-01-FR-003",
+        "CAM-03-FR-001"
+      ],
+      "source_behavior": "No production credential revocation method/route was identified; current provision records are static configuration.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-032"
+    },
+    {
+      "id": "IF-033",
+      "method": "GET",
+      "path": "/api/v1/talkback-sessions/{sessionId}",
+      "status": "PROPOSED",
+      "purpose": "read owner-scoped talkback lifecycle so a browser stops local microphone capture after server revocation",
+      "principal": "verified talkback session owner; authority derived from the stored session, never from browser claims",
+      "request": {
+        "path_parameters": {
+          "sessionId": "canonical talkback session path identifier; no caller-supplied owner or tenant"
+        },
+        "body": "none"
+      },
+      "response": {
+        "session_id": "opaque session ID",
+        "state": "READY|TALKING|RELEASING|STOPPING|CLOSED|REVOKED|EXPIRED|ERROR",
+        "generation": "monotonic session generation",
+        "observed_at": "RFC3339"
+      },
+      "errors": [
+        400,
+        401,
+        404,
+        429,
+        503
+      ],
+      "requirements": [
+        "CAM-12-FR-003",
+        "CAM-16-FR-003"
+      ],
+      "source_behavior": "Proposed status read; no talkback session status route or remote browser revocation notification was identified.",
+      "pilot_schema_ref": "pilot-interface-schemas.json#/$defs/IF-033"
+    }
+  ],
+  "shared_contract": {
+    "trusted_context": [
+      "subject_id",
+      "tenant_id",
+      "roles",
+      "authentication_time",
+      "session_id"
+    ],
+    "request_context": [
+      "request_id",
+      "idempotency_key where mutation",
+      "target_id",
+      "schema_version"
+    ],
+    "error": {
+      "code": "UNAUTHENTICATED|FORBIDDEN|NOT_FOUND|INVALID|CONFLICT|EXPIRED|UNAVAILABLE|TIMEOUT|UNKNOWN|QUOTA_EXCEEDED",
+      "message": "safe non-secret summary",
+      "correlation_id": "opaque",
+      "retryable": "boolean"
+    },
+    "pagination": {
+      "style": "opaque cursor",
+      "default_limit": "contract-defined",
+      "maximum_limit": 100
+    },
+    "security": "CORS is not authorization; media boundary validates grants independently; caller-supplied tenant/subscriber/device IDs do not establish authority",
+    "role_matrix_reference": "CAM-16 role/action matrix is authoritative for every endpoint and device/media action",
+    "timeout_policy": "Each operation declares an operation deadline; downstream deadlines are shorter than caller deadlines by a documented cleanup margin; an uncertain side-effect outcome is UNKNOWN and requires reconciliation, not a blind retry"
+  },
+  "pilot_schema_artifact": {
+    "path": "pilot-interface-schemas.json",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "authority": "Normative selected-pilot payload/wire schemas. interfaces.json remains authoritative for interface IDs, route/protocol, implementation status and base requirement links.",
+    "selected_interfaces": [
+      "IF-015A",
+      "IF-015B",
+      "IF-019",
+      "IF-020",
+      "IF-010",
+      "IF-026",
+      "IF-006",
+      "IF-007",
+      "IF-017",
+      "IF-012",
+      "IF-027",
+      "IF-028",
+      "IF-029",
+      "IF-030",
+      "IF-031",
+      "IF-032",
+      "IF-033"
+    ]
+  }
+}

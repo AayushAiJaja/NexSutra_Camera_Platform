@@ -1,0 +1,29 @@
+logLevel: info
+api: true
+apiAddress: :9997
+authMethod: http
+authHTTPAddress: http://camera-platform:8080/internal/media/authorize?secret=${MEDIAMTX_AUTH_CALLBACK_SECRET}
+rtsp: true
+rtspTransports: [tcp]
+rtspAddress: :8554
+rtmp: false
+hls: false
+srt: false
+moq: false
+webrtc: true
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcIPsFromInterfaces: true
+webrtcICEServers2: []
+webrtcAllowOrigins: ["http://localhost:18080", "http://127.0.0.1:18080", "http://localhost:8889", "http://127.0.0.1:8889"]
+webrtcAdditionalHosts: [127.0.0.1]
+paths:
+  tmcam-virtual:
+    source: publisher
+  vlab-cam-001:
+    source: publisher
+  vlab-cam-002:
+    source: publisher
+  vlab-cam-003:
+    source: publisher

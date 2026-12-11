@@ -1,0 +1,199 @@
+services:
+  camera-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile.camera-platform
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: ${CAMERA_DATABASE_URL:-}
+      MIGRATIONS_DIR: /migrations
+      HTTP_ADDR: :8080
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:18080}
+      ONVIF_TIMEOUT: ${ONVIF_TIMEOUT:-5s}
+      ONVIF_CAMERAS_JSON: ${ONVIF_CAMERAS_JSON:-}
+      ONVIF_USERNAME: ${ONVIF_USERNAME:-}
+      ONVIF_PASSWORD: ${ONVIF_PASSWORD:-}
+      MEDIA_SESSION_TTL: ${MEDIA_SESSION_TTL:-15m}
+      MEDIAMTX_WEBRTC_BASE_URL: ${MEDIAMTX_WEBRTC_BASE_URL:-http://localhost:8889}
+      MEDIAMTX_API_BASE_URL: http://mediamtx:9997
+      MEDIAMTX_AUTH_CALLBACK_SECRET: ${MEDIAMTX_AUTH_CALLBACK_SECRET:?set a random MediaMTX callback secret}
+      MEDIAMTX_API_USERNAME: ${MEDIAMTX_API_USERNAME:?set MediaMTX API username}
+      MEDIAMTX_API_PASSWORD: ${MEDIAMTX_API_PASSWORD:?set MediaMTX API password}
+      MEDIAMTX_PUBLISHER_USERNAME: ${MEDIAMTX_PUBLISHER_USERNAME:?set MediaMTX publisher username}
+      MEDIAMTX_PUBLISHER_PASSWORD: ${MEDIAMTX_PUBLISHER_PASSWORD:?set MediaMTX publisher password}
+      MEDIA_SESSION_MAPPINGS_JSON: ${MEDIA_SESSION_MAPPINGS_JSON:-}
+      CAMERA_CONTROL_SERVICE_URL: http://camera-webrtc-server:8095
+      CAMERA_CONTROL_TOKEN: ${CAMERA_CONTROL_TOKEN:-}
+      VIRTUAL_CAMERA_LAB_URL: http://virtual-camera-lab:8096
+      VIRTUAL_CAMERA_LAB_TOKEN: ${CAMERA_CONTROL_TOKEN:-}
+      VIRTUAL_CAMERA_LAB_SOURCE_ID: virtual_wifi_camera_lab
+      VIRTUAL_CAMERA_LAB_SOURCE_NAME: Virtual Wi-Fi Camera Lab
+      VIRTUAL_CAMERA_LAB_TIMEOUT: 3s
+      VIRTUAL_CAMERA_LAB_IDS: ${VIRTUAL_CAMERA_LAB_IDS:-TM-CAM-0005,TM-CAM-0006,TM-CAM-0007}
+      CAMERA_DEVICE_ADDR: :8097
+      CAMERA_DEVICE_PROVISIONING_JSON: ${CAMERA_DEVICE_PROVISIONING_JSON:-}
+      CAMERA_DEVICE_OPERATOR_TOKEN: ${CAMERA_DEVICE_OPERATOR_TOKEN:-}
+      CAMERA_DEVICE_ADMIN_TOKEN: ${CAMERA_DEVICE_ADMIN_TOKEN:-}
+      CAMERA_DEVICE_ADMIN_ALLOWED_CIDRS: ${CAMERA_DEVICE_ADMIN_ALLOWED_CIDRS:-}
+      CAMERA_DEVICE_ALLOW_INSECURE: ${CAMERA_DEVICE_ALLOW_INSECURE:-false}
+      CAMERA_DEVICE_TLS_CERT_FILE: ${CAMERA_DEVICE_TLS_CERT_FILE:-}
+      CAMERA_DEVICE_TLS_KEY_FILE: ${CAMERA_DEVICE_TLS_KEY_FILE:-}
+      CAMERA_DEVICE_HEARTBEAT_TIMEOUT: ${CAMERA_DEVICE_HEARTBEAT_TIMEOUT:-45s}
+      CAMERA_DEVICE_TICKET_TTL: ${CAMERA_DEVICE_TICKET_TTL:-60s}
+      CAMERA_DEVICE_COMMAND_TIMEOUT: ${CAMERA_DEVICE_COMMAND_TIMEOUT:-10s}
+      VIRTUAL_CAMERA_ID: ${VIRTUAL_CAMERA_ID:-TM-CAM-0004}
+      CAMERA_MODEL: ${CAMERA_MODEL:-TechMind Virtual Wi-Fi Camera}
+      VIRTUAL_CAMERA_PROFILE_ID: ${VIRTUAL_CAMERA_PROFILE_ID:-camprof_tm_virtual_main}
+    ports:
+      - "127.0.0.1:${CAMERA_PLATFORM_PORT:-8080}:8080"
+    expose: ["8097"]
+    volumes:
+      - ${CAMERA_DEVICE_TLS_HOST_DIR:-./secrets}:/run/camera-tls:ro
+    networks: [default, camera-control, camera-simulator, camera-media]
+    healthcheck:
+      test: ["CMD", "/camera-platform", "healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    depends_on:
+      camera-webrtc-server:
+        condition: service_healthy
+      mediamtx:
+        condition: service_healthy
+
+  camera-webrtc-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.camera-webrtc-server
+    restart: unless-stopped
+    environment:
+      CAMERA_WEBRTC_ADDR: :8095
+      CAMERA_ID: ${VIRTUAL_CAMERA_ID:-TM-CAM-0004}
+      CAMERA_AUTH_TOKEN: ${CAMERA_AUTH_TOKEN:-}
+      CAMERA_CONTROL_TOKEN: ${CAMERA_CONTROL_TOKEN:-}
+      CAMERA_MEDIA_PATHS: ${VIRTUAL_CAMERA_ID:-TM-CAM-0004}=tmcam-virtual
+      MEDIAMTX_WHIP_BASE_URL: http://mediamtx:8889
+      MEDIAMTX_PUBLISHER_USERNAME: ${MEDIAMTX_PUBLISHER_USERNAME:?set MediaMTX publisher username}
+      MEDIAMTX_PUBLISHER_PASSWORD: ${MEDIAMTX_PUBLISHER_PASSWORD:?set MediaMTX publisher password}
+    expose: ["8095"]
+    healthcheck:
+      test: ["CMD", "/camera-webrtc-server", "healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks: [default, camera-media]
+
+  virtual-camera:
+    build:
+      context: .
+      dockerfile: Dockerfile.virtual-camera
+    restart: unless-stopped
+    depends_on:
+      camera-webrtc-server:
+        condition: service_healthy
+    environment:
+      CAMERA_ID: ${VIRTUAL_CAMERA_ID:-TM-CAM-0004}
+      CAMERA_MODEL: ${CAMERA_MODEL:-TechMind Virtual Wi-Fi Camera}
+      CAMERA_AUTH_TOKEN: ${CAMERA_AUTH_TOKEN:-}
+      CAMERA_CONTROL_TOKEN: ${CAMERA_CONTROL_TOKEN:-}
+      SIGNALING_URL: ws://camera-webrtc-server:8095/v1/camera/session
+      WEBRTC_ICE_SERVERS: ${WEBRTC_ICE_SERVERS:-}
+      CAMERA_VIDEO_SOURCE: ${CAMERA_VIDEO_SOURCE:-test}
+      CAMERA_AUDIO_SOURCE: ${CAMERA_AUDIO_SOURCE:-tone}
+      CAMERA_RECONNECT_INTERVAL: ${CAMERA_RECONNECT_INTERVAL:-3s}
+      VIRTUAL_CAMERA_MEDIA_SOURCE: ${VIRTUAL_CAMERA_MEDIA_SOURCE:-synthetic}
+      VIRTUAL_CAMERA_VIDEO_FILE: ${VIRTUAL_CAMERA_VIDEO_FILE:-}
+      VIRTUAL_CAMERA_OUTPUT_WIDTH: ${VIRTUAL_CAMERA_OUTPUT_WIDTH:-640}
+      VIRTUAL_CAMERA_OUTPUT_HEIGHT: ${VIRTUAL_CAMERA_OUTPUT_HEIGHT:-360}
+      VIRTUAL_CAMERA_OUTPUT_FPS: ${VIRTUAL_CAMERA_OUTPUT_FPS:-15}
+    healthcheck:
+      test: ["CMD", "/virtual-camera-agent", "healthcheck"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - ${SIM_VIDEOS_HOST_DIR:-../sim_videos}:/sim_videos:ro
+
+  virtual-camera-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile.virtual-camera-lab
+    restart: unless-stopped
+    depends_on:
+      mediamtx:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      VIRTUAL_CAMERA_LAB_ADDR: :8096
+      VIRTUAL_CAMERA_LAB_CONFIG: /etc/virtual-camera-lab/cameras.json
+      VIRTUAL_CAMERA_MEDIA_ROOT: /sim_videos
+      MEDIAMTX_RTSP_BASE_URL: rtsp://mediamtx:8554
+      MEDIAMTX_API_BASE_URL: http://mediamtx:9997
+      MEDIAMTX_API_USERNAME: ${MEDIAMTX_API_USERNAME:?set MediaMTX API username}
+      MEDIAMTX_API_PASSWORD: ${MEDIAMTX_API_PASSWORD:?set MediaMTX API password}
+      MEDIAMTX_PUBLISHER_USERNAME: ${MEDIAMTX_PUBLISHER_USERNAME:?set MediaMTX publisher username}
+      MEDIAMTX_PUBLISHER_PASSWORD: ${MEDIAMTX_PUBLISHER_PASSWORD:?set MediaMTX publisher password}
+      CAMERA_CONTROL_TOKEN: ${CAMERA_CONTROL_TOKEN:-}
+      VIRTUAL_CAMERA_TEST_HOOKS: ${VIRTUAL_CAMERA_TEST_HOOKS:-false}
+    expose: ["8096"]
+    networks: [camera-simulator, camera-media]
+    healthcheck:
+      test: ["CMD", "/virtual-camera-lab", "healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    volumes:
+      - ./virtual-cameras.example.json:/etc/virtual-camera-lab/cameras.json:ro
+      - ${SIM_VIDEOS_HOST_DIR:-../sim_videos}:/sim_videos:ro
+
+  camera-device-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.camera-device-agent
+    restart: unless-stopped
+    depends_on:
+      camera-platform:
+        condition: service_healthy
+      virtual-camera-lab:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      CAMERA_DEVICE_SERVER_URL: ${CAMERA_DEVICE_SERVER_URL:-http://camera-platform:8097}
+      CAMERA_DEVICE_PROVISIONING_JSON: ${CAMERA_DEVICE_PROVISIONING_JSON:-}
+      CAMERA_DEVICE_ALLOW_INSECURE: ${CAMERA_DEVICE_ALLOW_INSECURE:-false}
+      CAMERA_DEVICE_HEARTBEAT_INTERVAL: ${CAMERA_DEVICE_HEARTBEAT_INTERVAL:-10s}
+      VIRTUAL_CAMERA_LAB_AGENT_URL: http://virtual-camera-lab:8096
+      CAMERA_CONTROL_TOKEN: ${CAMERA_CONTROL_TOKEN:-}
+    networks: [camera-control, camera-simulator]
+
+  mediamtx:
+    image: bluenviron/mediamtx:1.21.1-ffmpeg
+    restart: unless-stopped
+    environment:
+      MEDIAMTX_AUTH_CALLBACK_SECRET: ${MEDIAMTX_AUTH_CALLBACK_SECRET:?set a random MediaMTX callback secret}
+      MEDIAMTX_API_USERNAME: ${MEDIAMTX_API_USERNAME:?set MediaMTX API username}
+      MEDIAMTX_API_PASSWORD: ${MEDIAMTX_API_PASSWORD:?set MediaMTX API password}
+    volumes:
+      - ./mediamtx.camera-only.yml:/mediamtx.yml:ro
+    networks: [camera-media]
+    ports:
+      - "127.0.0.1:8889:8889"
+      - "127.0.0.1:8189:8189/udp"
+      - "127.0.0.1:8189:8189/tcp"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --user=$${MEDIAMTX_API_USERNAME} --password=$${MEDIAMTX_API_PASSWORD} -q -O /dev/null http://127.0.0.1:9997/v3/paths/list"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+networks:
+  camera-control:
+    internal: true
+  camera-simulator:
+    internal: true
+  camera-media: {}

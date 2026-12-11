@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "verifier-integrity-remediation",
+  "mutations": [
+    {
+      "id": "VI-MUT-001",
+      "requirement_id": "VI-001",
+      "test_id": "VI-TC-001",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "before": "errors.extend(validate_case_schema(case, case_schema, case_id))",
+      "after": "errors.extend([])",
+      "baseline_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi001_mandatory_case_observation_cannot_be_omitted\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "mutated_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi001_mandatory_case_observation_cannot_be_omitted\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "expected_failure_pattern": "FAIL: test_vi001_mandatory_case_observation_cannot_be_omitted",
+      "timeout_seconds": 180,
+      "evidence_fields": [
+        "baseline",
+        "test",
+        "mutation_applied",
+        "restoration"
+      ]
+    },
+    {
+      "id": "VI-MUT-002",
+      "requirement_id": "VI-002",
+      "test_id": "VI-TC-002",
+      "source_path": "simulators/mobile-client/run_odm_mutations.py",
+      "before": "if set(ids) != set(expected) or len(ids) != len(expected):",
+      "after": "if False:",
+      "baseline_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi002_incomplete_catalogue_is_rejected_by_canonical_validator\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "mutated_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi002_incomplete_catalogue_is_rejected_by_canonical_validator\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "expected_failure_pattern": "FAIL: test_vi002_incomplete_catalogue_is_rejected_by_canonical_validator",
+      "timeout_seconds": 180,
+      "evidence_fields": [
+        "baseline",
+        "test",
+        "mutation_applied",
+        "restoration"
+      ]
+    },
+    {
+      "id": "VI-MUT-003",
+      "requirement_id": "VI-003",
+      "test_id": "VI-TC-003",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "before": "elif any(any(observed.get(key) != expected.get(key) for key in identity_fields)",
+      "after": "elif False and any(any(observed.get(key) != expected.get(key) for key in identity_fields)",
+      "baseline_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi003_malformed_identity_is_rejected_without_exception\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "mutated_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi003_malformed_identity_is_rejected_without_exception\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "expected_failure_pattern": "FAIL: test_vi003_malformed_identity_is_rejected_without_exception",
+      "timeout_seconds": 180,
+      "evidence_fields": [
+        "baseline",
+        "test",
+        "mutation_applied",
+        "restoration"
+      ]
+    },
+    {
+      "id": "VI-MUT-004",
+      "requirement_id": "VI-004",
+      "test_id": "VI-TC-004",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "before": "or fingerprint != expected_source_fingerprint):",
+      "after": "or False):",
+      "baseline_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi004_child_fingerprint_is_not_its_own_expected_fingerprint\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "mutated_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi004_child_fingerprint_is_not_its_own_expected_fingerprint\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "expected_failure_pattern": "FAIL: test_vi004_child_fingerprint_is_not_its_own_expected_fingerprint",
+      "timeout_seconds": 180,
+      "evidence_fields": [
+        "baseline",
+        "test",
+        "mutation_applied",
+        "restoration"
+      ]
+    },
+    {
+      "id": "VI-MUT-005",
+      "requirement_id": "VI-005",
+      "test_id": "VI-TC-005",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "before": "if profile is not None and set(ids) != ARTIFACT_PROFILES[profile]:",
+      "after": "if False:",
+      "baseline_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi005_empty_artifact_inventory_is_rejected\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "mutated_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi005_empty_artifact_inventory_is_rejected\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "expected_failure_pattern": "FAIL: test_vi005_empty_artifact_inventory_is_rejected",
+      "timeout_seconds": 180,
+      "evidence_fields": [
+        "baseline",
+        "test",
+        "mutation_applied",
+        "restoration"
+      ]
+    },
+    {
+      "id": "VI-MUT-006",
+      "requirement_id": "VI-006",
+      "test_id": "VI-TC-006",
+      "source_path": "simulators/mobile-client/run_odm_mutations.py",
+      "before": "stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=sanitized_environment(),",
+      "after": "stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=os.environ.copy(),",
+      "baseline_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi006_subprocess_environment_is_allowlisted\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "mutated_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi006_subprocess_environment_is_allowlisted\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "expected_failure_pattern": "FAIL: test_vi006_subprocess_environment_is_allowlisted",
+      "timeout_seconds": 180,
+      "evidence_fields": [
+        "baseline",
+        "test",
+        "mutation_applied",
+        "restoration"
+      ]
+    },
+    {
+      "id": "VI-MUT-007",
+      "requirement_id": "VI-007",
+      "test_id": "VI-TC-007",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "before": "if \"FAIL\" in statuses:",
+      "after": "if False and \"FAIL\" in statuses:",
+      "baseline_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi007_aggregate_precedence_is_permutation_invariant\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "mutated_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_verifier_integrity_remediation.VerifierIntegrityRegressionTests.test_vi007_aggregate_precedence_is_permutation_invariant\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "expected_failure_pattern": "FAIL: test_vi007_aggregate_precedence_is_permutation_invariant",
+      "timeout_seconds": 180,
+      "evidence_fields": [
+        "baseline",
+        "test",
+        "mutation_applied",
+        "restoration"
+      ]
+    },
+    {
+      "id": "VI-MUT-008",
+      "requirement_id": "VI-008",
+      "test_id": "VI-TC-008",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "before": "return {\"status\": aggregate, \"browser\": browser, \"artifact_errors\": artifact_errors,",
+      "after": "return {\"status\": \"PASS\", \"browser\": browser, \"artifact_errors\": artifact_errors,",
+      "baseline_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_odm_acceptance_verifier.HarnessNegativeSelfTests.test_all_eighteen_negative_fixtures_reach_final_acceptance_decision\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "mutated_argv": [
+        "python3",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,\"simulators/mobile-client\"); suite=unittest.defaultTestLoader.loadTestsFromName(\"test_odm_acceptance_verifier.HarnessNegativeSelfTests.test_all_eighteen_negative_fixtures_reach_final_acceptance_decision\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "expected_failure_pattern": "FAIL: test_all_eighteen_negative_fixtures_reach_final_acceptance_decision",
+      "timeout_seconds": 180,
+      "evidence_fields": [
+        "baseline",
+        "test",
+        "mutation_applied",
+        "restoration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "NEX-ODM-ACCEPTANCE-HARNESS-002",
+  "purpose": "Executed harness-integrity mutants; product/security mutants in the companion catalog remain awaiting live qualification.",
+  "mutations": [
+    {
+      "id": "H2-M17-FROZEN-FEED-EVALUATOR",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "requirement_ids": ["ODM-H2-HARNESS-001", "ODM-ACC-MEDIA-002"],
+      "before": "\"frozen-feed\": observed.get(\"decoded_frames_increased\") is True\n        and observed.get(\"content_changed\") is True,",
+      "after": "\"frozen-feed\": True,",
+      "baseline_command": ["python3", "-m", "unittest", "discover", "-s", "simulators/mobile-client", "-p", "test_odm_acceptance_verifier.py"],
+      "mutated_command": ["python3", "-m", "unittest", "discover", "-s", "simulators/mobile-client", "-p", "test_odm_acceptance_verifier.py"],
+      "expected_failure_pattern": "FAIL: test_all_eighteen_broken_harness_scenarios_are_rejected",
+      "timeout_seconds": 10
+    },
+    {
+      "id": "H2-M18-MISSING-EVIDENCE-EVALUATOR",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "requirement_ids": ["ODM-H2-HARNESS-001", "ODM-H2-EVID-002"],
+      "before": "\"missing-evidence\": observed.get(\"missing_required_evidence\") == [],",
+      "after": "\"missing-evidence\": True,",
+      "baseline_command": ["python3", "-m", "unittest", "discover", "-s", "simulators/mobile-client", "-p", "test_odm_acceptance_verifier.py"],
+      "mutated_command": ["python3", "-m", "unittest", "discover", "-s", "simulators/mobile-client", "-p", "test_odm_acceptance_verifier.py"],
+      "expected_failure_pattern": "FAIL: test_all_eighteen_broken_harness_scenarios_are_rejected",
+      "timeout_seconds": 10
+    },
+    {
+      "id": "H2-M19-IDENTICAL-FEED-EVALUATOR",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "requirement_ids": ["ODM-H2-HARNESS-001", "ODM-ACC-MEDIA-002"],
+      "before": "\"identical-feeds\": observed.get(\"feed_a_fingerprint\")\n        != observed.get(\"feed_b_fingerprint\"),",
+      "after": "\"identical-feeds\": True,",
+      "baseline_command": ["python3", "-m", "unittest", "discover", "-s", "simulators/mobile-client", "-p", "test_odm_acceptance_verifier.py"],
+      "mutated_command": ["python3", "-m", "unittest", "discover", "-s", "simulators/mobile-client", "-p", "test_odm_acceptance_verifier.py"],
+      "expected_failure_pattern": "FAIL: test_all_eighteen_broken_harness_scenarios_are_rejected",
+      "timeout_seconds": 10
+    }
+  ]
+}

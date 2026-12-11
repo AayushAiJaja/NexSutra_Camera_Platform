@@ -1,0 +1,53 @@
+name: ODM emulator and browser acceptance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: odm-emulator-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acceptance:
+    name: Isolated two-camera ODM emulator acceptance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ODM_EMU_EVIDENCE_DIR: ${{ github.workspace }}/odm-emulator-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+      ODM_EMU_RUNTIME_EVIDENCE: ${{ github.workspace }}/odm-emulator-runtime-${{ github.run_id }}-${{ github.run_attempt }}.txt
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Record runner versions
+        run: |
+          {
+            python3 --version
+            docker version
+            docker compose version
+          } > "$ODM_EMU_RUNTIME_EVIDENCE" 2>&1
+
+      - name: Test acceptance runner safeguards
+        working-directory: isp_management_abstraction
+        run: python3 -B -m unittest discover -s scripts/tests -p 'test_camera_odm_emu_acceptance_runner.py' -v
+
+      - name: Run isolated ODM emulator and browser acceptance
+        working-directory: isp_management_abstraction
+        run: python3 -u scripts/run-camera-odm-emu-acceptance.py --evidence-dir "$ODM_EMU_EVIDENCE_DIR"
+
+      - name: Upload redacted acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odm-emulator-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ github.workspace }}/odm-emulator-evidence-${{ github.run_id }}-${{ github.run_attempt }}/
+            ${{ github.workspace }}/odm-emulator-runtime-${{ github.run_id }}-${{ github.run_attempt }}.txt
+          if-no-files-found: warn
+          retention-days: 14

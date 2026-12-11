@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexsutra.example/schemas/nex-odm-acceptance-harness-003a-c1.schema.json",
+  "title": "NEX-ODM-ACCEPTANCE-HARNESS-003A-C1 bounded execution specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id","revision","status","repository","base_branch","base_commit","task_branch","authorization","source_specifications","scope","prohibited_changes","requirements","case_ids","evidence_contract","acceptance_gates","resource_limits","provenance"],
+  "properties": {
+    "task_id": {"const":"NEX-ODM-ACCEPTANCE-HARNESS-003A-C1"},
+    "revision": {"type":"string"},
+    "status": {"const":"AUTHORIZED_PROPOSED_SPECIFICATION"},
+    "repository": {"type":"string"},
+    "base_branch": {"type":"string"},
+    "base_commit": {"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "task_branch": {"type":"string"},
+    "authorization": {"type":"object","additionalProperties":false,"required":["owner","start_utc","expiry_utc","source"],"properties":{"owner":{"type":"string"},"start_utc":{"type":"string","format":"date-time"},"expiry_utc":{"type":"string","format":"date-time"},"source":{"type":"string"}}},
+    "source_specifications": {"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["id","revision","path","source_revision"],"properties":{"id":{"type":"string"},"revision":{"type":"string"},"path":{"type":"string"},"source_revision":{"type":"string","pattern":"^[0-9a-f]{40}$"}}}},
+    "scope": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},
+    "prohibited_changes": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},
+    "requirements": {"type":"array","minItems":15,"maxItems":15,"items":{"type":"object","additionalProperties":false,"required":["id","normative","verification","mutations"],"properties":{"id":{"type":"string","pattern":"^C1-REQ-[0-9]{3}$"},"normative":{"type":"string","minLength":20},"verification":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},"mutations":{"type":"array","uniqueItems":true,"items":{"type":"string"}}}}},
+    "case_ids": {"type":"array","minItems":14,"maxItems":14,"uniqueItems":true,"items":{"type":"string","pattern":"^ODM3-TC-ID-[0-9]{2}$"}},
+    "evidence_contract": {"type":"object","additionalProperties":false,"required":["host_binding_required","observations_required_when_applicable","secret_fields_prohibited","dispositions","provenance_claim"],"properties":{"host_binding_required":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},"observations_required_when_applicable":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},"secret_fields_prohibited":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},"dispositions":{"const":["PASS","FAIL","ERROR","BLOCKED","NOT_RUN","INCONCLUSIVE"]},"provenance_claim":{"type":"string"}}},
+    "acceptance_gates": {"type":"array","minItems":12,"maxItems":12,"items":{"type":"object","additionalProperties":false,"required":["id","requirements","evidence"],"properties":{"id":{"type":"string","pattern":"^C1-G[0-9]{2}$"},"requirements":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string","pattern":"^C1-REQ-[0-9]{3}$"}},"evidence":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}}}}},
+    "resource_limits": {"type":"object","additionalProperties":false,"required":["authorization_hours_max","concurrent_specialist_reviews_max","acceptance_topologies","parallel_resource_intensive_workloads","max_case_timeout_seconds","minimum_host_free_disk_bytes","destructive_cleanup","must_preserve"],"properties":{"authorization_hours_max":{"const":24},"concurrent_specialist_reviews_max":{"const":2},"acceptance_topologies":{"const":1},"parallel_resource_intensive_workloads":{"const":1},"max_case_timeout_seconds":{"type":"integer","maximum":60},"minimum_host_free_disk_bytes":{"type":"integer","minimum":1},"destructive_cleanup":{"const":false},"must_preserve":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}}}},
+    "provenance": {"type":"object","additionalProperties":false,"required":["baseline_reconciliation","parent_authority","independent_verification"],"properties":{"baseline_reconciliation":{"type":"string"},"parent_authority":{"type":"string"},"independent_verification":{"type":"string"}}}
+  }
+}

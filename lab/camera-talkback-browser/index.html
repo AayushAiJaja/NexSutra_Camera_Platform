@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexSutra Lab — Browser Microphone Talkback</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; color: #152238; background: #f5f8fc; }
+    main { padding: 2rem; border: 1px solid #dce5f0; border-radius: 16px; background: white; box-shadow: 0 12px 40px #16345b12; }
+    h1 { margin-top: 0; font-size: 1.7rem; }
+    p { color: #44546a; }
+    label { display: block; margin: 1rem 0 .3rem; font-weight: 650; }
+    input { box-sizing: border-box; width: 100%; padding: .7rem; border: 1px solid #9baabe; border-radius: 8px; font: inherit; }
+    button { margin: 1rem .5rem 0 0; padding: .7rem 1rem; border: 0; border-radius: 8px; color: white; background: #155eef; font: inherit; font-weight: 650; cursor: pointer; }
+    button[disabled] { opacity: .5; cursor: not-allowed; }
+    #talk { min-width: 14rem; min-height: 4rem; background: #b42318; touch-action: none; user-select: none; }
+    #talk[aria-pressed="true"] { background: #067647; }
+    #stop { background: #475467; }
+    dl { display: grid; grid-template-columns: minmax(10rem, 1fr) 2fr; gap: .5rem 1rem; margin-top: 1.5rem; }
+    dt { color: #44546a; } dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    #message { min-height: 1.5em; margin-top: 1rem; color: #344054; }
+    .notice { padding: .8rem; border-left: 3px solid #1570ef; background: #eff8ff; }
+    @media (max-width: 520px) { body { margin: 1rem auto; } main { padding: 1.25rem; } dl { grid-template-columns: 1fr; gap: .1rem; } dd { margin-bottom: .6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Browser microphone → simulated camera speaker</h1>
+  <p class="notice">Local lab only. This page publishes microphone audio to the isolated MediaMTX path for TM-CAM-0004. It is not the subscriber portal and does not provide production authorization.</p>
+  <label for="username">Lab publisher username</label>
+  <input id="username" autocomplete="username" value="talkback-publisher">
+  <label for="password">Disposable lab publisher password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button id="start" type="button">Initialize Talkback</button>
+  <button id="talk" type="button" aria-pressed="false" disabled>Press and Hold to Talk</button>
+  <button id="stop" type="button" disabled>Stop / Disconnect</button>
+  <p id="message" role="status" aria-live="polite">Idle. Initialize talkback before pressing and holding Talk.</p>
+  <dl>
+    <dt>Microphone permission</dt><dd id="permission">unknown</dd>
+    <dt>Peer connection</dt><dd id="connection">new</dd>
+    <dt>ICE connection</dt><dd id="ice">new</dd>
+    <dt>Negotiated audio codec</dt><dd id="codec">not negotiated</dd>
+    <dt>Session state</dt><dd id="state">IDLE</dd>
+    <dt>Talk state</dt><dd id="talk-state">not talking</dd>
+    <dt>Publishing</dt><dd id="publishing">stopped</dd>
+    <dt>Outgoing audio packets / bytes</dt><dd id="outgoing">0 / 0</dd>
+  </dl>
+</main>
+<script>
+(() => {
+  "use strict";
+  const whipURL = "http://127.0.0.1:18890/lab-talkback/TM-CAM-0004/whip";
+  const username = document.querySelector("#username");
+  const password = document.querySelector("#password");
+  const startButton = document.querySelector("#start");
+  const talkButton = document.querySelector("#talk");
+  const stopButton = document.querySelector("#stop");
+  const message = document.querySelector("#message");
+  const fields = Object.fromEntries(["permission", "connection", "ice", "codec", "state", "talk-state", "publishing", "outgoing"].map(id => [id, document.querySelector(`#${id}`)]));
+  const transitions = {
+    IDLE: new Set(["INITIALIZING", "ERROR"]),
+    INITIALIZING: new Set(["READY", "STOPPING", "ERROR"]),
+    READY: new Set(["TALKING", "STOPPING", "ERROR"]),
+    TALKING: new Set(["READY", "STOPPING", "ERROR"]),
+    STOPPING: new Set(["IDLE", "ERROR"]),
+    ERROR: new Set(["INITIALIZING", "STOPPING", "IDLE"])
+  };
+  let state = "IDLE";
+  let generation = 0;
+  let initPromise = null;
+  let stopPromise = null;
+  let audioTrack = null;
+  let stream = null;
+  let peer = null;
+  let resourceURL = null;
+  let statsTimer = null;
+  let publisherAuth = null;
+  const debug = { state, talkState: "not talking", permission: "unknown", connection: "new", ice: "new", codec: "not negotiated", publishing: "stopped", packets: 0, bytes: 0, talkIntervals: 0, sessionDeleted: false, localResourcesReleased: true, sessionResourcePath: "", transitions: [], error: "" };
+
+  function show(id, value) {
+    debug[id] = value;
+    fields[id].textContent = String(value);
+  }
+  function status(text) { message.textContent = text; }
+  function setState(next, reason = "") {
+    if (next === state) return;
+    if (!transitions[state].has(next)) throw new Error(`Invalid talkback transition ${state} → ${next}`);
+    debug.transitions.push({ from: state, to: next, reason, at: performance.now() });
+    state = next;
+    debug.state = next;
+    fields.state.textContent = next;
+    talkButton.disabled = next !== "READY" && next !== "TALKING";
+    startButton.disabled = next !== "IDLE" && next !== "ERROR";
+    stopButton.disabled = next === "IDLE" || (next === "ERROR" && !peer && !stream && !resourceURL);
+  }
+  function setTalkState(talking) {
+    debug.talkState = talking ? "talking" : "not talking";
+    fields["talk-state"].textContent = debug.talkState;
+    talkButton.setAttribute("aria-pressed", String(talking));
+  }
+  function authHeader() { return `Basic ${btoa(`${username.value}:${password.value}`)}`; }
+  function resolveSessionURL(location, endpoint = whipURL) {
+    const resolved = new URL(location, endpoint);
+    if (resolved.origin !== new URL(endpoint).origin || resolved.username || resolved.password) {
+      throw new Error("MediaMTX returned an unsafe WHIP session URL");
+    }
+    return resolved;
+  }
+  function setConnectionState() {
+    if (!peer) return;
+    show("connection", peer.connectionState);
+    show("ice", peer.iceConnectionState);
+    const connectionDown = ["failed", "disconnected", "closed"].includes(peer.connectionState);
+    const iceDown = ["failed", "disconnected", "closed"].includes(peer.iceConnectionState);
+    if ((connectionDown || iceDown) && ["INITIALIZING", "READY", "TALKING"].includes(state)) {
+      void failSession(`WebRTC transport disconnected (connection=${peer.connectionState}, ICE=${peer.iceConnectionState})`);
+    }
+  }
+  function iceGathered(pc) {
+    if (pc.iceGatheringState === "complete") return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("ICE candidate gathering timed out")), 10000);
+      pc.addEventListener("icegatheringstatechange", () => {
+        if (pc.iceGatheringState === "complete") { clearTimeout(timer); resolve(); }
+      });
+    });
+  }
+  async function updateStats() {
+    const currentPeer = peer;
+    if (!currentPeer) return "";
+    const reports = await currentPeer.getStats();
+    let packets = 0, bytes = 0, codecId = "";
+    reports.forEach(report => {
+      if (report.type === "outbound-rtp" && (report.kind === "audio" || report.mediaType === "audio")) {
+        packets += report.packetsSent || 0;
+        bytes += report.bytesSent || 0;
+        codecId = report.codecId || codecId;
+      }
+    });
+    const codec = codecId && reports.get(codecId);
+    if (codec && codec.mimeType) show("codec", `${codec.mimeType}${codec.clockRate ? ` / ${codec.clockRate} Hz` : ""}`);
+    debug.packets = packets;
+    debug.bytes = bytes;
+    fields.outgoing.textContent = `${packets} / ${bytes}`;
+    return codec?.mimeType ? `${codec.mimeType}/${codec.clockRate || 0}`.toLowerCase() : "";
+  }
+  async function waitForPCMU(currentPeer, token) {
+    const deadline = performance.now() + 10000;
+    while (performance.now() < deadline) {
+      if (token !== generation || currentPeer.connectionState !== "connected") throw new Error("Talkback connection ended before codec verification");
+      await updateStats();
+      if (debug.codec.toLowerCase().startsWith("audio/pcmu / 8000")) return;
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    throw new Error("Browser sender statistics did not confirm negotiated PCMU/8000");
+  }
+  function setTrackEnabled(enabled) {
+    if (!audioTrack || audioTrack.readyState !== "live" || !peer || peer.connectionState !== "connected") return false;
+    audioTrack.enabled = enabled;
+    return true;
+  }
+  function beginTalking(source = "control") {
+    if (state === "TALKING") return true;
+    if (state !== "READY" || !setTrackEnabled(true)) return false;
+    debug.lastTalkSource = source;
+    debug.lastTalkPressAt = performance.now();
+    setTalkState(true);
+    setState("TALKING", source);
+    status("Talk active. Release to mute the microphone track.");
+    return true;
+  }
+  function endTalking(reason = "release") {
+    if (state !== "TALKING") return false;
+    if (audioTrack) audioTrack.enabled = false;
+    debug.lastTalkReleaseAt = performance.now();
+    debug.talkIntervals++;
+    setTalkState(false);
+    setState("READY", reason);
+    status("Talk muted. The WebRTC session remains ready.");
+    return true;
+  }
+  async function deleteWhipResource(url, auth, keepalive = false) {
+    if (!url) return;
+    const response = await fetch(url, { method: "DELETE", headers: { Authorization: auth }, keepalive });
+    if (!response.ok && response.status !== 404) throw new Error(`MediaMTX session cleanup returned HTTP ${response.status}`);
+  }
+  async function disposeLocal(finalState, messageText, keepalive = false, failure = "") {
+    if (stopPromise) return stopPromise;
+    stopPromise = (async () => {
+      if (state !== "STOPPING") setState("STOPPING", messageText);
+      if (audioTrack) audioTrack.enabled = false;
+      setTalkState(false);
+      show("publishing", "stopping");
+      if (statsTimer) { clearInterval(statsTimer); statsTimer = null; }
+      const oldResource = resourceURL;
+      const oldAuth = publisherAuth;
+      let cleanupError = null;
+      try { await deleteWhipResource(oldResource, oldAuth, keepalive); }
+      catch (error) { cleanupError = error; }
+      if (cleanupError === null) {
+        resourceURL = null;
+        publisherAuth = null;
+        if (oldResource) debug.sessionDeleted = true;
+      }
+      if (peer) { peer.onconnectionstatechange = null; peer.oniceconnectionstatechange = null; peer.close(); peer = null; }
+      if (stream) { stream.getTracks().forEach(track => track.stop()); stream = null; }
+      audioTrack = null;
+      debug.localResourcesReleased = !peer && !stream && !audioTrack;
+      show("connection", "closed");
+      show("ice", "closed");
+      show("publishing", "stopped");
+      if (cleanupError) {
+        debug.error = `${failure ? `${failure}; ` : ""}${cleanupError.message}`;
+        setState("ERROR", "session cleanup failed");
+        status(`Stopped locally; MediaMTX cleanup failed: ${cleanupError.message}`);
+        throw cleanupError;
+      }
+      if (finalState === "ERROR") {
+        debug.error = failure || "Talkback stopped after a transport error";
+        setState("ERROR", debug.error);
+        status(debug.error);
+      } else {
+        debug.error = "";
+        setState("IDLE", messageText);
+        status(messageText);
+      }
+    })();
+    try { await stopPromise; }
+    finally { stopPromise = null; }
+  }
+  async function failSession(reason) {
+    if (state === "ERROR" || state === "IDLE" || state === "STOPPING") return;
+    generation++;
+    try { await disposeLocal("ERROR", reason, false, reason); }
+    catch (_) { /* disposeLocal exposes cleanup failure in the visible ERROR state */ }
+  }
+  async function stopTalkback({ keepalive = false } = {}) {
+    if (state === "IDLE" && !peer && !stream && !resourceURL) return;
+    generation++;
+    try { await disposeLocal("IDLE", "Talkback disconnected. Microphone released and WHIP session deleted.", keepalive); }
+    catch (error) { status(`Talkback stopped locally; cleanup failed: ${error.message}`); }
+  }
+  async function initializeTalkback() {
+    if (state === "INITIALIZING") return initPromise;
+    if (state !== "IDLE" && state !== "ERROR") return;
+    if (resourceURL) {
+      status("A previous WHIP resource is not confirmed deleted. Use Stop / Disconnect to retry cleanup before initializing.");
+      return;
+    }
+    const token = ++generation;
+    setState("INITIALIZING", "initialize requested");
+    show("publishing", "initializing");
+    debug.error = "";
+    debug.sessionDeleted = false;
+    debug.sessionResourcePath = "";
+    setTalkState(false);
+    const runInitialization = async () => {
+      let localStream = null;
+      let localPeer = null;
+      let localResource = null;
+      let auth = null;
+      try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Microphone capture requires HTTPS or localhost and a browser with getUserMedia support");
+      const usernameValue = username.value.trim();
+      if (!usernameValue || !password.value) throw new Error("Enter the disposable lab publisher credentials");
+      auth = authHeader();
+      publisherAuth = auth;
+      try {
+        const permission = await navigator.permissions.query({ name: "microphone" });
+        show("permission", permission.state);
+      } catch (_) { show("permission", "browser prompt / status unavailable"); }
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      if (token !== generation) { localStream.getTracks().forEach(track => track.stop()); return; }
+      stream = localStream;
+      show("permission", "granted");
+      if (localStream.getAudioTracks().length !== 1) throw new Error("Expected exactly one microphone audio track");
+      audioTrack = localStream.getAudioTracks()[0];
+      audioTrack.enabled = false;
+      audioTrack.addEventListener("ended", () => { void failSession("Microphone track ended unexpectedly"); }, { once: true });
+      localPeer = new RTCPeerConnection({ iceServers: [] });
+      peer = localPeer;
+      localPeer.onconnectionstatechange = setConnectionState;
+      localPeer.oniceconnectionstatechange = setConnectionState;
+      const transceiver = localPeer.addTransceiver(audioTrack, { direction: "sendonly" });
+      const codecs = RTCRtpSender.getCapabilities("audio")?.codecs || [];
+      const pcmu = codecs.filter(codec => codec.mimeType.toLowerCase() === "audio/pcmu");
+      if (pcmu.length === 0) throw new Error("This browser does not expose PCMU/8000 as a microphone sender codec");
+      transceiver.setCodecPreferences(pcmu);
+      const offer = await localPeer.createOffer();
+      if (/^m=video /m.test(offer.sdp)) throw new Error("Refusing to publish a video media section");
+      if (!/^a=rtpmap:\d+ PCMU\/8000(?:\/1)?\s*$/mi.test(offer.sdp)) throw new Error("Browser offer did not contain PCMU/8000");
+      await localPeer.setLocalDescription(offer);
+      await iceGathered(localPeer);
+      if (token !== generation) return;
+      const response = await fetch(whipURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/sdp", Authorization: auth },
+        body: localPeer.localDescription.sdp
+      });
+      if (!response.ok) throw new Error(`MediaMTX WHIP rejected the publish request (HTTP ${response.status})`);
+      const answer = await response.text();
+      if (answer.length > 1048576 || !/^v=0\r?\n/m.test(answer)) throw new Error("MediaMTX returned an invalid or oversized SDP answer");
+      const location = response.headers.get("Location");
+      if (!location) throw new Error("MediaMTX did not return the WHIP session Location header");
+      const resolved = resolveSessionURL(location);
+      localResource = resolved.href;
+      if (token !== generation) {
+        await deleteWhipResource(localResource, auth);
+        localPeer.close();
+        localStream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      resourceURL = resolved.href;
+      debug.sessionResourcePath = resolved.pathname;
+      await localPeer.setRemoteDescription({ type: "answer", sdp: answer });
+      show("codec", "waiting for negotiated sender codec statistics");
+      await new Promise((resolve, reject) => {
+        if (localPeer.connectionState === "connected") return resolve();
+        const timeout = setTimeout(() => reject(new Error("WebRTC connection timed out")), 10000);
+        localPeer.addEventListener("connectionstatechange", () => {
+          if (token !== generation) { clearTimeout(timeout); reject(new Error("Talkback initialization was cancelled")); }
+          if (localPeer.connectionState === "connected") { clearTimeout(timeout); resolve(); }
+          if (localPeer.connectionState === "failed") { clearTimeout(timeout); reject(new Error("WebRTC connection failed")); }
+        });
+      });
+      if (token !== generation) return;
+      setConnectionState();
+      await waitForPCMU(localPeer, token);
+      if (token !== generation) return;
+      show("publishing", "active");
+      status("Talkback is ready. The microphone track is gated until Talk is held.");
+      stopButton.disabled = false;
+      statsTimer = setInterval(() => updateStats().catch(error => { void failSession(`WebRTC statistics failed: ${error.message}`); }), 250);
+      await updateStats();
+      setState("READY", "WHIP and ICE connected; PCMU negotiated");
+      } catch (error) {
+        if (token !== generation) {
+          if (localResource && localResource !== resourceURL) {
+            try { await deleteWhipResource(localResource, auth); }
+            catch (cleanupError) {
+              debug.error = `Cancelled WHIP initialization cleanup failed: ${cleanupError.message}`;
+              status(debug.error);
+              if (state === "IDLE") setState("ERROR", "cancelled session resource cleanup failed");
+            }
+          }
+          if (localPeer && localPeer !== peer) localPeer.close();
+          if (localStream && localStream !== stream) localStream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        debug.error = error && error.message ? error.message : "Unknown microphone publish error";
+        if (error && ["NotAllowedError", "PermissionDeniedError", "SecurityError"].includes(error.name)) show("permission", "denied");
+        try { await disposeLocal("ERROR", debug.error, false, debug.error); }
+        catch (cleanupError) { debug.error = `${debug.error}; cleanup failed: ${cleanupError.message}`; }
+      }
+    };
+    initPromise = runInitialization();
+    try { await initPromise; }
+    finally { initPromise = null; }
+  }
+  function safetyRelease(reason) { endTalking(reason); }
+  function pointerDown(event) {
+    if (!event.isPrimary || event.button !== 0) return;
+    event.preventDefault();
+    try { talkButton.setPointerCapture(event.pointerId); } catch (_) { /* synthetic events do not have capture targets */ }
+    beginTalking("pointer");
+  }
+  function pointerUp(event) { event.preventDefault(); safetyRelease("pointer release"); }
+  function keyDown(event) {
+    if ((event.code === "Space" || event.code === "Enter") && !event.repeat) {
+      event.preventDefault();
+      beginTalking("keyboard");
+    }
+  }
+  function keyUp(event) {
+    if (event.code === "Space" || event.code === "Enter") {
+      event.preventDefault();
+      safetyRelease("keyboard release");
+    }
+  }
+  startButton.addEventListener("click", () => { void initializeTalkback(); });
+  talkButton.addEventListener("pointerdown", pointerDown);
+  talkButton.addEventListener("pointerup", pointerUp);
+  talkButton.addEventListener("pointercancel", () => safetyRelease("pointer cancellation"));
+  talkButton.addEventListener("lostpointercapture", () => safetyRelease("pointer capture lost"));
+  talkButton.addEventListener("keydown", keyDown);
+  talkButton.addEventListener("keyup", keyUp);
+  talkButton.addEventListener("blur", () => safetyRelease("talk control lost focus"));
+  stopButton.addEventListener("click", () => { void stopTalkback(); });
+  window.addEventListener("blur", () => safetyRelease("window lost focus"));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) safetyRelease("document hidden"); });
+  window.addEventListener("pagehide", () => { safetyRelease("page unload"); void stopTalkback({ keepalive: true }); });
+  window.__talkbackSnapshot = () => ({ ...debug, state, talkState: debug.talkState, trackEnabled: Boolean(audioTrack && audioTrack.enabled), resourceURL });
+  window.__talkbackResolveSessionURL = location => resolveSessionURL(location).href;
+  window.__talkbackInitialize = initializeTalkback;
+  window.__talkbackStop = stopTalkback;
+  window.__talkbackBegin = beginTalking;
+  window.__talkbackEnd = endTalking;
+  window.__talkbackHidden = () => safetyRelease("document hidden (test trigger)");
+  window.__talkbackRefreshStats = updateStats;
+  window.__talkbackEndTrack = () => audioTrack?.dispatchEvent(new Event("ended"));
+  window.__talkbackDisconnectPeer = () => {
+    if (!peer) return "no peer";
+    const currentPeer = peer;
+    currentPeer.close();
+    currentPeer.dispatchEvent(new Event("connectionstatechange"));
+    return currentPeer.connectionState;
+  };
+  window.__talkbackTestPointer = type => talkButton.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: "touch", isPrimary: true, button: 0, bubbles: true, cancelable: true }));
+})();
+</script>
+</body>
+</html>

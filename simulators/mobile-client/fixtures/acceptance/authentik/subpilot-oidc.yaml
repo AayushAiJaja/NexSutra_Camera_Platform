@@ -1,0 +1,105 @@
+version: 1
+# The per-provider discovery issuer is derived from the public request origin
+# (including its dynamically published HTTPS port) and this application's slug.
+# The isolated TLS gateway must preserve the external Host and HTTPS scheme.
+metadata:
+  name: SUB-PILOT-01 synthetic subscriber OIDC fixture
+  labels:
+    blueprints.goauthentik.io/instantiate: "true"
+    blueprints.goauthentik.io/description: "Disposable OIDC application and six synthetic subscriber users for isolated acceptance."
+
+entries:
+  - model: authentik_core.user
+    id: subpilot-user-01
+    identifiers:
+      username: subpilot-01
+    attrs:
+      name: SUB-PILOT synthetic subscriber 01
+      email: subpilot-01@example.invalid
+      path: subpilot
+      is_active: true
+
+  - model: authentik_core.user
+    id: subpilot-user-02
+    identifiers:
+      username: subpilot-02
+    attrs:
+      name: SUB-PILOT synthetic subscriber 02
+      email: subpilot-02@example.invalid
+      path: subpilot
+      is_active: true
+
+  - model: authentik_core.user
+    id: subpilot-user-03
+    identifiers:
+      username: subpilot-03
+    attrs:
+      name: SUB-PILOT synthetic subscriber 03
+      email: subpilot-03@example.invalid
+      path: subpilot
+      is_active: true
+
+  - model: authentik_core.user
+    id: subpilot-user-04
+    identifiers:
+      username: subpilot-04
+    attrs:
+      name: SUB-PILOT synthetic subscriber 04
+      email: subpilot-04@example.invalid
+      path: subpilot
+      is_active: true
+
+  - model: authentik_core.user
+    id: subpilot-user-05
+    identifiers:
+      username: subpilot-05
+    attrs:
+      name: ODM synthetic subscriber 05
+      email: subpilot-05@example.invalid
+      path: subpilot
+      is_active: true
+
+  - model: authentik_core.user
+    id: subpilot-user-06
+    identifiers:
+      username: subpilot-06
+    attrs:
+      name: ODM synthetic subscriber 06
+      email: subpilot-06@example.invalid
+      path: subpilot
+      is_active: true
+
+  - model: authentik_providers_oauth2.oauth2provider
+    id: subpilot-oidc-provider
+    identifiers:
+      name: SUB-PILOT-01 OIDC provider
+    attrs:
+      name: SUB-PILOT-01 OIDC provider
+      client_type: confidential
+      client_id: subpilot-acceptance-bff
+      grant_types:
+        - authorization_code
+      redirect_uris:
+        - matching_mode: strict
+          url: !Env SUBPILOT_OIDC_REDIRECT_URI
+          redirect_uri_type: authorization
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      authentication_flow: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+      property_mappings:
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+      sub_mode: user_username
+      issuer_mode: per_provider
+      include_claims_in_id_token: true
+
+  - model: authentik_core.application
+    id: subpilot-oidc-application
+    identifiers:
+      slug: subpilot-acceptance
+    attrs:
+      name: SUB-PILOT-01 Subscriber Acceptance
+      slug: subpilot-acceptance
+      provider: !KeyOf subpilot-oidc-provider
+      meta_launch_url: !Env SUBPILOT_DASHBOARD_ORIGIN
+      policy_engine_mode: all

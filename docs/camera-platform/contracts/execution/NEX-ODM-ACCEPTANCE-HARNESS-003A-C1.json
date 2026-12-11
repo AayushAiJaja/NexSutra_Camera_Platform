@@ -1,0 +1,99 @@
+{
+  "task_id": "NEX-ODM-ACCEPTANCE-HARNESS-003A-C1",
+  "revision": "1.0.0",
+  "status": "AUTHORIZED_PROPOSED_SPECIFICATION",
+  "repository": "rupesh007/techmind_project_docker_space",
+  "base_branch": "codex/nex-odm-acceptance-harness-001",
+  "base_commit": "e69e1556528ab320525cee8ea52210f26ec72404",
+  "task_branch": "codex/nex-odm-acceptance-harness-003a-c1",
+  "authorization": {
+    "owner": "rupesh007",
+    "start_utc": "2026-12-09T20:32:35Z",
+    "expiry_utc": "2026-12-10T20:32:35Z",
+    "source": "explicit user authorization NEX-ODM-ACCEPTANCE-HARNESS-003A-C1"
+  },
+  "source_specifications": [
+    {"id":"NEX-ODM-ACCEPTANCE-SPEC-001","revision":"1.1.0","path":"docs/camera-platform/acceptance/NEX-ODM-ACCEPTANCE-SPEC-001.md","source_revision":"e69e1556528ab320525cee8ea52210f26ec72404"},
+    {"id":"NEX-ODM-ACCEPTANCE-SPEC-002","revision":"1.0.0","path":"docs/camera-platform/acceptance/NEX-ODM-ACCEPTANCE-SPEC-002.md","source_revision":"e69e1556528ab320525cee8ea52210f26ec72404"},
+    {"id":"NEX-ODM-ACCEPTANCE-SPEC-003","revision":"1.0.1","path":"docs/camera-platform/acceptance/NEX-ODM-ACCEPTANCE-SPEC-003.md","source_revision":"e69e1556528ab320525cee8ea52210f26ec72404"},
+    {"id":"NEX-ODM-ACCEPTANCE-HARNESS-003A","revision":"1.0.1","path":"docs/camera-platform/contracts/execution/NEX-ODM-ACCEPTANCE-HARNESS-003A.md","source_revision":"e69e1556528ab320525cee8ea52210f26ec72404"},
+    {"id":"NEX-ODM-ACCEPTANCE-HARNESS-003A-CASE-MAPPING","revision":"1.0.2","path":"docs/camera-platform/acceptance/NEX-ODM-ACCEPTANCE-HARNESS-003A-CASE-MAPPING.json","source_revision":"e69e1556528ab320525cee8ea52210f26ec72404"},
+    {"id":"NEX-ODM-ACCEPTANCE-HARNESS-003A-CASE-TRACEABILITY","revision":"1.0.0","path":"docs/camera-platform/acceptance/NEX-ODM-ACCEPTANCE-HARNESS-003A-CASE-TRACEABILITY.json","source_revision":"e69e1556528ab320525cee8ea52210f26ec72404"},
+    {"id":"NEX-ODM-VERIFIER-INTEGRITY-SPEC-001","revision":"1.0.0","path":"docs/camera-platform/acceptance/NEX-ODM-VERIFIER-INTEGRITY-SPEC-001.md","source_revision":"e69e1556528ab320525cee8ea52210f26ec72404"},
+    {"id":"NEX-ODM-VERIFIER-INTEGRITY-SCHEMA-001","revision":"1.2.0","path":"docs/camera-platform/acceptance/NEX-ODM-VERIFIER-INTEGRITY-SCHEMA-001.json","source_revision":"e69e1556528ab320525cee8ea52210f26ec72404"},
+    {"id":"NEX-ODM-COMMAND-RACE-SPEC-001","revision":"1.0.0","path":"docs/camera-platform/acceptance/NEX-ODM-COMMAND-RACE-SPEC-001.md","source_revision":"e69e1556528ab320525cee8ea52210f26ec72404"}
+  ],
+  "scope": [
+    "register ODM3-TC-ID-01 through ODM3-TC-ID-14 in canonical runner and evaluator",
+    "host-bind source, run, project, specification, case and expected identity context",
+    "validate canonical observations, side effects, sub-observations, artifacts, confidentiality and cleanup",
+    "fix reproduced helper defects without changing production authorization policy",
+    "add integrated positive/negative controls and targeted mutations",
+    "run applicable regressions and one sequential secure two-agent smoke subject to resource gate",
+    "publish updated case/gate disposition and C1 engineering evidence/report"
+  ],
+  "prohibited_changes": [
+    "commence HARNESS-003B, C2 or C3",
+    "merge PR #10 or the C1 stacked pull request",
+    "modify the integration branch or unrelated product behavior",
+    "change production credential authorization semantics, public APIs or trust boundaries",
+    "treat helper/unit evidence as canonical live acceptance",
+    "fabricate observations, expected identities, active sessions, barriers or PASS evidence",
+    "publish credential or session secret values",
+    "claim full M01-M19, full 003A, parent HARNESS-003 or physical ODM qualification"
+  ],
+  "requirements": [
+    {"id":"C1-REQ-001","normative":"Register each parent case ODM3-TC-ID-01..14 exactly once in the mandatory runner and evaluator inventory; preserve its parent requirement IDs, evidence level, timeout and expected behavior.","verification":["C1-T-REG-01","C1-T-REG-02"],"mutations":["C1-MUT-01","C1-MUT-02"]},
+    {"id":"C1-REQ-002","normative":"Use explicit PASS, FAIL, ERROR, BLOCKED, NOT_RUN, INCONCLUSIVE dispositions; incomplete handlers or observations remain non-PASS.","verification":["C1-T-STATUS-01","C1-T-POS-01"],"mutations":["C1-MUT-04"]},
+    {"id":"C1-REQ-003","normative":"Establish source SHA/fingerprint, run/project/spec tuple, mandatory cases and expected identity inventory at the host before untrusted child execution.","verification":["C1-T-BIND-01","C1-T-NEG-03","C1-T-NEG-04","C1-T-NEG-05"],"mutations":["C1-MUT-03"]},
+    {"id":"C1-REQ-004","normative":"Bind actual device, camera, subscriber, tenant, credential generation, session generation, publisher, reader and command correlation identity to the host tuple; reject missing, malformed, contradictory, stale or foreign observations.","verification":["C1-T-NEG-06","C1-T-NEG-07","C1-T-NEG-08"],"mutations":["C1-MUT-02","C1-MUT-03"]},
+    {"id":"C1-REQ-005","normative":"Require host/task-owned before/after credential, ownership, claim, ticket, session, publisher, reader and command inventories as applicable; detect unauthorized third identities/resources and preserve unaffected-peer continuity.","verification":["C1-T-NEG-09","C1-T-OBS-01"],"mutations":["C1-MUT-05"]},
+    {"id":"C1-REQ-006","normative":"Only canonical runtime interfaces or approved authoritative host observations can support PASS; fabricated observer output and helper-only results cannot qualify live cases.","verification":["C1-T-NEG-09","C1-T-NEG-17"],"mutations":["C1-MUT-07"]},
+    {"id":"C1-REQ-007","normative":"Preserve verified TLS/hostname checks and redirect rejection; prevent ambient proxy routing and bind requests to isolated runtime identity; use valid, fresh credentials for intended denial scenarios.","verification":["C1-T-HTTP-01","C1-T-HTTP-02","C1-T-HTTP-03"],"mutations":["C1-MUT-03"]},
+    {"id":"C1-REQ-008","normative":"Retain each mandatory sub-observation; any failed sub-observation fails its case and cannot be masked by BLOCKED or aggregate PASS; HTTP denial alone is insufficient.","verification":["C1-T-NEG-11","C1-T-NEG-12"],"mutations":["C1-MUT-06"]},
+    {"id":"C1-REQ-009","normative":"Bind evidence to exact source/run/project/spec/case/identity/context/artifact digests and validate independently; reject replay, duplicate, missing, altered, malformed or foreign evidence.","verification":["C1-T-NEG-03","C1-T-NEG-04","C1-T-NEG-05","C1-T-NEG-13","C1-T-NEG-14"],"mutations":["C1-MUT-03","C1-MUT-08"]},
+    {"id":"C1-REQ-010","normative":"Every mandatory case requires valid evidence at its mapped evidence level; any non-PASS, absent case, helper-only evidence or cleanup failure blocks the qualification aggregate.","verification":["C1-T-NEG-01","C1-T-NEG-02","C1-T-NEG-16","C1-T-NEG-17","C1-T-NEG-18"],"mutations":["C1-MUT-01","C1-MUT-07","C1-MUT-10"]},
+    {"id":"C1-REQ-011","normative":"Use closed allowlisted sanitized evidence and scan synthetic secret canaries through success, failure, exception, debug, artifact and mutation paths.","verification":["C1-T-NEG-15","C1-T-SECRET-01"],"mutations":["C1-MUT-09"]},
+    {"id":"C1-REQ-012","normative":"Run positive and negative controls through canonical orchestration, ingestion, evidence validation, run-summary evaluation and final aggregation; assert targeted rejection reasons.","verification":["C1-T-POS-01","C1-T-NEG-01","C1-T-NEG-18"],"mutations":["C1-MUT-01"]},
+    {"id":"C1-REQ-013","normative":"Execute targeted C1 mutations in disposable copies with positive control, intended-failure signature and restoration fingerprint; rerun VI-MUT-001..008 when affected and leave C2-only H3-MUT-001/002 explicitly NOT_RUN.","verification":["C1-T-MUT-01","C1-T-MUT-02"],"mutations":["C1-MUT-01","C1-MUT-10"]},
+    {"id":"C1-REQ-014","normative":"Execute the requested existing regressions, applicable Go/PostgreSQL checks, targeted mutations, sequential secure two-agent smoke when safe, and exact-candidate security and verification reviews.","verification":["C1-T-REGRESSION-01","C1-T-SMOKE-01","C1-T-REVIEW-01","C1-T-REVIEW-02"],"mutations":["C1-MUT-01..10"]},
+    {"id":"C1-REQ-015","normative":"Publish sanitized evidence, updated ID-01..18 and parent gate dispositions, report exact executable and published SHAs, CI/resource/cleanup status, close the C1 grant, and stop before 003B.","verification":["C1-T-PUBLISH-01","C1-T-REPORT-01"],"mutations":[]}
+  ],
+  "case_ids": ["ODM3-TC-ID-01","ODM3-TC-ID-02","ODM3-TC-ID-03","ODM3-TC-ID-04","ODM3-TC-ID-05","ODM3-TC-ID-06","ODM3-TC-ID-07","ODM3-TC-ID-08","ODM3-TC-ID-09","ODM3-TC-ID-10","ODM3-TC-ID-11","ODM3-TC-ID-12","ODM3-TC-ID-13","ODM3-TC-ID-14"],
+  "evidence_contract": {
+    "host_binding_required": ["source_sha","source_fingerprint_sha256","run_id","project_id","specification_id","specification_revision","specification_digest","case_id","requirement_ids","expected_identity_reference","credential_generation","expected_artifact_inventory"],
+    "observations_required_when_applicable": ["device_id","camera_id","subscriber_id","tenant_id","session_generation","publisher_id","reader_id","command_correlation_id","credential_action","monotonic_time","utc_time","sanitized_result","before_state","after_state","unaffected_peer","cleanup_receipt"],
+    "secret_fields_prohibited": ["enrollment_credential","claim_secret","connection_ticket","admin_bearer_token","session_cookie","playback_grant","private_key","authorization_header"],
+    "dispositions": ["PASS","FAIL","ERROR","BLOCKED","NOT_RUN","INCONCLUSIVE"],
+    "provenance_claim": "artifact integrity does not authenticate the evidence issuer"
+  },
+  "acceptance_gates": [
+    {"id":"C1-G01","requirements":["C1-REQ-001","C1-REQ-015"],"evidence":["specification and baseline reconciliation"]},
+    {"id":"C1-G02","requirements":["C1-REQ-001","C1-REQ-002"],"evidence":["all 14 cases registered exactly once"]},
+    {"id":"C1-G03","requirements":["C1-REQ-003","C1-REQ-004","C1-REQ-005","C1-REQ-006"],"evidence":["strict host identity and observation binding"]},
+    {"id":"C1-G04","requirements":["C1-REQ-003","C1-REQ-009"],"evidence":["source/run/project/specification/case/artifact binding"]},
+    {"id":"C1-G05","requirements":["C1-REQ-008","C1-REQ-010"],"evidence":["mandatory cases and subchecks fail closed"]},
+    {"id":"C1-G06","requirements":["C1-REQ-007","C1-REQ-011"],"evidence":["credential confidentiality and transport tests"]},
+    {"id":"C1-G07","requirements":["C1-REQ-012"],"evidence":["positive and all applicable negative controls"]},
+    {"id":"C1-G08","requirements":["C1-REQ-013"],"evidence":["targeted mutations killed and restored"]},
+    {"id":"C1-G09","requirements":["C1-REQ-014"],"evidence":["existing regression suite unchanged and passing"]},
+    {"id":"C1-G10","requirements":["C1-REQ-014"],"evidence":["secure two-agent smoke and cleanup"]},
+    {"id":"C1-G11","requirements":["C1-REQ-014"],"evidence":["security and verification exact-candidate reviews"]},
+    {"id":"C1-G12","requirements":["C1-REQ-015"],"evidence":["hosted CI and remote publication readback"]}
+  ],
+  "resource_limits": {
+    "authorization_hours_max": 24,
+    "concurrent_specialist_reviews_max": 2,
+    "acceptance_topologies": 1,
+    "parallel_resource_intensive_workloads": 1,
+    "max_case_timeout_seconds": 60,
+    "minimum_host_free_disk_bytes": 26843545600,
+    "destructive_cleanup": false,
+    "must_preserve": ["Ollama", "unrelated Docker containers", "unrelated files and networks"]
+  },
+  "provenance": {
+    "baseline_reconciliation": "PR #10 head e69e155... matches task expected baseline; origin/main is 844fffc... from common base 21b147a...; its delta is six documentation/manual paths with no C1 executable or normative path overlap.",
+    "parent_authority": "existing accepted parent specifications and case mapping remain normative",
+    "independent_verification": "not claimed by this producer specification"
+  }
+}

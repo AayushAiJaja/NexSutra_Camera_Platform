@@ -1,0 +1,41 @@
+[
+  {
+    "camera_id": "TM-CAM-0005",
+    "display_name": "NexSutra Virtual Camera 1",
+    "manufacturer": "NexSutra Lab",
+    "model": "Virtual Wi-Fi Camera A",
+    "profile_id": "camprof_vlab_001",
+    "profile_name": "main",
+    "video_file": "IMG_1309.MOV",
+    "rtsp_path": "vlab-cam-001",
+    "width": 640,
+    "height": 360,
+    "fps": 15
+  },
+  {
+    "camera_id": "TM-CAM-0006",
+    "display_name": "NexSutra Virtual Camera 2",
+    "manufacturer": "NexSutra Lab",
+    "model": "Virtual Wi-Fi Camera B",
+    "profile_id": "camprof_vlab_002",
+    "profile_name": "main",
+    "video_file": "IMG_1314.MOV",
+    "rtsp_path": "vlab-cam-002",
+    "width": 640,
+    "height": 360,
+    "fps": 15
+  },
+  {
+    "camera_id": "TM-CAM-0007",
+    "display_name": "NexSutra Virtual Camera 3",
+    "manufacturer": "NexSutra Lab",
+    "model": "Virtual Wi-Fi Camera C",
+    "profile_id": "camprof_vlab_003",
+    "profile_name": "main",
+    "video_file": "IMG_1374.MOV",
+    "rtsp_path": "vlab-cam-003",
+    "width": 640,
+    "height": 360,
+    "fps": 15
+  }
+]

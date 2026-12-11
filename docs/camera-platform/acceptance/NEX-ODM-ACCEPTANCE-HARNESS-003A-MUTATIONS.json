@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "003A-targeted-verification",
+  "mutations": [
+    {
+      "id": "003A-MUT-001",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "before": "if (not isinstance(expected_identity, dict) or not raw_identity_records\n                        or any(not isinstance(record, dict)\n                            or record.get(\"target_identity\") not in allowed_raw_targets\n                            for record in raw_identity_records)):",
+      "after": "if False:",
+      "expected_failure_pattern": "FAIL: test_identity_lifecycle_requires_exact_host_bound_case_inventory_and_side_effect_accounting",
+      "timeout_seconds": 180,
+      "baseline_command": [
+        "python3", "-c",
+        "import sys,unittest; sys.path.insert(0,'simulators/mobile-client'); s=unittest.defaultTestLoader.loadTestsFromName('test_acceptance_runner.AcceptanceRunnerTests.test_identity_lifecycle_requires_exact_host_bound_case_inventory_and_side_effect_accounting'); r=unittest.TextTestRunner(verbosity=2).run(s); raise SystemExit(not r.wasSuccessful())"
+      ],
+      "mutated_command": [
+        "python3", "-c",
+        "import sys,unittest; sys.path.insert(0,'simulators/mobile-client'); s=unittest.defaultTestLoader.loadTestsFromName('test_acceptance_runner.AcceptanceRunnerTests.test_identity_lifecycle_requires_exact_host_bound_case_inventory_and_side_effect_accounting'); r=unittest.TextTestRunner(verbosity=2).run(s); raise SystemExit(not r.wasSuccessful())"
+      ]
+    },
+    {
+      "id": "003A-MUT-002",
+      "source_path": "simulators/mobile-client/odm_acceptance_verifier.py",
+      "before": "typed_true = all(type(raw_case.get(field)) is bool and raw_case[field] is True\n                     for field in required_true_fields)",
+      "after": "typed_true = all(bool(raw_case.get(field))\n                     for field in required_true_fields)",
+      "expected_failure_pattern": "FAIL: test_malformed_identity_observation_fails_through_final_aggregate_evaluator",
+      "timeout_seconds": 180,
+      "baseline_command": [
+        "python3", "-c",
+        "import sys,unittest; sys.path.insert(0,'simulators/mobile-client'); s=unittest.defaultTestLoader.loadTestsFromName('test_acceptance_runner.AcceptanceRunnerTests.test_malformed_identity_observation_fails_through_final_aggregate_evaluator'); r=unittest.TextTestRunner(verbosity=2).run(s); raise SystemExit(not r.wasSuccessful())"
+      ],
+      "mutated_command": [
+        "python3", "-c",
+        "import sys,unittest; sys.path.insert(0,'simulators/mobile-client'); s=unittest.defaultTestLoader.loadTestsFromName('test_acceptance_runner.AcceptanceRunnerTests.test_malformed_identity_observation_fails_through_final_aggregate_evaluator'); r=unittest.TextTestRunner(verbosity=2).run(s); raise SystemExit(not r.wasSuccessful())"
+      ]
+    },
+    {
+      "id": "003A-MUT-003",
+      "source_path": "simulators/mobile-client/fixtures/acceptance/identity_cases.py",
+      "before": "        if event_window:\n            # This isolated probe window should have no unrelated mutation\n",
+      "after": "        if False and event_window:\n            # This isolated probe window should have no unrelated mutation\n",
+      "expected_failure_pattern": "FAIL: test_unknown_and_admin_denials_detect_transient_external_identity_side_effects",
+      "timeout_seconds": 180,
+      "baseline_command": [
+        "python3", "-c",
+        "import sys,unittest; sys.path.insert(0,'simulators/mobile-client'); s=unittest.defaultTestLoader.loadTestsFromName('test_acceptance_identity_cases.IdentityCasesTests.test_unknown_and_admin_denials_detect_transient_external_identity_side_effects'); r=unittest.TextTestRunner(verbosity=2).run(s); raise SystemExit(not r.wasSuccessful())"
+      ],
+      "mutated_command": [
+        "python3", "-c",
+        "import sys,unittest; sys.path.insert(0,'simulators/mobile-client'); s=unittest.defaultTestLoader.loadTestsFromName('test_acceptance_identity_cases.IdentityCasesTests.test_unknown_and_admin_denials_detect_transient_external_identity_side_effects'); r=unittest.TextTestRunner(verbosity=2).run(s); raise SystemExit(not r.wasSuccessful())"
+      ]
+    }
+  ]
+}

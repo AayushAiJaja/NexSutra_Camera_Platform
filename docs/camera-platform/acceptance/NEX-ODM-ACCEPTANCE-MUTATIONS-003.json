@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "task_id": "NEX-ODM-ACCEPTANCE-HARNESS-003",
+  "specification": "NEX-ODM-ACCEPTANCE-SPEC-003@1.0.0",
+  "parent_catalog": "NEX-ODM-ACCEPTANCE-MUTATIONS-002.json (M01-M19 retained unchanged)",
+  "purpose": "Targeted mutation cases for newly added HARNESS-003 acceptance paths. This does not execute or qualify M01-M19.",
+  "execution_policy": "One mutation at a time in disposable source copy; first prove mapped unmodified test passes; apply exactly one mutation; verify intended test reaches mutated path and fails with the specified behavior signature; restore and compare source fingerprint. Infrastructure, compile, timeout and unrelated failure are not KILLED.",
+  "mutations": [
+    {"id":"H3-MUT-001","test_id":"ODM3-TC-ID-05","requirement_ids":["ODM3-ID-001"],"target":"camera-agent credential binding verification path","behavior":"Accept credential bound to the opposite device identity","expected_failure_signature":"identity binding accepted or unexpected session created","timeout_seconds":30},
+    {"id":"H3-MUT-002","test_id":"ODM3-TC-ID-13","requirement_ids":["ODM3-ID-002"],"target":"credential version/rotation verification path","behavior":"Accept the rotated-out credential","expected_failure_signature":"old credential authenticated after rotation","timeout_seconds":30},
+    {"id":"H3-MUT-003","test_id":"ODM3-TC-TR-01","requirement_ids":["ODM3-TR-001"],"target":"isolated TLS client verification adapter","behavior":"Trust an untrusted test CA","expected_failure_signature":"untrusted certificate handshake succeeds","timeout_seconds":15},
+    {"id":"H3-MUT-004","test_id":"ODM3-TC-REV-A","requirement_ids":["ODM3-REV-001"],"target":"revocation acceptance evaluator","behavior":"Treat device-control disconnection as sufficient without media cutoff observation","expected_failure_signature":"missing post-revoke frame/cutoff observation yields PASS","timeout_seconds":90},
+    {"id":"H3-MUT-005","test_id":"ODM3-TC-F05","requirement_ids":["ODM3-FLT-001"],"target":"fault activation evaluator","behavior":"Accept a fault case with no independent activation receipt","expected_failure_signature":"activation evidence absent but fault case PASS","timeout_seconds":10},
+    {"id":"H3-MUT-006","test_id":"ODM3-TC-CMD-02","requirement_ids":["ODM3-CMD-001"],"target":"command acceptance identity/side-effect evaluator","behavior":"Ignore device target identity or target command counter","expected_failure_signature":"cross-tenant command dispatch accepted","timeout_seconds":30},
+    {"id":"H3-MUT-007","test_id":"ODM3-TC-REV-B","requirement_ids":["ODM3-REV-001"],"target":"unaffected-feed continuity evaluator","behavior":"Skip unaffected peer frame progression assertion","expected_failure_signature":"peer feed frozen but revocation case PASS","timeout_seconds":90},
+    {"id":"H3-MUT-008","test_id":"ODM3-TC-EVID-24","requirement_ids":["ODM3-EVID-001"],"target":"run/source/artifact evidence binding evaluator","behavior":"Accept evidence from a different run or source fingerprint","expected_failure_signature":"stale or cross-source artifact accepted","timeout_seconds":10},
+    {"id":"H3-MUT-009","test_id":"ODM3-TC-F13","requirement_ids":["ODM3-FLT-001"],"target":"timestamp discontinuity component assertion","behavior":"Drop or alter the discontinuity timestamp/marker","expected_failure_signature":"reset timestamp or discontinuity marker mismatch is not detected","timeout_seconds":30},
+    {"id":"H3-MUT-010","test_id":"ODM3-TC-ID-19","requirement_ids":["ODM3-ID-001"],"target":"credential type binding evaluator","behavior":"Accept enrollment credential as media-signaling authorization","expected_failure_signature":"credential-type substitution creates authenticated media session or publisher","timeout_seconds":30},
+    {"id":"H3-MUT-011","test_id":"ODM3-TC-TR-09","requirement_ids":["ODM3-TR-001","ODM3-MED-001"],"target":"canonical WHIP publication authorization evaluator","behavior":"Accept publication without valid camera-scoped media authorization","expected_failure_signature":"unauthorized WHIP attempt creates publisher/path","timeout_seconds":30},
+    {"id":"H3-MUT-012","test_id":"ODM3-TC-EVID-25","requirement_ids":["ODM3-EVID-001"],"target":"secret canary evidence scanner","behavior":"Skip scanning one mandatory output class","expected_failure_signature":"synthetic canary in command/log/inspect/screenshot/result/artifact class is not detected","timeout_seconds":30}
+  ]
+}

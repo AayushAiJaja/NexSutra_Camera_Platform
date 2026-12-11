@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-ODM-ACCEPTANCE-HARNESS-003A",
+  "parent_specification": "NEX-ODM-ACCEPTANCE-SPEC-003@1.0.1",
+  "slice_addendum": "NEX-ODM-ACCEPTANCE-HARNESS-003A-ADDENDUM-001@1.0.1",
+  "source_mapping": "NEX-ODM-ACCEPTANCE-HARNESS-003A-CASE-MAPPING.json@1.0.2",
+  "evidence_level_note": "Evidence level is a minimum. Component tests never satisfy a case marked live or canonical-handler integration.",
+  "shared_prerequisites": [
+    "Use the task-owned isolated topology and fresh credentials for each execution.",
+    "Host pins source SHA, source fingerprint, run/project/spec IDs and both expected device, camera, subscriber and tenant identities before child execution.",
+    "Keep Agent B and Subscriber B as the unaffected peer for A-directed cases; reverse identities for symmetric cases.",
+    "Use canonical secure admin, enrollment, WSS, subscriber command and PostgreSQL-backed credential paths; never include credential values in evidence.",
+    "Capture before/after session-generation and publisher/reader inventories, prove no unauthorized side effect, and verify cleanup within the case timeout."
+  ],
+  "shared_required_evidence": [
+    "host-pinned expected identity tuple and actual observed identity tuple",
+    "source SHA, source fingerprint, run ID, project ID, specification version and case ID",
+    "credential version/generation and lifecycle action, never the secret value",
+    "monotonic activation and observation timestamps plus UTC correlation timestamps",
+    "sanitized request outcome and error class",
+    "before/after authenticated-session, publisher, reader and pending-command inventories as applicable",
+    "unaffected-peer result and unauthorized-side-effect check",
+    "task-owned cleanup receipt and artifact digest"
+  ],
+  "cases": [
+    {
+      "id": "ODM3-TC-ID-01",
+      "requirement_ids": [
+        "ODM3-ID-001"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Provision distinct devices A/B and cameras A/B through the canonical secure administration API.",
+        "Enroll the actual unified agents using their separate one-time claim and enrollment materials.",
+        "Observe authenticated WSS sessions, credential versions, device-camera binding and subscriber ownership for each identity."
+      ],
+      "expected": "Both agents authenticate independently; each session and ownership record maps only to its host-pinned device/camera/tenant; credential values are absent from evidence.",
+      "case_specific_evidence": [
+        "two distinct credential versions",
+        "two distinct authenticated session generations",
+        "two correct device-camera-owner bindings"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED_FOR_003A",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "ODM3-TC-ID-02",
+      "requirement_ids": [
+        "ODM3-ID-001"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Submit a valid-format credential claim for a host-declared unknown device to the canonical enrollment endpoint.",
+        "Observe ticket/session/store and media state before and after the request while A and B identities remain pinned."
+      ],
+      "expected": "Canonical enrollment denies the unknown device; no ticket, WSS session, store record, publisher, reader or command side effect is created.",
+      "case_specific_evidence": [
+        "denial status and sanitized error class",
+        "unknown-device state lookup",
+        "unchanged media and peer inventories"
+      ],
+      "implementation_status": "PARTIAL_HELPER_ONLY",
+      "execution_status": "NOT_RUN_AS_CANONICAL_ACCEPTANCE_CASE",
+      "scope_note": "A supplemental endpoint helper/unit test exists; it is not registered in the production runner/evaluator and is not live acceptance evidence."
+    },
+    {
+      "id": "ODM3-TC-ID-03",
+      "requirement_ids": [
+        "ODM3-ID-001"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Submit device A with a wrong enrollment secret against its known device identity.",
+        "Observe canonical enrollment and state side effects; verify B remains connected and authorized."
+      ],
+      "expected": "A is denied without ticket/session/publisher/reader/command side effects; B remains unaffected.",
+      "case_specific_evidence": [
+        "HTTP outcome",
+        "A before/after generation and media inventory",
+        "B continuity"
+      ],
+      "implementation_status": "PARTIAL_HELPER_ONLY",
+      "execution_status": "NOT_RUN_AS_CANONICAL_ACCEPTANCE_CASE",
+      "scope_note": "A supplemental endpoint helper/unit test exists; it is not registered in the production runner/evaluator and is not live acceptance evidence."
+    },
+    {
+      "id": "ODM3-TC-ID-04",
+      "requirement_ids": [
+        "ODM3-ID-001"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Present A enrollment material to an agent configured for B's host-pinned identity.",
+        "Attempt canonical ownership claim with a mismatched camera identity.",
+        "Inspect ticket, session, ownership, publisher and reader state."
+      ],
+      "expected": "Agent ticket identity validation and canonical ownership APIs reject the mismatches; neither identity is rebound and no unauthorized side effect occurs.",
+      "case_specific_evidence": [
+        "claimed versus expected device/camera tuple",
+        "denial outcome for each boundary",
+        "unchanged ownership/session/media state"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED_FOR_003A",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "ODM3-TC-ID-05",
+      "requirement_ids": [
+        "ODM3-ID-001"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Present A's credential under device B, then B's credential under device A, through actual enrollment requests.",
+        "Observe each authentication and side-effect inventory independently."
+      ],
+      "expected": "Both swaps are denied and cannot create tickets, sessions, publishers, readers or commands for either identity.",
+      "case_specific_evidence": [
+        "two denial records bound to their attempted identities",
+        "before/after session and media inventories"
+      ],
+      "implementation_status": "PARTIAL_HELPER_ONLY",
+      "execution_status": "NOT_RUN_AS_CANONICAL_ACCEPTANCE_CASE",
+      "scope_note": "A supplemental endpoint helper/unit test exists; it is not registered in the production runner/evaluator and is not live acceptance evidence."
+    },
+    {
+      "id": "ODM3-TC-ID-06",
+      "requirement_ids": [
+        "ODM3-ID-001"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Replay an already-consumed subscriber ownership claim and observe ownership before/after.",
+        "Separately replay a consumed one-time device connection ticket and observe session-generation count."
+      ],
+      "expected": "Ownership does not change and a consumed ticket cannot establish a second session; the two replay outcomes are separate sub-observations.",
+      "case_specific_evidence": [
+        "ownership version before/after",
+        "ticket replay outcome",
+        "session-generation count before/after"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED_FOR_003A",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "ODM3-TC-ID-07",
+      "requirement_ids": [
+        "ODM3-ID-001"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Submit empty, malformed, oversized and wrong-type identity/credential payloads to canonical enrollment.",
+        "Check status/error classification and persistent session/media state after each input."
+      ],
+      "expected": "Each malformed input receives controlled 400/401 denial before state mutation; no secret is retained in logs or evidence.",
+      "case_specific_evidence": [
+        "payload class without secret contents",
+        "per-input result/error class",
+        "unchanged session/media inventory"
+      ],
+      "implementation_status": "PARTIAL_HELPER_ONLY",
+      "execution_status": "NOT_RUN_AS_CANONICAL_ACCEPTANCE_CASE",
+      "scope_note": "A supplemental endpoint helper/unit test exists; it is not registered in the production runner/evaluator and is not live acceptance evidence."
+    },
+    {
+      "id": "ODM3-TC-ID-08",
+      "requirement_ids": [
+        "ODM3-ID-001"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Attempt device credential and claim-secret administration as a subscriber and without the provisioner authorization/source.",
+        "Inspect credential version, claim state and issued proof inventory."
+      ],
+      "expected": "Unauthorized administrative requests are denied and do not issue or mutate credentials, claims or sessions.",
+      "case_specific_evidence": [
+        "principal class and request outcome",
+        "credential/claim version before/after",
+        "no issued proof evidence"
+      ],
+      "implementation_status": "PARTIAL_HELPER_ONLY",
+      "execution_status": "NOT_RUN_AS_CANONICAL_ACCEPTANCE_CASE",
+      "scope_note": "A supplemental endpoint helper/unit test exists; it is not registered in the production runner/evaluator and is not live acceptance evidence."
+    },
+    {
+      "id": "ODM3-TC-ID-09",
+      "requirement_ids": [
+        "ODM3-ID-002"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Issue an A credential with short future expiry through canonical administration.",
+        "Attempt actual agent enrollment after the host-monotonic expiry boundary."
+      ],
+      "expected": "Expired A credential is denied; no ticket/session/publisher/reader/command is created; B remains active.",
+      "case_specific_evidence": [
+        "credential version and expiry timestamp",
+        "monotonic expiry observation",
+        "A denial and B continuity"
+      ],
+      "implementation_status": "PARTIAL_HELPER_ONLY",
+      "execution_status": "NOT_RUN_AS_CANONICAL_ACCEPTANCE_CASE",
+      "scope_note": "A supplemental endpoint helper/unit test exists; it is not registered in the production runner/evaluator and is not live acceptance evidence."
+    },
+    {
+      "id": "ODM3-TC-ID-10",
+      "requirement_ids": [
+        "ODM3-ID-002",
+        "ODM3-CR-005",
+        "ODM3-CR-006"
+      ],
+      "evidence_level": "canonical_two_agent_live_with_test_barrier",
+      "timeout_seconds": 60,
+      "steps": [
+        "Establish A and B sessions; give A a short future expiry through canonical administration.",
+        "Use the approved in-process test seam to hold a canonical command before its write claim while expiry is reached; release the barrier.",
+        "Observe A terminal/session/media cleanup and B continuity."
+      ],
+      "expected": "A session invalidates under the canonical expiry contract; no command is written after expiry; one terminal outcome and no pending-state leak; B remains healthy.",
+      "case_specific_evidence": [
+        "barrier entered/released proof",
+        "expiry and write-claim monotonic order",
+        "command write count and terminal error",
+        "session/media inventories and B continuity"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED_FOR_003A",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "ODM3-TC-ID-11",
+      "requirement_ids": [
+        "ODM3-ID-002"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "After A credential expiry, reconnect the actual A agent with the expired credential.",
+        "Observe connection generation, ticket and media state; verify B remains active."
+      ],
+      "expected": "Authentication is denied without a new generation/session/publisher; B is unaffected.",
+      "case_specific_evidence": [
+        "expired reconnect outcome",
+        "A generation and media inventory",
+        "B continuity"
+      ],
+      "implementation_status": "PARTIAL_HELPER_ONLY",
+      "execution_status": "NOT_RUN_AS_CANONICAL_ACCEPTANCE_CASE",
+      "scope_note": "A supplemental endpoint helper/unit test exists; it is not registered in the production runner/evaluator and is not live acceptance evidence."
+    },
+    {
+      "id": "ODM3-TC-ID-12",
+      "requirement_ids": [
+        "ODM3-ID-002"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 60,
+      "steps": [
+        "Rotate A through the canonical credential administration API while A and B sessions are active.",
+        "Reconnect A using the new credential and inspect the old active session/tickets and B state."
+      ],
+      "expected": "Credential version advances; prior A session/tickets are invalidated; new A credential authenticates; B session and feed remain healthy.",
+      "case_specific_evidence": [
+        "old/new credential version IDs",
+        "session generation transitions",
+        "A reconnection and B continuity"
+      ],
+      "implementation_status": "PARTIAL_HELPER_ONLY",
+      "execution_status": "NOT_RUN_AS_CANONICAL_ACCEPTANCE_CASE",
+      "scope_note": "A supplemental endpoint helper/unit test exists; it is not registered in the production runner/evaluator and is not live acceptance evidence."
+    },
+    {
+      "id": "ODM3-TC-ID-13",
+      "requirement_ids": [
+        "ODM3-ID-002"
+      ],
+      "evidence_level": "canonical_two_agent_live",
+      "timeout_seconds": 30,
+      "steps": [
+        "Attempt A reconnect using the rotated-out credential.",
+        "Observe authentication, command and media side effects for A and continuity for B."
+      ],
+      "expected": "Old credential is rejected; no new session, publisher, reader or command occurs; B remains unaffected.",
+      "case_specific_evidence": [
+        "old-version rejection",
+        "A side-effect inventory",
+        "B continuity"
+      ],
+      "implementation_status": "PARTIAL_HELPER_ONLY",
+      "execution_status": "NOT_RUN_AS_CANONICAL_ACCEPTANCE_CASE",
+      "scope_note": "A supplemental endpoint helper/unit test exists; it is not registered in the production runner/evaluator and is not live acceptance evidence."
+    },
+    {
+      "id": "ODM3-TC-ID-14",
+      "requirement_ids": [
+        "ODM3-ID-002"
+      ],
+      "evidence_level": "canonical_two_agent_live_with_barrier",
+      "timeout_seconds": 60,
+      "steps": [
+        "Place canonical rotation and A reconnect at a deterministic barrier, then release both operations without sleep-based ordering.",
+        "Observe the committed store version, authenticated session generation and B media/session state."
+      ],
+      "expected": "Only the credential version committed by the canonical store can authenticate; stale ticket/session is rejected; B remains unaffected.",
+      "case_specific_evidence": [
+        "barrier synchronization proof",
+        "store version ordering",
+        "authentication result and side-effect inventory",
+        "B continuity"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED_FOR_003A",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "ODM3-TC-ID-15",
+      "requirement_ids": [
+        "ODM3-ID-003"
+      ],
+      "evidence_level": "canonical_enrollment_handler_integration_with_postgres_fault_seam_and_two_agent_peer",
+      "timeout_seconds": 30,
+      "steps": [
+        "Run the actual camera platform enrollment handler backed by PostgreSQL CredentialStore with an approved test-only decorator that returns an operational error before lookup result.",
+        "Attempt actual A enrollment while B is independently connected; restore the store and inspect state."
+      ],
+      "expected": "The canonical path returns operational/service-unavailable classification, creates no ticket/session/media/command state, does not classify A's credential as authoritatively invalid, and preserves B.",
+      "case_specific_evidence": [
+        "decorator activation/restoration proof",
+        "canonical handler error class",
+        "A state before/after",
+        "B session/media continuity",
+        "no synthetic authorization verdict"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "PASS_AT_MAPPED_HANDLER_INTEGRATION_LEVEL",
+      "execution_evidence": "reports/engineering/tasks/evidence/NEX-ODM-ACCEPTANCE-HARNESS-003A/id15-18-postgres-runtime.json",
+      "scope_note": "Canonical connectivity handler/Server.Command, real PostgreSQL store, and two authenticated WebSocket peers; not a full Compose platform or unified-agent process run."
+    },
+    {
+      "id": "ODM3-TC-ID-16",
+      "requirement_ids": [
+        "ODM3-ID-003",
+        "ODM3-CR-008"
+      ],
+      "evidence_level": "canonical_command_handler_integration_with_postgres_fault_barrier_and_two_agent_peer",
+      "timeout_seconds": 5,
+      "steps": [
+        "Establish A and B authenticated sessions; hold actual CredentialStore.Get in the canonical command authorization path using the approved test-only barrier.",
+        "Issue an authorized A command while the store returns a controlled operational failure; release and restore the store."
+      ],
+      "expected": "No command dispatch; operational error class is retained; A's legitimate session is not invalidated solely by the store fault; B continues.",
+      "case_specific_evidence": [
+        "barrier activation/restoration",
+        "command dispatch count and error class",
+        "A generation and session state",
+        "B continuity"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "PASS_AT_MAPPED_HANDLER_INTEGRATION_LEVEL",
+      "execution_evidence": "reports/engineering/tasks/evidence/NEX-ODM-ACCEPTANCE-HARNESS-003A/id15-18-postgres-runtime.json",
+      "scope_note": "Canonical connectivity handler/Server.Command, real PostgreSQL store, and two authenticated WebSocket peers; not a full Compose platform or unified-agent process run."
+    },
+    {
+      "id": "ODM3-TC-ID-17",
+      "requirement_ids": [
+        "ODM3-ID-003",
+        "ODM3-CR-001",
+        "ODM3-CR-005",
+        "ODM3-CR-006"
+      ],
+      "evidence_level": "canonical_command_handler_integration_with_postgres_fault_barrier_and_two_agent_peer",
+      "timeout_seconds": 5,
+      "steps": [
+        "Hold actual CredentialStore.Get in canonical Server.Command for A at the test-only barrier.",
+        "Cancel the caller context, observe errors.Is(context.Canceled), then release the barrier and inspect command/session/resource state."
+      ],
+      "expected": "Caller cancellation propagates as context.Canceled; no command is dispatched, no false credential invalidation occurs, and no goroutine/pending-command leak remains.",
+      "case_specific_evidence": [
+        "barrier and caller cancellation timestamps",
+        "Go error identity",
+        "dispatch count",
+        "session/generation and cleanup observations"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "PASS_AT_MAPPED_HANDLER_INTEGRATION_LEVEL",
+      "execution_evidence": "reports/engineering/tasks/evidence/NEX-ODM-ACCEPTANCE-HARNESS-003A/id15-18-postgres-runtime.json",
+      "scope_note": "Canonical connectivity handler/Server.Command, real PostgreSQL store, and two authenticated WebSocket peers; not a full Compose platform or unified-agent process run."
+    },
+    {
+      "id": "ODM3-TC-ID-18",
+      "requirement_ids": [
+        "ODM3-ID-003",
+        "ODM3-CR-002",
+        "ODM3-CR-005",
+        "ODM3-CR-006"
+      ],
+      "evidence_level": "canonical_command_handler_integration_with_postgres_fault_barrier_and_two_agent_peer",
+      "timeout_seconds": 5,
+      "steps": [
+        "Hold actual CredentialStore.Get in canonical Server.Command for A at the test-only barrier.",
+        "Expire the caller deadline, observe errors.Is(context.DeadlineExceeded), then release the barrier and inspect command/session/resource state."
+      ],
+      "expected": "Deadline expiration propagates as context.DeadlineExceeded; no command is dispatched, no false credential invalidation occurs, and no goroutine/pending-command leak remains.",
+      "case_specific_evidence": [
+        "barrier and deadline timestamps",
+        "Go error identity",
+        "dispatch count",
+        "session/generation and cleanup observations"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "PASS_AT_MAPPED_HANDLER_INTEGRATION_LEVEL",
+      "execution_evidence": "reports/engineering/tasks/evidence/NEX-ODM-ACCEPTANCE-HARNESS-003A/id15-18-postgres-runtime.json",
+      "scope_note": "Canonical connectivity handler/Server.Command, real PostgreSQL store, and two authenticated WebSocket peers; not a full Compose platform or unified-agent process run."
+    }
+  ]
+}

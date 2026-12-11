@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "task_id": "NEX-ODM-ACCEPTANCE-HARNESS-003",
+  "specification": "NEX-ODM-ACCEPTANCE-SPEC-003@1.0.1",
+  "parent_contract": "NEX-ODM-ACCEPTANCE-SPEC-001@1.1.0#section-10",
+  "execution_status_at_assessment_sha": "NOT RUN",
+  "cases": [
+    {
+      "id": "F01",
+      "fault": "agent process termination and restart",
+      "timeout_seconds": 120,
+      "activation_proof": "owned agent container/process exit event and restart generation",
+      "expected": "same identity reauthenticates, one active publisher, owned reader resumes",
+      "unaffected": "other agent and subscriber frames continue advancing",
+      "cleanup": "old generation, readers, publisher and owned process removed"
+    },
+    {
+      "id": "F02",
+      "fault": "agent restart after credential revocation",
+      "timeout_seconds": 60,
+      "activation_proof": "canonical credential revocation event plus process restart generation",
+      "expected": "revoked credential rejected; no authenticated session or publishing",
+      "unaffected": "other device session and feed remain active",
+      "cleanup": "revoked agent resources absent"
+    },
+    {
+      "id": "F03",
+      "fault": "device connectivity interruption",
+      "timeout_seconds": 60,
+      "activation_proof": "test-owned network control records link interruption and restored state",
+      "expected": "loss detected and authenticated connection recovers under existing reconnect policy",
+      "unaffected": "peer agent feed remains advancing",
+      "cleanup": "one current session, no stale session"
+    },
+    {
+      "id": "F04",
+      "fault": "media signaling interruption",
+      "timeout_seconds": 60,
+      "activation_proof": "owned signaling connection close/reset event",
+      "expected": "publishing stops or is marked unavailable, then reauthenticates without credential bypass",
+      "unaffected": "peer stream continues",
+      "cleanup": "one current publisher and no stale session"
+    },
+    {
+      "id": "F05",
+      "fault": "temporary agent network loss",
+      "timeout_seconds": 180,
+      "activation_proof": "isolated test network drops packets for the target agent and reports counters",
+      "expected": "bounded reconnect/recovery using same authorized identity",
+      "unaffected": "peer stream remains live",
+      "cleanup": "fault rule removed and no duplicate publisher"
+    },
+    {
+      "id": "F06",
+      "fault": "media-source subprocess termination",
+      "timeout_seconds": 60,
+      "activation_proof": "owned source PID exit status and process identity",
+      "expected": "agent detects source loss and follows bounded failure/restart contract",
+      "unaffected": "peer stream remains live",
+      "cleanup": "terminated child reaped and no orphan source process"
+    },
+    {
+      "id": "F07",
+      "fault": "mock SDK initialization failure",
+      "timeout_seconds": 30,
+      "activation_proof": "mock SDK returns configured init error token",
+      "expected": "agent startup fails closed without authenticated media publication",
+      "unaffected": "peer remains live",
+      "cleanup": "partial SDK resources released"
+    },
+    {
+      "id": "F08",
+      "fault": "encoder start failure",
+      "timeout_seconds": 30,
+      "activation_proof": "mock encoder start returns configured error",
+      "expected": "publisher not advertised as healthy; bounded error propagated",
+      "unaffected": "peer remains live",
+      "cleanup": "encoder/session closed"
+    },
+    {
+      "id": "F09",
+      "fault": "blocked encoder read",
+      "timeout_seconds": 15,
+      "activation_proof": "test barrier confirms read entered and remains blocked",
+      "expected": "deadline/cancellation is observed without indefinite wait",
+      "unaffected": "peer remains live",
+      "cleanup": "read goroutine and source closed"
+    },
+    {
+      "id": "F10",
+      "fault": "cancel blocked read",
+      "timeout_seconds": 15,
+      "activation_proof": "read-entry barrier followed by context cancel receipt",
+      "expected": "read exits with contract cancellation result",
+      "unaffected": "peer remains live",
+      "cleanup": "no read goroutine or buffer leak"
+    },
+    {
+      "id": "F11",
+      "fault": "invalid or truncated IVF input",
+      "timeout_seconds": 30,
+      "activation_proof": "source accepts selected malformed fixture and records parser invocation",
+      "expected": "input rejected with bounded diagnostic; no invalid access unit published",
+      "unaffected": "peer remains live",
+      "cleanup": "file and source handles closed"
+    },
+    {
+      "id": "F12",
+      "fault": "invalid encoded frame size",
+      "timeout_seconds": 30,
+      "activation_proof": "mock source emits frame exceeding configured limit",
+      "expected": "frame rejected before allocation/publication beyond bound",
+      "unaffected": "peer remains live",
+      "cleanup": "frame buffer released exactly once"
+    },
+    {
+      "id": "F13",
+      "fault": "media timestamp discontinuity",
+      "timeout_seconds": 30,
+      "activation_proof": "mock source emits a valid VP8 access unit with a reset timestamp and Discontinuity=true followed by a keyframe; the source test observer confirms both frames were consumed",
+      "expected": "EncodedVideoSource returns the reset timestamp and discontinuity marker unchanged, preserves the following keyframe marker, and returns without blocking; this is the component contract demonstrated by video_source_test.go, not a claim that downstream RTP resets",
+      "unaffected": "peer remains live",
+      "cleanup": "source is closed and all access-unit buffers are released exactly once"
+    },
+    {
+      "id": "F14",
+      "fault": "concurrent start and stop",
+      "timeout_seconds": 30,
+      "activation_proof": "barrier releases concurrent lifecycle calls and captures operation IDs",
+      "expected": "serialized lifecycle reaches one terminal state without duplicate publisher",
+      "unaffected": "peer remains live",
+      "cleanup": "no leaked session or goroutine"
+    },
+    {
+      "id": "F15",
+      "fault": "concurrent cancellation and source close",
+      "timeout_seconds": 30,
+      "activation_proof": "blocked read and close/cancel barriers confirm competing calls",
+      "expected": "bounded terminal completion without deadlock",
+      "unaffected": "peer remains live",
+      "cleanup": "all source/read resources released once"
+    },
+    {
+      "id": "F16",
+      "fault": "platform restart",
+      "timeout_seconds": 180,
+      "activation_proof": "test-owned platform service restart generation recorded",
+      "expected": "agents reauthenticate and media authorization is re-evaluated",
+      "unaffected": "unaffected path recovers without stale authorization",
+      "cleanup": "no stale sessions/readers/publishers"
+    },
+    {
+      "id": "F17",
+      "fault": "subscriber browser interruption",
+      "timeout_seconds": 120,
+      "activation_proof": "browser process/page termination event from test-owned browser",
+      "expected": "viewer resource is reclaimed; fresh authorized viewer can recover",
+      "unaffected": "other subscriber and feed remain live",
+      "cleanup": "browser and reader removed"
+    },
+    {
+      "id": "F18",
+      "fault": "expired playback grant",
+      "timeout_seconds": 120,
+      "activation_proof": "grant expiry timestamp passes under controlled test clock or real configured lease",
+      "expected": "expired bearer is rejected and active reader is terminated under grant contract",
+      "unaffected": "other subscriber/feed remains authorized",
+      "cleanup": "expired grant and reader removed"
+    },
+    {
+      "id": "F19",
+      "fault": "device revocation during playback",
+      "timeout_seconds": 90,
+      "activation_proof": "canonical revoke audit event for active target plus source generation counter",
+      "expected": "No newly generated target frame is decoded more than five seconds after canonical revoke succeeds (ODM-ACC-SEC-003); by the separate 90-second F19 overall deadline, target publisher/session and reader are cleaned, reconnect/restart with revoked credential are denied, and peer feed remains advancing.",
+      "unaffected": "other agent/subscriber continues advancing",
+      "cleanup": "target reader/publisher/session removed; peer unchanged"
+    }
+  ]
+}

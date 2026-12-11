@@ -1,0 +1,57 @@
+name: techmind-media
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.21.1-ffmpeg
+    restart: unless-stopped
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    ports:
+      - "127.0.0.1:8554:8554"
+      - "127.0.0.1:8889:8889"
+      - "127.0.0.1:8189:8189/udp"
+      - "127.0.0.1:8189:8189/tcp"
+      - "127.0.0.1:9997:9997"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9997/v3/paths/list"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks: [media]
+  virtual-camera-001:
+    build: ./camera-001
+    restart: unless-stopped
+    depends_on:
+      mediamtx:
+        condition: service_healthy
+    environment:
+      CAMERA_ID: TM-CAM-0001
+      RTSP_URL: rtsp://mediamtx:8554/cam001
+    healthcheck:
+      test: ["CMD-SHELL", "ffprobe -v error -rtsp_transport tcp -i $$RTSP_URL -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 | grep -q h264"]
+      interval: 15s
+      timeout: 8s
+      retries: 3
+      start_period: 15s
+    networks: [media]
+  dlink-relay:
+    build: ./dlink-relay
+    restart: unless-stopped
+    depends_on:
+      mediamtx:
+        condition: service_healthy
+    environment:
+      DLINK_HOST: ${ONVIF_HOST:-192.168.100.31}
+      DLINK_USERNAME: ${ONVIF_USERNAME:-}
+      DLINK_PASSWORD: ${ONVIF_PASSWORD:-}
+      DLINK_RTSP_PATH: /live/profile.1
+      MEDIAMTX_PUBLISH_URL: rtsp://mediamtx:8554/dlink-cam
+      RELAY_HEALTH_ADDR: :8098
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/dlink-relay", "healthcheck"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    networks: [media]
+networks:
+  media: {}

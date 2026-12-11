@@ -1,0 +1,38 @@
+logLevel: info
+api: true
+apiAddress: 127.0.0.1:9997
+rtsp: false
+rtmp: false
+hls: false
+srt: false
+moq: false
+webrtc: true
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :18190
+webrtcLocalTCPAddress: :18190
+webrtcIPsFromInterfaces: false
+webrtcAdditionalHosts: [127.0.0.1]
+webrtcICEServers2: []
+webrtcAllowOrigins:
+  - http://127.0.0.1:38080
+  - http://localhost:38080
+authMethod: internal
+authInternalUsers:
+  - user: talkback-publisher
+    pass: ""
+    permissions:
+      - action: publish
+        path: "~^lab-talkback/TM-CAM-0004$"
+  - user: talkback-camera
+    pass: ""
+    permissions:
+      - action: read
+        path: "~^lab-talkback/TM-CAM-0004$"
+  - user: any
+    pass: ""
+    ips: ["127.0.0.1", "::1"]
+    permissions:
+      - action: api
+paths:
+  "lab-talkback/TM-CAM-0004":
+    source: publisher

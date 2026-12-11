@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "task_id": "NEX-ODM-ACCEPTANCE-HARNESS-003",
+  "assessment_sha": "ac1df0f958a877843cd32715a21fbab0c5b9a496",
+  "assessment_kind": "source_reconciliation_plus_candidate_smoke_execution",
+  "execution_performed_for_this_assessment": true,
+  "status_vocabulary": [
+    "IMPLEMENTED_AND_VERIFIED",
+    "IMPLEMENTED_BUT_NOT_VERIFIED",
+    "PARTIALLY_IMPLEMENTED",
+    "NOT_IMPLEMENTED",
+    "BLOCKED",
+    "NOT_APPLICABLE_WITH_APPROVED_JUSTIFICATION"
+  ],
+  "evidence_sources": [
+    "docs/camera-platform/acceptance/NEX-ODM-ACCEPTANCE-TRACEABILITY-002.json",
+    "docs/camera-platform/acceptance/NEX-ODM-ACCEPTANCE-MUTATIONS-002.json",
+    "docs/camera-platform/acceptance/NEX-ODM-ACCEPTANCE-MUTATION-RUN-002.json",
+    "reports/engineering/tasks/NEX-ODM-ACCEPTANCE-HARNESS-002.md",
+    "reports/engineering/tasks/NEX-ODM-ACCEPTANCE-HARNESS-001.md",
+    "reports/engineering/tasks/NEX-ODM-VERIFIER-INTEGRITY-001.md",
+    "reports/engineering/tasks/NEX-ODM-COMMAND-RACE-001.md"
+  ],
+  "findings": [
+    {
+      "id": "REV-H2-TEST-001",
+      "status": "NOT_IMPLEMENTED",
+      "severity": "P1",
+      "summary": "Canonical-path credential mismatch/expiry/rotation/revocation, TLS/WSS negative coverage and active two-direction device revocation with newly generated media cutoff and unaffected-feed continuity remain absent.",
+      "evidence": "HARNESS-002 report; source review found component credential tests and supervisor revocation coupling, but no integrated revocation proof.",
+      "tests": [
+        "ODM-ACC-TC-003",
+        "ODM-ACC-TC-004",
+        "ODM-ACC-TC-010",
+        "ODM-ACC-TC-011"
+      ]
+    },
+    {
+      "id": "REV-H2-TEST-002",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "severity": "P2",
+      "summary": "All 18 synthetic negative fixtures and the positive control traverse the production browser-result validator, run-summary evaluator and final acceptance decision path; candidate smoke passed but full live security/lifecycle qualification remains incomplete.",
+      "evidence": "test_odm_acceptance_verifier.py::HarnessNegativeSelfTests; smoke-eefae204.json records exact-candidate smoke and verifier integrity PASS.",
+      "tests": [
+        "ODM-ACC-TC-020"
+      ]
+    },
+    {
+      "id": "PARENT-TC-001",
+      "status": "IMPLEMENTED_BUT_NOT_VERIFIED",
+      "summary": "Preflight and six-network checks exist; no HARNESS-003 execution.",
+      "evidence": "runner and predecessor smoke only"
+    },
+    {
+      "id": "PARENT-TC-002",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "summary": "Enrollment ordering and fail-closed invalid enrollment were demonstrated in historical H2 smoke; this does not cover full credential lifecycle.",
+      "evidence": "smoke-pass-42a4a24.json; historical SHA 42a4a24d248a9f9f0486c95b190efd28b07fe201"
+    },
+    {
+      "id": "PARENT-TC-003",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "summary": "Component tests cover expiry, revocation, rotation, store failure and cancellation; canonical integrated lifecycle cases are absent.",
+      "evidence": "connectivity/credentials_test.go; no current live run"
+    },
+    {
+      "id": "PARENT-TC-004",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "summary": "Secure URL/config checks exist; untrusted, expired and hostname-mismatch certificate plus authenticated WSS negatives are not complete as integrated tests.",
+      "evidence": "signaling/protocol_test.go; no current live run"
+    },
+    {
+      "id": "PARENT-TC-005",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "summary": "Component identity and enrollment checks exist; credential swap and identity/media binding are not established end to end.",
+      "evidence": "connectivity/server_test.go; cmd/camera-device-agent/main_test.go"
+    },
+    {
+      "id": "PARENT-TC-006",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "summary": "Two OIDC subscriber identities and ownership were historically demonstrated in smoke; not re-executed at HARNESS-003 SHA.",
+      "evidence": "smoke-pass-42a4a24.json"
+    },
+    {
+      "id": "PARENT-TC-007",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "summary": "Distinct agent-originated VP8 feeds, distinct fingerprints and 61.8 seconds of decoded progression were demonstrated on HARNESS-003 candidate ac1df0f.",
+      "evidence": "reports/engineering/tasks/evidence/NEX-ODM-ACCEPTANCE-HARNESS-003/smoke-eefae204.json"
+    },
+    {
+      "id": "PARENT-TC-008",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "summary": "Two successful renewals, five stop/restart rounds and cleanup were demonstrated for each subscriber on HARNESS-003 candidate ac1df0f.",
+      "evidence": "reports/engineering/tasks/evidence/NEX-ODM-ACCEPTANCE-HARNESS-003/smoke-eefae204.json"
+    },
+    {
+      "id": "PARENT-TC-009",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "summary": "Cross-tenant discovery/grant/WHEP denial was demonstrated; integrated command denial and full direct-media/signaling negative set are not demonstrated.",
+      "evidence": "smoke-eefae204.json proves discovery, grant and WHEP denials without reader-set change; command E2E remains absent"
+    },
+    {
+      "id": "PARENT-TC-010-011",
+      "status": "NOT_IMPLEMENTED",
+      "summary": "Two-direction active device revocation with media cutoff, reconnect rejection, unaffected-feed continuity and cleanup is missing.",
+      "evidence": "REV-H2-TEST-001"
+    },
+    {
+      "id": "PARENT-TC-012",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "summary": "Logout/relogin and old-session/grant replay denial were historically demonstrated.",
+      "evidence": "smoke-pass-42a4a24.json"
+    },
+    {
+      "id": "PARENT-TC-013-018",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "summary": "Component and generic subscriber fault tests exist, but separately activated ODM fault results and per-fault evidence are absent.",
+      "evidence": "F01-F19 matrix inventory; no per-fault run records"
+    },
+    {
+      "id": "PARENT-TC-019-023",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "summary": "Evidence evaluator, negative fixtures, mutation runner and CLI exist; live orchestration negative traversal and complete run inventory evidence are incomplete.",
+      "evidence": "verifier unit tests and H2 findings"
+    },
+    {
+      "id": "PARENT-TC-024",
+      "status": "NOT_IMPLEMENTED",
+      "summary": "Canonical single/four-subscriber regressions were deferred in H2 and not performed in this assessment.",
+      "evidence": "HARNESS-002 report"
+    },
+    {
+      "id": "PARENT-TC-025",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "summary": "Runtime isolation and secret checks exist; approved dependency/image scans, SBOM and broad security analysis were not run.",
+      "evidence": "HARNESS-002 report"
+    },
+    {
+      "id": "F01-F19",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "summary": "Several component-level fault mechanisms/tests exist, but none has a complete current run result with proof of activation, expected affected/unaffected behavior, bounded recovery and cleanup. F13 timestamp discontinuity lacks a dedicated test/result. F02 and F19 active revocation remain missing end to end.",
+      "evidence": "NEX-ODM-ACCEPTANCE-SPEC-001 \u00a710; HARNESS-002 report"
+    },
+    {
+      "id": "M01-M19",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "summary": "All 19 catalog records exist. M17-M19 were historically killed; M01-M16 are NOT RUN. Mappings require source/test verification at this assessment SHA.",
+      "evidence": "mutation catalog and mutation run 002; historical M17-M19 source SHA b2407973e5d037f70cd97dc87ada7838bb04a5d3"
+    },
+    {
+      "id": "VI-001-VI-008",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "summary": "Verifier-integrity code/tests and eight targeted mutations were qualified historically; retain as predecessor evidence. Re-run if these code paths change.",
+      "evidence": "NEX-ODM-VERIFIER-INTEGRITY-001 report; tested candidate c4e753fc2ded460adf7559daadf7106920ffdd6f"
+    },
+    {
+      "id": "CR-001-CR-010",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "summary": "Command lifecycle contract and deterministic component tests were qualified at predecessor task; end-to-end subscriber-to-agent command acceptance remains absent.",
+      "evidence": "NEX-ODM-COMMAND-RACE-001 report; tested candidate 88c9b705c3e8e4ccd7672a668e9ad89bee27757e"
+    },
+    {
+      "id": "H3-CLEANUP-INVENTORY-001",
+      "status": "IMPLEMENTED_BUT_NOT_VERIFIED",
+      "severity": "P1",
+      "summary": "ODM cleanup now stops both task-owned agents and requires direct authenticated MediaMTX path inventory to show no ready publisher and zero readers before cleanup can qualify.",
+      "evidence": "run-subscriber-acceptance.py::observe_odm_media_inventory; provision.py::media_inventory; odm_acceptance_verifier.py::evaluate_odm_run_summary; runtime execution pending.",
+      "tests": [
+        "test_odm_acceptance_verifier.py::test_missing_direct_media_inventory_blocks_final_acceptance"
+      ]
+    }
+  ],
+  "mutation_inventory": {
+    "expected_ids": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19"
+    ],
+    "catalog_count": 19,
+    "historically_killed": [
+      "M17",
+      "M18",
+      "M19"
+    ],
+    "not_run": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16"
+    ],
+    "full_qualification": "DEFERRED"
+  },
+  "fault_inventory": {
+    "expected_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F10",
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15",
+      "F16",
+      "F17",
+      "F18",
+      "F19"
+    ],
+    "complete_current_execution_records": 0,
+    "implementation_note": "Component tests and this smoke are not per-fault acceptance execution evidence. F01-F19 remain incomplete."
+  },
+  "latest_execution": {
+    "run_id": "eefae2041281209bbfa32db6d3fe04ae",
+    "source_sha": "ac1df0f958a877843cd32715a21fbab0c5b9a496",
+    "source_fingerprint_sha256": "ebc19f72856f6f9fe534e5652ea611cfd2839edd57ec1530cd18528269456109",
+    "result": "SMOKE_PASS_FULL_QUALIFICATION_DEFERRED",
+    "evidence": "reports/engineering/tasks/evidence/NEX-ODM-ACCEPTANCE-HARNESS-003/smoke-eefae204.json",
+    "unqualified_mandatory_areas": [
+      "canonical device credential lifecycle and active device revocation",
+      "TLS/WSS negative scenarios",
+      "F01-F19 runtime fault injection",
+      "secure command end-to-end integration",
+      "HARNESS-003 targeted acceptance-path mutation execution",
+      "two consecutive complete ODM cycles"
+    ]
+  }
+}

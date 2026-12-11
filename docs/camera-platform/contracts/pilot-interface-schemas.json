@@ -1,0 +1,2631 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nexsutra.invalid/camera/pilot-interface-schemas.json",
+  "title": "NexSutra pilot camera interface schema fragments",
+  "description": "Normative proposed schemas for selected pilot operations. interface IDs/status/routes are owned by interfaces.json; no schema in this file asserts a deployed handler.",
+  "$defs": {
+    "IF-015A": {
+      "interface_id": "IF-015A",
+      "owner": "CAM-01 credential authority + internal/cameraconnectivity.Server",
+      "consumer": "Provisioned camera device agent",
+      "operation": "Issue a one-use control connection ticket",
+      "transport": "HTTPS JSON POST /device/v1/enroll; TLS mandatory outside isolated development",
+      "implementation_status": "IMPLEMENTED_NOT_VERIFIED",
+      "wire_version": "device-enroll-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "enrollment_credential": {
+            "type": "string",
+            "minLength": 24
+          }
+        },
+        "required": [
+          "device_id",
+          "enrollment_credential"
+        ],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "camera_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "connection_token": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "device_id",
+          "camera_id",
+          "connection_token",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "request": "Content-Type: application/json; X-Request-ID optional",
+        "response": "201 Created; token secret is response-only and never logged"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "400": "malformed/unknown fields or missing values",
+        "401": "unknown, expired or revoked provision; credential mismatch",
+        "403": "browser Origin supplied",
+        "426": "TLS required",
+        "429": "ticket capacity",
+        "500": "ticket entropy failure"
+      },
+      "examples": {
+        "valid_request": {
+          "device_id": "fixture_cam_device",
+          "enrollment_credential": "synthetic-fixture-credential-value-0001"
+        },
+        "valid_response": {
+          "device_id": "fixture_cam_device",
+          "camera_id": "fixture_cam_01",
+          "connection_token": "fixtureOpaqueConnectionToken0123456789",
+          "expires_at": "2026-10-13T10:01:00Z"
+        },
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 401,
+          "body": {
+            "error": "unauthorized"
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 429,
+          "body": {
+            "error": "enrollment capacity reached"
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Current handler responses are plain text on failure; the proposed shared JSON error envelope is a target migration, not current behavior.",
+        "Tenant is a server-side provision mapping; it is not sent by the device. Static provision list is not ODM manufacturing evidence."
+      ]
+    },
+    "IF-015B": {
+      "interface_id": "IF-015B",
+      "owner": "internal/cameraconnectivity.Server",
+      "consumer": "Provisioned camera device agent",
+      "operation": "Consume ticket; maintain heartbeat and command control WebSocket",
+      "transport": "WSS WebSocket /device/v1/connect?device_id={deviceId}; messages JSON envelope v1",
+      "implementation_status": "IMPLEMENTED_NOT_VERIFIED",
+      "wire_version": "device-envelope-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "authorization": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "device_id",
+          "authorization"
+        ],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "status": {
+            "const": 101
+          },
+          "headers": {
+            "type": "object",
+            "properties": {
+              "Upgrade": {
+                "const": "websocket"
+              },
+              "Connection": {
+                "const": "Upgrade"
+              }
+            },
+            "required": [
+              "Upgrade",
+              "Connection"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "status",
+          "headers"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "handshake": "Authorization: Bearer <one-use-ticket>; device_id query; no Origin",
+        "message_limit_bytes": 16384
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "HTTP 401": "missing/invalid/expired/reused ticket or identity mismatch",
+        "HTTP 403": "Origin present",
+        "HTTP 426": "TLS required",
+        "WebSocket 1008": "invalid message/duplicate device identity",
+        "WebSocket 1013": "capacity exceeded"
+      },
+      "examples": {
+        "valid_request": {
+          "device_id": "fixture_cam_device",
+          "authorization": "Bearer fixtureOpaqueConnectionToken0123456789",
+          "origin": ""
+        },
+        "valid_response": {
+          "status": 101,
+          "headers": {
+            "Upgrade": "websocket",
+            "Connection": "Upgrade"
+          }
+        },
+        "validation_failure": {
+          "http_status": 401,
+          "body": "unauthorized"
+        },
+        "authorization_failure": {
+          "http_status": 401,
+          "body": {
+            "error": "unauthorized"
+          }
+        },
+        "lifecycle_conflict": {
+          "websocket_close_code": 1008,
+          "reason": "duplicate active device session"
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "After upgrade, failures are WebSocket close codes, not HTTP responses. Existing Envelope fields: version,type,device_id,camera_id,request_id,timestamp,command,success,payload,error. Heartbeat ack is receipt only. command_ack means accepted; command_result means completed.",
+        "Successful transport response is HTTP 101 with no JSON body; response_schema is null. Existing handler uses plain-text HTTP failures before upgrade and WebSocket close codes after upgrade."
+      ],
+      "message_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "oneOf": [
+          {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "version": {
+                "const": 1
+              },
+              "type": {
+                "const": "heartbeat"
+              },
+              "device_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "camera_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "payload": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "version",
+              "type",
+              "device_id",
+              "camera_id",
+              "timestamp",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "version": {
+                "const": 1
+              },
+              "type": {
+                "const": "heartbeat_ack"
+              },
+              "device_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "camera_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "payload": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "version",
+              "type",
+              "device_id",
+              "camera_id",
+              "timestamp",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "version": {
+                "const": 1
+              },
+              "type": {
+                "const": "command_ack"
+              },
+              "device_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "camera_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "request_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "command": {
+                "enum": [
+                  "get_status",
+                  "get_capabilities",
+                  "start_stream",
+                  "stop_stream",
+                  "ping"
+                ]
+              },
+              "success": {
+                "type": "boolean"
+              },
+              "payload": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "version",
+              "type",
+              "device_id",
+              "camera_id",
+              "request_id",
+              "timestamp",
+              "command",
+              "success",
+              "payload"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "IF-019": {
+      "interface_id": "IF-019",
+      "owner": "CAM-15 auth adapter",
+      "consumer": "Unauthenticated subscriber browser",
+      "operation": "Begin configured OIDC authorization-code flow with PKCE",
+      "transport": "HTTPS JSON POST /api/v1/auth/sessions",
+      "implementation_status": "PARTIALLY_IMPLEMENTED",
+      "implementation_evidence": "Configured OIDC/BFF flow initiation and server-side session boundary are implemented and tested. Native clients and full provider/account lifecycle remain incomplete.",
+      "wire_version": "subscriber-auth-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "tenant_domain": {
+            "type": "string"
+          },
+          "issuer_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "return_uri": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "return_uri"
+        ],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "flow_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "flow_state": {
+            "enum": [
+              "REDIRECT_REQUIRED"
+            ]
+          },
+          "authorization_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "flow_id",
+          "flow_state",
+          "authorization_url",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "request": "Content-Type: application/json; X-Request-ID optional",
+        "response": "201; Set-Cookie flow binding; Secure; HttpOnly; SameSite=Lax; Path=/"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "400": "malformed URI/fields; no arbitrary redirect",
+        "404": "unknown allowlisted issuer or non-disclosing flow selection",
+        "429": "rate limit",
+        "503": "auth adapter unavailable"
+      },
+      "examples": {
+        "valid_request": {
+          "tenant_domain": "pilot.example.invalid",
+          "issuer_id": "issuer_fixture",
+          "return_uri": "https://portal.example.invalid/cameras"
+        },
+        "valid_response": {
+          "flow_id": "fixtureFlowId0123456789",
+          "flow_state": "REDIRECT_REQUIRED",
+          "authorization_url": "https://idp.example.invalid/authorize?client_id=fixture&state=opaque&code_challenge=opaque",
+          "expires_at": "2026-10-13T10:05:00Z"
+        },
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "authentication flow unavailable",
+              "correlation_id": "req_fixture_auth",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "FLOW_CONFLICT",
+              "message": "flow cannot be started in this state",
+              "correlation_id": "req_fixture_auth2",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "tenant_domain and issuer_id are untrusted selection hints and must resolve to exact server-configured allowlist entries. OIDC provider selection remains OD-02. State, nonce and PKCE verifier are server-bound; never expose verifier in URL/logs."
+      ]
+    },
+    "IF-020": {
+      "interface_id": "IF-020",
+      "owner": "CAM-15 auth adapter",
+      "consumer": "Unauthenticated subscriber browser bound to IF-019 flow cookie",
+      "operation": "Complete login and issue server-side subscriber session",
+      "transport": "HTTPS JSON POST /api/v1/auth/sessions/{flowId}/complete",
+      "implementation_status": "PARTIALLY_IMPLEMENTED",
+      "implementation_evidence": "Configured OIDC/BFF completion validates the identity flow and creates a server-side session with mapped principal/tenant; tested. Full federation/account lifecycle remains incomplete.",
+      "wire_version": "subscriber-auth-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "authorization_code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "code_verifier": {
+            "type": "string",
+            "minLength": 43
+          }
+        },
+        "required": [
+          "authorization_code",
+          "state",
+          "code_verifier"
+        ],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "HTTP 204 No Content response body.",
+        "type": "null"
+      },
+      "headers": {
+        "request": "Content-Type: application/json; flow-binding cookie required",
+        "response": "204 No Content; Set-Cookie opaque server-session credential; no claims/token body"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "400": "malformed proof or missing flow cookie",
+        "401": "invalid code/verifier/state/nonce/signature/audience/time",
+        "404": "unknown or other-principal flow",
+        "409": "flow already consumed/replayed",
+        "410": "expired flow",
+        "429": "rate limit",
+        "503": "IdP/session persistence unavailable"
+      },
+      "examples": {
+        "valid_request": {
+          "authorization_code": "fixture-code-not-a-secret",
+          "state": "fixtureOpaqueState0123456789",
+          "code_verifier": "fixtureVerifier0123456789abcdefghijklmnopqrstuvwxyzABC"
+        },
+        "valid_response": null,
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 401,
+          "body": {
+            "error": {
+              "code": "UNAUTHENTICATED",
+              "message": "authentication proof is invalid",
+              "correlation_id": "req_fixture_login",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "FLOW_REPLAY",
+              "message": "authentication flow was already consumed",
+              "correlation_id": "req_fixture_login2",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Trusted principal is mapped from validated issuer+subject and server configuration. Request cannot choose tenant/subscriber/role. Require CSRF protection on subsequent mutating cookie-authenticated APIs; session revocation semantics include associated media termination."
+      ]
+    },
+    "IF-010": {
+      "interface_id": "IF-010",
+      "owner": "CAM-02 claim service + CAM-22 assignment repository",
+      "consumer": "Authenticated subscriber",
+      "operation": "Claim and atomically assign one eligible camera using single-use proof",
+      "transport": "HTTPS JSON POST /api/v1/device-claims",
+      "implementation_status": "PARTIALLY_IMPLEMENTED",
+      "implementation_evidence": "CAM-OWN-05A implements POST /api/v1/cameras/{cameraId}/claim with claim_secret and server-derived tenant/subscriber identity. The target route, assignment response schema, and Idempotency-Key requirement remain unimplemented.",
+      "wire_version": "camera-assignment-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "device_claim_proof": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "device_claim_proof"
+        ],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "assignment_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "camera_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "tenant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "subscriber_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "state": {
+            "const": "ASSIGNED"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "assignment_id",
+          "camera_id",
+          "tenant_id",
+          "subscriber_id",
+          "state",
+          "version",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "request": "Cookie authenticated session; Idempotency-Key required",
+        "response": "201 after atomic assignment+proof consumption commit"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "400": "empty/malformed proof",
+        "401": "no subscriber session",
+        "404": "unknown/expired proof without existence disclosure",
+        "409": "proof replay, idempotency mismatch or already assigned",
+        "410": "known expired claim to authorized holder only",
+        "429": "rate limit",
+        "503": "assignment persistence unavailable"
+      },
+      "examples": {
+        "valid_request": {
+          "device_claim_proof": "fixtureClaimProof0123456789"
+        },
+        "valid_response": {
+          "assignment_id": "asmt_fixture_01",
+          "camera_id": "fixture_cam_01",
+          "tenant_id": "tenant_fixture",
+          "subscriber_id": "subscriber_fixture",
+          "state": "ASSIGNED",
+          "version": 1,
+          "created_at": "2026-10-13T10:00:00Z"
+        },
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "claim is unavailable",
+              "correlation_id": "req_fixture_claim",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "ASSIGNMENT_CONFLICT",
+              "message": "camera assignment cannot be changed in its current state",
+              "correlation_id": "req_fixture_claim2",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Tenant and subscriber are derived from verified session. Camera is resolved from proof; body cannot choose tenant, subscriber or camera. Same key+same normalized proof returns original result."
+      ]
+    },
+    "IF-026": {
+      "interface_id": "IF-026",
+      "owner": "CAM-22 registry + connectivity and media observations",
+      "consumer": "Authenticated assigned subscriber or authorized support role",
+      "operation": "Read camera assignment/connectivity/publisher availability",
+      "transport": "HTTPS GET /api/v1/cameras/{cameraId}/runtime",
+      "implementation_status": "PROPOSED_NOT_IMPLEMENTED",
+      "wire_version": "camera-runtime-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "camera_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "assignment_state": {
+            "enum": [
+              "ASSIGNED",
+              "REVOKING",
+              "UNASSIGNED"
+            ]
+          },
+          "device_connection_state": {
+            "enum": [
+              "CONNECTING",
+              "ONLINE",
+              "DEGRADED",
+              "OFFLINE",
+              "REVOKED",
+              "UNKNOWN"
+            ]
+          },
+          "heartbeat_freshness": {
+            "enum": [
+              "FRESH",
+              "STALE",
+              "UNKNOWN"
+            ]
+          },
+          "last_seen_at": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "publisher_state": {
+            "enum": [
+              "PUBLISHING",
+              "NOT_PUBLISHING",
+              "STARTING",
+              "UNAVAILABLE",
+              "UNKNOWN"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "camera_id",
+          "assignment_state",
+          "device_connection_state",
+          "heartbeat_freshness",
+          "last_seen_at",
+          "publisher_state",
+          "observed_at"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "response": "200; no freshness is inferred from HTTP read time"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "400": "invalid canonical camera identifier",
+        "401": "no trusted subscriber session",
+        "404": "unknown or not visible to principal",
+        "429": "rate limit",
+        "503": "required registry/control observation unavailable"
+      },
+      "examples": {
+        "valid_request": {},
+        "valid_response": {
+          "camera_id": "fixture_cam_01",
+          "assignment_state": "ASSIGNED",
+          "device_connection_state": "ONLINE",
+          "heartbeat_freshness": "FRESH",
+          "last_seen_at": "2026-10-13T10:00:00Z",
+          "publisher_state": "PUBLISHING",
+          "observed_at": "2026-10-13T10:00:01Z"
+        },
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "camera was not found",
+              "correlation_id": "req_fixture_runtime",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Device connection and publisher are separate observations. A stale heartbeat cannot be replaced with current publisher status. IF-008 remains a demo-only route."
+      ]
+    },
+    "IF-006": {
+      "interface_id": "IF-006",
+      "owner": "CAM-09 media session owner + CAM-16 policy",
+      "consumer": "Authenticated subscriber browser",
+      "operation": "Authorize and issue one scoped viewer grant",
+      "transport": "HTTPS JSON POST /api/v1/cameras/{cameraId}/media-sessions",
+      "implementation_status": "PARTIALLY_IMPLEMENTED",
+      "wire_version": "camera-media-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "profile_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "preferred_protocol": {
+            "const": "WEBRTC"
+          }
+        },
+        "required": [
+          "profile_id"
+        ],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "camera_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "profile_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "state": {
+            "const": "ISSUED"
+          },
+          "whep_endpoint": {
+            "type": "string",
+            "format": "uri"
+          },
+          "media_grant": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "session_id",
+          "camera_id",
+          "profile_id",
+          "state",
+          "whep_endpoint",
+          "media_grant",
+          "created_at",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "request": "Cookie auth + CSRF; Idempotency-Key required",
+        "response": "201; grant returned once to authorized client; no signed URL; no caller subscriber ID"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "400": "invalid profile/protocol",
+        "401": "missing/expired subscriber session",
+        "404": "camera unknown or not visible/assigned",
+        "409": "idempotency key conflict or assignment state changed",
+        "410": "grant/session expired",
+        "422": "camera/profile capability mismatch",
+        "429": "quota",
+        "503": "publisher/media adapter unavailable"
+      },
+      "examples": {
+        "valid_request": {
+          "profile_id": "fixture_profile_01",
+          "preferred_protocol": "WEBRTC"
+        },
+        "valid_response": {
+          "session_id": "fixtureSessionId0123456789",
+          "camera_id": "fixture_cam_01",
+          "profile_id": "fixture_profile_01",
+          "state": "ISSUED",
+          "whep_endpoint": "https://media.example.invalid/fixture_cam_01/whep",
+          "media_grant": "fixtureMediaGrant0123456789",
+          "created_at": "2026-10-13T10:00:00Z",
+          "expires_at": "2026-10-13T10:02:00Z"
+        },
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "camera was not found",
+              "correlation_id": "req_fixture_grant",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "IDEMPOTENCY_CONFLICT",
+              "message": "request key was used with different input",
+              "correlation_id": "req_fixture_grant2",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Existing implementation accepts caller-supplied demo_subscriber_id and returns a MediaMTX URL; it is not this target contract. Grant token is audience/session/camera/profile/tenant scoped, short-lived and never placed in a URL/log."
+      ]
+    },
+    "IF-007": {
+      "interface_id": "IF-007",
+      "owner": "CAM-09 media session owner",
+      "consumer": "Authenticated session owner or authorized support role",
+      "operation": "Read viewer grant/session lifecycle state",
+      "transport": "HTTPS GET /api/v1/media-sessions/{sessionId}",
+      "implementation_status": "IMPLEMENTED_NOT_VERIFIED",
+      "wire_version": "camera-media-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "camera_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "state": {
+            "enum": [
+              "ISSUED",
+              "ESTABLISHING",
+              "ACTIVE",
+              "CLOSING",
+              "CLOSED",
+              "FAILED",
+              "REVOKING",
+              "REVOKED",
+              "EXPIRED"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "session_id",
+          "camera_id",
+          "state",
+          "created_at",
+          "expires_at",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "response": "200 JSON status; must not return grant secret or playback credential"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "401": "no valid subscriber session",
+        "404": "unknown or not owned/visible session"
+      },
+      "examples": {
+        "valid_request": {},
+        "valid_response": {
+          "session_id": "fixtureSessionId0123456789",
+          "camera_id": "fixture_cam_01",
+          "state": "ACTIVE",
+          "created_at": "2026-10-13T10:00:00Z",
+          "expires_at": "2026-10-13T10:02:00Z",
+          "updated_at": "2026-10-13T10:00:03Z"
+        },
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "session was not found",
+              "correlation_id": "req_fixture_status",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Current route has no subscriber authorization and returns in-memory grant record. Proposed owner checks and richer lifecycle state are not implemented."
+      ]
+    },
+    "IF-017": {
+      "interface_id": "IF-017",
+      "owner": "MediaMTX WHEP endpoint behind CAM-09 media authorization adapter",
+      "consumer": "Authorized browser WebRTC viewer",
+      "operation": "Create/delete a WHEP reader resource",
+      "transport": "HTTP(S) WHEP: POST endpoint, then DELETE returned Location",
+      "implementation_status": "PARTIALLY_IMPLEMENTED",
+      "wire_version": "WHEP draft resource semantics; SDP profile pinned by deployment",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "authorization": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "content_type": {
+            "const": "application/sdp"
+          },
+          "sdp_offer": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "authorization",
+          "content_type",
+          "sdp_offer"
+        ],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "status": {
+            "const": 201
+          },
+          "location": {
+            "type": "string",
+            "format": "uri"
+          },
+          "etag": {
+            "type": "string"
+          },
+          "content_type": {
+            "const": "application/sdp"
+          },
+          "sdp_answer": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "status",
+          "location",
+          "etag",
+          "content_type",
+          "sdp_answer"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "request": "Authorization: Bearer <grant>; Content-Type: application/sdp",
+        "success": "201 Created; Location and ETag; SDP answer body",
+        "close": "DELETE Location with If-Match ETag; success 200/204 per selected WHEP profile"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "400": "invalid SDP",
+        "401": "missing/expired/invalid grant",
+        "403": "grant valid but wrong scope or policy denied",
+        "404": "unknown path/session",
+        "409": "resource conflict",
+        "415": "wrong content type",
+        "429": "reader quota",
+        "503": "media/auth adapter unavailable"
+      },
+      "examples": {
+        "valid_request": {
+          "authorization": "fixtureMediaGrant0123456789",
+          "content_type": "application/sdp",
+          "sdp_offer": "v=0\\r\\no=- 1 1 IN IP4 0.0.0.0\\r\\ns=-\\r\\nt=0 0\\r\\n"
+        },
+        "valid_response": {
+          "status": 201,
+          "location": "https://media.example.invalid/fixture_cam_01/whep/resource_fixture",
+          "etag": "\"fixture-etag\"",
+          "content_type": "application/sdp",
+          "sdp_answer": "v=0\\r\\no=- 2 2 IN IP4 0.0.0.0\\r\\ns=-\\r\\nt=0 0\\r\\n"
+        },
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 401,
+          "body": {
+            "error": {
+              "code": "UNAUTHORIZED",
+              "message": "media authorization failed",
+              "correlation_id": "req_fixture_whep",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "RESOURCE_CONFLICT",
+              "message": "WHEP resource state conflicts",
+              "correlation_id": "req_fixture_whep2",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Current lab MediaMTX WHEP exists but path access is not proven to enforce subscriber grant. Interface response is signaling only; browser test must observe decoded frames."
+      ]
+    },
+    "IF-012": {
+      "interface_id": "IF-012",
+      "owner": "CAM-09 media session owner + media authorization adapter",
+      "consumer": "Authenticated viewer-session owner; trusted owner services use the coordinator boundary for cascade revocation",
+      "operation": "Revoke a viewer grant and close only its reader",
+      "transport": "HTTPS DELETE /api/v1/media-sessions/{sessionId}",
+      "implementation_status": "PROPOSED_NOT_IMPLEMENTED",
+      "wire_version": "camera-media-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "HTTP response content body; 204 has no content, 202 has the pending-state object.",
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "session_id": {
+                "type": "string",
+                "minLength": 16
+              },
+              "state": {
+                "const": "REVOKING"
+              },
+              "status_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "session_id",
+              "state",
+              "status_url"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "headers": {
+        "request": "Cookie auth + CSRF; If-Match session version; Idempotency-Key required",
+        "response": "204 No Content when reader termination is confirmed; or 202 with JSON pending state"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "401": "no auth",
+        "404": "unknown/non-owned session",
+        "409": "version conflict if If-Match mismatch",
+        "202": "revocation accepted but reader close pending; poll IF-007",
+        "204": "grant invalidated and bound reader termination confirmed",
+        "503": "media adapter unavailable; not success"
+      },
+      "examples": {
+        "valid_request": {},
+        "valid_response": null,
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "session was not found",
+              "correlation_id": "req_fixture_revoke",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "session_id": "fixtureSessionId0123456789",
+          "state": "REVOKING",
+          "status_url": "https://api.example.invalid/api/v1/media-sessions/fixtureSessionId0123456789"
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Retries are safe and idempotent for same session. Direct MediaMTX reader must be terminated; row expiry alone is insufficient. Threshold media_revocation_max pending approval."
+      ]
+    },
+    "IF-027": {
+      "interface_id": "IF-027",
+      "owner": "CAM-22 assignment repository + CAM-09/12 revoke coordinators",
+      "consumer": "Authenticated current assignment owner",
+      "operation": "Revoke assignment and cascade viewer/talk grants",
+      "transport": "HTTPS DELETE /api/v1/cameras/{cameraId}/assignment",
+      "implementation_status": "PARTIALLY_IMPLEMENTED",
+      "implementation_evidence": "CAM-OWN-05A implements DELETE /api/v1/cameras/{cameraId}/ownership for current-owner release and camera-scoped media revocation. The target /assignment route, versioning headers, transfer workflow, and durable multi-process termination are not implemented.",
+      "wire_version": "camera-assignment-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "HTTP response content body; 204 has no content, 202 has the pending-state object.",
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "camera_id": {
+                "type": "string"
+              },
+              "assignment_state": {
+                "const": "REVOKING"
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "camera_id",
+              "assignment_state",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "headers": {
+        "request": "Cookie auth + CSRF; If-Match required; Idempotency-Key required",
+        "response": "204 No Content when cascade is complete; or 202 with JSON pending assignment state"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "401": "no auth",
+        "404": "unknown/not visible assignment",
+        "409": "If-Match mismatch",
+        "202": "active media resources still being closed; new grants already denied",
+        "204": "assignment removed and all active camera media/talk sessions effectively revoked",
+        "503": "persistent state or revoke dependency unavailable",
+        "400": "missing required If-Match or Idempotency-Key, or malformed request headers"
+      },
+      "examples": {
+        "valid_request": {},
+        "valid_response": null,
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "assignment was not found",
+              "correlation_id": "req_fixture_assignment_revoke",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "camera_id": "fixture_cam_01",
+          "assignment_state": "REVOKING",
+          "version": 2
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Only the current assignment owner may invoke this pilot operation. Tenant-admin and support mutation are excluded pending an approved role/action decision. Atomic assignment state changes to REVOKING before cascade; old media grants are invalidated and active resources terminated. Never stop the shared camera publisher merely due to viewer/assignment revocation."
+      ]
+    },
+    "IF-028": {
+      "interface_id": "IF-028",
+      "owner": "CAM-12 talkback coordinator + CAM-24 atomic lease store",
+      "consumer": "Authenticated subscriber browser",
+      "operation": "Authorize/reserve exclusive camera talkback lease and return scoped WHIP grant",
+      "transport": "HTTPS JSON POST /api/v1/cameras/{cameraId}/talkback-sessions",
+      "implementation_status": "PROPOSED_NOT_IMPLEMENTED",
+      "wire_version": "talkback-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "codec": {
+            "enum": [
+              "PCMU/8000"
+            ]
+          }
+        },
+        "required": [
+          "codec"
+        ],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "camera_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "state": {
+            "const": "READY"
+          },
+          "codec": {
+            "const": "PCMU/8000"
+          },
+          "whip_endpoint": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publish_grant": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "session_id",
+          "camera_id",
+          "state",
+          "codec",
+          "whip_endpoint",
+          "publish_grant",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "request": "Cookie auth + CSRF; Idempotency-Key required; duration is server-controlled and never client supplied",
+        "response": "201; publisher grant secret returned in body once, never URL/log"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "400": "missing or unsupported codec, or malformed request",
+        "401": "no subscriber session",
+        "404": "camera/assignment not visible",
+        "409": "exclusive talk lease conflict or idempotency mismatch",
+        "410": "lease/grant expired",
+        "422": "audio capability/codec unsupported or no finite talkback lease policy is configured",
+        "429": "quota",
+        "503": "lease store/media adapter unavailable"
+      },
+      "examples": {
+        "valid_request": {
+          "codec": "PCMU/8000"
+        },
+        "valid_response": {
+          "session_id": "fixtureTalkSession0123456789",
+          "camera_id": "fixture_cam_01",
+          "state": "READY",
+          "codec": "PCMU/8000",
+          "whip_endpoint": "https://media.example.invalid/talkback/fixture_cam_01/whip",
+          "publish_grant": "fixturePublishGrant0123456789",
+          "expires_at": "2026-10-13T10:00:30Z"
+        },
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "camera or permission not found",
+              "correlation_id": "req_fixture_talk",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "TALKER_BUSY",
+              "message": "camera already has an active talker lease",
+              "correlation_id": "req_fixture_talk2",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Lease acquisition is atomic per camera. Browser READY means a lease exists, not that audio is decoded at the camera. Target sink evidence is separate. The server issues a finite lease using the approved talkback lease policy; client input cannot extend it. `talkback_lease_max` has no approved numeric value (OD-24). Fail closed if no finite policy is configured."
+      ]
+    },
+    "IF-029": {
+      "interface_id": "IF-029",
+      "owner": "CAM-12 talkback coordinator + media authorization adapter",
+      "consumer": "Talkback lease owner browser",
+      "operation": "Begin one press-and-hold interval",
+      "transport": "HTTPS JSON POST /api/v1/talkback-sessions/{sessionId}/talk",
+      "implementation_status": "PROPOSED_NOT_IMPLEMENTED",
+      "wire_version": "talkback-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "HTTP 204 No Content response body.",
+        "type": "null"
+      },
+      "headers": {
+        "request": "Cookie auth + CSRF; Idempotency-Key required",
+        "response": "204 No Content only when TALK state and publisher admission are committed"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "400": "missing required Idempotency-Key or malformed request headers",
+        "401": "no valid session",
+        "404": "unknown/non-owned session",
+        "409": "session not READY or stale lease version",
+        "410": "lease expired/revoked",
+        "422": "camera audio endpoint unsupported",
+        "503": "media authorization unavailable",
+        "429": "talk session or publisher quota"
+      },
+      "examples": {
+        "valid_request": {},
+        "valid_response": null,
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "talkback session was not found",
+              "correlation_id": "req_fixture_press",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "TALKER_BUSY",
+              "message": "talk lease is not available for this session",
+              "correlation_id": "req_fixture_press2",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Accepted start is not proof of target audio; test decodes sink samples. Duplicate same request is idempotent."
+      ]
+    },
+    "IF-030": {
+      "interface_id": "IF-030",
+      "owner": "CAM-12 talkback coordinator + media authorization adapter",
+      "consumer": "Talkback lease owner browser",
+      "operation": "Release talk interval and gate audio while preserving session/video",
+      "transport": "HTTPS JSON DELETE /api/v1/talkback-sessions/{sessionId}/talk",
+      "implementation_status": "PROPOSED_NOT_IMPLEMENTED",
+      "wire_version": "talkback-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "HTTP 204 No Content response body.",
+        "type": "null"
+      },
+      "headers": {
+        "request": "Cookie auth + CSRF; Idempotency-Key required",
+        "response": "204 No Content after sender gate is off; server remains RELEASING until receiver silence is observed"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "401": "no valid session",
+        "404": "unknown/non-owned session",
+        "409": "release request conflicts with session generation",
+        "410": "lease expired/revoked",
+        "503": "media gate/receiver unavailable; not success",
+        "400": "missing required Idempotency-Key or malformed request headers"
+      },
+      "examples": {
+        "valid_request": {},
+        "valid_response": null,
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "talkback session was not found",
+              "correlation_id": "req_fixture_release",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "SESSION_STATE_CONFLICT",
+              "message": "talk session is not active",
+              "correlation_id": "req_fixture_release2",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "Ordinary release gates microphone samples, moves server lease to RELEASING, and keeps READY transport/video alive; server state returns to READY only after receiver silence is observed. Repeated release when already READY is idempotent 204."
+      ]
+    },
+    "IF-031": {
+      "interface_id": "IF-031",
+      "owner": "CAM-12 talkback coordinator + media authorization adapter",
+      "consumer": "Authenticated talkback-session owner; trusted assignment/device/session revokers use the coordinator boundary, not this browser endpoint",
+      "operation": "Terminate session, revoke publisher grant and release exclusive lease",
+      "transport": "HTTPS JSON DELETE /api/v1/talkback-sessions/{sessionId}",
+      "implementation_status": "PROPOSED_NOT_IMPLEMENTED",
+      "wire_version": "talkback-v1",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "HTTP response content body; 204 has no content, 202 has the pending-state object.",
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "session_id": {
+                "type": "string",
+                "minLength": 16
+              },
+              "state": {
+                "const": "STOPPING"
+              }
+            },
+            "required": [
+              "session_id",
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "headers": {
+        "request": "Cookie auth + CSRF; Idempotency-Key required",
+        "response": "204 No Content when publisher and lease cleanup are confirmed; or 202 with JSON pending state"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "401": "no auth",
+        "404": "unknown/non-owned session",
+        "202": "publisher cleanup pending; lease remains reserved",
+        "204": "WHIP resource removed and lease released",
+        "503": "cleanup adapter unavailable; not success",
+        "400": "missing required Idempotency-Key or malformed request headers",
+        "409": "stale session generation or conflicting cleanup operation",
+        "410": "session is expired and no current session resource remains"
+      },
+      "examples": {
+        "valid_request": {},
+        "valid_response": null,
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "request is invalid",
+              "correlation_id": "req_fixture_validation",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "talkback session was not found",
+              "correlation_id": "req_fixture_talkstop",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "session_id": "fixtureTalkSession0123456789",
+          "state": "STOPPING"
+        }
+      },
+      "compatibility": "New optional fields only within the same version; unknown request fields are rejected. Semantic changes require a new version or an approved migration.",
+      "notes": [
+        "On failure retain STOPPING and reserve the camera lease until cleanup reconciliation. Must not call camera-wide video stop."
+      ]
+    },
+    "IF-032": {
+      "interface_id": "IF-032",
+      "owner": "CAM-01 credential authority / security service",
+      "consumer": "device connectivity and session-revocation coordinators",
+      "operation": "RevokeDeviceCredential",
+      "transport": "internal Go method; context carries authenticated service principal and deadline",
+      "implementation_status": "PROPOSED_NOT_IMPLEMENTED",
+      "wire_version": "Go package API v1; typed request/response; compatibility follows module semantic versioning",
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "credential_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason_code": {
+            "enum": [
+              "COMPROMISED",
+              "TRANSFERRED",
+              "DECOMMISSIONED",
+              "ADMINISTRATIVE"
+            ]
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "device_id",
+          "credential_version",
+          "reason_code",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "state": {
+            "const": "REVOKED"
+          },
+          "revoked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "correlation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "state",
+          "revoked_at",
+          "correlation_id"
+        ],
+        "additionalProperties": false
+      },
+      "error_schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "correlation_id",
+              "retryable"
+            ],
+            "properties": {
+              "code": {
+                "enum": [
+                  "INVALID",
+                  "UNAUTHENTICATED",
+                  "FORBIDDEN",
+                  "NOT_FOUND",
+                  "CONFLICT",
+                  "UNAVAILABLE",
+                  "TIMEOUT"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "INVALID": "invalid ID/version/reason",
+        "UNAUTHENTICATED": "no trusted service identity",
+        "FORBIDDEN": "actor lacks credential-revoke permission",
+        "NOT_FOUND": "device/version not owned by tenant",
+        "CONFLICT": "version is stale or idempotency key reused with different payload",
+        "UNAVAILABLE": "registry/persistence unavailable",
+        "TIMEOUT": "outcome unknown; query authoritative state before retry"
+      },
+      "examples": {
+        "valid_request": {
+          "device_id": "fixture_cam_device",
+          "credential_version": 3,
+          "reason_code": "COMPROMISED",
+          "idempotency_key": "fixture-revoke-key-0001"
+        },
+        "valid_response": {
+          "state": "REVOKED",
+          "revoked_at": "2026-10-13T10:00:00Z",
+          "correlation_id": "req_fixture_revoke"
+        },
+        "validation_failure": {
+          "error": {
+            "code": "INVALID",
+            "message": "reason_code is not supported",
+            "correlation_id": "req_fixture_cred_invalid",
+            "retryable": false
+          }
+        },
+        "authorization_failure": {
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "device credential revocation is not authorized",
+            "correlation_id": "req_fixture_cred_revoke",
+            "retryable": false
+          }
+        },
+        "lifecycle_conflict": {
+          "error": {
+            "code": "CONFLICT",
+            "message": "credential version is stale",
+            "correlation_id": "req_fixture_cred_conflict",
+            "retryable": false
+          }
+        }
+      },
+      "compatibility": "Additive fields only within module v1; changing credential state semantics requires coordinated connectivity/media migration.",
+      "notes": [
+        "Revocation transaction disables future ticket issuance first, then emits a durable revocation intent for current socket and CAM-09/CAM-12 sessions. Return REVOKED only after the authoritative credential state is committed; active media completion remains separately observed. No credential/token is logged."
+      ]
+    },
+    "IF-033": {
+      "interface_id": "IF-033",
+      "owner": "CAM-12 talkback coordinator",
+      "consumer": "Authenticated browser that owns the talkback session",
+      "operation": "Read talkback session lifecycle and observe forced termination",
+      "transport": "HTTPS JSON GET /api/v1/talkback-sessions/{sessionId}; client polls with configured bounded interval",
+      "implementation_status": "PROPOSED_NOT_IMPLEMENTED",
+      "wire_version": "talkback-v1",
+      "request_parameter_location": "path; GET request has no body",
+      "path_parameters_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          }
+        },
+        "required": [
+          "sessionId"
+        ],
+        "additionalProperties": false
+      },
+      "request_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "null"
+      },
+      "response_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,256}$"
+          },
+          "state": {
+            "enum": [
+              "READY",
+              "TALKING",
+              "RELEASING",
+              "STOPPING",
+              "CLOSED",
+              "REVOKED",
+              "EXPIRED",
+              "ERROR"
+            ]
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "session_id",
+          "state",
+          "generation",
+          "observed_at"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "request": "Cookie auth; Cache-Control: no-store",
+        "response": "200 JSON; Cache-Control: no-store"
+      },
+      "error_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "correlation_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "error_semantics": {
+        "401": "no valid authenticated session",
+        "404": "unknown or non-owned session, without cross-owner disclosure",
+        "429": "poll rate limit; client backs off without assuming session remains authorized",
+        "503": "session authority unavailable; client gates microphone samples locally and closes publisher transport until status can be re-established"
+      },
+      "examples": {
+        "valid_request": {
+          "path_parameters": {
+            "sessionId": "fixtureTalkSession0123456789"
+          },
+          "body": null
+        },
+        "valid_response": {
+          "session_id": "fixtureTalkSession0123456789",
+          "state": "REVOKED",
+          "generation": 4,
+          "observed_at": "2026-10-13T10:00:30Z"
+        },
+        "validation_failure": {
+          "http_status": 400,
+          "body": {
+            "error": {
+              "code": "INVALID",
+              "message": "session identifier is invalid",
+              "correlation_id": "req_fixture_talk_status_bad",
+              "retryable": false
+            }
+          }
+        },
+        "authorization_failure": {
+          "http_status": 404,
+          "body": {
+            "error": {
+              "code": "NOT_FOUND",
+              "message": "talkback session was not found",
+              "correlation_id": "req_fixture_talk_status_denied",
+              "retryable": false
+            }
+          }
+        },
+        "lifecycle_conflict": {
+          "http_status": 503,
+          "body": {
+            "error": {
+              "code": "UNAVAILABLE",
+              "message": "talkback session status is temporarily unavailable",
+              "correlation_id": "req_fixture_talk_status_unknown",
+              "retryable": true
+            }
+          }
+        }
+      },
+      "compatibility": "New optional fields only within talkback-v1; state semantic changes require coordinated browser and server migration.",
+      "notes": [
+        "On STOPPING, CLOSED, REVOKED, EXPIRED or ERROR, a reachable browser immediately calls MediaStreamTrack.stop() for each microphone track it owns and closes its peer. Server-side WHIP/grant termination is independent and authoritative for preventing further uplink. If browser connectivity is lost, local capture termination cannot be asserted until the browser's peer failure handler or page lifecycle runs. The status polling interval and remote revocation bound remain THRESHOLD_PENDING_APPROVAL."
+      ]
+    }
+  }
+}

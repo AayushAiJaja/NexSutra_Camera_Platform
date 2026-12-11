@@ -1,0 +1,352 @@
+# Fully isolated, secure subscriber acceptance project. Invoke with a unique
+# SIM01_ACCEPTANCE_PROJECT and generated env file; never use the shared sim01.
+services:
+  acceptance-go-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.acceptance-tests
+    restart: "no"
+    working_dir: /src
+    entrypoint: ["go", "test", "-p", "1", "./..."]
+    environment:
+      CAMERA_BFF_SESSION_TEST_DATABASE_URL: postgres://camera_platform:${SUBPILOT_CAMERA_DATABASE_PASSWORD}@camera-postgres:5432/camera_platform?sslmode=disable
+      CAMERA_BFF_SESSION_TEST_MIGRATIONS_DIR: /src/migrations
+      CAMERA_CREDENTIAL_TEST_DATABASE_URL: postgres://camera_platform:${SUBPILOT_CAMERA_DATABASE_PASSWORD}@camera-postgres:5432/camera_platform?sslmode=disable
+      CAMERA_CREDENTIAL_TEST_MIGRATIONS_DIR: /src/migrations
+      CAMERA_OWNERSHIP_TEST_DATABASE_URL: postgres://camera_platform:${SUBPILOT_CAMERA_DATABASE_PASSWORD}@camera-postgres:5432/camera_platform?sslmode=disable
+      CAMERA_OWNERSHIP_TEST_MIGRATIONS_DIR: /src/migrations
+    volumes:
+      - ${SUBPILOT_REPO_ROOT:?repository root required}/isp_management_abstraction:/src:ro
+    networks:
+      - default
+      - camera-persistence
+
+  acceptance-browser:
+    build:
+      context: ${SUBPILOT_REPO_ROOT:?repository root required}/simulators/mobile-client/fixtures/acceptance
+      dockerfile: Dockerfile.playwright
+    image: subpilot-playwright:v1.60.0
+    restart: "no"
+    user: "${SIM01_ACCEPTANCE_HOST_UID}:${SIM01_ACCEPTANCE_HOST_GID}"
+    working_dir: /tests
+    entrypoint: ["python", "test_simulator.py"]
+    environment:
+      SIM01_INTERNAL_BROWSER: "1"
+      SIM01_FOUR_FEED_ONLY: ${SIM01_FOUR_FEED_ONLY:-0}
+      HOME: /tmp/playwright-home
+      SSL_CERT_FILE: /run/acceptance-ca.pem
+      NODE_EXTRA_CA_CERTS: /run/acceptance-ca.pem
+      SIM01_API_BASE: https://subscriber.test
+      SIM01_UI_ORIGIN: https://subscriber.test
+      SIM01_AUTHENTIK_ORIGIN: https://authentik.test
+      SIM01_MEDIAMTX_API: http://mediamtx:9997
+      SIM01_ACCEPTANCE_PRIVATE_SECRETS_FILE: /run/acceptance-evidence/observed-secrets.json
+      SIM01_ACCEPTANCE_EVIDENCE_DIR: /run/acceptance-evidence
+      SIM01_ACCEPTANCE_RUNTIME_DIR: /run/acceptance-evidence
+      SIM01_ACCEPTANCE_RESTART_REQUEST_FILE: /run/acceptance-evidence/platform-restart-request.json
+      SIM01_ACCEPTANCE_RESTART_COMPLETE_FILE: /run/acceptance-evidence/platform-restart-complete.json
+      SIM01_CLAIM_SECRETS_FILE: /run/acceptance-evidence/claim-secrets.json
+      SIM01_ACCEPTANCE_PROJECT: ${SIM01_ACCEPTANCE_PROJECT}
+      SIM01_ACCEPTANCE_TLS_SPKI_HASHES: ${SIM01_ACCEPTANCE_TLS_SPKI_HASHES}
+      SIM01_OIDC_USERS_JSON: ${SIM01_OIDC_USERS_JSON}
+      SIM01_CLIENTS_JSON: ${SIM01_CLIENTS_JSON}
+      SIM01_MEDIAMTX_OBSERVER_USERNAME: ${SIM01_MEDIAMTX_OBSERVER_USERNAME}
+      SIM01_MEDIAMTX_OBSERVER_PASSWORD: ${SIM01_MEDIAMTX_OBSERVER_PASSWORD}
+      CAMERA_CONTROL_TOKEN: ${CAMERA_CONTROL_TOKEN}
+      SIM01_VIRTUAL_CAMERA_LAB_URL: http://virtual-camera-lab:8096
+    volumes:
+      - ${SUBPILOT_REPO_ROOT}/simulators/mobile-client/test_simulator.py:/tests/test_simulator.py:ro
+      - ${SIM01_ACCEPTANCE_EVIDENCE_DIR}:/run/acceptance-evidence:rw
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/authentik-ca.pem:/run/acceptance-ca.pem:ro
+    networks:
+      - default
+      - camera-media
+      - camera-simulator
+
+  camera-platform:
+    environment:
+      APP_ENV: development
+      CAMERA_AUTH_PROFILE: secure
+      CAMERA_AUTH_PUBLIC_ORIGIN: https://subscriber.test
+      CAMERA_OIDC_ISSUER: https://authentik.test/application/o/subpilot-acceptance/
+      CAMERA_OIDC_REDIRECT_URI: https://subscriber.test/auth/callback
+      CAMERA_OIDC_CLIENT_ID: ${SUBPILOT_OIDC_CLIENT_ID:?set test OIDC client ID}
+      CAMERA_OIDC_CLIENT_SECRET: ${SUBPILOT_OIDC_CLIENT_SECRET:?set test OIDC client secret}
+      CAMERA_AUTH_PRINCIPALS_JSON: ${SUBPILOT_OIDC_MAPPINGS_JSON:?set test principal mappings}
+      MEDIA_SESSION_MAPPINGS_JSON: ${SUBPILOT_MEDIA_SESSION_MAPPINGS_JSON:?set test media mappings}
+      CAMERA_BFF_SESSION_ENCRYPTION_KEY: ${SUBPILOT_BFF_SESSION_KEY:?set test BFF encryption key}
+      CAMERA_DEVICE_ADMIN_TOKEN: ${SUBPILOT_DEVICE_ADMIN_TOKEN:?set test device admin token}
+      CAMERA_DEVICE_ADMIN_ALLOWED_CIDRS: ${SIM01_ACCEPTANCE_PROVISIONER_IP:?set provisioner IP}/32
+      CAMERA_DEVICE_TLS_CERT_FILE: /run/camera-tls/device.crt
+      CAMERA_DEVICE_TLS_KEY_FILE: /run/camera-tls/device.key
+      CAMERA_DEVICE_ALLOW_INSECURE: "false"
+      MEDIA_SESSION_TTL: 25s
+      MEDIAMTX_WEBRTC_BASE_URL: https://mediamtx.test
+      SSL_CERT_FILE: /run/authentik-ca.pem
+      CORS_ALLOWED_ORIGINS: https://subscriber.test
+      VIRTUAL_CAMERA_LAB_IDS: TM-CAM-0005,TM-CAM-0006,TM-CAM-0007,TM-CAM-0008
+      VIRTUAL_CAMERA_LAB_TIMEOUT: 22s
+      VIRTUAL_CAMERA_TEST_HOOKS: "true"
+      MEDIAMTX_AUTH_CALLBACK_SECRET: ${SUBPILOT_MEDIAMTX_CALLBACK_SECRET:?set test callback secret}
+      MEDIAMTX_API_USERNAME: ${SIM01_MEDIAMTX_OBSERVER_USERNAME:?set observer username}
+      MEDIAMTX_API_PASSWORD: ${SIM01_MEDIAMTX_OBSERVER_PASSWORD:?set observer password}
+      MEDIAMTX_PUBLISHER_USERNAME: ${SUBPILOT_MEDIAMTX_PUBLISHER_USERNAME:?set publisher username}
+      MEDIAMTX_PUBLISHER_PASSWORD: ${SUBPILOT_MEDIAMTX_PUBLISHER_PASSWORD:?set publisher password}
+      DATABASE_URL: postgres://camera_platform:${SUBPILOT_CAMERA_DATABASE_PASSWORD}@camera-postgres:5432/camera_platform?sslmode=disable
+      CAMERA_DEVICE_OPERATOR_TOKEN: ${SUBPILOT_DEVICE_OPERATOR_TOKEN:?set test operator token}
+      CAMERA_DEVICE_TLS_HOST_DIR: ${SIM01_ACCEPTANCE_RUNTIME_DIR:?set runtime directory}/device-tls
+    networks: !override
+      default: {}
+      camera-control:
+        aliases:
+          - camera-platform-control
+      camera-simulator: {}
+      camera-media: {}
+      camera-persistence: {}
+    depends_on:
+      camera-postgres:
+        condition: service_healthy
+      authentik-gateway:
+        condition: service_healthy
+      camera-webrtc-server:
+        condition: service_healthy
+      mediamtx:
+        condition: service_started
+    ports: !override []
+    volumes: !override
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/device-tls:/run/camera-tls:ro
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/authentik-ca.pem:/run/authentik-ca.pem:ro
+
+  mediamtx:
+    environment:
+      MEDIAMTX_AUTH_CALLBACK_SECRET: ${SUBPILOT_MEDIAMTX_CALLBACK_SECRET}
+      MEDIAMTX_API_USERNAME: ${SIM01_MEDIAMTX_OBSERVER_USERNAME}
+      MEDIAMTX_API_PASSWORD: ${SIM01_MEDIAMTX_OBSERVER_PASSWORD}
+      MEDIAMTX_PUBLISHER_USERNAME: ${SUBPILOT_MEDIAMTX_PUBLISHER_USERNAME}
+      MEDIAMTX_PUBLISHER_PASSWORD: ${SUBPILOT_MEDIAMTX_PUBLISHER_PASSWORD}
+      MTX_AUTHMETHOD: http
+    ports: !override []
+    # The API health probe deliberately expects an unauthenticated 401/403.
+    # It proves the API responds while leaving authorization enabled.
+    healthcheck:
+      test: ["CMD-SHELL", "wget -S -O /dev/null http://127.0.0.1:9997/v3/paths/list 2>&1 | grep -Eq 'HTTP/1\\.[01] (401|403)'"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    volumes: !override
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/mediamtx.yml:/mediamtx.yml:ro
+
+  virtual-camera-lab:
+    environment:
+      VIRTUAL_CAMERA_TEST_HOOKS: "true"
+      MEDIAMTX_API_USERNAME: ${SIM01_MEDIAMTX_OBSERVER_USERNAME}
+      MEDIAMTX_API_PASSWORD: ${SIM01_MEDIAMTX_OBSERVER_PASSWORD}
+      MEDIAMTX_PUBLISHER_USERNAME: ${SUBPILOT_MEDIAMTX_PUBLISHER_USERNAME}
+      MEDIAMTX_PUBLISHER_PASSWORD: ${SUBPILOT_MEDIAMTX_PUBLISHER_PASSWORD}
+    volumes: !override
+      - ../simulators/mobile-client/fixtures/virtual-cameras.sim01.json:/etc/virtual-camera-lab/cameras.json:ro
+      - ${SIM_VIDEOS_HOST_DIR:?generated synthetic video fixtures required}:/sim_videos:ro
+
+  camera-postgres:
+    image: postgres:16-alpine
+    restart: "no"
+    environment:
+      POSTGRES_DB: camera_platform
+      POSTGRES_USER: camera_platform
+      POSTGRES_PASSWORD: ${SUBPILOT_CAMERA_DATABASE_PASSWORD}
+    volumes:
+      - camera-postgres-data:/var/lib/postgresql/data
+    networks:
+      - camera-persistence
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  authentik-postgres:
+    image: postgres:16-alpine
+    restart: "no"
+    environment:
+      POSTGRES_DB: authentik
+      POSTGRES_USER: authentik
+      POSTGRES_PASSWORD: ${SUBPILOT_AUTHENTIK_DATABASE_PASSWORD}
+    volumes:
+      - authentik-postgres-data:/var/lib/postgresql/data
+    networks:
+      - authentik-store
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  authentik-redis:
+    image: redis:7-alpine
+    restart: "no"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    volumes:
+      - authentik-redis-data:/data
+    networks:
+      - authentik-store
+
+  authentik-server:
+    image: ghcr.io/goauthentik/server:2026.8.4
+    restart: "no"
+    command: ["server"]
+    environment: &authentik-environment
+      AUTHENTIK_SECRET_KEY: ${SUBPILOT_AUTHENTIK_SECRET_KEY}
+      AUTHENTIK_POSTGRESQL__HOST: authentik-postgres
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${SUBPILOT_AUTHENTIK_DATABASE_PASSWORD}
+      AUTHENTIK_REDIS__HOST: authentik-redis
+      AUTHENTIK_WEB__BASE_URL: https://authentik.test
+      AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+      AUTHENTIK_DISABLE_UPDATE_CHECK: "true"
+      AUTHENTIK_DISABLE_STARTUP_ANALYTICS: "true"
+      AUTHENTIK_WEB__WORKERS: "1"
+      AUTHENTIK_WEB__THREADS: "1"
+      AUTHENTIK_WORKER__PROCESSES: "1"
+      AUTHENTIK_WORKER__THREADS: "1"
+      SUBPILOT_OIDC_REDIRECT_URI: https://subscriber.test/auth/callback
+      SUBPILOT_DASHBOARD_ORIGIN: https://subscriber.test
+    volumes:
+      - ../simulators/mobile-client/fixtures/acceptance/authentik:/blueprints/custom:ro
+    depends_on:
+      authentik-postgres:
+        condition: service_healthy
+      authentik-redis:
+        condition: service_started
+    networks:
+      - default
+      - authentik-store
+    healthcheck:
+      test: ["CMD-SHELL", "ak healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  authentik-worker:
+    image: ghcr.io/goauthentik/server:2026.8.4
+    restart: "no"
+    command: ["worker"]
+    environment:
+      <<: *authentik-environment
+      AUTHENTIK_BOOTSTRAP_PASSWORD: ${SUBPILOT_AUTHENTIK_BOOTSTRAP_PASSWORD}
+      AUTHENTIK_BOOTSTRAP_TOKEN: ${SUBPILOT_AUTHENTIK_BOOTSTRAP_TOKEN}
+    volumes:
+      - ../simulators/mobile-client/fixtures/acceptance/authentik:/blueprints/custom:ro
+    depends_on:
+      authentik-postgres:
+        condition: service_healthy
+      authentik-redis:
+        condition: service_started
+    networks:
+      - default
+      - authentik-store
+
+  authentik-gateway:
+    image: nginx:1.29-alpine
+    restart: "no"
+    ports: !override []
+    volumes:
+      - ../simulators/mobile-client/fixtures/acceptance/authentik/gateway.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/authentik-tls:/etc/nginx/tls:ro
+    depends_on:
+      authentik-server:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - authentik.test
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  subscriber-dashboard:
+    image: nginx:1.29-alpine
+    restart: "no"
+    command: ["nginx", "-g", "daemon off;"]
+    volumes:
+      - ../simulators/mobile-client:/usr/share/nginx/html:ro
+
+  subscriber-edge:
+    image: nginx:1.29-alpine
+    restart: "no"
+    ports: !override []
+    volumes:
+      - ../simulators/mobile-client/fixtures/acceptance/subscriber-edge.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/subscriber-tls:/etc/nginx/tls:ro
+    depends_on:
+      - camera-platform
+      - subscriber-dashboard
+    networks:
+      default:
+        aliases: [subscriber.test]
+
+  mediamtx-edge:
+    image: nginx:1.29-alpine
+    restart: "no"
+    ports: !override []
+    volumes:
+      - ../simulators/mobile-client/fixtures/acceptance/mediamtx-edge.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/mediamtx-tls:/etc/nginx/tls:ro
+    networks:
+      camera-media:
+        aliases: [mediamtx.test]
+
+  acceptance-provisioner:
+    image: python:3.12-alpine
+    user: "${SIM01_ACCEPTANCE_HOST_UID}:${SIM01_ACCEPTANCE_HOST_GID}"
+    restart: "no"
+    entrypoint: ["python", "/scripts/provision.py"]
+    environment:
+      CAMERA_DEVICE_ADMIN_TOKEN: ${SUBPILOT_DEVICE_ADMIN_TOKEN}
+      AUTHENTIK_BOOTSTRAP_TOKEN: ${SUBPILOT_AUTHENTIK_BOOTSTRAP_TOKEN}
+      SUBPILOT_OIDC_CLIENT_SECRET: ${SUBPILOT_OIDC_CLIENT_SECRET}
+      SUBPILOT_OIDC_CLIENT_ID: ${SUBPILOT_OIDC_CLIENT_ID}
+      SUBPILOT_OIDC_REDIRECT_URI: https://subscriber.test/auth/callback
+      SUBPILOT_USER_1_PASSWORD: ${SUBPILOT_USER_1_PASSWORD}
+      SUBPILOT_USER_2_PASSWORD: ${SUBPILOT_USER_2_PASSWORD}
+      SUBPILOT_USER_3_PASSWORD: ${SUBPILOT_USER_3_PASSWORD}
+      SUBPILOT_USER_4_PASSWORD: ${SUBPILOT_USER_4_PASSWORD}
+      SIM01_ACCEPTANCE_PROVISIONER_IP: ${SIM01_ACCEPTANCE_PROVISIONER_IP}
+      SIM01_ACCEPTANCE_OUTPUT_FILE: /runtime/claim-secrets.json
+      SIM01_DEVICE_CREDENTIALS_FILE: /device-credentials/device-credentials.json
+      SSL_CERT_FILE: /run/acceptance-ca.pem
+    volumes:
+      - ../simulators/mobile-client/fixtures/acceptance/provision.py:/scripts/provision.py:ro
+      - ${SIM01_ACCEPTANCE_EVIDENCE_DIR}:/runtime
+      - ${SIM01_ACCEPTANCE_CREDENTIALS_DIR:?private device-credential directory required}:/device-credentials
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/authentik-ca.pem:/run/acceptance-ca.pem:ro
+    networks:
+      default: {}
+      camera-control:
+        ipv4_address: ${SIM01_ACCEPTANCE_PROVISIONER_IP}
+
+networks:
+  default:
+    driver: bridge
+    internal: true
+  camera-media:
+    driver: bridge
+    internal: true
+  camera-control:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${SIM01_ACCEPTANCE_CAMERA_CONTROL_SUBNET:?set isolated provisioner subnet}
+  authentik-store:
+    internal: true
+  camera-persistence:
+    internal: true
+
+volumes:
+  camera-postgres-data:
+  authentik-postgres-data:
+  authentik-redis-data:

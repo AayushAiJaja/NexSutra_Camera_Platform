@@ -1,0 +1,4309 @@
+[
+  {
+    "test_case_id": "CAM-01-TC-001",
+    "requirement_ids": [
+      "CAM-01-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Device identity",
+    "interface": "device identity/certificate enrollment",
+    "implementation_component": "camera-platform; internal/cameraconnectivity",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-01-FR-001",
+    "requirement_readiness_records": [
+      "CAM-01-FR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-01-TC-002",
+    "requirement_ids": [
+      "CAM-01-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Device identity",
+    "interface": "device identity/certificate enrollment",
+    "implementation_component": "camera-platform; internal/cameraconnectivity",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-015B"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-01-FR-002",
+    "requirement_readiness_records": [
+      "CAM-01-FR-002"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-015A",
+        "IF-015B"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-01-TC-003",
+    "requirement_ids": [
+      "CAM-01-FR-003",
+      "CAM-01-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-15 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Device identity",
+    "interface": "device identity/certificate enrollment",
+    "implementation_component": "camera-platform; internal/cameraconnectivity",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-01-FR-003",
+    "requirement_readiness_records": [
+      "CAM-01-FR-003",
+      "CAM-01-NFR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-015A",
+        "IF-015B",
+        "IF-032",
+        "IF-027",
+        "IF-012",
+        "IF-031"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-02-TC-001",
+    "requirement_ids": [
+      "CAM-02-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Onboarding",
+    "interface": "claim API and protected Wi-Fi bootstrap",
+    "implementation_component": "future onboarding API; internal/cameraapi",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-010"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-02-FR-001",
+    "requirement_readiness_records": [
+      "CAM-02-FR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-010"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-02-TC-002",
+    "requirement_ids": [
+      "CAM-02-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Onboarding",
+    "interface": "claim API and protected Wi-Fi bootstrap",
+    "implementation_component": "future onboarding API; internal/cameraapi",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-02-FR-002",
+    "requirement_readiness_records": [
+      "CAM-02-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-02-TC-003",
+    "requirement_ids": [
+      "CAM-02-FR-003",
+      "CAM-02-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-03 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Onboarding",
+    "interface": "claim API and protected Wi-Fi bootstrap",
+    "implementation_component": "future onboarding API; internal/cameraapi",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-02-FR-003",
+    "requirement_readiness_records": [
+      "CAM-02-FR-003",
+      "CAM-02-NFR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-027"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-03-TC-001",
+    "requirement_ids": [
+      "CAM-03-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Secure connectivity",
+    "interface": "device session WebSocket protocol",
+    "implementation_component": "internal/cameraconnectivity; cmd/camera-device-agent",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-015B"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-03-FR-001",
+    "requirement_readiness_records": [
+      "CAM-03-FR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-015B"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-03-TC-002",
+    "requirement_ids": [
+      "CAM-03-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Secure connectivity",
+    "interface": "device session WebSocket protocol",
+    "implementation_component": "internal/cameraconnectivity; cmd/camera-device-agent",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-03-FR-002",
+    "requirement_readiness_records": [
+      "CAM-03-FR-002"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-015A",
+        "IF-015B"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-03-TC-003",
+    "requirement_ids": [
+      "CAM-03-FR-003",
+      "CAM-03-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-09, NPR-10 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Secure connectivity",
+    "interface": "device session WebSocket protocol",
+    "implementation_component": "internal/cameraconnectivity; cmd/camera-device-agent",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-008"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-03-FR-003",
+    "requirement_readiness_records": [
+      "CAM-03-FR-003",
+      "CAM-03-NFR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-026",
+        "IF-015B"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-04-TC-001",
+    "requirement_ids": [
+      "CAM-04-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Capabilities",
+    "interface": "camera profile/capability API",
+    "implementation_component": "internal/adapters/onvif; internal/domain; internal/cameras",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-002",
+      "IF-003",
+      "IF-004"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "PERSISTENCE_CONTRACT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-04-FR-001",
+    "requirement_readiness_records": [
+      "CAM-04-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-04-TC-002",
+    "requirement_ids": [
+      "CAM-04-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Capabilities",
+    "interface": "camera profile/capability API",
+    "implementation_component": "internal/adapters/onvif; internal/domain; internal/cameras",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-001"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "PERSISTENCE_CONTRACT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-04-FR-002",
+    "requirement_readiness_records": [
+      "CAM-04-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-04-TC-003",
+    "requirement_ids": [
+      "CAM-04-FR-003",
+      "CAM-04-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-04 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Capabilities",
+    "interface": "camera profile/capability API",
+    "implementation_component": "internal/adapters/onvif; internal/domain; internal/cameras",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "PERSISTENCE_CONTRACT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-04-FR-003",
+    "requirement_readiness_records": [
+      "CAM-04-FR-003",
+      "CAM-04-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-05-TC-001",
+    "requirement_ids": [
+      "CAM-05-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Camera control",
+    "interface": "typed camera command API",
+    "implementation_component": "internal/cameraapi; internal/cameraconnectivity; internal/cameras/control.go",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-004",
+      "IF-009",
+      "IF-011"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_OPTIONAL",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-05-FR-001",
+    "requirement_readiness_records": [
+      "CAM-05-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-05-TC-002",
+    "requirement_ids": [
+      "CAM-05-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Camera control",
+    "interface": "typed camera command API",
+    "implementation_component": "internal/cameraapi; internal/cameraconnectivity; internal/cameras/control.go",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-009",
+      "IF-011",
+      "IF-015B"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_OPTIONAL",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-05-FR-002",
+    "requirement_readiness_records": [
+      "CAM-05-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-05-TC-003",
+    "requirement_ids": [
+      "CAM-05-FR-003",
+      "CAM-05-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-02 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Camera control",
+    "interface": "typed camera command API",
+    "implementation_component": "internal/cameraapi; internal/cameraconnectivity; internal/cameras/control.go",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_OPTIONAL",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-05-FR-003",
+    "requirement_readiness_records": [
+      "CAM-05-FR-003",
+      "CAM-05-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-06-TC-001",
+    "requirement_ids": [
+      "CAM-06-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "OTA",
+    "interface": "signed manifest and updater API",
+    "implementation_component": "not implemented; future OTA component",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "DEVICE_PROTOCOL",
+      "EVENT_OR_MESSAGE",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-06-FR-001",
+    "requirement_readiness_records": [
+      "CAM-06-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-06-TC-002",
+    "requirement_ids": [
+      "CAM-06-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "OTA",
+    "interface": "signed manifest and updater API",
+    "implementation_component": "not implemented; future OTA component",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "DEVICE_PROTOCOL",
+      "EVENT_OR_MESSAGE",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "PERSISTENCE_CONTRACT",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-06-FR-002",
+    "requirement_readiness_records": [
+      "CAM-06-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-06-TC-003",
+    "requirement_ids": [
+      "CAM-06-FR-003",
+      "CAM-06-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-15 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "OTA",
+    "interface": "signed manifest and updater API",
+    "implementation_component": "not implemented; future OTA component",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "DEVICE_PROTOCOL",
+      "EVENT_OR_MESSAGE",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "PERSISTENCE_CONTRACT",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-06-FR-003",
+    "requirement_readiness_records": [
+      "CAM-06-FR-003",
+      "CAM-06-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-07-TC-001",
+    "requirement_ids": [
+      "CAM-07-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "ODM qualification",
+    "interface": "vendor evidence packet/capability boundary",
+    "implementation_component": "external ODM; internal/cameraconnectivity prototype",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "NON_INTERFACE_RATIONALE_REVIEWED",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "NON_INTERFACE_RATIONALE",
+    "readiness_record": "CAM-07-FR-001",
+    "requirement_readiness_records": [
+      "CAM-07-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-07-TC-002",
+    "requirement_ids": [
+      "CAM-07-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "ODM qualification",
+    "interface": "vendor evidence packet/capability boundary",
+    "implementation_component": "external ODM; internal/cameraconnectivity prototype",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "NON_INTERFACE_RATIONALE_REVIEWED",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "NON_INTERFACE_RATIONALE",
+    "readiness_record": "CAM-07-FR-002",
+    "requirement_readiness_records": [
+      "CAM-07-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-07-TC-003",
+    "requirement_ids": [
+      "CAM-07-FR-003",
+      "CAM-07-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-15 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "ODM qualification",
+    "interface": "vendor evidence packet/capability boundary",
+    "implementation_component": "external ODM; internal/cameraconnectivity prototype",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "NON_INTERFACE_RATIONALE_REVIEWED",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "NON_INTERFACE_RATIONALE",
+    "readiness_record": "CAM-07-FR-003",
+    "requirement_readiness_records": [
+      "CAM-07-FR-003",
+      "CAM-07-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-08-TC-001",
+    "requirement_ids": [
+      "CAM-08-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Media ingest",
+    "interface": "WHIP/RTSP ingest and publish grant",
+    "implementation_component": "internal/cameralink; MediaMTX; internal/virtualcameralab",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-016"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EVENT_OR_MESSAGE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-08-FR-001",
+    "requirement_readiness_records": [
+      "CAM-08-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-08-TC-002",
+    "requirement_ids": [
+      "CAM-08-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Media ingest",
+    "interface": "WHIP/RTSP ingest and publish grant",
+    "implementation_component": "internal/cameralink; MediaMTX; internal/virtualcameralab",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-003"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EVENT_OR_MESSAGE",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-08-FR-002",
+    "requirement_readiness_records": [
+      "CAM-08-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-08-TC-003",
+    "requirement_ids": [
+      "CAM-08-FR-003",
+      "CAM-08-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-05 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Media ingest",
+    "interface": "WHIP/RTSP ingest and publish grant",
+    "implementation_component": "internal/cameralink; MediaMTX; internal/virtualcameralab",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EVENT_OR_MESSAGE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-08-FR-003",
+    "requirement_readiness_records": [
+      "CAM-08-FR-003",
+      "CAM-08-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-09-TC-001",
+    "requirement_ids": [
+      "CAM-09-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Live viewing",
+    "interface": "media-sessions API and WHEP/WebRTC",
+    "implementation_component": "internal/cameraapi; internal/media; MediaMTX; subscriber portal",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-006"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "INTERNAL_GO_INTERFACE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-09-FR-001",
+    "requirement_readiness_records": [
+      "CAM-09-FR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-006",
+        "IF-017"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-09-TC-002",
+    "requirement_ids": [
+      "CAM-09-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Live viewing",
+    "interface": "media-sessions API and WHEP/WebRTC",
+    "implementation_component": "internal/cameraapi; internal/media; MediaMTX; subscriber portal",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-017"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "INTERNAL_GO_INTERFACE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-09-FR-002",
+    "requirement_readiness_records": [
+      "CAM-09-FR-002"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-017"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-09-TC-003",
+    "requirement_ids": [
+      "CAM-09-FR-003",
+      "CAM-09-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-06, NPR-07, NPR-08 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Live viewing",
+    "interface": "media-sessions API and WHEP/WebRTC",
+    "implementation_component": "internal/cameraapi; internal/media; MediaMTX; subscriber portal",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-007",
+      "IF-012",
+      "IF-014"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "INTERNAL_GO_INTERFACE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-09-FR-003",
+    "requirement_readiness_records": [
+      "CAM-09-FR-003",
+      "CAM-09-NFR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-007",
+        "IF-012",
+        "IF-017"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-10-TC-001",
+    "requirement_ids": [
+      "CAM-10-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "NAT traversal",
+    "interface": "ICE config and ephemeral TURN credentials",
+    "implementation_component": "Pion config; TURN deployment not found",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-018"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "DEVICE_PROTOCOL",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-10-FR-001",
+    "requirement_readiness_records": [
+      "CAM-10-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-10-TC-002",
+    "requirement_ids": [
+      "CAM-10-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "NAT traversal",
+    "interface": "ICE config and ephemeral TURN credentials",
+    "implementation_component": "Pion config; TURN deployment not found",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-018"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "DEVICE_PROTOCOL",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-10-FR-002",
+    "requirement_readiness_records": [
+      "CAM-10-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-10-TC-003",
+    "requirement_ids": [
+      "CAM-10-FR-003",
+      "CAM-10-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-06 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "NAT traversal",
+    "interface": "ICE config and ephemeral TURN credentials",
+    "implementation_component": "Pion config; TURN deployment not found",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "DEVICE_PROTOCOL",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-10-FR-003",
+    "requirement_readiness_records": [
+      "CAM-10-FR-003",
+      "CAM-10-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-11-TC-001",
+    "requirement_ids": [
+      "CAM-11-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Concurrency",
+    "interface": "per-viewer session and reader lifecycle",
+    "implementation_component": "SIM-01; internal/media; MediaMTX",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-012"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-11-FR-001",
+    "requirement_readiness_records": [
+      "CAM-11-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-11-TC-002",
+    "requirement_ids": [
+      "CAM-11-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Concurrency",
+    "interface": "per-viewer session and reader lifecycle",
+    "implementation_component": "SIM-01; internal/media; MediaMTX",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-11-FR-002",
+    "requirement_readiness_records": [
+      "CAM-11-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-11-TC-003",
+    "requirement_ids": [
+      "CAM-11-FR-003",
+      "CAM-11-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-08, NPR-11 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Concurrency",
+    "interface": "per-viewer session and reader lifecycle",
+    "implementation_component": "SIM-01; internal/media; MediaMTX",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-11-FR-003",
+    "requirement_readiness_records": [
+      "CAM-11-FR-003",
+      "CAM-11-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-12-TC-001",
+    "requirement_ids": [
+      "CAM-12-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Two-way audio",
+    "interface": "talkback session API and audio transport",
+    "implementation_component": "internal/cameratalkback; WHIP/WHEP POC",
+    "readiness_gate": "Gate 2/3 if ADR unchanged",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-12-FR-001",
+    "requirement_readiness_records": [
+      "CAM-12-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-12-TC-002",
+    "requirement_ids": [
+      "CAM-12-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Two-way audio",
+    "interface": "talkback session API and audio transport",
+    "implementation_component": "internal/cameratalkback; WHIP/WHEP POC",
+    "readiness_gate": "Gate 2/3 if ADR unchanged",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-12-FR-002",
+    "requirement_readiness_records": [
+      "CAM-12-FR-002"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-016",
+        "IF-028",
+        "IF-029"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-12-TC-003",
+    "requirement_ids": [
+      "CAM-12-FR-003",
+      "CAM-12-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-06, NPR-08 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Two-way audio",
+    "interface": "talkback session API and audio transport",
+    "implementation_component": "internal/cameratalkback; WHIP/WHEP POC",
+    "readiness_gate": "Gate 2/3 if ADR unchanged",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "DEVICE_PROTOCOL",
+      "EXTERNAL_API",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-12-FR-003",
+    "requirement_readiness_records": [
+      "CAM-12-FR-003",
+      "CAM-12-NFR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-028",
+        "IF-029",
+        "IF-030",
+        "IF-031",
+        "IF-033"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the pilot contract: includes ordinary release, forced server revocation, browser-owned track termination, transport cleanup and authorized versus denied talker. Status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-13-TC-001",
+    "requirement_ids": [
+      "CAM-13-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Recording",
+    "interface": "recording API and encrypted storage contract",
+    "implementation_component": "not implemented",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "FUTURE",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-13-FR-001",
+    "requirement_readiness_records": [
+      "CAM-13-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-13-TC-002",
+    "requirement_ids": [
+      "CAM-13-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Recording",
+    "interface": "recording API and encrypted storage contract",
+    "implementation_component": "not implemented",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "FUTURE",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-13-FR-002",
+    "requirement_readiness_records": [
+      "CAM-13-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-13-TC-003",
+    "requirement_ids": [
+      "CAM-13-FR-003",
+      "CAM-13-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-16 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Recording",
+    "interface": "recording API and encrypted storage contract",
+    "implementation_component": "not implemented",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "FUTURE",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-13-FR-003",
+    "requirement_readiness_records": [
+      "CAM-13-FR-003",
+      "CAM-13-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-14-TC-001",
+    "requirement_ids": [
+      "CAM-14-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Events",
+    "interface": "versioned device event and notification adapter",
+    "implementation_component": "not implemented; capability reads only",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EVENT_OR_MESSAGE",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "FUTURE",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-14-FR-001",
+    "requirement_readiness_records": [
+      "CAM-14-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-14-TC-002",
+    "requirement_ids": [
+      "CAM-14-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Events",
+    "interface": "versioned device event and notification adapter",
+    "implementation_component": "not implemented; capability reads only",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EVENT_OR_MESSAGE",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "FUTURE",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-14-FR-002",
+    "requirement_readiness_records": [
+      "CAM-14-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-14-TC-003",
+    "requirement_ids": [
+      "CAM-14-FR-003",
+      "CAM-14-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-14 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Events",
+    "interface": "versioned device event and notification adapter",
+    "implementation_component": "not implemented; capability reads only",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EVENT_OR_MESSAGE",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "FUTURE",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-14-FR-003",
+    "requirement_readiness_records": [
+      "CAM-14-FR-003",
+      "CAM-14-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-15-TC-001",
+    "requirement_ids": [
+      "CAM-15-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Subscriber identity",
+    "interface": "OIDC/session API and trusted principal context",
+    "implementation_component": "camera production IdP not found",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-019",
+      "IF-020"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-15-FR-001",
+    "requirement_readiness_records": [
+      "CAM-15-FR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-019",
+        "IF-020"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-15-TC-002",
+    "requirement_ids": [
+      "CAM-15-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Subscriber identity",
+    "interface": "OIDC/session API and trusted principal context",
+    "implementation_component": "camera production IdP not found",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-020"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-15-FR-002",
+    "requirement_readiness_records": [
+      "CAM-15-FR-002"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-020"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-15-TC-003",
+    "requirement_ids": [
+      "CAM-15-FR-003",
+      "CAM-15-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-03 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Subscriber identity",
+    "interface": "OIDC/session API and trusted principal context",
+    "implementation_component": "camera production IdP not found",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-021",
+      "IF-022"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-15-FR-003",
+    "requirement_readiness_records": [
+      "CAM-15-FR-003",
+      "CAM-15-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-16-TC-001",
+    "requirement_ids": [
+      "CAM-16-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Ownership/authz",
+    "interface": "ownership/share API and media grant validation",
+    "implementation_component": "internal/media demo allowlist only",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-002",
+      "IF-005",
+      "IF-010"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "INTERNAL_GO_INTERFACE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-16-FR-001",
+    "requirement_readiness_records": [
+      "CAM-16-FR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-010",
+        "IF-027"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-16-TC-002",
+    "requirement_ids": [
+      "CAM-16-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Ownership/authz",
+    "interface": "ownership/share API and media grant validation",
+    "implementation_component": "internal/media demo allowlist only",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-006"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "INTERNAL_GO_INTERFACE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-16-FR-002",
+    "requirement_readiness_records": [
+      "CAM-16-FR-002"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-006",
+        "IF-012",
+        "IF-017"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-16-TC-003",
+    "requirement_ids": [
+      "CAM-16-FR-003",
+      "CAM-16-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-01, NPR-07 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Ownership/authz",
+    "interface": "ownership/share API and media grant validation",
+    "implementation_component": "internal/media demo allowlist only",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-012",
+      "IF-013",
+      "IF-014",
+      "IF-023"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "INTERNAL_GO_INTERFACE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-16-FR-003",
+    "requirement_readiness_records": [
+      "CAM-16-FR-003",
+      "CAM-16-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-17-TC-001",
+    "requirement_ids": [
+      "CAM-17-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Subscriber portal",
+    "interface": "camera inventory/player/control API",
+    "implementation_component": "web_acs_integration cameras.js; SIM-01",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-17-FR-001",
+    "requirement_readiness_records": [
+      "CAM-17-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-17-TC-002",
+    "requirement_ids": [
+      "CAM-17-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Subscriber portal",
+    "interface": "camera inventory/player/control API",
+    "implementation_component": "web_acs_integration cameras.js; SIM-01",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-17-FR-002",
+    "requirement_readiness_records": [
+      "CAM-17-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-17-TC-003",
+    "requirement_ids": [
+      "CAM-17-FR-003",
+      "CAM-17-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-01, NPR-06 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Subscriber portal",
+    "interface": "camera inventory/player/control API",
+    "implementation_component": "web_acs_integration cameras.js; SIM-01",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-17-FR-003",
+    "requirement_readiness_records": [
+      "CAM-17-FR-003",
+      "CAM-17-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-18-TC-001",
+    "requirement_ids": [
+      "CAM-18-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Mobile client",
+    "interface": "CAM-29 SDK and playback APIs",
+    "implementation_component": "no native mobile app found",
+    "readiness_gate": "Gate 4 (pilot exception decision)",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-18-FR-001",
+    "requirement_readiness_records": [
+      "CAM-18-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-18-TC-002",
+    "requirement_ids": [
+      "CAM-18-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Mobile client",
+    "interface": "CAM-29 SDK and playback APIs",
+    "implementation_component": "no native mobile app found",
+    "readiness_gate": "Gate 4 (pilot exception decision)",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-18-FR-002",
+    "requirement_readiness_records": [
+      "CAM-18-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-18-TC-003",
+    "requirement_ids": [
+      "CAM-18-FR-003",
+      "CAM-18-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-06 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Mobile client",
+    "interface": "CAM-29 SDK and playback APIs",
+    "implementation_component": "no native mobile app found",
+    "readiness_gate": "Gate 4 (pilot exception decision)",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-18-FR-003",
+    "requirement_readiness_records": [
+      "CAM-18-FR-003",
+      "CAM-18-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-19-TC-001",
+    "requirement_ids": [
+      "CAM-19-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Tenant lifecycle",
+    "interface": "tenant lifecycle/config API",
+    "implementation_component": "no camera tenant model found",
+    "readiness_gate": "Gate 2 single tenant; Gate 4 shared tenants",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-19-FR-001",
+    "requirement_readiness_records": [
+      "CAM-19-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-19-TC-002",
+    "requirement_ids": [
+      "CAM-19-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Tenant lifecycle",
+    "interface": "tenant lifecycle/config API",
+    "implementation_component": "no camera tenant model found",
+    "readiness_gate": "Gate 2 single tenant; Gate 4 shared tenants",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-19-FR-002",
+    "requirement_readiness_records": [
+      "CAM-19-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-19-TC-003",
+    "requirement_ids": [
+      "CAM-19-FR-003",
+      "CAM-19-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-01, NPR-13 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Tenant lifecycle",
+    "interface": "tenant lifecycle/config API",
+    "implementation_component": "no camera tenant model found",
+    "readiness_gate": "Gate 2 single tenant; Gate 4 shared tenants",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-19-FR-003",
+    "requirement_readiness_records": [
+      "CAM-19-FR-003",
+      "CAM-19-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-20-TC-001",
+    "requirement_ids": [
+      "CAM-20-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "ISP integration",
+    "interface": "versioned provisioning/usage API",
+    "implementation_component": "no camera OSS/BSS integration",
+    "readiness_gate": "Gate 4; optional for core",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EVENT_OR_MESSAGE",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_OPTIONAL",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-20-FR-001",
+    "requirement_readiness_records": [
+      "CAM-20-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-20-TC-002",
+    "requirement_ids": [
+      "CAM-20-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "ISP integration",
+    "interface": "versioned provisioning/usage API",
+    "implementation_component": "no camera OSS/BSS integration",
+    "readiness_gate": "Gate 4; optional for core",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EVENT_OR_MESSAGE",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT"
+    ],
+    "pilot_priority": "PILOT_OPTIONAL",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-20-FR-002",
+    "requirement_readiness_records": [
+      "CAM-20-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-20-TC-003",
+    "requirement_ids": [
+      "CAM-20-FR-003",
+      "CAM-20-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-01, NPR-20 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "ISP integration",
+    "interface": "versioned provisioning/usage API",
+    "implementation_component": "no camera OSS/BSS integration",
+    "readiness_gate": "Gate 4; optional for core",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EVENT_OR_MESSAGE",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT"
+    ],
+    "pilot_priority": "PILOT_OPTIONAL",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-20-FR-003",
+    "requirement_readiness_records": [
+      "CAM-20-FR-003",
+      "CAM-20-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-21-TC-001",
+    "requirement_ids": [
+      "CAM-21-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Admin console",
+    "interface": "fleet/support API",
+    "implementation_component": "no camera admin console found",
+    "readiness_gate": "Gate 3/4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-21-FR-001",
+    "requirement_readiness_records": [
+      "CAM-21-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-21-TC-002",
+    "requirement_ids": [
+      "CAM-21-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Admin console",
+    "interface": "fleet/support API",
+    "implementation_component": "no camera admin console found",
+    "readiness_gate": "Gate 3/4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-21-FR-002",
+    "requirement_readiness_records": [
+      "CAM-21-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-21-TC-003",
+    "requirement_ids": [
+      "CAM-21-FR-003",
+      "CAM-21-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-01, NPR-02 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Admin console",
+    "interface": "fleet/support API",
+    "implementation_component": "no camera admin console found",
+    "readiness_gate": "Gate 3/4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-21-FR-003",
+    "requirement_readiness_records": [
+      "CAM-21-FR-003",
+      "CAM-21-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-22-TC-001",
+    "requirement_ids": [
+      "CAM-22-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Device registry",
+    "interface": "camera registry/twin API",
+    "implementation_component": "internal/domain; connectivity state in-memory",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-001"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EVENT_OR_MESSAGE",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "INTERNAL_GO_INTERFACE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-22-FR-001",
+    "requirement_readiness_records": [
+      "CAM-22-FR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-010",
+        "IF-026"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-22-TC-002",
+    "requirement_ids": [
+      "CAM-22-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Device registry",
+    "interface": "camera registry/twin API",
+    "implementation_component": "internal/domain; connectivity state in-memory",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EVENT_OR_MESSAGE",
+      "INTERNAL_GO_INTERFACE",
+      "PERSISTENCE_CONTRACT",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-22-FR-002",
+    "requirement_readiness_records": [
+      "CAM-22-FR-002"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-026"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-22-TC-003",
+    "requirement_ids": [
+      "CAM-22-FR-003",
+      "CAM-22-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-12 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Device registry",
+    "interface": "camera registry/twin API",
+    "implementation_component": "internal/domain; connectivity state in-memory",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EVENT_OR_MESSAGE",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "INTERNAL_GO_INTERFACE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-22-FR-003",
+    "requirement_readiness_records": [
+      "CAM-22-FR-003",
+      "CAM-22-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-23-TC-001",
+    "requirement_ids": [
+      "CAM-23-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Plane separation",
+    "interface": "internal API and media grant contract",
+    "implementation_component": "camera-only Compose; permissive lab MediaMTX auth",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-23-FR-001",
+    "requirement_readiness_records": [
+      "CAM-23-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-23-TC-002",
+    "requirement_ids": [
+      "CAM-23-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Plane separation",
+    "interface": "internal API and media grant contract",
+    "implementation_component": "camera-only Compose; permissive lab MediaMTX auth",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-23-FR-002",
+    "requirement_readiness_records": [
+      "CAM-23-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-23-TC-003",
+    "requirement_ids": [
+      "CAM-23-FR-003",
+      "CAM-23-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-13 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Plane separation",
+    "interface": "internal API and media grant contract",
+    "implementation_component": "camera-only Compose; permissive lab MediaMTX auth",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-23-FR-003",
+    "requirement_readiness_records": [
+      "CAM-23-FR-003",
+      "CAM-23-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-24-TC-001",
+    "requirement_ids": [
+      "CAM-24-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Persistence",
+    "interface": "repository interface and schema",
+    "implementation_component": "Postgres ISP metric repo; camera state in-memory",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-24-FR-001",
+    "requirement_readiness_records": [
+      "CAM-24-FR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-010",
+        "IF-027",
+        "IF-028"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-24-TC-002",
+    "requirement_ids": [
+      "CAM-24-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Persistence",
+    "interface": "repository interface and schema",
+    "implementation_component": "Postgres ISP metric repo; camera state in-memory",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-24-FR-002",
+    "requirement_readiness_records": [
+      "CAM-24-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-24-TC-003",
+    "requirement_ids": [
+      "CAM-24-FR-003",
+      "CAM-24-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-12 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Persistence",
+    "interface": "repository interface and schema",
+    "implementation_component": "Postgres ISP metric repo; camera state in-memory",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-24-FR-003",
+    "requirement_readiness_records": [
+      "CAM-24-FR-003",
+      "CAM-24-NFR-001"
+    ],
+    "pilot_test_ref": {
+      "specification_ref": "22-pilot-contract-completion.md",
+      "interface_ids": [
+        "IF-012",
+        "IF-027",
+        "IF-031"
+      ],
+      "execution_status": "NOT RUN",
+      "note": "Detailed stimulus/oracle in the cited pilot contract section; this status is not changed by specification authoring."
+    }
+  },
+  {
+    "test_case_id": "CAM-25-TC-001",
+    "requirement_ids": [
+      "CAM-25-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Observability",
+    "interface": "metrics/structured log/audit schemas",
+    "implementation_component": "health endpoints/logs/test metrics; incomplete",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-008"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "EVENT_OR_MESSAGE",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-25-FR-001",
+    "requirement_readiness_records": [
+      "CAM-25-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-25-TC-002",
+    "requirement_ids": [
+      "CAM-25-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Observability",
+    "interface": "metrics/structured log/audit schemas",
+    "implementation_component": "health endpoints/logs/test metrics; incomplete",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EVENT_OR_MESSAGE",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-25-FR-002",
+    "requirement_readiness_records": [
+      "CAM-25-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-25-TC-003",
+    "requirement_ids": [
+      "CAM-25-FR-003",
+      "CAM-25-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-13, NPR-14 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Observability",
+    "interface": "metrics/structured log/audit schemas",
+    "implementation_component": "health endpoints/logs/test metrics; incomplete",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EVENT_OR_MESSAGE",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-25-FR-003",
+    "requirement_readiness_records": [
+      "CAM-25-FR-003",
+      "CAM-25-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-26-TC-001",
+    "requirement_ids": [
+      "CAM-26-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Security/privacy",
+    "interface": "security context, authz and audit APIs",
+    "implementation_component": "partial device transport; media/subscriber boundary missing",
+    "readiness_gate": "Gate 2+",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-26-FR-001",
+    "requirement_readiness_records": [
+      "CAM-26-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-26-TC-002",
+    "requirement_ids": [
+      "CAM-26-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Security/privacy",
+    "interface": "security context, authz and audit APIs",
+    "implementation_component": "partial device transport; media/subscriber boundary missing",
+    "readiness_gate": "Gate 2+",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-26-FR-002",
+    "requirement_readiness_records": [
+      "CAM-26-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-26-TC-003",
+    "requirement_ids": [
+      "CAM-26-FR-003",
+      "CAM-26-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-01, NPR-07 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Security/privacy",
+    "interface": "security context, authz and audit APIs",
+    "implementation_component": "partial device transport; media/subscriber boundary missing",
+    "readiness_gate": "Gate 2+",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-26-FR-003",
+    "requirement_readiness_records": [
+      "CAM-26-FR-003",
+      "CAM-26-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-27-TC-001",
+    "requirement_ids": [
+      "CAM-27-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Deployment",
+    "interface": "deployment manifests and secret references",
+    "implementation_component": "camera-only/ISP-only/combined Compose",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-27-FR-001",
+    "requirement_readiness_records": [
+      "CAM-27-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-27-TC-002",
+    "requirement_ids": [
+      "CAM-27-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Deployment",
+    "interface": "deployment manifests and secret references",
+    "implementation_component": "camera-only/ISP-only/combined Compose",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-27-FR-002",
+    "requirement_readiness_records": [
+      "CAM-27-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-27-TC-003",
+    "requirement_ids": [
+      "CAM-27-FR-003",
+      "CAM-27-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-13 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Deployment",
+    "interface": "deployment manifests and secret references",
+    "implementation_component": "camera-only/ISP-only/combined Compose",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-27-FR-003",
+    "requirement_readiness_records": [
+      "CAM-27-FR-003",
+      "CAM-27-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-28-TC-001",
+    "requirement_ids": [
+      "CAM-28-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Reliability",
+    "interface": "lifecycle and idempotent stop/reconcile API",
+    "implementation_component": "VirtualCamera manager + SIM-01",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-007"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-28-FR-001",
+    "requirement_readiness_records": [
+      "CAM-28-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-28-TC-002",
+    "requirement_ids": [
+      "CAM-28-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Reliability",
+    "interface": "lifecycle and idempotent stop/reconcile API",
+    "implementation_component": "VirtualCamera manager + SIM-01",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-28-FR-002",
+    "requirement_readiness_records": [
+      "CAM-28-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-28-TC-003",
+    "requirement_ids": [
+      "CAM-28-FR-003",
+      "CAM-28-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-07, NPR-08, NPR-09, NPR-10, NPR-12 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Reliability",
+    "interface": "lifecycle and idempotent stop/reconcile API",
+    "implementation_component": "VirtualCamera manager + SIM-01",
+    "readiness_gate": "Gate 2/3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-28-FR-003",
+    "requirement_readiness_records": [
+      "CAM-28-FR-003",
+      "CAM-28-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-29-TC-001",
+    "requirement_ids": [
+      "CAM-29-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "API governance",
+    "interface": "OpenAPI/JSON Schema and error contract",
+    "implementation_component": "versioned API exists; no public camera OpenAPI/SDK found",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-001"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-29-FR-001",
+    "requirement_readiness_records": [
+      "CAM-29-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-29-TC-002",
+    "requirement_ids": [
+      "CAM-29-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "API governance",
+    "interface": "OpenAPI/JSON Schema and error contract",
+    "implementation_component": "versioned API exists; no public camera OpenAPI/SDK found",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [
+      "IF-011"
+    ],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "Interface IDs are inherited from the mapped requirement(s); contract conformance and authorization remain subject to acceptance.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MAPPED_EXISTING_OPERATION",
+    "readiness_record": "CAM-29-FR-002",
+    "requirement_readiness_records": [
+      "CAM-29-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-29-TC-003",
+    "requirement_ids": [
+      "CAM-29-FR-003",
+      "CAM-29-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-01, NPR-18 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "API governance",
+    "interface": "OpenAPI/JSON Schema and error contract",
+    "implementation_component": "versioned API exists; no public camera OpenAPI/SDK found",
+    "readiness_gate": "Gate 2",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-29-FR-003",
+    "requirement_readiness_records": [
+      "CAM-29-FR-003",
+      "CAM-29-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-30-TC-001",
+    "requirement_ids": [
+      "CAM-30-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Quotas/metering",
+    "interface": "usage event and quota API",
+    "implementation_component": "global session ceiling only; no tenant metering",
+    "readiness_gate": "Gate 3/4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EVENT_OR_MESSAGE",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-30-FR-001",
+    "requirement_readiness_records": [
+      "CAM-30-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-30-TC-002",
+    "requirement_ids": [
+      "CAM-30-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Quotas/metering",
+    "interface": "usage event and quota API",
+    "implementation_component": "global session ceiling only; no tenant metering",
+    "readiness_gate": "Gate 3/4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EVENT_OR_MESSAGE",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-30-FR-002",
+    "requirement_readiness_records": [
+      "CAM-30-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-30-TC-003",
+    "requirement_ids": [
+      "CAM-30-FR-003",
+      "CAM-30-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-11 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Quotas/metering",
+    "interface": "usage event and quota API",
+    "implementation_component": "global session ceiling only; no tenant metering",
+    "readiness_gate": "Gate 3/4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EVENT_OR_MESSAGE",
+      "EXTERNAL_API",
+      "PERSISTENCE_CONTRACT"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-30-FR-003",
+    "requirement_readiness_records": [
+      "CAM-30-FR-003",
+      "CAM-30-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-31-TC-001",
+    "requirement_ids": [
+      "CAM-31-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Simulation",
+    "interface": "SIM-01 fixture APIs and test instrumentation",
+    "implementation_component": "VirtualCamera + SIM-01 + browser tests",
+    "readiness_gate": "Gate 1; enables all",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-31-FR-001",
+    "requirement_readiness_records": [
+      "CAM-31-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-31-TC-002",
+    "requirement_ids": [
+      "CAM-31-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Simulation",
+    "interface": "SIM-01 fixture APIs and test instrumentation",
+    "implementation_component": "VirtualCamera + SIM-01 + browser tests",
+    "readiness_gate": "Gate 1; enables all",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-31-FR-002",
+    "requirement_readiness_records": [
+      "CAM-31-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-31-TC-003",
+    "requirement_ids": [
+      "CAM-31-FR-003",
+      "CAM-31-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-17 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Simulation",
+    "interface": "SIM-01 fixture APIs and test instrumentation",
+    "implementation_component": "VirtualCamera + SIM-01 + browser tests",
+    "readiness_gate": "Gate 1; enables all",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "INTERNAL_GO_INTERFACE",
+      "OPERATIONAL_PROCEDURE",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-31-FR-003",
+    "requirement_readiness_records": [
+      "CAM-31-FR-003",
+      "CAM-31-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-32-TC-001",
+    "requirement_ids": [
+      "CAM-32-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Acceptance",
+    "interface": "traceability and evidence schema",
+    "implementation_component": "CI Go/race/vet/Compose/talkback; no browser job",
+    "readiness_gate": "All gates",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "NON_INTERFACE_RATIONALE_REVIEWED",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "OPERATIONAL_PROCEDURE",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "NON_INTERFACE_RATIONALE",
+    "readiness_record": "CAM-32-FR-001",
+    "requirement_readiness_records": [
+      "CAM-32-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-32-TC-002",
+    "requirement_ids": [
+      "CAM-32-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Acceptance",
+    "interface": "traceability and evidence schema",
+    "implementation_component": "CI Go/race/vet/Compose/talkback; no browser job",
+    "readiness_gate": "All gates",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "NON_INTERFACE_RATIONALE_REVIEWED",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "NON_INTERFACE_RATIONALE",
+    "readiness_record": "CAM-32-FR-002",
+    "requirement_readiness_records": [
+      "CAM-32-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-32-TC-003",
+    "requirement_ids": [
+      "CAM-32-FR-003",
+      "CAM-32-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-18 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Acceptance",
+    "interface": "traceability and evidence schema",
+    "implementation_component": "CI Go/race/vet/Compose/talkback; no browser job",
+    "readiness_gate": "All gates",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "NON_INTERFACE_RATIONALE_REVIEWED",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "OPERATIONAL_PROCEDURE",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "NON_INTERFACE_RATIONALE",
+    "readiness_record": "CAM-32-FR-003",
+    "requirement_readiness_records": [
+      "CAM-32-FR-003",
+      "CAM-32-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-33-TC-001",
+    "requirement_ids": [
+      "CAM-33-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Pilot operations",
+    "interface": "runbooks, RACI, SLO and escalation records",
+    "implementation_component": "roadmap gates only; no pilot record",
+    "readiness_gate": "Gate 3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-33-FR-001",
+    "requirement_readiness_records": [
+      "CAM-33-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-33-TC-002",
+    "requirement_ids": [
+      "CAM-33-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Pilot operations",
+    "interface": "runbooks, RACI, SLO and escalation records",
+    "implementation_component": "roadmap gates only; no pilot record",
+    "readiness_gate": "Gate 3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-33-FR-002",
+    "requirement_readiness_records": [
+      "CAM-33-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-33-TC-003",
+    "requirement_ids": [
+      "CAM-33-FR-003",
+      "CAM-33-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-13 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Pilot operations",
+    "interface": "runbooks, RACI, SLO and escalation records",
+    "implementation_component": "roadmap gates only; no pilot record",
+    "readiness_gate": "Gate 3",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-33-FR-003",
+    "requirement_readiness_records": [
+      "CAM-33-FR-003",
+      "CAM-33-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-34-TC-001",
+    "requirement_ids": [
+      "CAM-34-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "White label",
+    "interface": "versioned tenant configuration/release artifacts",
+    "implementation_component": "no reusable camera tenant packaging",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-34-FR-001",
+    "requirement_readiness_records": [
+      "CAM-34-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-34-TC-002",
+    "requirement_ids": [
+      "CAM-34-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "White label",
+    "interface": "versioned tenant configuration/release artifacts",
+    "implementation_component": "no reusable camera tenant packaging",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "OPERATIONAL_PROCEDURE",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-34-FR-002",
+    "requirement_readiness_records": [
+      "CAM-34-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-34-TC-003",
+    "requirement_ids": [
+      "CAM-34-FR-003",
+      "CAM-34-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-19 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "White label",
+    "interface": "versioned tenant configuration/release artifacts",
+    "implementation_component": "no reusable camera tenant packaging",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "CONFIGURATION_SCHEMA",
+      "EXTERNAL_API",
+      "OPERATIONAL_PROCEDURE",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-34-FR-003",
+    "requirement_readiness_records": [
+      "CAM-34-FR-003",
+      "CAM-34-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-35-TC-001",
+    "requirement_ids": [
+      "CAM-35-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Commercial economics",
+    "interface": "usage schemas, quotes, measured cost workbook",
+    "implementation_component": "ADR/roadmap targets provisional only",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-35-FR-001",
+    "requirement_readiness_records": [
+      "CAM-35-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-35-TC-002",
+    "requirement_ids": [
+      "CAM-35-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Commercial economics",
+    "interface": "usage schemas, quotes, measured cost workbook",
+    "implementation_component": "ADR/roadmap targets provisional only",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-35-FR-002",
+    "requirement_readiness_records": [
+      "CAM-35-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-35-TC-003",
+    "requirement_ids": [
+      "CAM-35-FR-003",
+      "CAM-35-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-20 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Commercial economics",
+    "interface": "usage schemas, quotes, measured cost workbook",
+    "implementation_component": "ADR/roadmap targets provisional only",
+    "readiness_gate": "Gate 4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "COMMERCIAL_RELEASE_REQUIRED",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-35-FR-003",
+    "requirement_readiness_records": [
+      "CAM-35-FR-003",
+      "CAM-35-NFR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-36-TC-001",
+    "requirement_ids": [
+      "CAM-36-FR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Data governance",
+    "interface": "consent/retention/export/delete/audit API",
+    "implementation_component": "no camera governance workflow found",
+    "readiness_gate": "Gate 2/3/4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-36-FR-001",
+    "requirement_readiness_records": [
+      "CAM-36-FR-001"
+    ]
+  },
+  {
+    "test_case_id": "CAM-36-TC-002",
+    "requirement_ids": [
+      "CAM-36-FR-002"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs"
+    ],
+    "business_capability": "Data governance",
+    "interface": "consent/retention/export/delete/audit API",
+    "implementation_component": "no camera governance workflow found",
+    "readiness_gate": "Gate 2/3/4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-36-FR-002",
+    "requirement_readiness_records": [
+      "CAM-36-FR-002"
+    ]
+  },
+  {
+    "test_case_id": "CAM-36-TC-003",
+    "requirement_ids": [
+      "CAM-36-FR-003",
+      "CAM-36-NFR-001"
+    ],
+    "automation_level": "unit + API/integration; hardware/WAN where applicable",
+    "status": "NOT RUN",
+    "evidence_required": [
+      "test output",
+      "state transition",
+      "audit record",
+      "sanitized logs",
+      "NPR-16 measurement window and boundary timestamps",
+      "profile approval status"
+    ],
+    "business_capability": "Data governance",
+    "interface": "consent/retention/export/delete/audit API",
+    "implementation_component": "no camera governance workflow found",
+    "readiness_gate": "Gate 2/3/4",
+    "test_class": "unit/API/lab E2E/WAN/hardware as scoped in 14-verification-strategy.md",
+    "environment": "not executed; environment determined by acceptance gate",
+    "execution_evidence": null,
+    "interface_ids": [],
+    "interface_status": "MAPPED_OR_PROPOSED_PER_REQUIREMENT",
+    "interface_rationale": "The requirement(s) have no mapped operation; define and approve the domain interface before implementation, or record a justified non-interface boundary.",
+    "boundary_classifications": [
+      "EXTERNAL_API",
+      "HARDWARE_OR_ODM_REQUIREMENT",
+      "OPERATIONAL_PROCEDURE",
+      "PERSISTENCE_CONTRACT",
+      "SECURITY_POLICY",
+      "STATE_MACHINE_INVARIANT"
+    ],
+    "pilot_priority": "PILOT_BLOCKING",
+    "interface_disposition": "MINIMUM_LOGICAL_INTERFACE_SPECIFIED",
+    "readiness_record": "CAM-36-FR-003",
+    "requirement_readiness_records": [
+      "CAM-36-FR-003",
+      "CAM-36-NFR-001"
+    ]
+  }
+]

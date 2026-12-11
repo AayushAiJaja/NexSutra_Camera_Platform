@@ -1,0 +1,4 @@
+.test-deps/
+.browser-profile/
+test-artifacts/
+__pycache__/

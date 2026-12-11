@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexSutra SIM-01 · Mobile Client Lab</title>
+  <link rel="stylesheet" href="app.css?v=sim01-subscriber-gate-3">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">DEVELOPMENT LAB · SIM-01</p>
+      <h1>NexSutra Multi-Client Simulation Lab</h1>
+      <p class="subhead">Four isolated subscriber views. Sign in with Authentik from each view to load its assigned camera.</p>
+    </div>
+    <div class="summary" aria-live="polite">
+      <span><b id="configuredCount">0</b> configured</span>
+      <span><b id="activeCount">0</b> players</span>
+      <span>Video decoded <b id="playingCount">test only</b> · Playwright</span>
+      <span><b id="failedCount">0</b> failed</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Simulator configuration">
+      <label>Camera API base URL <input id="apiBase" type="url" spellcheck="false"></label>
+      <label>Scenario
+        <select id="scenario"><option value="four">Four assigned cameras</option><option value="shared">Shared camera (authorized assignments only)</option></select>
+      </label>
+      <button id="loadAssignments" type="button">Load assignments</button>
+      <p id="notice" role="status">Demo identities are prefilled. Start the SIM-01 lab, then load their assigned cameras.</p>
+    </section>
+
+    <section id="clients" class="client-grid" aria-label="Four mobile subscriber clients"></section>
+  </main>
+  <footer>
+    <span>Playback uses an isolated WHEP player with a short-lived Authorization header credential.</span>
+    <span>Player frames and WebRTC statistics are cross-origin; dashboard metrics are limited to observable player lifecycle. Use Playwright for decoded-frame evidence.</span>
+  </footer>
+  <script src="app.js?v=cam-media-auth-02d"></script>
+</body>
+</html>

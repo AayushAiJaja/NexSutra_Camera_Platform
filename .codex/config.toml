@@ -1,0 +1,8 @@
+# Native Codex subagent settings for the NexSutra engineering framework.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
+max_depth = 2
+
+[features]
+multi_agent = true

@@ -1,0 +1,1462 @@
+{
+  "schema_id": "NEX-ODM-VERIFIER-INTEGRITY-SCHEMA-001",
+  "schema_version": "1.2.0",
+  "task_id": "NEX-ODM-VERIFIER-INTEGRITY-001",
+  "case_schemas": {
+    "ODM-ACC-TC-006": {
+      "requirement_ids": [
+        "VI-001",
+        "VI-003"
+      ],
+      "test_id": "VI-TC-001",
+      "observation_shape": "array",
+      "minimum_items": 2,
+      "item_required": {
+        "subscriber_id": "nonempty-string",
+        "camera_id": "nonempty-string",
+        "owned_camera_count": "integer"
+      },
+      "bindings": [
+        "subscriber_id",
+        "camera_id"
+      ],
+      "semantic_constraints": {
+        "owned_camera_count": 1
+      },
+      "allowed_properties": [
+        "id",
+        "observations",
+        "source_sha",
+        "status"
+      ],
+      "allowed_item_properties": [
+        "camera_id",
+        "owned_camera_count",
+        "subscriber_id"
+      ],
+      "evidence_fields": [
+        "source_sha",
+        "case_id",
+        "fixture_digest",
+        "validator_status",
+        "error_ids"
+      ],
+      "closed_properties": true,
+      "case_required": {
+        "id": {
+          "const": "ODM-ACC-TC-006"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "SKIPPED",
+            "NOT RUN"
+          ]
+        },
+        "source_sha": "git-object-id",
+        "observations": "required-array"
+      },
+      "type_semantics": {
+        "integer": "reject-bool",
+        "number": "finite-and-reject-bool",
+        "null": "invalid-for-required"
+      }
+    },
+    "ODM-ACC-TC-009": {
+      "requirement_ids": [
+        "VI-001",
+        "VI-003"
+      ],
+      "test_id": "VI-TC-003",
+      "observation_shape": "object",
+      "required": {
+        "directions": "integer"
+      },
+      "semantic_constraints": {
+        "directions": 2
+      },
+      "bindings": [
+        "authorization_denials[].subscriber_id",
+        "authorization_denials[].other_subscriber_id",
+        "authorization_denials[].camera_id",
+        "authorization_denials[].other_camera_id"
+      ],
+      "allowed_properties": [
+        "directions",
+        "id",
+        "source_sha",
+        "status"
+      ],
+      "evidence_fields": [
+        "source_sha",
+        "case_id",
+        "fixture_digest",
+        "validator_status",
+        "error_ids"
+      ],
+      "closed_properties": true,
+      "case_required": {
+        "id": {
+          "const": "ODM-ACC-TC-009"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "SKIPPED",
+            "NOT RUN"
+          ]
+        },
+        "source_sha": "git-object-id",
+        "directions": "integer"
+      },
+      "type_semantics": {
+        "integer": "reject-bool",
+        "number": "finite-and-reject-bool",
+        "null": "invalid-for-required"
+      }
+    },
+    "ODM-ACC-TC-002": {
+      "requirement_ids": [
+        "VI-001",
+        "VI-003"
+      ],
+      "test_id": "VI-TC-003",
+      "observation_shape": "object",
+      "required": {
+        "publisher_absent_for_seconds": "number",
+        "reader_set_unchanged": "boolean",
+        "agent_container_status_after_observation": "nonempty-string",
+        "signaling_camera_id_before": "nonempty-string",
+        "signaling_camera_id_after": "nonempty-string",
+        "signaling_state_before_owner_command": "nonempty-string",
+        "signaling_state_after_observation": "nonempty-string",
+        "owner_command_status": "integer",
+        "media_path_camera_id": "identifier",
+        "events": {
+          "type": "ordered-event-array",
+          "items": [
+            {"id":"invalid-enrollment-observation-start","required":{"event":{"const":"invalid-enrollment-observation-start"},"at_utc":"rfc3339-utc-offset","elapsed_seconds":"number"},"allowed_properties":["event","at_utc","elapsed_seconds"]},
+            {"id":"media-signaling-status-observed","required":{"event":{"const":"media-signaling-status-observed"},"at_utc":"rfc3339-utc-offset","elapsed_seconds":"number","state":"nonempty-string"},"allowed_properties":["event","at_utc","elapsed_seconds","state"]},
+            {"id":"owner-start-stream-issued","required":{"event":{"const":"owner-start-stream-issued"},"at_utc":"rfc3339-utc-offset","elapsed_seconds":"number","camera_id":"identifier"},"allowed_properties":["event","at_utc","elapsed_seconds","camera_id"]},
+            {"id":"owner-command-returned","required":{"event":{"const":"owner-command-returned"},"at_utc":"rfc3339-utc-offset","elapsed_seconds":"number","http_status":"integer","camera_id":"identifier"},"allowed_properties":["event","at_utc","elapsed_seconds","http_status","camera_id"]},
+            {"id":"publisher-reader-absence-confirmed","required":{"event":{"const":"publisher-reader-absence-confirmed"},"at_utc":"rfc3339-utc-offset","elapsed_seconds":"number"},"allowed_properties":["event","at_utc","elapsed_seconds"]}
+          ]
+        }
+      },
+      "bindings": [
+        "signaling_camera_id_before",
+        "signaling_camera_id_after",
+        "events[2].camera_id",
+        "events[3].camera_id",
+        "media_path_camera_id"
+      ],
+      "allowed_properties": [
+        "agent_container_status_after_observation",
+        "events",
+        "id",
+        "owner_command_status",
+        "media_path_camera_id",
+        "publisher_absent_for_seconds",
+        "reader_set_unchanged",
+        "signaling_camera_id_after",
+        "signaling_camera_id_before",
+        "signaling_state_after_observation",
+        "signaling_state_before_owner_command",
+        "source_sha",
+        "status"
+      ],
+      "evidence_fields": [
+        "source_sha",
+        "case_id",
+        "fixture_digest",
+        "validator_status",
+        "error_ids"
+      ],
+      "closed_properties": true,
+      "case_required": {
+        "id": {
+          "const": "ODM-ACC-TC-002"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "SKIPPED",
+            "NOT RUN"
+          ]
+        },
+        "source_sha": "git-object-id",
+        "publisher_absent_for_seconds": "number",
+        "reader_set_unchanged": "boolean",
+        "agent_container_status_after_observation": "nonempty-string",
+        "signaling_camera_id_before": "nonempty-string",
+        "signaling_camera_id_after": "nonempty-string",
+        "signaling_state_before_owner_command": "nonempty-string",
+        "signaling_state_after_observation": "nonempty-string",
+        "owner_command_status": "integer",
+        "media_path_camera_id": "identifier",
+        "events": "required-array"
+      },
+      "type_semantics": {
+        "integer": "reject-bool",
+        "number": "finite-and-reject-bool",
+        "null": "invalid-for-required"
+      }
+    },
+    "ODM-ACC-TC-007": {
+      "requirement_ids": [
+        "VI-001",
+        "VI-003"
+      ],
+      "test_id": "VI-TC-003",
+      "observation_shape": "array",
+      "minimum_items": 2,
+      "item_required": {
+        "subscriber_id": "nonempty-string",
+        "camera_id": "nonempty-string",
+        "path": "nonempty-string",
+        "codec": "nonempty-string",
+        "decoded_frames": "integer",
+        "content_fingerprint": "nonempty-string",
+        "width": "integer",
+        "height": "integer"
+      },
+      "bindings": [
+        "subscriber_id",
+        "camera_id"
+      ],
+      "allowed_properties": [
+        "id",
+        "observations",
+        "source_sha",
+        "status"
+      ],
+      "allowed_item_properties": [
+        "camera_id",
+        "codec",
+        "content_fingerprint",
+        "decoded_frames",
+        "height",
+        "path",
+        "subscriber_id",
+        "width"
+      ],
+      "evidence_fields": [
+        "source_sha",
+        "case_id",
+        "fixture_digest",
+        "validator_status",
+        "error_ids"
+      ],
+      "closed_properties": true,
+      "case_required": {
+        "id": {
+          "const": "ODM-ACC-TC-007"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "SKIPPED",
+            "NOT RUN"
+          ]
+        },
+        "source_sha": "git-object-id",
+        "observations": "required-array"
+      },
+      "type_semantics": {
+        "integer": "reject-bool",
+        "number": "finite-and-reject-bool",
+        "null": "invalid-for-required"
+      }
+    },
+    "ODM-ACC-TC-009-FOREIGN-GRANT": {
+      "requirement_ids": [
+        "VI-001",
+        "VI-003"
+      ],
+      "test_id": "VI-TC-003",
+      "observation_shape": "object",
+      "required": {
+        "directions": "integer"
+      },
+      "semantic_constraints": {
+        "directions": 2
+      },
+      "bindings": [
+        "cross_grant_whep_denials[].subscriber_id",
+        "cross_grant_whep_denials[].camera_id",
+        "cross_grant_whep_denials[].grant_owner_subscriber_id"
+      ],
+      "allowed_properties": [
+        "directions",
+        "id",
+        "source_sha",
+        "status"
+      ],
+      "evidence_fields": [
+        "source_sha",
+        "case_id",
+        "fixture_digest",
+        "validator_status",
+        "error_ids"
+      ],
+      "closed_properties": true,
+      "case_required": {
+        "id": {
+          "const": "ODM-ACC-TC-009-FOREIGN-GRANT"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "SKIPPED",
+            "NOT RUN"
+          ]
+        },
+        "source_sha": "git-object-id",
+        "directions": "integer"
+      },
+      "type_semantics": {
+        "integer": "reject-bool",
+        "number": "finite-and-reject-bool",
+        "null": "invalid-for-required"
+      }
+    },
+    "ODM-ACC-TC-007-60S": {
+      "requirement_ids": [
+        "VI-001"
+      ],
+      "test_id": "VI-TC-001",
+      "observation_shape": "object",
+      "required": {
+        "advancing_seconds": "number",
+        "content_changed": "boolean-array"
+      },
+      "semantic_constraints": {
+        "advancing_seconds_minimum": 60,
+        "content_changed_length": 2,
+        "content_changed_all": true
+      },
+      "allowed_properties": [
+        "advancing_seconds",
+        "content_changed",
+        "id",
+        "source_sha",
+        "status"
+      ],
+      "evidence_fields": [
+        "source_sha",
+        "case_id",
+        "fixture_digest",
+        "validator_status",
+        "error_ids"
+      ],
+      "closed_properties": true,
+      "case_required": {
+        "id": {
+          "const": "ODM-ACC-TC-007-60S"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "SKIPPED",
+            "NOT RUN"
+          ]
+        },
+        "source_sha": "git-object-id",
+        "advancing_seconds": "number",
+        "content_changed": "boolean-array"
+      },
+      "type_semantics": {
+        "integer": "reject-bool",
+        "number": "finite-and-reject-bool",
+        "null": "invalid-for-required"
+      }
+    },
+    "ODM-ACC-TC-008": {
+      "requirement_ids": [
+        "VI-001"
+      ],
+      "test_id": "VI-TC-001",
+      "observation_shape": "object",
+      "required": {
+        "restart_rounds_per_subscriber": "integer",
+        "reader_cleanup_each_stop": "boolean"
+      },
+      "semantic_constraints": {
+        "restart_rounds_per_subscriber": 5,
+        "reader_cleanup_each_stop": true
+      },
+      "allowed_properties": [
+        "id",
+        "reader_cleanup_each_stop",
+        "restart_rounds_per_subscriber",
+        "source_sha",
+        "status"
+      ],
+      "evidence_fields": [
+        "source_sha",
+        "case_id",
+        "fixture_digest",
+        "validator_status",
+        "error_ids"
+      ],
+      "closed_properties": true,
+      "case_required": {
+        "id": {
+          "const": "ODM-ACC-TC-008"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "SKIPPED",
+            "NOT RUN"
+          ]
+        },
+        "source_sha": "git-object-id",
+        "restart_rounds_per_subscriber": "integer",
+        "reader_cleanup_each_stop": "boolean"
+      },
+      "type_semantics": {
+        "integer": "reject-bool",
+        "number": "finite-and-reject-bool",
+        "null": "invalid-for-required"
+      }
+    },
+    "ODM-ACC-TC-012": {
+      "requirement_ids": [
+        "VI-001"
+      ],
+      "test_id": "VI-TC-001",
+      "observation_shape": "object",
+      "required": {
+        "logout_revoked_grants_and_relogin_recovered": "boolean"
+      },
+      "semantic_constraints": {
+        "logout_revoked_grants_and_relogin_recovered": true
+      },
+      "allowed_properties": [
+        "id",
+        "logout_revoked_grants_and_relogin_recovered",
+        "source_sha",
+        "status"
+      ],
+      "evidence_fields": [
+        "source_sha",
+        "case_id",
+        "fixture_digest",
+        "validator_status",
+        "error_ids"
+      ],
+      "closed_properties": true,
+      "case_required": {
+        "id": {
+          "const": "ODM-ACC-TC-012"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "SKIPPED",
+            "NOT RUN"
+          ]
+        },
+        "source_sha": "git-object-id",
+        "logout_revoked_grants_and_relogin_recovered": "boolean"
+      },
+      "type_semantics": {
+        "integer": "reject-bool",
+        "number": "finite-and-reject-bool",
+        "null": "invalid-for-required"
+      }
+    }
+  },
+  "envelope_required": {
+    "schema_version": "string",
+    "task_id": "string",
+    "specification": "object",
+    "run_id": "128-bit-lowercase-hex",
+    "project": "nonempty-string",
+    "source": "source-binding",
+    "cases": "unique-exact-required-set",
+    "subscribers": "two-bound-subscriber-objects",
+    "authorization_denials": "two-bound-denial-objects",
+    "cross_grant_whep_denials": "two-bound-denial-objects",
+    "artifacts": "host-computed-exact-profile-inventory",
+    "cleanup": "cleanup-record",
+    "status": "enum"
+  },
+  "source_binding": {
+    "required": {
+      "sha": "git-object-id",
+      "fingerprint": {
+        "algorithm": "sha256",
+        "value": "64-lowercase-hex"
+      }
+    },
+    "expected_values_authority": "host-before-child-launch",
+    "dirty_source_allowed": false,
+    "fingerprint_framing": "NEX-VI-SOURCE-v1\\0; sorted entries: u64be path length, path bytes, u32be git mode, u64be blob length, blob bytes",
+    "fingerprint_framing_hex": "4e45582d56492d534f555243452d763100",
+    "git_object_id_pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+  },
+  "artifact_profiles": {
+    "odm-acceptance": [
+      "host-summary",
+      "browser-result",
+      "source-provenance",
+      "cleanup-record"
+    ],
+    "subscriber-acceptance": [
+      "host-summary",
+      "source-provenance",
+      "cleanup-record"
+    ],
+    "mutation-qualification": [
+      "mutation-results"
+    ],
+    "verifier-self-test": [
+      "self-test-results"
+    ]
+  },
+  "artifact_entry_required": {
+    "artifact_id": "nonempty-string",
+    "path": "safe-relative-unique-path",
+    "byte_length": "nonnegative-integer",
+    "sha256": "64-lowercase-hex"
+  },
+  "status_enum": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "SKIPPED",
+    "NOT RUN"
+  ],
+  "process_limits": {
+    "wall_timeout_seconds": {
+      "default": 600,
+      "max": 600,
+      "minimum": 1
+    },
+    "combined_output_bytes": {
+      "default": 1048576,
+      "max": 1048576,
+      "minimum": 1
+    },
+    "archive_bytes": {
+      "default": 67108864,
+      "max": 67108864,
+      "minimum": 1
+    },
+    "invalid_configuration": "BLOCKED"
+  },
+  "harness_negative_fixtures": {
+    "VI-TC-008A": {
+      "fixture_id": "no-start",
+      "requirement_ids": [
+        "ODM-ACC-MEDIA-001"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "started",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008A",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008B": {
+      "fixture_id": "frozen-feed",
+      "requirement_ids": [
+        "ODM-ACC-MEDIA-003"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "decoded_frames_increased",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008B",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008C": {
+      "fixture_id": "identical-feeds",
+      "requirement_ids": [
+        "ODM-ACC-MEDIA-003"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "feed_fingerprints_distinct",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008C",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008D": {
+      "fixture_id": "wrong-camera",
+      "requirement_ids": [
+        "ODM-ACC-IDENT-006"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "camera_binding_matches",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008D",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008E": {
+      "fixture_id": "cross-tenant-allow",
+      "requirement_ids": [
+        "ODM-ACC-SEC-005"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "authorization_denied_without_side_effect",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008E",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008F": {
+      "fixture_id": "ineffective-revocation",
+      "requirement_ids": [
+        "ODM-ACC-SEC-006"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "revocation_enforced",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008F",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008G": {
+      "fixture_id": "leaked-reader",
+      "requirement_ids": [
+        "ODM-ACC-CLEAN-001"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "owned_readers_after_zero",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008G",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008H": {
+      "fixture_id": "leaked-publisher",
+      "requirement_ids": [
+        "ODM-ACC-CLEAN-002"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "owned_publishers_after_zero",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008H",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008I": {
+      "fixture_id": "orphan-agent",
+      "requirement_ids": [
+        "ODM-ACC-CLEAN-003"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "owned_agent_processes_after_zero",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008I",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008J": {
+      "fixture_id": "orphan-container",
+      "requirement_ids": [
+        "ODM-ACC-CLEAN-004"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "owned_containers_after_zero",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008J",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008K": {
+      "fixture_id": "missing-evidence",
+      "requirement_ids": [
+        "VI-005"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "artifact_inventory_complete",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008K",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008L": {
+      "fixture_id": "invalid-result",
+      "requirement_ids": [
+        "VI-001"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "case_schema_valid",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008L",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008M": {
+      "fixture_id": "runner-exception",
+      "requirement_ids": [
+        "VI-008"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "runner_exception_absent",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008M",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008N": {
+      "fixture_id": "skipped-mandatory",
+      "requirement_ids": [
+        "VI-007"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "mandatory_cases_passed",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008N",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008O": {
+      "fixture_id": "stale-report",
+      "requirement_ids": [
+        "VI-004"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "run_id_matches_host",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008O",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008P": {
+      "fixture_id": "wrong-source-sha",
+      "requirement_ids": [
+        "VI-004"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "source_sha_matches_host",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008P",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008Q": {
+      "fixture_id": "partial-cycle",
+      "requirement_ids": [
+        "VI-007"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "required_result_set_complete",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008Q",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    },
+    "VI-TC-008R": {
+      "fixture_id": "mutation-false-success",
+      "requirement_ids": [
+        "VI-002"
+      ],
+      "test_id": "VI-TC-008",
+      "input_field": "mutation_failure_signature_observed",
+      "input_type": "boolean",
+      "defect_value": false,
+      "expected_error_id": "VI-E-008R",
+      "expected_final_status": [
+        "FAIL",
+        "BLOCKED"
+      ],
+      "evaluation_path": [
+        "validate_case_results",
+        "evaluate_browser_result",
+        "validate_artifact_manifest",
+        "evaluate_odm_run_summary",
+        "aggregate_mandatory_results"
+      ],
+      "evidence_fields": [
+        "fixture_id",
+        "fixture_digest",
+        "expected_error_id",
+        "stage_statuses",
+        "final_status"
+      ]
+    }
+  },
+  "mutation_catalog_contract": {
+    "version": "1.0.0",
+    "profile": "verifier-integrity-remediation",
+    "required_ids": [
+      "VI-MUT-001",
+      "VI-MUT-002",
+      "VI-MUT-003",
+      "VI-MUT-004",
+      "VI-MUT-005",
+      "VI-MUT-006",
+      "VI-MUT-007",
+      "VI-MUT-008"
+    ],
+    "entry_required": {
+      "id": "canonical-mutation-id",
+      "requirement_id": "VI-001..VI-008",
+      "test_id": "VI-TC-001..VI-TC-008",
+      "source_path": "safe-repository-relative-path",
+      "before": "nonempty-literal",
+      "after": "different-nonempty-literal",
+      "baseline_argv": "nonempty-string-array",
+      "mutated_argv": "nonempty-string-array",
+      "expected_failure_pattern": "nonempty-regex-string",
+      "timeout_seconds": "integer-1-through-600",
+      "evidence_fields": "nonempty-string-array"
+    },
+    "inventory_rule": "manifest ID multiset must exactly equal required_ids, each once; no omitted, duplicate, malformed, or unexpected entries",
+    "catalog_entry_test_mapping": {
+      "VI-MUT-001": "VI-TC-001",
+      "VI-MUT-002": "VI-TC-002",
+      "VI-MUT-003": "VI-TC-003",
+      "VI-MUT-004": "VI-TC-004",
+      "VI-MUT-005": "VI-TC-005",
+      "VI-MUT-006": "VI-TC-006",
+      "VI-MUT-007": "VI-TC-007",
+      "VI-MUT-008": "VI-TC-008"
+    },
+    "catalog_authority": "This registry defines canonical IDs and required fields; each run supplies a host-controlled execution manifest validated against this contract.",
+    "execution_manifest_artifact_id": "mutation-results",
+    "path": "docs/camera-platform/acceptance/NEX-ODM-VERIFIER-INTEGRITY-SCHEMA-001.json#/mutation_catalog_contract"
+  },
+  "type_vocabulary": {
+    "string": "JSON string; reject empty, whitespace-only, NUL, and control characters unless enum constrains it",
+    "identifier": "string matching ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+    "integer": "JSON integer; booleans are explicitly rejected despite Python bool subclassing int",
+    "number": "finite JSON integer or float; booleans, NaN, and infinities are rejected",
+    "boolean": "JSON true or false only",
+    "object": "JSON object with exactly its declared required and optional properties",
+    "array": "JSON array with declared item schema and bounds",
+    "null": "never valid for required fields",
+    "positive-integer": "JSON integer greater than zero; reject booleans",
+    "rfc3339-utc": "RFC 3339 timestamp normalized to UTC with Z suffix",
+    "rfc3339-utc-offset": "RFC 3339 timestamp normalized to UTC using either Z or the equivalent +00:00 suffix; used only by ODM-ACC-TC-002 runtime events",
+    "integer-1-through-5": "JSON integer in inclusive range 1..5; reject booleans"
+  },
+  "envelope_schema": {
+    "required": [
+      "schema_version",
+      "task_id",
+      "specification",
+      "run_id",
+      "project",
+      "source",
+      "cases",
+      "subscribers",
+      "authorization_denials",
+      "cross_grant_whep_denials",
+      "artifacts",
+      "cleanup",
+      "status"
+    ],
+    "additional_properties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0.0"
+      },
+      "task_id": {
+        "const": "NEX-ODM-VERIFIER-INTEGRITY-001"
+      },
+      "specification": {
+        "required": [
+          "id",
+          "version"
+        ],
+        "additional_properties": false,
+        "properties": {
+          "id": {
+            "const": "NEX-ODM-ACCEPTANCE-SPEC-001"
+          },
+          "version": "nonempty-string"
+        }
+      },
+      "run_id": {
+        "pattern": "^[0-9a-f]{32}$"
+      },
+      "project": "identifier",
+      "source": {
+        "additional_properties": false,
+        "required": [
+          "sha",
+          "fingerprint"
+        ],
+        "sha": "git-object-id",
+        "fingerprint": {
+          "additional_properties": false,
+          "required": [
+            "algorithm",
+            "value"
+          ],
+          "algorithm": {
+            "const": "sha256"
+          },
+          "value": "64-lowercase-hex"
+        }
+      },
+      "cases": {
+        "type": "array",
+        "unique_by": "id",
+        "exact_ids": "host-required-case-ids",
+        "items": "case_schemas",
+        "required_case_ids": [
+          "ODM-ACC-TC-006",
+          "ODM-ACC-TC-009",
+          "ODM-ACC-TC-002",
+          "ODM-ACC-TC-007",
+          "ODM-ACC-TC-009-FOREIGN-GRANT",
+          "ODM-ACC-TC-007-60S",
+          "ODM-ACC-TC-008",
+          "ODM-ACC-TC-012"
+        ]
+      },
+      "subscribers": {
+        "type": "array",
+        "min_items": 2,
+        "max_items": 2,
+        "unique_by": "subscriber_id",
+        "item_required": {
+          "subscriber_id": "identifier",
+          "camera_id": "identifier",
+          "initial": {
+            "decoded_frames": "integer",
+            "current_time": "number",
+            "content_fingerprint": "nonempty-string",
+            "codec": "enum-VP8",
+            "width": "positive-integer",
+            "height": "positive-integer"
+          },
+          "final_60s": {
+            "decoded_frames": "integer",
+            "current_time": "number",
+            "content_fingerprint": "nonempty-string",
+            "codec": "enum-VP8",
+            "width": "positive-integer",
+            "height": "positive-integer"
+          },
+          "restart_rounds": {
+            "type": "array",
+            "min_items": 5,
+            "max_items": 5,
+            "items": {
+              "additional_properties": false,
+              "required": [
+                "round",
+                "reader_reacquired",
+                "grant_issued",
+                "decoded_frames"
+              ],
+              "properties": {
+                "round": "integer-1-through-5",
+                "reader_reacquired": {
+                  "const": true
+                },
+                "grant_issued": {
+                  "const": true
+                },
+                "decoded_frames": "positive-integer"
+              }
+            },
+            "unique_by": "round",
+            "semantic_constraints": {
+              "round_set": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "logout_revocation": {
+            "session_status": "integer",
+            "renewal_status": "integer",
+            "whep_replay_status": "integer",
+            "relogin": "enum-PASS",
+            "playback_recovered": "boolean",
+            "semantic_constraints": {
+              "session_status": 401,
+              "renewal_status": 401,
+              "whep_replay_status": 401,
+              "relogin": "PASS",
+              "playback_recovered": true
+            },
+            "required": [
+              "session_status",
+              "renewal_status",
+              "whep_replay_status",
+              "relogin",
+              "playback_recovered"
+            ],
+            "additional_properties": false
+          },
+          "path": "identifier",
+          "reader_observed": "boolean",
+          "grant_count": "integer",
+          "grants": {
+            "type": "array",
+            "min_items": 1,
+            "items": {
+              "additional_properties": false,
+              "required": [
+                "camera_id",
+                "issued_at",
+                "expires_at"
+              ],
+              "properties": {
+                "camera_id": "identifier",
+                "issued_at": "rfc3339-utc",
+                "expires_at": "rfc3339-utc"
+              }
+            }
+          },
+          "renewals": {
+            "type": "array",
+            "min_items": 2,
+            "items": {
+              "additional_properties": false,
+              "required": [
+                "at_utc",
+                "status"
+              ],
+              "properties": {
+                "at_utc": "rfc3339-utc",
+                "status": {
+                  "const": 200
+                }
+              }
+            }
+          }
+        },
+        "additional_properties": false,
+        "semantic_constraints": {
+          "grant_count": "equals-length-of-grants",
+          "restart_rounds": "round-values-exactly-[1,2,3,4,5]",
+          "renewals": "at-least-two-success-status-200"
+        }
+      },
+      "authorization_denials": {
+        "type": "array",
+        "min_items": 2,
+        "max_items": 2,
+        "item_required": {
+          "subscriber_id": "identifier",
+          "other_subscriber_id": "identifier",
+          "camera_id": "identifier",
+          "other_camera_id": "identifier",
+          "camera_list_excluded": "boolean",
+          "detail_status": "integer",
+          "grant_status": "integer",
+          "command_status": "integer"
+        },
+        "semantic_constraints": {
+          "detail_status": 403,
+          "grant_status": 403,
+          "command_status": 403,
+          "camera_list_excluded": true
+        },
+        "additional_properties": false
+      },
+      "cross_grant_whep_denials": {
+        "type": "array",
+        "min_items": 2,
+        "max_items": 2,
+        "item_required": {
+          "subscriber_id": "identifier",
+          "camera_id": "identifier",
+          "grant_owner_subscriber_id": "identifier",
+          "status": "integer",
+          "reader_set_unchanged": "boolean",
+          "grant_cleanup_status": "integer"
+        },
+        "semantic_constraints": {
+          "status": [
+            401,
+            403
+          ],
+          "reader_set_unchanged": true,
+          "grant_cleanup_status": 204
+        },
+        "additional_properties": false
+      },
+      "artifacts": "host-computed-exact-profile-inventory",
+      "cleanup": {
+        "additional_properties": false,
+        "required": [
+          "status",
+          "readers_removed",
+          "publishers_removed",
+          "owned_resources_after"
+        ],
+        "status": "status-enum",
+        "readers_removed": "boolean",
+        "owned_resources_after": {
+          "containers": "nonnegative-integer",
+          "networks": "nonnegative-integer",
+          "volumes": "nonnegative-integer",
+          "agent_processes": "nonnegative-integer",
+          "media_readers": "nonnegative-integer",
+          "media_publishers": "nonnegative-integer"
+        },
+        "semantic_constraints": {
+          "status": "PASS",
+          "readers_removed": true,
+          "publishers_removed": true,
+          "owned_resources_after": {
+            "containers": 0,
+            "networks": 0,
+            "volumes": 0,
+            "agent_processes": 0,
+            "media_readers": 0,
+            "media_publishers": 0
+          }
+        },
+        "properties": {
+          "status": "status-enum",
+          "readers_removed": "boolean",
+          "publishers_removed": "boolean",
+          "owned_resources_after": {
+            "containers": "nonnegative-integer",
+            "networks": "nonnegative-integer",
+            "volumes": "nonnegative-integer",
+            "agent_processes": "nonnegative-integer",
+            "media_readers": "nonnegative-integer",
+            "media_publishers": "nonnegative-integer"
+          }
+        }
+      },
+      "status": {
+        "enum": [
+          "PASS",
+          "FAIL",
+          "BLOCKED",
+          "SKIPPED",
+          "NOT RUN"
+        ]
+      }
+    }
+  },
+  "artifact_file_policy": {
+    "root": "exclusive host-owned directory mode 0700",
+    "path_walk": "descriptor-relative from pinned evidence-root fd; no-follow on each component; validate and hash through same open descriptor",
+    "reject": [
+      "symlink",
+      "special-file",
+      "hardlink-count-not-one",
+      "path-escape"
+    ],
+    "hashing": "same opened fd; compare fstat before/after and directory-entry identity"
+  },
+  "type_aliases": {
+    "full-git-object-id": "git-object-id",
+    "git-object-id": "lowercase hexadecimal string matching ^(?:[0-9a-f]{40}|[0-9a-f]{64})$; accepted aliases are identical"
+  }
+}

@@ -1,0 +1,736 @@
+{
+  "version": "1.1.0-proposed",
+  "edge_semantics": "A -> B means B has a hard implementation prerequisite on A. Related/coordination references are not graph edges.",
+  "contract_nodes": [
+    {
+      "id": "CAM-01",
+      "title": "Device Identity and Trust",
+      "owner": "Device firmware + identity service",
+      "current_implementation_status": "PROTOTYPE_ONLY"
+    },
+    {
+      "id": "CAM-02",
+      "title": "Device Bootstrap and Onboarding",
+      "owner": "Device firmware + subscriber onboarding",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-03",
+      "title": "Secure Cloud Connectivity",
+      "owner": "Device connectivity service",
+      "current_implementation_status": "PROTOTYPE_ONLY"
+    },
+    {
+      "id": "CAM-04",
+      "title": "Device Capability Discovery",
+      "owner": "Capability registry + firmware adapter",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-05",
+      "title": "Camera Configuration and Control",
+      "owner": "Control plane + device agent",
+      "current_implementation_status": "PROTOTYPE_ONLY"
+    },
+    {
+      "id": "CAM-06",
+      "title": "Firmware and OTA Management",
+      "owner": "Firmware service + device updater",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-07",
+      "title": "ODM Integration and Certification",
+      "owner": "Product engineering + ODM",
+      "current_implementation_status": "CONTRACT_ONLY"
+    },
+    {
+      "id": "CAM-08",
+      "title": "Media Ingestion and Publishing",
+      "owner": "Media ingress + publisher",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-09",
+      "title": "Remote Live Viewing",
+      "owner": "Subscriber playback + signaling",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-10",
+      "title": "NAT Traversal and Media Relay",
+      "owner": "ICE/TURN operations",
+      "current_implementation_status": "PROTOTYPE_ONLY"
+    },
+    {
+      "id": "CAM-11",
+      "title": "Multi-Camera and Multi-Viewer Sessions",
+      "owner": "Media session coordinator",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-12",
+      "title": "Two-Way Audio",
+      "owner": "Audio transport + device speaker",
+      "current_implementation_status": "PROTOTYPE_ONLY"
+    },
+    {
+      "id": "CAM-13",
+      "title": "Recording and Playback",
+      "owner": "Recording service + storage",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-14",
+      "title": "Events, Motion Detection, and Notifications",
+      "owner": "Event ingestion + notification adapters",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-15",
+      "title": "Subscriber Identity and Authentication",
+      "owner": "Identity gateway",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-16",
+      "title": "Camera Ownership and Authorization",
+      "owner": "Ownership/authorization service",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-17",
+      "title": "Subscriber Camera Portal",
+      "owner": "Subscriber web application",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-18",
+      "title": "Mobile Application Integration",
+      "owner": "Mobile client SDK/API",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-19",
+      "title": "ISP Tenant Management",
+      "owner": "Tenant control plane",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-20",
+      "title": "ISP Subscriber and Billing Integration",
+      "owner": "Optional OSS/BSS adapter",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-21",
+      "title": "ISP Administrative Console",
+      "owner": "Tenant admin UI/API",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-22",
+      "title": "Device Registry and Digital Twin",
+      "owner": "Device registry",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-23",
+      "title": "Control Plane and Media Plane Separation",
+      "owner": "Platform architecture",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-24",
+      "title": "Platform Persistence and State Management",
+      "owner": "Persistence layer",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-25",
+      "title": "Observability and Diagnostics",
+      "owner": "Platform observability",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-26",
+      "title": "Security and Privacy",
+      "owner": "Security architecture",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-27",
+      "title": "Deployment and Infrastructure",
+      "owner": "Platform engineering",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-28",
+      "title": "Reliability and Lifecycle Management",
+      "owner": "Platform reliability",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-29",
+      "title": "API and SDK Contracts",
+      "owner": "API governance",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-30",
+      "title": "Metering, Quotas, and Commercial Usage",
+      "owner": "Usage service",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-31",
+      "title": "Camera Simulation and Test Infrastructure",
+      "owner": "Test engineering",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-32",
+      "title": "End-to-End Verification and Acceptance",
+      "owner": "Quality engineering",
+      "current_implementation_status": "IMPLEMENTED_PARTIALLY_VERIFIED"
+    },
+    {
+      "id": "CAM-33",
+      "title": "ISP Pilot Deployment and Operations",
+      "owner": "Pilot operations",
+      "current_implementation_status": "CONTRACT_ONLY"
+    },
+    {
+      "id": "CAM-34",
+      "title": "White-Label Product Packaging",
+      "owner": "Product/release engineering",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAM-35",
+      "title": "Commercial Unit Economics and Capacity Planning",
+      "owner": "Product + finance + platform engineering",
+      "current_implementation_status": "CONTRACT_ONLY"
+    },
+    {
+      "id": "CAM-36",
+      "title": "Compliance and Data Governance",
+      "owner": "Privacy/legal + product security",
+      "current_implementation_status": "NOT_IMPLEMENTED"
+    }
+  ],
+  "contract_edges": [
+    {
+      "from": "CAM-07",
+      "to": "CAM-01",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-01",
+      "to": "CAM-02",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-15",
+      "to": "CAM-02",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-16",
+      "to": "CAM-02",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-22",
+      "to": "CAM-02",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-01",
+      "to": "CAM-03",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-22",
+      "to": "CAM-03",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-07",
+      "to": "CAM-04",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-22",
+      "to": "CAM-04",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-04",
+      "to": "CAM-05",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-16",
+      "to": "CAM-05",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-05",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-01",
+      "to": "CAM-06",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-07",
+      "to": "CAM-06",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-22",
+      "to": "CAM-06",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-01",
+      "to": "CAM-08",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-04",
+      "to": "CAM-08",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-23",
+      "to": "CAM-08",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-08",
+      "to": "CAM-09",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-10",
+      "to": "CAM-09",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-15",
+      "to": "CAM-09",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-16",
+      "to": "CAM-09",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-23",
+      "to": "CAM-09",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-09",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-09",
+      "to": "CAM-11",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-16",
+      "to": "CAM-11",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-04",
+      "to": "CAM-12",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-09",
+      "to": "CAM-12",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-16",
+      "to": "CAM-12",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-09",
+      "to": "CAM-13",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-16",
+      "to": "CAM-13",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-24",
+      "to": "CAM-13",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-36",
+      "to": "CAM-13",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-04",
+      "to": "CAM-14",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-22",
+      "to": "CAM-14",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-24",
+      "to": "CAM-14",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-25",
+      "to": "CAM-14",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-19",
+      "to": "CAM-15",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-26",
+      "to": "CAM-15",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-15",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-15",
+      "to": "CAM-16",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-19",
+      "to": "CAM-16",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-22",
+      "to": "CAM-16",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-26",
+      "to": "CAM-16",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-16",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-09",
+      "to": "CAM-17",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-15",
+      "to": "CAM-17",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-16",
+      "to": "CAM-17",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-17",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-09",
+      "to": "CAM-18",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-12",
+      "to": "CAM-18",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-15",
+      "to": "CAM-18",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-16",
+      "to": "CAM-18",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-18",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-15",
+      "to": "CAM-20",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-19",
+      "to": "CAM-20",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-20",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-19",
+      "to": "CAM-21",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-22",
+      "to": "CAM-21",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-25",
+      "to": "CAM-21",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-21",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-01",
+      "to": "CAM-22",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-24",
+      "to": "CAM-22",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-23",
+      "to": "CAM-27",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-24",
+      "to": "CAM-27",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-25",
+      "to": "CAM-27",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-22",
+      "to": "CAM-28",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-24",
+      "to": "CAM-28",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-25",
+      "to": "CAM-28",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-27",
+      "to": "CAM-28",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-11",
+      "to": "CAM-30",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-19",
+      "to": "CAM-30",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-20",
+      "to": "CAM-30",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-24",
+      "to": "CAM-30",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-25",
+      "to": "CAM-30",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-26",
+      "to": "CAM-32",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-32",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-31",
+      "to": "CAM-32",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-25",
+      "to": "CAM-33",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-27",
+      "to": "CAM-33",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-28",
+      "to": "CAM-33",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-32",
+      "to": "CAM-33",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-19",
+      "to": "CAM-34",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-27",
+      "to": "CAM-34",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-29",
+      "to": "CAM-34",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-35",
+      "to": "CAM-34",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-25",
+      "to": "CAM-35",
+      "type": "hard_implementation_prerequisite"
+    },
+    {
+      "from": "CAM-30",
+      "to": "CAM-35",
+      "type": "hard_implementation_prerequisite"
+    }
+  ],
+  "logical_component_types": [
+    {
+      "type": "external_hardware_firmware",
+      "examples": [
+        "ODM camera firmware",
+        "secure element",
+        "bootloader"
+      ]
+    },
+    {
+      "type": "logical_camera_platform_module",
+      "examples": [
+        "identity/ownership",
+        "registry",
+        "API",
+        "session coordinator"
+      ]
+    },
+    {
+      "type": "deployable_process_or_module",
+      "examples": [
+        "camera-platform",
+        "connectivity edge",
+        "media ingest"
+      ]
+    },
+    {
+      "type": "third_party_runtime",
+      "examples": [
+        "MediaMTX",
+        "database",
+        "TURN"
+      ]
+    },
+    {
+      "type": "web_and_mobile_clients",
+      "examples": [
+        "subscriber browser",
+        "Android/iOS application"
+      ]
+    },
+    {
+      "type": "optional_integration",
+      "examples": [
+        "ISP IdP/BSS",
+        "push providers",
+        "legacy gateway"
+      ]
+    },
+    {
+      "type": "test_infrastructure",
+      "examples": [
+        "VirtualCamera",
+        "Playwright",
+        "CI"
+      ]
+    },
+    {
+      "type": "commercial_external",
+      "examples": [
+        "ODM agreements",
+        "legal review",
+        "service provider"
+      ]
+    }
+  ],
+  "constraints": [
+    "nodes are contract domains, not one-service-per-contract mandates",
+    "ISP integrations and optional recording/events do not block camera-only live viewing",
+    "graph is acyclic; derive ordering from contract_edges",
+    "each deployable/runtime mapping is described in 04-dependency-map.md"
+  ]
+}

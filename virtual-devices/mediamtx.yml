@@ -1,0 +1,40 @@
+logLevel: info
+api: true
+apiAddress: :9997
+# This is a loopback-published development service on an isolated media network.
+authInternalUsers:
+  - user: any
+    permissions:
+      - action: publish
+      - action: read
+      - action: api
+rtsp: true
+rtspTransports: [tcp]
+rtspAddress: :8554
+rtmp: false
+hls: false
+srt: false
+moq: false
+webrtc: true
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcIPsFromInterfaces: true
+webrtcAdditionalHosts: [127.0.0.1]
+webrtcICEServers2: []
+webrtcAllowOrigins: ["http://localhost:8080", "http://127.0.0.1:8080", "http://localhost:8889", "http://127.0.0.1:8889"]
+paths:
+  cam001:
+    source: publisher
+  macbook-cam:
+    source: publisher
+  dlink-cam:
+    source: publisher
+  tmcam-virtual:
+    source: publisher
+  vlab-cam-001:
+    source: publisher
+  vlab-cam-002:
+    source: publisher
+  vlab-cam-003:
+    source: publisher

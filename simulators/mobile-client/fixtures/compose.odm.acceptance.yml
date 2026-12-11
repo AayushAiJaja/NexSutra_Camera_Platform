@@ -1,0 +1,151 @@
+# Optional third Compose layer for NEX-ODM-ACCEPTANCE-HARNESS-001.
+# It is included only by the ODM runner mode; ordinary subscriber acceptance
+# retains the original topology. Agent services have no Docker socket, public
+# ports, MediaMTX network, or MediaMTX observer credentials.
+services:
+  camera-platform:
+    environment:
+      # Device ownership commands must traverse the device-authenticated
+      # connectivity service in the ODM acceptance profile.
+      CAMERA_CONTROL_SERVICE_URL: https://camera-webrtc-server:8095
+
+  acceptance-browser:
+    environment:
+      # The browser must use the authenticated subscriber BFF for commands;
+      # this server-side admin token is reserved for the trusted provisioner.
+      CAMERA_CONTROL_TOKEN: ""
+      SIM01_ODM_CLIENTS_JSON: ${SIM01_ODM_CLIENTS_JSON:?two ODM browser assignments required}
+      SIM01_ODM_ACCEPTANCE_MODE: "1"
+      SIM01_ODM_CLAIM_SECRETS_FILE: /run/acceptance-evidence/odm-claim-secrets.json
+      SIM01_ODM_AGENT_TRANSITION_REQUEST_FILE: /run/acceptance-evidence/odm-agent-transition-request.json
+      SIM01_ODM_AGENT_TRANSITION_COMPLETE_FILE: /run/acceptance-evidence/odm-agent-transition-complete.json
+      SIM01_SOURCE_SHA: ${SIM01_SOURCE_SHA:?tested source SHA required}
+      SIM01_SOURCE_FINGERPRINT: ${SIM01_SOURCE_FINGERPRINT:?source fingerprint required}
+      SIM01_RUN_ID: ${SIM01_RUN_ID:?independent acceptance run identity required}
+      ODM_ACCEPTANCE_SPEC_VERSION: ${ODM_ACCEPTANCE_SPEC_VERSION:?acceptance specification version required}
+      ODM_HARNESS_SPEC_VERSION: ${ODM_HARNESS_SPEC_VERSION:?harness specification version required}
+      ODM_ACCEPTANCE_SLICE_SPEC: ${ODM_ACCEPTANCE_SLICE_SPEC:?slice specification required}
+      ODM_ACCEPTANCE_SLICE_SPEC_VERSION: ${ODM_ACCEPTANCE_SLICE_SPEC_VERSION:?slice specification version required}
+      ODM_INTEGRITY_SCHEMA_VERSION: ${ODM_INTEGRITY_SCHEMA_VERSION:?integrity schema version required}
+    volumes:
+      - ${SUBPILOT_REPO_ROOT:?repository root required}/simulators/mobile-client/odm_acceptance_runtime.py:/tests/odm_acceptance_runtime.py:ro
+
+  acceptance-provisioner:
+    environment:
+      SUBPILOT_USER_5_PASSWORD: ${SUBPILOT_USER_5_PASSWORD:?OIDC subscriber 05 required}
+      SUBPILOT_USER_6_PASSWORD: ${SUBPILOT_USER_6_PASSWORD:?OIDC subscriber 06 required}
+      SIM01_ODM_ACCEPTANCE_MODE: "1"
+      SIM01_ODM_CLAIM_SECRETS_FILE: /runtime/odm-claim-secrets.json
+      SIM01_ODM_DEVICE_CREDENTIALS_FILE: /device-credentials/odm-device-credentials.json
+      SIM01_ACCEPTANCE_PROJECT: ${SIM01_ACCEPTANCE_PROJECT:?isolated project identity required}
+      ODM_AGENT_A_ENV_FILE: /device-credentials/odm-agent-a.env
+      ODM_AGENT_B_ENV_FILE: /device-credentials/odm-agent-b.env
+      ODM_CAMERA_AUTH_TOKEN_A: ${ODM_CAMERA_AUTH_TOKEN_A:?fresh camera A media token required}
+      ODM_CAMERA_AUTH_TOKEN_B: ${ODM_CAMERA_AUTH_TOKEN_B:?fresh camera B media token required}
+      CAMERA_CONTROL_SERVICE_URL: https://camera-webrtc-server:8095
+      CAMERA_CONTROL_TOKEN: ${CAMERA_CONTROL_TOKEN:?camera signaling observer token required}
+      SIM01_MEDIAMTX_API: ${SIM01_MEDIAMTX_API:?isolated MediaMTX API required}
+      SIM01_MEDIAMTX_OBSERVER_USERNAME: ${SIM01_MEDIAMTX_OBSERVER_USERNAME:?MediaMTX observer username required}
+      SIM01_MEDIAMTX_OBSERVER_PASSWORD: ${SIM01_MEDIAMTX_OBSERVER_PASSWORD:?MediaMTX observer password required}
+      ODM_CAMERA_MEDIA_PATHS: ${ODM_CAMERA_MEDIA_PATHS:?ODM media path mapping required}
+    volumes:
+      - ${SUBPILOT_REPO_ROOT:?repository root required}/simulators/mobile-client/fixtures/acceptance/identity_cases.py:/scripts/identity_cases.py:ro
+    networks:
+      default: {}
+      camera-control:
+        ipv4_address: ${SIM01_ACCEPTANCE_PROVISIONER_IP:?provisioner address required}
+      camera-media: {}
+
+  camera-webrtc-server:
+    environment:
+      CAMERA_AUTH_TOKENS_JSON: ${ODM_CAMERA_AUTH_TOKENS_JSON:?fresh per-run camera tokens required}
+      CAMERA_MEDIA_PATHS: ${ODM_CAMERA_MEDIA_PATHS:?unique ODM media paths required}
+      CAMERA_WEBRTC_TLS_CERT_FILE: /run/camera-webrtc-tls/camera-webrtc.crt
+      CAMERA_WEBRTC_TLS_KEY_FILE: /run/camera-webrtc-tls/camera-webrtc.key
+      CAMERA_WEBRTC_TLS_SERVER_NAME: camera-webrtc-server
+      SSL_CERT_FILE: /run/acceptance-ca.pem
+    volumes:
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/camera-webrtc-tls:/run/camera-webrtc-tls:ro
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/authentik-ca.pem:/run/acceptance-ca.pem:ro
+    networks: !override
+      camera-media: {}
+      camera-control: {}
+
+  odm-agent-a:
+    build:
+      context: ${SUBPILOT_REPO_ROOT:?repository root required}/isp_management_abstraction
+      dockerfile: Dockerfile.camera-device-agent
+    restart: "no"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+    env_file:
+      - ${ODM_AGENT_A_ENV_FILE:?private agent A runtime file required}
+    environment:
+      APP_ENV: development
+      CAMERA_AGENT_MODE: unified
+      CAMERA_ID: TM-CAM-9001
+      CAMERA_DEVICE_SERVER_URL: https://camera-platform-control:8097
+      SIGNALING_URL: wss://camera-webrtc-server:8095/v1/camera/session
+      CAMERA_DEVICE_ALLOW_INSECURE: "false"
+      CAMERA_SIGNALING_ALLOW_INSECURE_DEVELOPMENT: "false"
+      VIRTUAL_CAMERA_MEDIA_SOURCE: mock-sdk
+      CAMERA_MOCK_SDK_PROFILE: generic-linux
+      VIRTUAL_CAMERA_OUTPUT_WIDTH: "640"
+      VIRTUAL_CAMERA_OUTPUT_HEIGHT: "360"
+      VIRTUAL_CAMERA_OUTPUT_FPS: "15"
+      SSL_CERT_FILE: /run/acceptance-ca.pem
+    volumes:
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/authentik-ca.pem:/run/acceptance-ca.pem:ro
+    depends_on:
+      camera-platform:
+        condition: service_healthy
+      camera-webrtc-server:
+        condition: service_healthy
+    networks: [camera-control]
+
+  odm-agent-b:
+    build:
+      context: ${SUBPILOT_REPO_ROOT:?repository root required}/isp_management_abstraction
+      dockerfile: Dockerfile.camera-device-agent
+    restart: "no"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+    env_file:
+      - ${ODM_AGENT_B_ENV_FILE:?private agent B runtime file required}
+    environment:
+      APP_ENV: development
+      CAMERA_AGENT_MODE: unified
+      CAMERA_ID: TM-CAM-9002
+      CAMERA_DEVICE_SERVER_URL: https://camera-platform-control:8097
+      SIGNALING_URL: wss://camera-webrtc-server:8095/v1/camera/session
+      CAMERA_DEVICE_ALLOW_INSECURE: "false"
+      CAMERA_SIGNALING_ALLOW_INSECURE_DEVELOPMENT: "false"
+      VIRTUAL_CAMERA_MEDIA_SOURCE: mock-sdk
+      CAMERA_MOCK_SDK_PROFILE: vendor-reference
+      VIRTUAL_CAMERA_OUTPUT_WIDTH: "800"
+      VIRTUAL_CAMERA_OUTPUT_HEIGHT: "450"
+      VIRTUAL_CAMERA_OUTPUT_FPS: "15"
+      SSL_CERT_FILE: /run/acceptance-ca.pem
+    volumes:
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR}/authentik-ca.pem:/run/acceptance-ca.pem:ro
+    depends_on:
+      camera-platform:
+        condition: service_healthy
+      camera-webrtc-server:
+        condition: service_healthy
+    networks: [camera-control]
+
