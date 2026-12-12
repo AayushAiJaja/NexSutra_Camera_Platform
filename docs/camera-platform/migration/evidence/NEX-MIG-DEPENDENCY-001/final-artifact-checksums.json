@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-MIG-DEPENDENCY-001",
+  "checksum_exclusion": "This file is excluded from its own checksum list.",
+  "artifacts": [
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/artifact-manifest.json",
+      "bytes": 5343,
+      "sha256": "933792cd57ac12b505d816a8ea8ecf54b2ac6d3eebe7dbed74e5f1427ed4451c"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/checkpoint-tag-verification.json",
+      "bytes": 1946,
+      "sha256": "68de2ae86b0dbbbe8fd9a8cded6caab7a22718a7d905316425f43f1521a3d29f"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/ci-qualification.json",
+      "bytes": 1075,
+      "sha256": "58807257b87f062b57ee7ef97993eed8300c78c93a159b0de920882e3ee5e6eb"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/cleanup.json",
+      "bytes": 1310,
+      "sha256": "b6808ad15c8cfcbdecc12dc94f8abd25cf8460ff9460fb148c801e93aef9ae8f"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/commands-and-results.json",
+      "bytes": 8646,
+      "sha256": "0a4d3d4a9e30bfd1e1db2a0de16c48853eea36de19e7ef71af0d97366e163c2f"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/container-qualification.json",
+      "bytes": 3422,
+      "sha256": "66a3c4c824e815f4bdae33fdd11167d0a68c57d20c9ed5d7ea11f69672056123"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/continuity.json",
+      "bytes": 956,
+      "sha256": "eb076caf7a0a54d14faa428beb7aa2003cd94fe3badb93351880164c9774cb48"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/correction-ledger.json",
+      "bytes": 1554,
+      "sha256": "b31c54add5e5e8a88dc83f50f77f84b98dd8297283181c0e52776eebed6a7a83"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/database-qualification.json",
+      "bytes": 1228,
+      "sha256": "e9c618f36ff1d44f6a77e66334bc1d23f6d5d00dc19ad18121806230ed872c70"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/dependency-closure.json",
+      "bytes": 3091,
+      "sha256": "d2bc5c413714bbe885beb1cbbdd38ce1baf26a4d1d06d0fb5280836ed4598026"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/environment.json",
+      "bytes": 1109,
+      "sha256": "b8163dc0abbdea1aa616b8e0510a5a6ef58c778b811c378bb75e27330530c584"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/go-module-closure.txt",
+      "bytes": 1409,
+      "sha256": "4b3c6ed8ff43ff65ea3fa351cc6bfb8ad120fa05d3bd0b888694a6913d3640f2"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/go-module-graph.txt",
+      "bytes": 12740,
+      "sha256": "cabe7bddb1b0842ecd506689f4fff86f8da8227833599cacbb803caa98481588"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/go-packages-and-test-dependencies.txt",
+      "bytes": 13818,
+      "sha256": "27d1c6a6a5d4b1fb847107906f97b40878077c013e1ef3db49250917d97f3b65"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/go-qualification.json",
+      "bytes": 1430,
+      "sha256": "d3c829609570812489460c4eb5e94b3a3b5c79fa0045c36d0df10111be23ee42"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/open-items.json",
+      "bytes": 1877,
+      "sha256": "67287de6be635893352394c380dc7c5140df85184dfe3111f7d9cdf2bfde00c4"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/python-dependency-inventory.json",
+      "bytes": 435,
+      "sha256": "9a3829d77c2e3276ceacfd09a24f7c2d5033007358f090ec21c4a34860302e57"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/python-qualification.json",
+      "bytes": 1716,
+      "sha256": "ac998b890e99b451af9008a2b1606b7265c2fc8b8b24a4c47b4b27797ce6a9bc"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/review-receipt.json",
+      "bytes": 7276,
+      "sha256": "47d8b37956d991258d670968e844ff29e83e6474bdb6e76165afe4a6d4c2543d"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/scope-inventory.json",
+      "bytes": 1560,
+      "sha256": "5d23cb2c812bcf88a32359ccce789a147a594c96108b98453acc456b1a3944f1"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/source-baseline-verification.json",
+      "bytes": 624,
+      "sha256": "6a6cf321bb02897e54eb0da687d31bafa120ea0abfbfc436c33da146dd0090e3"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/source-provenance-verification.json",
+      "bytes": 8228,
+      "sha256": "41c48f41160470b88110f976d0bb49978393e94ab4d2ff80f686f86affd97a78"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/whitespace-validation.json",
+      "bytes": 1011,
+      "sha256": "b966a01708f4734e0962efda11599868c49ae60de46ecfd8aebf2b74691f9ae3"
+    },
+    {
+      "path": "reports/engineering/tasks/NEX-MIG-DEPENDENCY-001.md",
+      "bytes": 10167,
+      "sha256": "785f98e1bbdc56b470a65cb3b3d5436fae725771d71b5d50d4d8fc0e8df3131d"
+    }
+  ]
+}
