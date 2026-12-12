@@ -33,7 +33,7 @@ func main() {
 
 func run() error {
 	hooks := os.Getenv("VIRTUAL_CAMERA_TEST_HOOKS") == "true"
-	cfg, err := virtualcameralab.LoadConfig(os.Getenv("VIRTUAL_CAMERA_LAB_CONFIG"), os.Getenv("VIRTUAL_CAMERA_MEDIA_ROOT"), os.Getenv("MEDIAMTX_RTSP_BASE_URL"), os.Getenv("MEDIAMTX_API_BASE_URL"), os.Getenv("CAMERA_CONTROL_TOKEN"), os.Getenv("APP_ENV"), hooks, os.Getenv("MEDIAMTX_API_USERNAME"), os.Getenv("MEDIAMTX_API_PASSWORD"), os.Getenv("MEDIAMTX_PUBLISHER_USERNAME"), os.Getenv("MEDIAMTX_PUBLISHER_PASSWORD"))
+	cfg, err := virtualcameralab.LoadConfig(os.Getenv("VIRTUAL_CAMERA_LAB_CONFIG"), os.Getenv("VIRTUAL_CAMERA_MEDIA_ROOT"), os.Getenv("MEDIAMTX_RTSP_BASE_URL"), os.Getenv("MEDIAMTX_API_BASE_URL"), os.Getenv("CAMERA_CONTROL_TOKEN"), os.Getenv("APP_ENV"), hooks, os.Getenv("MEDIAMTX_API_USERNAME"), os.Getenv("MEDIAMTX_API_PASSWORD"))
 	if err != nil {
 		return err
 	}
