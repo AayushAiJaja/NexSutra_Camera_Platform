@@ -17,9 +17,9 @@
       "sha256": "ffd90d2ed0171380eca7bfe414e97e9281c664fd4f5bd03e9c91f427aafe9911"
     },
     {
-      "bytes": 8280,
+      "bytes": 8404,
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/commands-and-results.json",
-      "sha256": "ddfaddc64a2a5c235c5ce3324a5fa5ca7b8a288cc08b0f274d680161cfb195be"
+      "sha256": "ee65692a6cd19bc804a2828bb7e61b1716ff1b41d15a26c037e55ee83d60b071"
     },
     {
       "bytes": 3422,
@@ -107,9 +107,9 @@
       "sha256": "b966a01708f4734e0962efda11599868c49ae60de46ecfd8aebf2b74691f9ae3"
     },
     {
-      "bytes": 9551,
+      "bytes": 9929,
       "path": "reports/engineering/tasks/NEX-MIG-DEPENDENCY-001.md",
-      "sha256": "5fbbed2f23a02403b2e17c9cecf271913df89a989cd2c1f55d883b45b0536a13"
+      "sha256": "78eebf02b37265c193c9ac1de04e85dd4255d10f483b58abd131fdb7ddb7cd11"
     }
   ],
   "candidate_scope": "G3 corrections and qualification evidence; extraction baseline unchanged",
