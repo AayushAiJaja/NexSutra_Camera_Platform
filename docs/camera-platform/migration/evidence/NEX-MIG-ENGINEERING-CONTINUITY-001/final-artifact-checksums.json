@@ -1,0 +1,826 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-MIG-ENGINEERING-CONTINUITY-001",
+  "reviewed_candidate_commit": "cad8f089d61f963641c9ebe96e4006f081106a31",
+  "artifact_manifest_sha256": "bc00d5a6a9ce4f51308f931e673af9521cd3a7b6d0217a1143db5561f57aabc5",
+  "file_count": 136,
+  "files": [
+    {
+      "path": ".codex/agents/camera_connectivity_device.toml",
+      "sha256": "c8b75ada848fe7e9c9990de84ce1adc4f9fa996d12d134439684e92f6679ee91",
+      "bytes": 924,
+      "mode": "0644"
+    },
+    {
+      "path": ".codex/agents/camera_control_audio.toml",
+      "sha256": "f60bcb76e62c48989b52e44a6a90f2e388cdbc67d3a6fda9827f7045e4bb24a3",
+      "bytes": 950,
+      "mode": "0644"
+    },
+    {
+      "path": ".codex/agents/camera_deployment_observability.toml",
+      "sha256": "668c334a4a95c7b95c8ebfc78df3224b2deab06d1016928e80397cef4fd55d9e",
+      "bytes": 899,
+      "mode": "0644"
+    },
+    {
+      "path": ".codex/agents/camera_frontend_ux.toml",
+      "sha256": "773859f674ced9b0124a59aec68e692beefd8ec53d79e1d486672e8f68a1f5c8",
+      "bytes": 957,
+      "mode": "0644"
+    },
+    {
+      "path": ".codex/agents/camera_go_concurrency.toml",
+      "sha256": "589a1442f63b5cb3c27236ee143fdc3eb4497cfee7009045047279f5588409ac",
+      "bytes": 943,
+      "mode": "0644"
+    },
+    {
+      "path": ".codex/agents/camera_lifecycle_reliability.toml",
+      "sha256": "13b4b40372b5f92e09e2c62774bfd8a068478f532bf7eac2a8d220551423fc24",
+      "bytes": 956,
+      "mode": "0644"
+    },
+    {
+      "path": ".codex/agents/camera_protocol_engineer.toml",
+      "sha256": "5aea851a295f3471e2ff3bba86719a02539e507fc61c6b8451c48eb231fdf0df",
+      "bytes": 968,
+      "mode": "0644"
+    },
+    {
+      "path": ".codex/agents/camera_webrtc_media.toml",
+      "sha256": "8025984f4105b5b3cb54988b20ed669079647ec3862b96d99d33df090ba7abe8",
+      "bytes": 1046,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/history/ENGINEERING-STATUS-2026-10-21.md",
+      "sha256": "a386bc389f659c5b5eddfd98b9da2fad5091d6c1acd1140179f3c3386062ce45",
+      "bytes": 11940,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/POST-MIGRATION-BACKLOG.json",
+      "sha256": "2b607610f0ec519d8ddb6ca7ab0e69f10da21711808b757bc5a8ffe292c9aeef",
+      "bytes": 43688,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/POST-MIGRATION-BACKLOG.md",
+      "sha256": "7a003c9afb1cd80fa9babbe122815f317345a5ae68022f8e39a7d5467648c897",
+      "bytes": 6966,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/POST-MIGRATION-BACKLOG.schema.json",
+      "sha256": "2ac99ff29fc31189f0b358249c4072c205c88f37a5ee4b53c7d70fbfb543340f",
+      "bytes": 1482,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/collateral-provenance.json",
+      "sha256": "aff815dc6aee67ddda62c57478ec5e1e20ba8df36867a79198836328649b317e",
+      "bytes": 2021,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/conflict-decisions.json",
+      "sha256": "7866a544607dc2eefeb71e9ade98bf336ad3c50a9aec1b5f3f4c3afed889d76d",
+      "bytes": 3192,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/excluded-and-unavailable-collateral.json",
+      "sha256": "026b280d2d0acd60fa5906a4485cfbd9623d3176997cc8a4e08f9322f4f57bdb",
+      "bytes": 2815,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/existing-product-collateral-verification.json",
+      "sha256": "3fc804e33682d4fd06567bd275fa2897631cd855c8e1df282373c2687f0f678e",
+      "bytes": 27720,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/path-adaptation-ledger.json",
+      "sha256": "6b30d12dcc01f6f0963e143d2ccdb1b49e82aee3444c1b89612b792dc8a4e1ec",
+      "bytes": 34543,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/rights-and-privacy-assessment.json",
+      "sha256": "769b730de83d347376d58f5e67280cd88fe0e125e0b77d5235fd238427d35485",
+      "bytes": 2334,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/scope-amendment.json",
+      "sha256": "35869994d1a8591d7f61651eb4edf5ddc42277991f5bdc3e254ecc49ff6ffe68",
+      "bytes": 1564,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/source-destination-inventory.json",
+      "sha256": "8a38828c5e8610a514e06c676541ba360a31858b6f241be665cf673ed12b4815",
+      "bytes": 216648,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/source-ref-reconciliation.json",
+      "sha256": "f81a808b6ab978158619339e71e284ad1c54376a1dec8643f7d605d990f55907",
+      "bytes": 5795,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/validation-results.json",
+      "sha256": "eca92e6cc5f12324d7d5b8b12620e7755b9aaacde3485af74252faed1527073b",
+      "bytes": 3027,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/vvr-continuity-matrix.json",
+      "sha256": "42466377995a519cd3b30fc2c603c4cb323e62d47bbdfb434898a064d23cb853",
+      "bytes": 12202,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/coverage.md",
+      "sha256": "a6d38aba1672413c69dd07c2c3988139d85deaef662b39f63bad7473b573cdcb",
+      "bytes": 4197,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/evaluation-matrix.md",
+      "sha256": "17de73495c8f6dd035ad97c04c05dea073cf7426a8c8b701928e1cdf271d9bdd",
+      "bytes": 3063,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/findings.md",
+      "sha256": "b4dbc1a0adedb05806d990605c6edd3337a85a05b338ee58bfe8a49093fd0a0d",
+      "bytes": 6699,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/follow-up.md",
+      "sha256": "26af20301973fbce7016613863193f94eaaae1b4574a17d4d9e4228bbed45899",
+      "bytes": 3326,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/summary.md",
+      "sha256": "8d423292efa97eac429098c5bfb25d34ff4d1dad0dc5be580cdcf670f2210217",
+      "bytes": 4798,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/verification.md",
+      "sha256": "60a4a0ebd055d4bd8998edfc816daa3fa0c99712ee99727bd6c8528d49c075d1",
+      "bytes": 3864,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/audit-results.json",
+      "sha256": "103f56317e6a946d4bd32e295943360e8d025abbfcb9b6927b11cd32848c54d0",
+      "bytes": 4970,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/audit_contracts.py",
+      "sha256": "c05d7992e9f21083cc6d247d97baed0fce487fc765c3e1d301a794122b45e4d9",
+      "bytes": 3135,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/coverage.md",
+      "sha256": "e3b9000272f6fe838ee27ea7427b4865feb937e100df2c54a6792204e7543fb9",
+      "bytes": 4213,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/findings.md",
+      "sha256": "866acfc02537d4ae360233ef2012f3fc2bff389a38231c63aa393e86f5de8a64",
+      "bytes": 20190,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/follow-up.md",
+      "sha256": "7410bc94c38d3b1975ff7bcb2d9f0b968b281b8b93296d0b41430e897b9f571a",
+      "bytes": 5801,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/summary.md",
+      "sha256": "d383490ce0e1832d19283eb7139d75dca9e69f44b45aebfa1e151268f221ecab",
+      "bytes": 2755,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/verification.md",
+      "sha256": "b9ad5f1fa9809d9ecbfbdaefce9437a5676f31fe0e751cb062e8a7acce13834a",
+      "bytes": 3739,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/coverage.md",
+      "sha256": "d4d0b521f8a7d73e02760a14f2624bf08a2ec315f0bb859b62df393cf4a62b83",
+      "bytes": 4914,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/findings.md",
+      "sha256": "dc664a55f5df750b17ea233a820cba0d452eb679227414315eb327ba4c0f82d4",
+      "bytes": 2370,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/follow-up.md",
+      "sha256": "347f2f2b45756be569eaa3c374fa5b4b3b8cefd7b91cc0e25b47f2bbab068e69",
+      "bytes": 2106,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/summary.md",
+      "sha256": "12c59baac82c67e4caa081b45f4e79035722f8933547968e396a2d6ce1e5972a",
+      "bytes": 2437,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/verification.md",
+      "sha256": "e7de50f2d61e76b79ccd277e2aa62e342d8cb19a4b1c76bc269cf429eb9880c4",
+      "bytes": 2509,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/coverage.md",
+      "sha256": "824868d4572b092aa8e8a14f43c5ff2205f33651b9ad231a37525211b4e179db",
+      "bytes": 3776,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/findings.md",
+      "sha256": "09cfe8054ccf3e7ac06dc19f215fd821b98719445efad9bcabbe803c657b79c3",
+      "bytes": 6909,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/follow-up.md",
+      "sha256": "12211002f5c8f7df5b633922effbe78054ce547c041fc6d06b42a3da5e54c3bc",
+      "bytes": 1931,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/summary.md",
+      "sha256": "d58ef5e0889d35799815302c9399cca02a2f8691d8d42cb8c4fc26cbb281a097",
+      "bytes": 2573,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/verification.md",
+      "sha256": "3b886086076db8d912a6f80d2ff978866817a3eb2faab88daf9d70c0528a5bbc",
+      "bytes": 1916,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/coverage.md",
+      "sha256": "6481170da33720d60e7472580d2de7adfcc3efebdc6cd848f0bce7bce75219af",
+      "bytes": 2848,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/findings.md",
+      "sha256": "ef1df1549476ad16e81413bef0f8434f5d24bddc74451644d63534b39ddcd7d4",
+      "bytes": 6845,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/follow-up.md",
+      "sha256": "39b75130f6d1ac78b3a9993136f43933e65cbe9c38e4854821efdc7763d1e63b",
+      "bytes": 1711,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/summary.md",
+      "sha256": "591b967ac732511838e0fb9aa252f72d63a8ca6363bebdbe9c826fb198ccf21b",
+      "bytes": 2134,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/verification.md",
+      "sha256": "5edbc4318d42ed2e56d58d93a2ad687f81b578ab2169e056adf5a79443722b99",
+      "bytes": 3152,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/coverage.md",
+      "sha256": "2f567429ad86e6e69628c4b77d081236cb60288fbda35ef7b14827e39e6cc868",
+      "bytes": 2787,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/findings.md",
+      "sha256": "5c4accde0caf40dbe58400f3f062cc6da05fcb3c6b80625196515b010d23658f",
+      "bytes": 5040,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/follow-up.md",
+      "sha256": "a186e45c88fd22af7b14bcf6b393de7a1a87bd4a46f52afe93c3a372316b8520",
+      "bytes": 1136,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/summary.md",
+      "sha256": "9bdbff5242990dddabca8911c51d842ba169c53e01e9314e9e4def081d5126a0",
+      "bytes": 2355,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/verification.md",
+      "sha256": "93928b0f3ab33aee8233bf350b4afd825fefc759466897851b27365293e7d2d0",
+      "bytes": 2877,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/README.md",
+      "sha256": "663143f75dace38ac43cf1de491438454f66e6fd492652b531dd5aedac37d5f0",
+      "bytes": 13361,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/index.md",
+      "sha256": "3788a00f5f087814343a2493890862180a4e70e108b70cd9a04075254b7ec305",
+      "bytes": 3189,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/templates/coverage.md",
+      "sha256": "64e4add0068f12956dd0d789138101fef247101b6429e24f202792f102fa73db",
+      "bytes": 1083,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/templates/findings.md",
+      "sha256": "0f42e1163afbeb8bb325fa8ebc4ae75daf0962406271007dfe570d0dbeefdd05",
+      "bytes": 656,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/templates/follow-up.md",
+      "sha256": "329805777b1ba7a952450dceb725fc40ba3f8cb47b9170e5bc04f7dedef0f565",
+      "bytes": 561,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/templates/summary.md",
+      "sha256": "b678928efd21193620399d75ba72cd966613b285abf235ecc9f3e55a130fc236",
+      "bytes": 657,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/templates/verification.md",
+      "sha256": "39f79a03e2cb373697e39f9016adfc994e48e057b58d495a2c126eebebe89018",
+      "bytes": 1060,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/reviews/validate_report.py",
+      "sha256": "e4e4078287963365518101bbf18f87fd9cbb365763b203d2031694f8f797ed9f",
+      "bytes": 4427,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/vvr/MIGRATION-CONTINUITY.md",
+      "sha256": "92f7206e143dea9970c546b3dbca682ed7c6d23435cd9edd218daccb772526da",
+      "bytes": 2194,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/vvr/NEX-VVR-SPEC-001.md",
+      "sha256": "c6c64a4210937eb496695b176351642405b240dda816b3f6efacc7f16b70882e",
+      "bytes": 212089,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/vvr/NEX-VVR-SPEC-002-CLAUDE-PROMPT.md",
+      "sha256": "428a45cb70e65fda38f4238c0a470b11893fd1c5a02f96f479c938c4b16f0cef",
+      "bytes": 12646,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/vvr/NEX-VVR-SPEC-003-CODEX-PROMPT.md",
+      "sha256": "564bc61ba3c7c0186a303ce9d653863ca42a0c6640f40f397318ac14b72db954",
+      "bytes": 11621,
+      "mode": "0644"
+    },
+    {
+      "path": "reports/engineering/tasks/NEX-MIG-ENGINEERING-CONTINUITY-001.md",
+      "sha256": "37f18d2a998a0a0371221545c70588839ca636110389522759670f7890050501",
+      "bytes": 10201,
+      "mode": "0644"
+    },
+    {
+      "path": "reports/engineering/tasks/NEX-SUB-INTEGRATION-001.md",
+      "sha256": "0dc504f6a96356f77911e43347ce162c99947a4dc87014cb630502830ac76275",
+      "bytes": 13054,
+      "mode": "0644"
+    },
+    {
+      "path": "reports/engineering/tasks/SUB-PILOT-02B-RELIABILITY-002.md",
+      "sha256": "0835780df3d8613f0c0413ea2c4c0b1d7f1c4f2b37f6f949a3b193ebd8d37c1d",
+      "bytes": 8241,
+      "mode": "0644"
+    },
+    {
+      "path": "reports/vvr/tasks/NEX-VV-AUDIT-001.md",
+      "sha256": "3bba2a5767dfd10a93f95eecc08d8531f3073045b796976e7f28ddddf8f6e2fa",
+      "bytes": 27366,
+      "mode": "0644"
+    },
+    {
+      "path": "verification/README.md",
+      "sha256": "bf5a86479275a208dbc4ea1551a6669a9e144b51ecc47454637889fabde297ce",
+      "bytes": 2171,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/README.md",
+      "sha256": "75edb6141c8523a8eace78e91c2574be04e82c3e7dc6188613607e800aafc99d",
+      "bytes": 383,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/code-formatter/MEMORY.md",
+      "sha256": "494067754a18e75d704df6d5a4d0063cefd969f6dedb7ddf337ed2f33e873e6c",
+      "bytes": 1159,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/contract-mapper/MEMORY.md",
+      "sha256": "266b53295a6de419f3118c47afe766cde27aaa33d287d971c5d93ee017bc19b2",
+      "bytes": 1570,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/test-reviewer/MEMORY.md",
+      "sha256": "77a76dd8aa8444a9e24e1f299444cc7fd5c2e7c7a36c130a66465995150f8057",
+      "bytes": 2226,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/test-writer/MEMORY.md",
+      "sha256": "986751c30044131251548aca284470677c906a07e0c21cf5366e2c9a2301d053",
+      "bytes": 2052,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/test-writer/hook_blocks_git_words.md",
+      "sha256": "09c86a5b008d7c65887b123ece516379837bfe6d92b2a651a9227c2243183f03",
+      "bytes": 782,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agents/code-formatter.md",
+      "sha256": "3d6b5e519e104e71f94853dac8f53b895f5731dc41191444b6cf03e72b1223fe",
+      "bytes": 4244,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agents/contract-mapper.md",
+      "sha256": "227710c921fc023b265fa22d13e1301a571b85f1ffc9420b25fada0db5c2a5cd",
+      "bytes": 5817,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agents/test-reviewer.md",
+      "sha256": "22604011c4c6155c8bd1811fe00296d5765bfdb00f473e6d3ebe396c441e2035",
+      "bytes": 7685,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/agents/test-writer.md",
+      "sha256": "b5fbe24e4f68236d642c3521861937776fb631f9cb5449c929de8c34475cb825",
+      "bytes": 8165,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/fetch-leaf.md",
+      "sha256": "480bf7b855a4a2fda55d6ca872d9251d6fb8ac30e1942839b3a0fc6b7e4beb16",
+      "bytes": 163,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/format.md",
+      "sha256": "50c9f45c893bb63258fc4040ffa21581bb3966b98e42f9a83c57b56b9f141b3f",
+      "bytes": 315,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/handoff.md",
+      "sha256": "56f682ec74eb68b212323e15bdfdb7c8a28ccde27260caca66ab9f6f76480ffa",
+      "bytes": 169,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/log.md",
+      "sha256": "be69e03f17511310669adfdc43988c308a9621e4f81fb3135e322aec38873628",
+      "bytes": 207,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/next-leaf.md",
+      "sha256": "078a4ad53da88384e60d38bf6c316df8c64f2b08fe9f8c214a0c400786ad47d2",
+      "bytes": 514,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/pages.md",
+      "sha256": "89497adea41086bc5142fabb95f16d21f9f6cad055faf6d0f5f11f468d99a2b4",
+      "bytes": 90,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/record.md",
+      "sha256": "8c7d382ed71c573f19c44ab4b20f95a5399f6beb3cc6bf3d50fa745d3086eed5",
+      "bytes": 110,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/rollup.md",
+      "sha256": "5545830ac6274f55ecc6b58e4bdbc7ef4eec5caf285bd36c7e623db4524b9fc9",
+      "bytes": 132,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/run.md",
+      "sha256": "0169908fe34ba2cee3539d3083ab91bef748bc55ba9530f6c2b045de42683870",
+      "bytes": 195,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/status.md",
+      "sha256": "8a45cd14bc81c803d41217ef8eecba137c05c2cc9850327ecf0f01fe3e2ab184",
+      "bytes": 307,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/README.md",
+      "sha256": "d02b6b2403e5b027be445c130f7a263d88de1b6f770a0b01f04fa238cdc7f5a7",
+      "bytes": 2696,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/check_written.py",
+      "sha256": "cf3de19634e4fc9d59feb30d31b6cc4f0fb1462246b0708e2c53b5c43501ade1",
+      "bytes": 2086,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/format_go.py",
+      "sha256": "7a8b3dc63a5f6130940d81678d40bf7c6457e3959dbb7b1bba5fba328d229a63",
+      "bytes": 2384,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/guard_bash.py",
+      "sha256": "f4de25105e50b1e58d0adee022b4c693a83ca29ef8a9e8543fde96ebe24837e9",
+      "bytes": 3820,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/guard_edit.py",
+      "sha256": "6dba662e558bd6a3de03728db61f65160912659c6cc1d1ec62d164945a08917c",
+      "bytes": 2827,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/session_start.py",
+      "sha256": "ad5d53981e3d2329888a2bab35f3ab9d40c7c44259a136a7480fc26a077cdd3f",
+      "bytes": 999,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/test_hooks.py",
+      "sha256": "a04a76396022f995542f62de19af31814aaa2bb979d38551efd211c89288a2d0",
+      "bytes": 7175,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/README.md",
+      "sha256": "f22df69e4df3f82ddc68123d153b3daef674b5545031b002dba124d8b54314a9",
+      "bytes": 1005,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/delegation.md",
+      "sha256": "5876096af027eb69552deb4efb5cc1411bed33ba5ab769590a1b22aaea5690b3",
+      "bytes": 1411,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/git.md",
+      "sha256": "ced97edb9364a9681684f56447ee9e79d146929de467cb10ee1d79ed592728db",
+      "bytes": 1384,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/goal-tree.md",
+      "sha256": "6d63a90625dbeafdf874c95a93925f0c2bc68d93e10c39d834843accc836bbf9",
+      "bytes": 3330,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/judging.md",
+      "sha256": "4c9c795aa2f9dcb7778cbf2e490470ed1387451e8f03e86da22f80c0386004c9",
+      "bytes": 1820,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/runs-and-evidence.md",
+      "sha256": "cacdae17da1f00d6da2d78243cd10df4083039c6cdd275bb04917567e534b181",
+      "bytes": 1502,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/security-handling.md",
+      "sha256": "d5a524851dfc6eeb25005325e4670b9332ad3cf35b8a58d584002f228f31d7a5",
+      "bytes": 658,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/session.md",
+      "sha256": "ccdecb8b5bd6948e877f78bbc1a5f69c4aa037a9822de62c5148a7c105136b73",
+      "bytes": 1558,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/verification-code.md",
+      "sha256": "fe2bffc23c11f3207efc249770be70c5e2f3b2d01fa527e0e1658d1700ecad9f",
+      "bytes": 1588,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/settings.json",
+      "sha256": "af627a35fd4dd530506413e9518ecd93985892e5f21c6f7a8254cdecb25844e6",
+      "bytes": 1305,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/delegate-leaf/SKILL.md",
+      "sha256": "4067875f790f88e921e084e5d07358b018afa707bb9f3b67b3a9ccbd49ae2f39",
+      "bytes": 1594,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/fetch-leaf/SKILL.md",
+      "sha256": "a1d7256cb1b1aaa639ed37baadf5b967c07c5127e42daaf2dbbb9ed0766fc505",
+      "bytes": 2102,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/format-code/SKILL.md",
+      "sha256": "29e2567253c9479a17379be8759891372f9f684920d51153d66984a8cac9ad0d",
+      "bytes": 2223,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/format-code/invariants.py",
+      "sha256": "05a93adb39d9651d3bb04df0ce26958eca984838ade675511159f25e5dd07dad",
+      "bytes": 3378,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/format-code/test_invariants.py",
+      "sha256": "7a859f5bebfc8d3422475d4f59a4ad59af9f416e0490836ac8a24581b0856227",
+      "bytes": 2237,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/record-result/SKILL.md",
+      "sha256": "aaa764ab0707e29def04792a6efc776c6ce13e681846470db585b8de21d97297",
+      "bytes": 1306,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/refresh-pages/SKILL.md",
+      "sha256": "939b103ef6a36b5821d8c0f38b06eba6cbbdc5200ba5864cf2b2b28892283ae0",
+      "bytes": 1152,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/rollup/SKILL.md",
+      "sha256": "1b0a32ec8dee451da1f20364453427769521263b7713af368e53de772ae8c29d",
+      "bytes": 969,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/run-module/SKILL.md",
+      "sha256": "46e4d1f64c797faeb08c43711e8dbfa56b965203d247febbe0984f3db57eb24b",
+      "bytes": 1351,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/uvm-component/SKILL.md",
+      "sha256": "c9b35ee56e3b5dd523202fa906003054c952b0c28037afa1869caa8fb0680ed5",
+      "bytes": 3967,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/.gitignore",
+      "sha256": "70e0e9c09c64b19f5d7f80a93ae3fedd8f1e9a7bdaf763f370b06c2780a074b7",
+      "bytes": 298,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/AGENTS.md",
+      "sha256": "d96df7e867f964755c0517d0ab7a8627e32d4ce1969bfcd5b9546b1151cfab80",
+      "bytes": 4270,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/CLAUDE.md",
+      "sha256": "56673d24dae3f9adc15f974c0723e899f47fdf4cfc16e019a44d39bd091f325a",
+      "bytes": 163,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/README.md",
+      "sha256": "80f476ff26eaa1d36ff95058b1235574f5ccc208d1426616d43bd6a7dcae4067",
+      "bytes": 288,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/status.sh",
+      "sha256": "5a101e0d04b9455f152d03ee52256f8cc6b07ff32217ffb9788b0bd34960b79a",
+      "bytes": 147,
+      "mode": "0755"
+    },
+    {
+      "path": "verification_workspace/tools/contracts_view.py",
+      "sha256": "9104da4d7b6e0f57e5addc2cb3a2dfe63678e94ac3dec7e31c0ffa6b89728967",
+      "bytes": 52686,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/tools/level0_view.html",
+      "sha256": "5e394933d4eadc9355680a423c28daf89dad0e2fd0f46751a0e203aac4aab045",
+      "bytes": 50040,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/tools/level0_view.py",
+      "sha256": "001cef6fd80c889fea6a9984d2fd082f0d3af16dc5461caf1e2485e6c080a31d",
+      "bytes": 6776,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/tools/plan_view.py",
+      "sha256": "2be9ab002add7be30cd2383e70d8cf2d63d0ebdedf504164fcb51bb3cbc54812",
+      "bytes": 5476,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/tools/plan_view.template.html",
+      "sha256": "56b0f19af80870406c6bf6f0aef909be852f280082abf909feb37ae872f9eab7",
+      "bytes": 13152,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/tools/state.py",
+      "sha256": "2a8f4072a5f9312cf618953650f4e085d44bcf9cc7cc0d08005aa0d16a14b8f2",
+      "bytes": 41654,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/tools/status.py",
+      "sha256": "06b78f8658715b3e56e67fbcac03cd350b68e009b347de07703fd2c16dcd7986",
+      "bytes": 20177,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/tools/test_state.py",
+      "sha256": "f7e0878e89bdef5530afd319faa481238980cc0ac367b9a7dd4e0a0a2559eb96",
+      "bytes": 19861,
+      "mode": "0644"
+    },
+    {
+      "path": "verification_workspace/tools/test_status_summary.py",
+      "sha256": "1cd28a1c4652e5d663d9dc4c5cffebb2fd08c3f1ae656402388d8f7d71f3583d",
+      "bytes": 14466,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/artifact-manifest.json",
+      "sha256": "bc00d5a6a9ce4f51308f931e673af9521cd3a7b6d0217a1143db5561f57aabc5",
+      "bytes": 87043,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/independent-review-receipt.json",
+      "sha256": "e0c669655635632d6c2dd0526b4aade51728b53d5c7022b0338bea7f4882b466",
+      "bytes": 2583,
+      "mode": "0644"
+    }
+  ],
+  "self_digest_excluded": true
+}
