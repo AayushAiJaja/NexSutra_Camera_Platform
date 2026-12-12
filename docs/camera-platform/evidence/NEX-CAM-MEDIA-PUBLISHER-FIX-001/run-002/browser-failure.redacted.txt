@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 427, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 188, in main
+    command(camera, "start_stream")
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 84, in command
+    record = validate_command_result(camera, name, request_id, status, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/camera-h264-test/camera_acceptance_commands.py", line 45, in validate_command_result
+    raise CommandResultError("semantic_rejection", f"{camera} {command} rejected: {code}", record)
+camera_acceptance_commands.CommandResultError: odm-camera-a start_stream rejected: COMMAND_FAILED

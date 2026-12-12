@@ -1,0 +1,38 @@
+{
+  "camera_id": "odm-camera-a",
+  "captured_at_monotonic_ns": 296346712692747,
+  "device": {
+    "camera_id": "odm-camera-a",
+    "device_connectivity": "ONLINE",
+    "heartbeat_freshness": "FRESH",
+    "last_seen_at": "2026-12-12T15:19:15.163570762Z",
+    "stream_error": "",
+    "stream_state": "STOPPED",
+    "streaming": false
+  },
+  "publisher_inventory": [],
+  "signaling": {
+    "audio_packets_received": 0,
+    "camera_id": "odm-camera-a",
+    "connected_at": "2026-12-12T15:18:59.377654505Z",
+    "last_seen_at": "2026-12-12T15:19:15.547495429Z",
+    "state": "online",
+    "stream_error": "media source failed",
+    "stream_state": "FAILED",
+    "streaming": false,
+    "video_packets_received": 0
+  },
+  "terminal_result": {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "start_stream",
+    "error_code": "COMMAND_FAILED",
+    "error_message": "stream could not be started",
+    "execution_state": "FAILED",
+    "http_status": 200,
+    "kind": "semantic_rejection",
+    "request_id": "b2b-odm-camera-a-start_stream-296346694320039",
+    "response_request_id": "b2b-odm-camera-a-start_stream-296346694320039",
+    "result": "FAIL"
+  }
+}

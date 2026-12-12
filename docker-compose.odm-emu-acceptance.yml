@@ -204,6 +204,7 @@ services:
       ODM_EMU_API_PASSWORD: ${ODM_EMU_API_PASSWORD:?set MediaMTX API credential}
     volumes:
       - ./scripts/run-camera-odm-emu-browser-acceptance.py:/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py:ro
+      - ./scripts/camera_acceptance_commands.py:/opt/camera-h264-test/camera_acceptance_commands.py:ro
       - ${ODM_EMU_CERT_DIR:?set temporary certificate directory}/ca.crt:/run/camera-tls/ca.crt:ro
       - ${ODM_EMU_EVIDENCE_DIR:?set evidence directory}:/evidence
     networks: [control, media]

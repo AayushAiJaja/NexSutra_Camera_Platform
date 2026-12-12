@@ -1,0 +1,34 @@
+{
+  "product_repository": "rupesh007/NexSutra_Camera_Platform",
+  "instruction_commit": "65f6407f75168f50fd17a256fc2a079424fe279a",
+  "product_source_parent": "6b74785ff0987db5a7953e17f6c5010e57dcbdda",
+  "execution_branch": "codex/nex-cam-media-publisher-fix-001",
+  "phase_a_run": "run-002",
+  "agent_image_config_ids": {
+    "camera-agent-a": "sha256:ce8148bb4a3715f649ced9851e1962609a9e050e5cbde9c7b041e5be720c0483",
+    "camera-agent-b": "sha256:c032d834b572e8da0c879dd4b042f8d0f1f6edcdd8366d3562ca4402d4e435c2"
+  },
+  "product_source_git_blobs": {
+    "Dockerfile.camera-device-agent": "49b7dbf83df74f3ea95a1d8048e58dfc73573302",
+    "docker-compose.odm-emu-acceptance.yml": "46e679ca83a371c170bcb72704351a5a024be815",
+    "internal/camera/signaling/video_source.go": "17fc9cd4ed29a06abb4446a407063a9df87f7496",
+    "internal/camera/signaling/video_source_h264.go": "4c455d849c4dacd82c548a6a287ea6b07c18a69e",
+    "internal/camera/signaling/mock_sdk.go": "c8068cb823792c7c0281ef5a47586aa7ff239569"
+  },
+  "sha256_of_changed_files_at_run_002": {
+    "scripts/run-camera-odm-emu-browser-acceptance.py": "ca6ca97d8285132d6832b50f73355e824fbf55fbb89da96273a4d06f6ca2a800",
+    "scripts/camera_acceptance_commands.py": "65d5ef9d7522bdbc8d36b86346997dd3254a0eee8d54c6a1e177262accc57394",
+    "scripts/run-camera-odm-emu-acceptance.py": "35879529c452aceb8a91c3604fafc255618767bd402a441397a4a9417872898e",
+    "docker-compose.odm-emu-acceptance.yml": "3fda512570bf48199be4e48ceba63ada04ea06bb081cdb8bef5b3543ce1de9b6"
+  },
+  "sha256_of_focused_test_file_after_12_tests": "1f9b3aee5c6b293723455b0619d3891bbef6c7f043162b70bc88c2ce4136354d",
+  "sha256_of_final_phase_a_files": {
+    "scripts/run-camera-odm-emu-browser-acceptance.py": "8c9f7ad4c6d3bc77401647a8d5d1a1fefe027d8ef574fd1805abfd48b864b2a3",
+    "scripts/camera_acceptance_commands.py": "71a663977c0cc26dd2519b0617618d0f6788d9390429f582aa2f165289564dfa",
+    "scripts/run-camera-odm-emu-acceptance.py": "b8099927965be86ba3011621d7fd35fae9e4d14410f89d4a3197168ea3bdbf39",
+    "scripts/tests/test_camera_odm_emu_acceptance_runner.py": "1f9b3aee5c6b293723455b0619d3891bbef6c7f043162b70bc88c2ce4136354d",
+    "docker-compose.odm-emu-acceptance.yml": "3fda512570bf48199be4e48ceba63ada04ea06bb081cdb8bef5b3543ce1de9b6"
+  },
+  "runtime_command": "python3 -B scripts/run-camera-odm-emu-acceptance.py --evidence-dir <absolute-repository-path>/docs/camera-platform/evidence/NEX-CAM-MEDIA-PUBLISHER-FIX-001/run-002",
+  "resource_policy": "one isolated run at a time; no public ports; internal Compose networks; no global prune"
+}
