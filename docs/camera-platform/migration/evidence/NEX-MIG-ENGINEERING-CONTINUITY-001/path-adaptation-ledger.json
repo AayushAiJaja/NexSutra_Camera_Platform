@@ -363,8 +363,8 @@
       "destination_path": "verification_workspace/.claude/hooks/test_hooks.py",
       "source_blob_oid": "ea77d92067acaa8b2ff0d22455418a0be921e2fb",
       "source_sha256": "e2f8f76adb79255599d3b7dd95ba6d3540eaad4d1dca633372eacf67d5b9b4c6",
-      "destination_sha256": "336275456513dcc9c0e71cd156ac3b7de15392da55906f7e75a83df5b0abf8a6",
-      "reason": "Redact the source collaborator email and adapt repository-relative layout references while preserving the original source blob in the provenance record.",
+      "destination_sha256": "720c1b3449a32b700c2c439f959e24510ed8c4d1bace581fe968f77a5f353e08",
+      "reason": "Relocate workspace references, redact source personal email, and retain a blocking test with a synthetic role address after narrowing the hook allowlist.",
       "transformations": [
         {
           "from": "../isp_management_abstraction",
@@ -389,6 +389,12 @@
           "to": "co-author@anthropic.com",
           "occurrences": 1,
           "reason": "privacy redaction required by migration contract"
+        },
+        {
+          "from": "generic mail.test address in blocking fixture",
+          "to": "synthetic reviewer@anthropic.com address with retained generic co-author placeholder",
+          "occurrences": 1,
+          "reason": "independent security review: preserve test intent after narrowing the privacy-hook allowlist; use a role placeholder, not personal data"
         }
       ],
       "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."

@@ -32,7 +32,7 @@
     {
       "check": "destination_uniqueness",
       "status": "PASS",
-      "detail": "121 unique destination paths"
+      "detail": "121 mappings; 121 unique destination paths"
     },
     {
       "check": "backlog_traceability",
@@ -47,7 +47,7 @@
     {
       "check": "json_parse",
       "status": "PASS",
-      "detail": "34 repository JSON files parsed"
+      "detail": "35 repository JSON files parsed"
     },
     {
       "check": "python_syntax_parse_only",
@@ -62,7 +62,7 @@
     {
       "check": "personal_data_scan",
       "status": "PASS",
-      "detail": "no personal emails or local-home paths; only generic co-author/test placeholders remain"
+      "detail": "no personal emails or local-home paths; only generic co-author, role, and reserved test placeholders remain"
     },
     {
       "check": "task_markdown_relative_links",
@@ -77,7 +77,7 @@
     {
       "check": "privacy_hook_static_review",
       "status": "PASS",
-      "detail": "Email scanner allows only exact co-author placeholder and reserved test domains; Python AST parsed, hook not executed"
+      "detail": "Allowlist is limited to exact generic co-author placeholder and reserved test domains; synthetic reviewer fixture remains non-exempt; Python AST parsed, no hook/tests executed"
     }
   ],
   "overall": "PARTIAL",

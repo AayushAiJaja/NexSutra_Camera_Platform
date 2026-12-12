@@ -2249,8 +2249,8 @@
       "source_sha256": "e2f8f76adb79255599d3b7dd95ba6d3540eaad4d1dca633372eacf67d5b9b4c6",
       "destination_path": "verification_workspace/.claude/hooks/test_hooks.py",
       "destination_mode": "100644",
-      "destination_git_blob_oid": "4be0780b738e81de6b0c358a07bcc91c549846db",
-      "destination_sha256": "336275456513dcc9c0e71cd156ac3b7de15392da55906f7e75a83df5b0abf8a6",
+      "destination_git_blob_oid": "e70348808379a977d0c8e498d3a1637689e495e4",
+      "destination_sha256": "720c1b3449a32b700c2c439f959e24510ed8c4d1bace581fe968f77a5f353e08",
       "disposition": "MATERIALIZED_TRANSFORMED",
       "transformation_authorized_by": "NEX-MIG-ENGINEERING-CONTINUITY-001 contract permits justified path adaptations",
       "path_transformations": [
@@ -2277,13 +2277,19 @@
           "to": "co-author@anthropic.com",
           "occurrences": 1,
           "reason": "privacy redaction required by migration contract"
+        },
+        {
+          "from": "generic mail.test address in blocking fixture",
+          "to": "synthetic reviewer@anthropic.com address with retained generic co-author placeholder",
+          "occurrences": 1,
+          "reason": "independent security review: preserve test intent after narrowing the privacy-hook allowlist; use a role placeholder, not personal data"
         }
       ],
       "rights_classification": "NexSutra internal engineering collateral; internal source transfer rights previously approved",
       "privacy_classification": "Reviewed engineering documentation/tooling; no subscriber or physical-camera fixture payload included",
       "historical_or_active_context": "Historical-only unless VVR continuity matrix explicitly marks a workspace/tool as reusable; no test result promoted",
-      "observed_destination_sha256": "336275456513dcc9c0e71cd156ac3b7de15392da55906f7e75a83df5b0abf8a6",
-      "observed_destination_bytes": 7168,
+      "observed_destination_sha256": "720c1b3449a32b700c2c439f959e24510ed8c4d1bace581fe968f77a5f353e08",
+      "observed_destination_bytes": 7173,
       "observed_destination_mode": "0644"
     },
     {

@@ -181,7 +181,7 @@
     },
     {
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/collateral-provenance.json",
-      "sha256": "65ebe5b2ceacbd8eb8159c588ef98b3ac78d899154a536e4ab1c86b26f34200e",
+      "sha256": "6ac94e065097acbd1a6de192e1ec1ad7f45b3eaccc2c3c9aa93d8b74c9fb484b",
       "bytes": 2021,
       "mode": "0644",
       "source_identity": null,
@@ -213,8 +213,8 @@
     },
     {
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/path-adaptation-ledger.json",
-      "sha256": "bcb9e2a535384adb64da8ca8d530ff3bff6305769f78bbdca92a2d4a2f155ee1",
-      "bytes": 34572,
+      "sha256": "36a9f8d5c123cecdbf098a445eada350355b751bd962fc0f9e116d8141854914",
+      "bytes": 34951,
       "mode": "0644",
       "source_identity": null,
       "classification": "TASK_GENERATED_OR_REPORT"
@@ -237,8 +237,8 @@
     },
     {
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/source-destination-inventory.json",
-      "sha256": "978e12e2eb2200d6deb55757ecbd985ad126fbec613c8518bae7d0c84764f628",
-      "bytes": 216678,
+      "sha256": "3781a88f12e2d435df892133d640265c221fcf57db6b38a732f91de97455dd6c",
+      "bytes": 217056,
       "mode": "0644",
       "source_identity": null,
       "classification": "TASK_GENERATED_OR_REPORT"
@@ -253,8 +253,8 @@
     },
     {
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/validation-results.json",
-      "sha256": "39cbde930c19f8ded17c73cb5b3ef7bb2a868443008dc7754250d5c2fae144ee",
-      "bytes": 2910,
+      "sha256": "67624050509931a95c9400bb33b6aabf7cc38dfcd3e488f3dd6ae0f986ae50b9",
+      "bytes": 3002,
       "mode": "0644",
       "source_identity": null,
       "classification": "TASK_GENERATED_OR_REPORT"
@@ -981,8 +981,8 @@
     },
     {
       "path": "reports/engineering/tasks/NEX-MIG-ENGINEERING-CONTINUITY-001.md",
-      "sha256": "18f5b3b257bfaa6e4860b51ab836c2a4fbfe33bc8601702eec9bafef46595d4e",
-      "bytes": 10041,
+      "sha256": "37f18d2a998a0a0371221545c70588839ca636110389522759670f7890050501",
+      "bytes": 10201,
       "mode": "0644",
       "source_identity": null,
       "classification": "TASK_GENERATED_OR_REPORT"
@@ -1469,8 +1469,8 @@
     },
     {
       "path": "verification_workspace/.claude/hooks/test_hooks.py",
-      "sha256": "336275456513dcc9c0e71cd156ac3b7de15392da55906f7e75a83df5b0abf8a6",
-      "bytes": 7168,
+      "sha256": "720c1b3449a32b700c2c439f959e24510ed8c4d1bace581fe968f77a5f353e08",
+      "bytes": 7173,
       "mode": "0644",
       "source_identity": {
         "repository": "rupesh007/techmind_project_docker_space",
