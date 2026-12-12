@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-MIG-CUTOVER-001",
+  "reviewed_candidate_commit": "98443af79d7fe5a378e1c06d75512b064f0ad0b5",
+  "reviewed_candidate_tree": "f9f9dd056ade896c4f42209944c17e4ef57df5ba",
+  "artifact_manifest_path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/artifact-manifest.json",
+  "artifact_manifest_sha256": "8e0eff6c896ebd0e45b54262ca595b07d9d6b113d959fc81baf2601897727ef2",
+  "shared_exact_candidate_binding": true,
+  "reviews": [
+    {
+      "specialist": "camera_architecture_odm",
+      "discipline": "architecture and ODM",
+      "recommendation": "ACCEPT",
+      "findings": [],
+      "review_summary": "Scope is documentation/evidence only; the frozen ACS boundary, migration status and all 23 obligations are preserved; no architecture blocker."
+    },
+    {
+      "specialist": "camera_security_privacy",
+      "discipline": "security, privacy, rights and cutover controls",
+      "recommendation": "PASS",
+      "findings": [],
+      "review_summary": "No secret/privacy or rights finding; private backup locator omitted, same-host/encryption/off-host limitations retained, Actions-disabled distinction and owner-directed rollback are clear."
+    },
+    {
+      "specialist": "camera_testing_verification",
+      "discipline": "verification and reliability",
+      "recommendation": "ACCEPT",
+      "findings": [],
+      "review_summary": "Ten manifest entries, G2/G3/G5 evidence, 301-file baseline, modes, backlog, obligations and scope statuses reconcile; no new finding."
+    }
+  ],
+  "validation_limits": [
+    "No product tests, builds, runtime checks, imported hook execution or G4 qualification were run.",
+    "The verification specialist did not call GitHub API; orchestration must repeat repository controls readback immediately before mutation."
+  ],
+  "overall": "ACCEPT_FOR_CONDITIONAL_CUTOVER; all pre-mutation GitHub controls must still pass."
+}
