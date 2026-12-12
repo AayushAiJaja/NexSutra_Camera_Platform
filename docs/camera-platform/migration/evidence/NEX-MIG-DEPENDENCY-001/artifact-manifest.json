@@ -116,7 +116,7 @@
   "digest_exclusions": [
     "artifact-manifest.json (self-reference)",
     "review-receipt.json (receipt binds this manifest digest)",
-    "final-artifact-checksums.txt (includes manifest and review receipt)"
+    "final-artifact-checksums.json (includes manifest and review receipt)"
   ],
   "schema_version": "1.0.0",
   "starting_commit": "a85ee59d0e19b9d99a6f87077f1897e3148ed065",
