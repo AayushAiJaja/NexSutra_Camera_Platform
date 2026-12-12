@@ -1,0 +1,11 @@
+{
+  "schema_version":"1.0.0",
+  "task_owned_disposable_postgres_container":"REMOVED",
+  "task_owned_internal_network":"REMOVED",
+  "product_services_started":false,
+  "image_containers_started":false,
+  "host_published_ports":false,
+  "original_ollama_container":"UNCHANGED; remains running",
+  "task_local_go_module_cache":"Retained under /private/tmp/nex-g3-runtime for audit/repeatability; not in Git or a build dependency outside this task.",
+  "task_tagged_build_images":"Retained locally with nexg3-* tags for review; no registry push."
+}

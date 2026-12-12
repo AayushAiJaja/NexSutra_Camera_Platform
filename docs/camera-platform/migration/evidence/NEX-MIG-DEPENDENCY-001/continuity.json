@@ -1,0 +1,8 @@
+{
+  "schema_version":"1.0.0",
+  "open_product_obligations_preserved":true,
+  "open_obligations":["HARNESS-003A A05/A06","Identity cases ID-01–14","TC-002","HARNESS-003B through 003F","Subscriber acceptance and reliability issues","Physical ODM integration","SDK adapter qualification","Security, reliability and mutation testing","Independent review findings"],
+  "vvr":"Draft specification v0.4 and 453 draft verification leaves remain draft; dedicated docs/vvr and verification_workspace are absent from this extraction. No VVR leaf or product qualification state was promoted or closed.",
+  "migration_gate":"G3 dependency/build evidence only; no G4 functional/security equivalence, cutover, physical camera qualification, or product release claim.",
+  "source_uncertainties":"Previously accepted G1 uncertainty around absent worktrees, unreachable source objects, and retained source backups remains unchanged and is not represented as recovered."
+}

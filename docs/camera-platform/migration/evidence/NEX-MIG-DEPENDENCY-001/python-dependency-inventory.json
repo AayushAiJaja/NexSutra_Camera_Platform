@@ -1,0 +1,13 @@
+{
+  "nonstdlib_import_roots": [
+    "playwright"
+  ],
+  "python": "3.12.16",
+  "source_files_parsed": 31,
+  "syntax_result": "PASS",
+  "third_party_runtime_or_harness_dependencies": {
+    "playwright": "pinned in Dockerfile.camera-h264-test at 1.60.0; transitive pyee, greenlet, typing_extensions installed by pip",
+    "pyyaml": "not required by Python imports"
+  },
+  "web_acs_integration": "excluded from inventory and unchanged"
+}

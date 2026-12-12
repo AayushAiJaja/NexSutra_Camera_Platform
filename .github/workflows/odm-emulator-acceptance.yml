@@ -34,11 +34,9 @@ jobs:
           } > "$ODM_EMU_RUNTIME_EVIDENCE" 2>&1
 
       - name: Test acceptance runner safeguards
-        working-directory: isp_management_abstraction
         run: python3 -B -m unittest discover -s scripts/tests -p 'test_camera_odm_emu_acceptance_runner.py' -v
 
       - name: Run isolated ODM emulator and browser acceptance
-        working-directory: isp_management_abstraction
         run: python3 -u scripts/run-camera-odm-emu-acceptance.py --evidence-dir "$ODM_EMU_EVIDENCE_DIR"
 
       - name: Upload redacted acceptance evidence

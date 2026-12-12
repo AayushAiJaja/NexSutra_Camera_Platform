@@ -1,0 +1,18 @@
+{
+  "schema_version":"1.0.0",
+  "python_version":"3.12.16",
+  "syntax":"PASS: 31 files parsed; web_acs_integration excluded",
+  "passing_unit_suites": [
+    {"suite":"simulators/mobile-client/test_acceptance_identity_cases.py","tests":9,"result":"PASS"},
+    {"suite":"simulators/mobile-client/test_harness_security.py","tests":8,"result":"PASS"},
+    {"suite":"virtual-camera/tests","tests":12,"result":"PASS"},
+    {"suite":"scripts/tests/test_camera_odm_emu_acceptance_runner.py","tests":7,"result":"PASS; OpenSSL available only in disposable test container"}
+  ],
+  "blocked_suites": [
+    {"suite":"simulators/mobile-client/test_acceptance_runner.py","result":"BLOCKED / IMPORT ERROR","exact_missing_path":"isp_management_abstraction/scripts/run-subscriber-acceptance.py","reason":"Legacy SUB-PILOT acceptance runner omitted from the 301-file camera extraction; its source Compose topology is shared ISP/SUB-PILOT. Restoring it would cross the approved boundary."},
+    {"suite":"simulators/mobile-client/test_odm_acceptance_verifier.py","result":"BLOCKED / IMPORT ERROR","exact_missing_path":"isp_management_abstraction/scripts/run-subscriber-acceptance.py","reason":"Verifier tests import fixture and evaluator helpers from the blocked legacy acceptance runner; tests were not skipped or rewritten."}
+  ],
+  "passed_unit_test_count":36,
+  "not_run":"Live browser/MediaMTX/Authentik acceptance, mutation qualification, physical camera/ODM checks, and web_acs_integration tests are outside G3 or explicitly prohibited by the contract.",
+  "dependency_closure":"Python runtime and unit suites use the standard library; browser acceptance image pins Playwright 1.60.0 and installs its transitive dependencies."
+}

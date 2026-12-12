@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_tree_files": 301,
+  "execution_branch_tracked_files_at_start": 302,
+  "execution_branch_extra_control_file": "docs/camera-platform/migration/contracts/NEX-MIG-DEPENDENCY-001.md",
+  "go": {"module":"isp_management_abstraction","version":"1.25.0","build_packages":28,"test_dependency_packages":411,"commands":["cmd/camera-platform","cmd/camera-device-agent","cmd/camera-webrtc-server","cmd/camera-talkback-lab","cmd/virtual-camera-agent","cmd/virtual-camera-lab"]},
+  "python": {"files_ast_parsed":31,"external_import_roots":["playwright"],"test_groups":["simulators/mobile-client/test_acceptance_identity_cases.py","simulators/mobile-client/test_harness_security.py","virtual-camera/tests/test_*.py","scripts/tests/test_*.py","simulators/mobile-client/test_acceptance_runner.py","simulators/mobile-client/test_odm_acceptance_verifier.py"]},
+  "dockerfiles": {"root_camera_and_lab":7,"nested_synthetic_camera":1,"nested_optional_dlink_relay":1},
+  "compose_files": {"camera_service":1,"camera_odm_acceptance":1,"virtual_devices":1,"legacy_subpilot_acceptance_layers":2},
+  "database_migrations": 4,
+  "web_acs_integration": {"changed_files":0,"tests_run":false,"classification":"OPTIONAL LEGACY INTEGRATION; excluded sensitive registry and missing test_status remain outside G3 scope"},
+  "required_scope_result":"CORE CAMERA GO BUILD, TEST, RACE, VET, PYTHON UNIT SUBSETS, CONTAINER BUILDS, COMPOSE CONFIG, AND DATABASE MIGRATION CHECKS COMPLETED; TWO PYTHON VERIFIER MODULES BLOCKED BY THE OMITTED SUBPILOT RUNNER"
+}

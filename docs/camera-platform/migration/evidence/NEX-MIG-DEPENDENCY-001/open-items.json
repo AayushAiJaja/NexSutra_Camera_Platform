@@ -1,0 +1,29 @@
+{
+  "schema_version":"1.0.0",
+  "g3_status":"PARTIAL",
+  "items":[
+    {
+      "id":"G3-BLOCK-001",
+      "severity":"BLOCKS_FULL_G3_PASS",
+      "area":"Python acceptance/verifier test dependency closure",
+      "evidence":"test_acceptance_runner.py and test_odm_acceptance_verifier.py both fail import because they require isp_management_abstraction/scripts/run-subscriber-acceptance.py, which is not in the approved extraction. The source copy is the SUB-PILOT runner and pulls the original shared ISP acceptance topology.",
+      "required_remediation":"Provide a separately approved camera-only runner/test-fixture boundary or authorize a narrowly reviewed, rights-cleared dependency extraction that removes the shared ISP/SUB-PILOT dependency while preserving verifier assertions; rerun both complete suites. Do not mark the tests skipped or pass by excluding them."
+    },
+    {
+      "id":"G3-LIMIT-002",
+      "severity":"OPTIONAL_DEFERRED_COMPONENT",
+      "area":"D-Link RTSP relay image",
+      "evidence":"virtual-devices/docker-compose.yml references virtual-devices/dlink-relay/Dockerfile, whose COPY main.go source is absent because the exact source manifest defers that file.",
+      "required_remediation":"Continue D-Link in its separately identified optional component baseline or explicitly revise the Compose service scope; physical camera qualification remains later work.",
+      "blocks_core_camera_build":"false"
+    },
+    {
+      "id":"G3-LIMIT-003",
+      "severity":"HOSTED_CI_PENDING_OWNER_AUTHORIZATION",
+      "area":"GitHub hosted workflow",
+      "evidence":"Repository Actions permission readback is enabled=false. No workflow was dispatched.",
+      "required_remediation":"Owner may separately authorize hosted CI; local Go/Python/build and workflow-path checks are recorded here.",
+      "blocks_local_build_evidence":"false"
+    }
+  ]
+}

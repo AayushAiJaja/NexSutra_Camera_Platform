@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "go_version":"go1.25.14 linux/arm64",
+  "go_module_verify":"PASS",
+  "go_list_deps_test":"PASS: 411 dependency package paths",
+  "go_build_all":"PASS: 28 packages and all six camera/lab commands",
+  "go_test_all":"PASS",
+  "go_test_race_all":"PASS",
+  "go_vet_all":"PASS",
+  "go_tests_with_postgres":"PASS: all packages; credential, BFF session, and ownership persistence integration tests used the disposable PostgreSQL 16 instance",
+  "go_postgres_race_tests":"PASS: connectivity/postgresstore, identity/postgresstore, ownership/postgresstore",
+  "network_boundary":"Final no-download Go build/tests/vet/race used GOPROXY=off on task-owned internal-only Docker network. A separate experimental --network=none run caused Pion ICE-dependent signaling tests to time out; the same full suite passed on the internal-only network. This is recorded as environment sensitivity, not a product failure.",
+  "closure_outputs_sha256": {
+    "go.mod":"e8b7025880e593f483e98c6258c2a02a2a0272cac6dcfbef1db11886df785d6b",
+    "go.sum":"ac5a026edb33327ca9e1e7e8857aa77ad1d41de1487a322199f78273f3be4038",
+    "go-packages-and-test-dependencies.txt":"27d1c6a6a5d4b1fb847107906f97b40878077c013e1ef3db49250917d97f3b65",
+    "go-module-closure.txt":"4b3c6ed8ff43ff65ea3fa351cc6bfb8ad120fa05d3bd0b888694a6913d3640f2",
+    "go-module-graph.txt":"cabe7bddb1b0842ecd5066896f4fff86f8da8227833599cacbb803caa98481588"
+  }
+}

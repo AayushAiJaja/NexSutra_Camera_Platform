@@ -161,7 +161,7 @@ func run() error {
 		if len(cfg.VirtualCameraCatalog) > 0 {
 			entries := make([]virtualcamera.Entry, 0, len(cfg.VirtualCameraCatalog))
 			for _, entry := range cfg.VirtualCameraCatalog {
-				entries = append(entries, virtualcamera.Entry{CameraID: entry.CameraID, Model: entry.Model, ProfileID: entry.ProfileID, Width: entry.Width, Height: entry.Height})
+				entries = append(entries, virtualcamera.Entry{CameraID: entry.CameraID, Model: entry.Model, ProfileID: entry.ProfileID})
 			}
 			catalog, err = virtualcamera.NewCatalogEntries(entries)
 			if err != nil {

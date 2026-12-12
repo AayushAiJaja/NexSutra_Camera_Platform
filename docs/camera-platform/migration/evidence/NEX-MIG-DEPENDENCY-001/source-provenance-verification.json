@@ -1,0 +1,160 @@
+{
+  "approved_extraction_manifest_sha256": "2113b6f494e170f00b5e7f659696dec52a83d8d38352466cc4cceda3ec991361",
+  "artifact_checks": [
+    {
+      "actual_sha256": "f2bd222879a10b2fd4fdb5b2db943de1e2dfdd3f18a77699d8b7c46afaa8e11c",
+      "bytes_match": true,
+      "expected_sha256": "f2bd222879a10b2fd4fdb5b2db943de1e2dfdd3f18a77699d8b7c46afaa8e11c",
+      "path": "docs/camera-platform/migration/registry/task-registry.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "d672479ebaa338e3eb11a8ae150b37d733384402be1b70ae69e6549daf6e2bd9",
+      "bytes_match": true,
+      "expected_sha256": "d672479ebaa338e3eb11a8ae150b37d733384402be1b70ae69e6549daf6e2bd9",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/G2-readiness-checklist.md",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "4a1be210288537229d8083c97bf2b6b7a415ba8c362162dde464a6e537a578b2",
+      "bytes_match": true,
+      "expected_sha256": "4a1be210288537229d8083c97bf2b6b7a415ba8c362162dde464a6e537a578b2",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/checkpoint-tag-verification.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "15d72649f3cd963578ebc26092e2f5a19b8bf09250251a2334fa65029665eda1",
+      "bytes_match": true,
+      "expected_sha256": "15d72649f3cd963578ebc26092e2f5a19b8bf09250251a2334fa65029665eda1",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/component-baselines.md",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "02dacfe6d52168cd4676ff33352163576324edcbd2c87c6ad856ecff12cedac5",
+      "bytes_match": true,
+      "expected_sha256": "02dacfe6d52168cd4676ff33352163576324edcbd2c87c6ad856ecff12cedac5",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/component-reconciliation-matrix.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "74b7625809b1c2b510339102bd7189386a20c9f27c2de33cb7618718a36e286d",
+      "bytes_match": true,
+      "expected_sha256": "74b7625809b1c2b510339102bd7189386a20c9f27c2de33cb7618718a36e286d",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/dependency-closure.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "e852ad1246ba38883cd7d0878c5e4afc3f80493e25c0fddeeea75f7e3eebb7fd",
+      "bytes_match": true,
+      "expected_sha256": "e852ad1246ba38883cd7d0878c5e4afc3f80493e25c0fddeeea75f7e3eebb7fd",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/dependency-inventory-reconciliation.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "6a818da1efbffe4e23d95307287cd5ca7855ab588f2e25071019c6bd00e692d2",
+      "bytes_match": true,
+      "expected_sha256": "6a818da1efbffe4e23d95307287cd5ca7855ab588f2e25071019c6bd00e692d2",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/engineering-continuations.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "f30f0818de802c567f49a64dd4f6d292715bbe6413be8a0c80de247c3dcbf1b9",
+      "bytes_match": true,
+      "expected_sha256": "f30f0818de802c567f49a64dd4f6d292715bbe6413be8a0c80de247c3dcbf1b9",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/engineering-obligation-traceability.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "bdf7931721e82be2406e81c7c237a549711f5d10c9820bcc60866bcb291bbe4a",
+      "bytes_match": true,
+      "expected_sha256": "bdf7931721e82be2406e81c7c237a549711f5d10c9820bcc60866bcb291bbe4a",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/exclusion-manifest.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "a040ed98d8a2f5e126f78e76e474a31e65fc1f235802099d4e92ae9a106f5424",
+      "bytes_match": true,
+      "expected_sha256": "a040ed98d8a2f5e126f78e76e474a31e65fc1f235802099d4e92ae9a106f5424",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/extraction-manifest.schema.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "2113b6f494e170f00b5e7f659696dec52a83d8d38352466cc4cceda3ec991361",
+      "bytes_match": true,
+      "expected_sha256": "2113b6f494e170f00b5e7f659696dec52a83d8d38352466cc4cceda3ec991361",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/final-extraction-manifest.jsonl",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "21ac9baedeca312a08ff02a08f5d923801b9b642c2f97f51e098011ae82f3c5b",
+      "bytes_match": true,
+      "expected_sha256": "21ac9baedeca312a08ff02a08f5d923801b9b642c2f97f51e098011ae82f3c5b",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/inventory-accounting.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "15a5f4125315af7c0d3192d8d434219887d4dd83ea5e15ed34ee2951fda0175c",
+      "bytes_match": true,
+      "expected_sha256": "15a5f4125315af7c0d3192d8d434219887d4dd83ea5e15ed34ee2951fda0175c",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/owner-decision-register.md",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "61979481cc24110601b11a57157b76f44419c397dbee593980359f374b429029",
+      "bytes_match": true,
+      "expected_sha256": "61979481cc24110601b11a57157b76f44419c397dbee593980359f374b429029",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/published-vvr-and-external-work.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "a60617a4d0b3096b4d95a8a334b2820c146362d7549fcc75d0398a248e664f34",
+      "bytes_match": true,
+      "expected_sha256": "a60617a4d0b3096b4d95a8a334b2820c146362d7549fcc75d0398a248e664f34",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/security-rights-privacy.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "7e43ea65b708fcce8abf9f33e2043c6bb1ca3d30a0ca38d897449127d3edc4c9",
+      "bytes_match": true,
+      "expected_sha256": "7e43ea65b708fcce8abf9f33e2043c6bb1ca3d30a0ca38d897449127d3edc4c9",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/security-rights-privacy.md",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "59ffd0e672e45bc2a99083901022f43690e40dab9a7040211bdf9537b4256988",
+      "bytes_match": true,
+      "expected_sha256": "59ffd0e672e45bc2a99083901022f43690e40dab9a7040211bdf9537b4256988",
+      "path": "docs/camera-platform/migration/specification/component-reconciliation/unresolved-items.json",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "663f31ae3f9088bcf70b78211f9139c1cf4c92273546759be3a0c35589258e1f",
+      "bytes_match": true,
+      "expected_sha256": "663f31ae3f9088bcf70b78211f9139c1cf4c92273546759be3a0c35589258e1f",
+      "path": "reports/engineering/tasks/NEX-MIG-COMPONENT-RECONCILE-001.md",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "65caf67602c1bf92973175ebaf5d38d638b4e53f3b1c2788b197af6113ba0912",
+      "bytes_match": true,
+      "expected_sha256": "65caf67602c1bf92973175ebaf5d38d638b4e53f3b1c2788b197af6113ba0912",
+      "path": "scripts/migration/validate.py",
+      "result": "PASS"
+    },
+    {
+      "actual_sha256": "c486815c938f77df1507e6cd35acbecaa29d833d5c73826bd23344f52da08504",
+      "bytes_match": true,
+      "expected_sha256": "c486815c938f77df1507e6cd35acbecaa29d833d5c73826bd23344f52da08504",
+      "path": "tests/migration/test_validate.py",
+      "result": "PASS"
+    }
+  ],
+  "component_artifact_manifest_path": "docs/camera-platform/migration/specification/component-reconciliation/artifact-manifest.json",
+  "component_artifact_manifest_sha256": "e1922d53508f02ff939ab65bd8e41c415bdc69f51479303fbd34feef91ce69a4",
+  "expected_artifact_manifest_sha256": "e1922d53508f02ff939ab65bd8e41c415bdc69f51479303fbd34feef91ce69a4",
+  "extraction_manifest_sha256": "2113b6f494e170f00b5e7f659696dec52a83d8d38352466cc4cceda3ec991361",
+  "result": "PASS",
+  "reviewed_source_candidate_commit": "42a45aaca129fb9de86d8ac44c4b97a09ec86ed9",
+  "source_artifact_count": 21,
+  "source_input_evidence_commit": "37c5e48e65b114e7935ba95c1d3d2a47f721bb61"
+}

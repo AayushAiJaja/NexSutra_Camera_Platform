@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "host": {"os":"macOS","architecture":"arm64","go_installed_on_host":false},
+  "isolated_build_container": {"image":"golang:1.25","reported_go":"go1.25.14 linux/arm64","docker_engine":"29.6.2","docker_architecture":"aarch64","docker_cpus":8,"docker_memory_bytes":4108632064,"gomodcache":"task-local /private/tmp/nex-g3-runtime/mod","gocache":"task-local, container-local or /private/tmp/nex-g3-runtime/build","source_mount":"target execution worktree read-only; original TechMind worktree never mounted"},
+  "python_container": {"image":"python:3.12-alpine","version":"3.12.16","network":"none for syntax and unit tests; OpenSSL installed only in a disposable test container for certificate unit test"},
+  "docker_compose":"v5.3.1",
+  "target_repository": {"name":"rupesh007/NexSutra_Camera_Platform","visibility":"private","actions_enabled":false},
+  "execution_branch":"codex/nex-mig-dependency-001",
+  "starting_commit":"a85ee59d0e19b9d99a6f87077f1897e3148ed065",
+  "provenance_access":"Original repository accessed only with read-only Git commands; never a build input."
+}

@@ -1,0 +1,15 @@
+{
+  "approved_manifest_sha256": "2113b6f494e170f00b5e7f659696dec52a83d8d38352466cc4cceda3ec991361",
+  "extraction_candidates": 301,
+  "manifest_rows": 591,
+  "missing_or_additional_target_files": 0,
+  "result": "PASS",
+  "source_candidate_commit": "42a45aaca129fb9de86d8ac44c4b97a09ec86ed9",
+  "source_commit_identities": 6,
+  "source_commit_tree_blob_mode_checks": "PASS",
+  "target_baseline_commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+  "target_blob_mode_destination_checks": "PASS",
+  "target_tree_file_count": 301,
+  "target_tree_sha": "9d18f0b46521f7f3fe2e093a6782923a5045335c",
+  "unique_destinations": 301
+}

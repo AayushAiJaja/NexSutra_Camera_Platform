@@ -1,0 +1,25 @@
+{
+  "schema_version":"1.0.0",
+  "docker_engine":"29.6.2",
+  "docker_compose":"5.3.1",
+  "build_mode":"--pull --no-cache; bounded resources; no product containers started",
+  "built_images":[
+    {"dockerfile":"Dockerfile.camera-platform","tag":"nexg3-camera-platform:a85ee59","platform":"linux/arm64","manifest_digest":"sha256:84079b036f063a962ea3bf392b62c1c7145d3d2d1099739eb1b0ef31726bb9ee","result":"PASS"},
+    {"dockerfile":"Dockerfile.camera-device-agent","tag":"nexg3-camera-device-agent:a85ee59","platform":"linux/arm64","manifest_digest":"sha256:a77bdd99f630d414d96e9ec7fa0855e960a0b063909645d30087abde341ca40b","result":"PASS"},
+    {"dockerfile":"Dockerfile.camera-webrtc-server","tag":"nexg3-camera-webrtc-server:a85ee59","platform":"linux/arm64","manifest_digest":"sha256:12934d12343e6dc23b43626703993d72497e5cb67d4d642abc96b56b99787023","result":"PASS"},
+    {"dockerfile":"Dockerfile.camera-talkback-lab","tag":"nexg3-camera-talkback-lab:a85ee59","platform":"linux/arm64","manifest_digest":"sha256:6161984406f0ea1c5897e0058cd79e2bf4a0c09a290a54c4aff0f61b5721739d","result":"PASS"},
+    {"dockerfile":"Dockerfile.virtual-camera","tag":"nexg3-virtual-camera:a85ee59","platform":"linux/arm64","manifest_digest":"sha256:844d5501562622b752a91d5aee89a89a060a28392f43cbf3fae633ee2bcb343a","result":"PASS"},
+    {"dockerfile":"Dockerfile.virtual-camera-lab","tag":"nexg3-virtual-camera-lab:a85ee59","platform":"linux/arm64","manifest_digest":"sha256:4ff185a8cdfa6553a27552090cdb8210cb4449c10dfb893c60b13fea87d17b69","result":"PASS"},
+    {"dockerfile":"Dockerfile.camera-h264-test","tag":"nexg3-camera-h264-test:a85ee59","platform":"linux/amd64","manifest_digest":"sha256:9c5fdf0f9338cb8da821f947a188e9a1002dee323c8fb8e23275a5430e91ae83","result":"PASS; image built only; browser acceptance not run"},
+    {"dockerfile":"virtual-devices/camera-001/Dockerfile","tag":"nexg3-camera-001:a85ee59","platform":"linux/arm64","manifest_digest":"sha256:636586714b9167847079b9f145915fe3f60eb5d98c324a5bd05a75699848986d","result":"PASS; synthetic emulator image built only"}
+  ],
+  "pinned_external_image":{"tag":"bluenviron/mediamtx:1.21.1-ffmpeg","digest":"sha256:00ef3d1a243f3769ca36769b47df241a0c269c83a7735005b817505c49adb651","platform":"linux/arm64"},
+  "compose_config": [
+    {"file":"docker-compose.camera.yml","result":"PASS; synthetic nonsecret env only"},
+    {"file":"docker-compose.odm-emu-acceptance.yml","result":"PASS; synthetic nonsecret env only; no services started"},
+    {"file":"virtual-devices/docker-compose.yml","result":"PASS; config only; no services started"}
+  ],
+  "optional_build_failure":{"dockerfile":"virtual-devices/dlink-relay/Dockerfile","result":"BLOCKED","error":"COPY main.go failed because virtual-devices/dlink-relay/main.go is absent from the approved 301-file extraction; source manifest classifies it DEFERRED (inventory record 0004638-SUPPLEMENTAL). No file was restored."},
+  "legacy_compose_layers":{"files":["simulators/mobile-client/fixtures/compose.acceptance.yml","simulators/mobile-client/fixtures/compose.odm.acceptance.yml"],"result":"NOT QUALIFIED","reason":"SUB-PILOT fixtures resolve the old isp_management_abstraction root, reference unextracted acceptance runner/Dockerfile paths and require external identity/media fixture state; not used by the relocated root camera workflow and not started."},
+  "host_ollama":"Observed running before and after; untouched."
+}

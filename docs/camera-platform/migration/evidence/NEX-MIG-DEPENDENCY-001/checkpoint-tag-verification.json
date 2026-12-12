@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "source_repository": "rupesh007/techmind_project_docker_space",
+  "verification_method": "Read-only git ls-remote --tags origin; compare annotated tag object and peeled commit identities to the pinned component-reconciliation receipt.",
+  "remote_readback": "PASS",
+  "tag_count": 8,
+  "tags": [
+    {"ref":"refs/tags/nex-camera-baseline-audit-21b147a","tag_object":"7903aebe3d87866c93538655791aca6f74cd3562","peeled_commit":"21b147ae0047d9bdd42f851a7a9a8c03721dc79b"},
+    {"ref":"refs/tags/nex-camera-baseline-main-844fffc","tag_object":"fb7a28a03b365d2a05882becf0bec2b54ff7efa8","peeled_commit":"844fffc35a766b5aeef6240e98abcb4ce2e2f043"},
+    {"ref":"refs/tags/nex-camera-baseline-odm-195636d","tag_object":"6247acc792706f895c4cc1b2e1c42dc5b221ae73","peeled_commit":"195636d7804305cc48b155d47e51c6c2fb428e77"},
+    {"ref":"refs/tags/nex-camera-baseline-pr10-effd2d3","tag_object":"6033a32aa9aa13001a5f46e914663cdc0669ad75","peeled_commit":"effd2d30365498c2d6b0fb76b0d5bf7102e6004e"},
+    {"ref":"refs/tags/nex-camera-baseline-pr11-0388e12","tag_object":"073276a13cf9bc65cfcaa71c01720fbf4489035e","peeled_commit":"0388e12e6c6d46d3300cffbafe6d53965784da48"},
+    {"ref":"refs/tags/nex-camera-baseline-subscriber-5af6006","tag_object":"7c798a2812fe987df0575503042f2eb9907c1a29","peeled_commit":"5af6006d18e05df69c5dcad7ac80aafb28cacdd2"},
+    {"ref":"refs/tags/nex-camera-baseline-tested-7f04561","tag_object":"e59116fa62963cd02b3fd1179e8e34e23f0b358f","peeled_commit":"7f04561188990cccbf6d2c6f6729153ee1a789bc"},
+    {"ref":"refs/tags/nex-camera-baseline-vvr-a9353a2","tag_object":"e60ac2b08f23dbe4eb4d203a4009a39ae1149641","peeled_commit":"a9353a2479f945165e92bc0d542f024af7d70c97"}
+  ],
+  "pinned_receipt": "docs/camera-platform/migration/specification/component-reconciliation/checkpoint-tag-verification.json",
+  "pinned_receipt_sha256": "4a1be210288537229d8083c97bf2b6b7a415ba8c362162dde464a6e537a578b2"
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "go": {
+    "module_identity_preserved": "isp_management_abstraction",
+    "go_directives": "go 1.25.0",
+    "replace_directives": 0,
+    "workspace_files": 0,
+    "vendor_directory": false,
+    "direct_modules": ["github.com/coder/websocket v1.8.15","github.com/jackc/pgx/v5 v5.11.0","github.com/pion/rtp v1.10.5","github.com/pion/webrtc/v4 v4.2.23"],
+    "resolved_module_count_including_root": 44,
+    "module_graph_edges": 212,
+    "test_import_package_count": 411,
+    "go_mod_verify": "PASS",
+    "offline_go_build_test_vet_with_GOPROXY_off_and_internal_network": "PASS",
+    "closure_files": ["go-module-closure.txt","go-module-graph.txt","go-packages-and-test-dependencies.txt"],
+    "minimum_shared_packages": ["internal/config","internal/domain","internal/adapters","internal/repository/postgres"],
+    "unrelated_isp_runtime_imports_in_camera_commands": "NONE OBSERVED; shared package source still contains ISP-oriented canonical types and GenieACS configuration fields. No ISP server binary or ACS adapter is a camera runtime dependency."
+  },
+  "python": {
+    "requirements_or_pyproject_files": 0,
+    "nonstandard_import_roots": ["playwright"],
+    "playwright_pin": "1.60.0 in Dockerfile.camera-h264-test",
+    "playwright_transitive_packages": ["pyee","greenlet","typing_extensions"],
+    "virtual_camera_runtime": "Python standard library only",
+    "syntax_inventory": "PASS: 31 Python sources parsed on Python 3.12.16"
+  },
+  "runtime_and_optional_edges": [
+    {"area":"PostgreSQL","classification":"REQUIRED FOR SECURE DEVICE CREDENTIALS, CAMERA OWNERSHIP, AND PERSISTENT BFF SESSIONS","evidence":"pgx/v5 and migrations 001-004"},
+    {"area":"MediaMTX","classification":"REQUIRED MEDIA INFRASTRUCTURE IMAGE IN CAMERA COMPOSE; external pinned image","evidence":"bluenviron/mediamtx:1.21.1-ffmpeg"},
+    {"area":"Authentik/OIDC","classification":"CAMERA IDENTITY PROVIDER INTERFACE; synthetic test topology only; no external IdP was used for G3"},
+    {"area":"ACS/GenieACS/CPE management","classification":"NOT REQUIRED BY CAMERA COMMANDS OR CAMERA COMPOSE; legacy config/domain types and optional external integration references remain"},
+    {"area":"D-Link RTSP relay","classification":"OPTIONAL AND DEFERRED; source manifest defers main.go, so virtual-devices Compose image cannot build"},
+    {"area":"SUB-PILOT acceptance runner","classification":"UNRESOLVED TEST DEPENDENCY: tests point to omitted isp_management_abstraction/scripts/run-subscriber-acceptance.py; do not import the combined ISP acceptance runner into the camera target"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version":"1.0.0",
+  "engine":"PostgreSQL 16.16 Alpine arm64",
+  "instance":"task-owned disposable container; no host ports, internal-only Docker network, no explicit persistent volume and no production credentials",
+  "clean_initialization":"PASS",
+  "migration_order":[
+    {"file":"001_metric_observations.sql","result":"PASS"},
+    {"file":"002_camera_device_credentials.sql","result":"PASS"},
+    {"file":"003_camera_ownership.sql","result":"PASS"},
+    {"file":"004_camera_bff_sessions.sql","result":"PASS"}
+  ],
+  "schema_after_migrations":{"product_tables":6,"indexes_including_primary_keys_and_uniques":16,"foreign_keys_and_checks":"created successfully; no migration errors"},
+  "go_store_integration":"PASS: credentials, camera ownership, and BFF persistence suites connected to this database; Go migration runner idempotently registered and re-applied migrations",
+  "go_store_race_integration":"PASS: all three PostgreSQL store packages under -race",
+  "cleanup":"PASS: disposable PostgreSQL container and internal network removed after results captured; no host port, user service, or original repository resource changed"
+}

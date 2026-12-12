@@ -1,0 +1,23 @@
+{
+  "schema_version":"1.0.0",
+  "corrections":[
+    {
+      "id":"G3-CORR-001",
+      "path":"cmd/camera-platform/main.go",
+      "change":"Removed Width and Height fields from virtualcamera.Entry construction.",
+      "reason":"The extracted VirtualCameraCatalogEntry config type and virtualcamera.Entry both define only camera ID, model and profile ID; old wiring referenced nonexistent fields and prevented compilation.",
+      "behavior_impact":"None intended. Catalog profile resolution remains the implementation's existing fixed 640x360 output behavior.",
+      "verification":"PASS: go build ./..., all Go tests, race tests, vet, and Dockerfile.camera-platform build.",
+      "source_recovery":"None; no source files added."
+    },
+    {
+      "id":"G3-CORR-002",
+      "path":".github/workflows/odm-emulator-acceptance.yml",
+      "change":"Removed two working-directory values pointing at the old isp_management_abstraction subdirectory.",
+      "reason":"The dedicated repository relocates that code to repository root; the test and runner paths were already expressed relative to that root.",
+      "behavior_impact":"Workflow trigger, permissions, environment, test assertions, and acceptance command are unchanged.",
+      "verification":"PASS: YAML parse and exact local safeguards command (7 tests). Hosted workflow remains disabled and was not dispatched."
+    }
+  ],
+  "prohibited_changes":"No module rename, product feature change, source branch merge, test assertion weakening, web_acs_integration change, or source file recovery."
+}

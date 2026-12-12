@@ -1,0 +1,14 @@
+{
+  "schema_version":"1.0.0",
+  "workflow":".github/workflows/odm-emulator-acceptance.yml",
+  "workflow_files_in_repository":1,
+  "trigger":"workflow_dispatch only",
+  "target_github_actions_enabled":false,
+  "hosted_dispatch":"NOT AUTHORIZED AND NOT RUN",
+  "workflow_yaml_parse":"PASS (Ruby standard-library YAML parser)",
+  "relocation_corrections":"PASS: removed stale working-directory=isp_management_abstraction from the safeguards and live acceptance steps; script/test paths now resolve from target root",
+  "local_equivalent":"PASS: Python 3.12 acceptance-runner safeguards suite, 7 tests; Docker/Compose version recording available locally",
+  "live_acceptance_step":"NOT RUN; G4 browser/media acceptance is outside this task and hosted Actions are disabled",
+  "hosted_ci_proof":"PENDING owner authorization to enable/dispatch Actions; repository Actions settings were read back as disabled and unchanged",
+  "qualification_note":"No automatic Go build/test workflow is present in the extracted repository. G3 Go checks were run locally in isolated containers."
+}
