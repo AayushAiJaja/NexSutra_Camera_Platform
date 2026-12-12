@@ -30,6 +30,7 @@
     {"area":"Authentik/OIDC","classification":"CAMERA IDENTITY PROVIDER INTERFACE; synthetic test topology only; no external IdP was used for G3"},
     {"area":"ACS/GenieACS/CPE management","classification":"NOT REQUIRED BY CAMERA COMMANDS OR CAMERA COMPOSE; legacy config/domain types and optional external integration references remain"},
     {"area":"D-Link RTSP relay","classification":"OPTIONAL AND DEFERRED; source manifest defers main.go, so virtual-devices Compose image cannot build"},
+    {"area":"Camera Compose host paths","classification":"RUNTIME INPUTS, NOT BUILD DEPENDENCIES; docker-compose.camera.yml mounts ./secrets by default for optional device TLS material and ../sim_videos (overridable by SIM_VIDEOS_HOST_DIR) read-only for file-backed simulator media. The virtual-camera default source is synthetic/test and does not require captured customer video. These paths are outside the extracted tree; no runtime qualification or real fixture use was claimed."},
     {"area":"SUB-PILOT acceptance runner","classification":"UNRESOLVED TEST DEPENDENCY: tests point to omitted isp_management_abstraction/scripts/run-subscriber-acceptance.py; do not import the combined ISP acceptance runner into the camera target"}
   ]
 }

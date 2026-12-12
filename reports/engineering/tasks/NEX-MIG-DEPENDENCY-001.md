@@ -32,6 +32,8 @@ Python product and unit paths use the standard library. The browser test image p
 
 The two blocked Python suites (`test_acceptance_runner.py` and `test_odm_acceptance_verifier.py`) import `isp_management_abstraction/scripts/run-subscriber-acceptance.py`. The source copy is the broader SUB-PILOT runner and its Compose configuration expects the original shared ISP root. That runner was not in the exact approved extraction. I did not restore it, rewrite the assertions, or mark either suite skipped. Full G3 PASS needs a separately reviewed camera-only runner/test-fixture boundary or a separately authorized dependency correction, followed by both suites passing.
 
+The current camera Compose file also mounts `./secrets` for optional device TLS material and `../sim_videos` (overridable with `SIM_VIDEOS_HOST_DIR`) for file-backed simulator media. These are external runtime inputs outside the extraction tree, not build dependencies. Synthetic/test media defaults do not require customer video. They were not mounted into qualification containers and no runtime test was claimed.
+
 Two additional items are classified separately from core camera build closure:
 
 - The optional D-Link relay image fails to build because `virtual-devices/dlink-relay/main.go` is absent from the approved extraction and is recorded as deferred in the source manifest. No source was restored. The core camera images build; physical D-Link qualification remains deferred.
