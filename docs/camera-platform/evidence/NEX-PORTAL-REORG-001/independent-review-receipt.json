@@ -33,8 +33,18 @@
     "rationale": "The move and registry-path adaptation do not alter authentication, authorization, tenant, media or ACS trust boundaries; contract requires security review only for a changed integration boundary."
   },
   "remote_publication": {
-    "status": "PENDING_VERIFICATION",
+    "status": "VERIFIED",
     "execution_branch": "codex/nex-portal-reorg-001",
-    "pull_request": "PENDING"
+    "published_before_receipt_commit": "f10a89c7da9f1acdc9102aa99cd549f0ea98309f",
+    "pull_request": {
+      "number": 1,
+      "url": "https://github.com/rupesh007/NexSutra_Camera_Platform/pull/1",
+      "state": "OPEN",
+      "base": "main",
+      "head": "codex/nex-portal-reorg-001",
+      "merged": false
+    },
+    "main_ref_verified": "7e60c95d41d1513cb9e2893ed72ba59672492851",
+    "receipt_commit_self_reference_omitted": true
   }
 }
