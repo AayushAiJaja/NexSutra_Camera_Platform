@@ -18,7 +18,7 @@
   },
   "source_file_inventory": {
     "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/source-destination-inventory.json",
-    "sha256": "aa6ddc8268ad4bfd627e66efdaccb2954b3852294c539610045b6f82e82c24ef",
+    "sha256": "8a38828c5e8610a514e06c676541ba360a31858b6f241be665cf673ed12b4815",
     "source_paths_accounted": 121,
     "new_target_files": 118,
     "existing_identical_target_files": 3,

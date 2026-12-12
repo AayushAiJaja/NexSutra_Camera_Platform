@@ -94,7 +94,7 @@ class Written(unittest.TestCase):
             local = ws / "test_plan.md"
             local.write_text("see " + str(Path.home()))
             mail = ws / "AGENTS.md"
-            mail.write_text("contact reviewer@anthropic.com; Co-Authored-By: x <co-author@anthropic.com>")
+            mail.write_text("contact reviewer@example.invalid; Co-Authored-By: x <co-author@anthropic.com>")
             clean = ws / "README.md"
             clean.write_text("relative paths only, user@example.com")
             got = lambda p: run("check_written.py", {"tool_name": "Write", "tool_input": {"file_path": str(p)}}, ws)

@@ -181,7 +181,7 @@
     },
     {
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/collateral-provenance.json",
-      "sha256": "22b25f5cb20e4a5059cdd608aeeb1d8731278c37294f050d8dc39e959a9c8cbb",
+      "sha256": "aff815dc6aee67ddda62c57478ec5e1e20ba8df36867a79198836328649b317e",
       "bytes": 2021,
       "mode": "0644",
       "source_identity": null,
@@ -213,8 +213,8 @@
     },
     {
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/path-adaptation-ledger.json",
-      "sha256": "d1482288c4ea8b64b17b621a2824603c8136872e1838e6ae39cc6df5dc5c5262",
-      "bytes": 34554,
+      "sha256": "6b30d12dcc01f6f0963e143d2ccdb1b49e82aee3444c1b89612b792dc8a4e1ec",
+      "bytes": 34543,
       "mode": "0644",
       "source_identity": null,
       "classification": "TASK_GENERATED_OR_REPORT"
@@ -237,8 +237,8 @@
     },
     {
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/source-destination-inventory.json",
-      "sha256": "aa6ddc8268ad4bfd627e66efdaccb2954b3852294c539610045b6f82e82c24ef",
-      "bytes": 216659,
+      "sha256": "8a38828c5e8610a514e06c676541ba360a31858b6f241be665cf673ed12b4815",
+      "bytes": 216648,
       "mode": "0644",
       "source_identity": null,
       "classification": "TASK_GENERATED_OR_REPORT"
@@ -253,8 +253,8 @@
     },
     {
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/validation-results.json",
-      "sha256": "67624050509931a95c9400bb33b6aabf7cc38dfcd3e488f3dd6ae0f986ae50b9",
-      "bytes": 3002,
+      "sha256": "eca92e6cc5f12324d7d5b8b12620e7755b9aaacde3485af74252faed1527073b",
+      "bytes": 3027,
       "mode": "0644",
       "source_identity": null,
       "classification": "TASK_GENERATED_OR_REPORT"
@@ -1469,8 +1469,8 @@
     },
     {
       "path": "verification_workspace/.claude/hooks/test_hooks.py",
-      "sha256": "720c1b3449a32b700c2c439f959e24510ed8c4d1bace581fe968f77a5f353e08",
-      "bytes": 7173,
+      "sha256": "a04a76396022f995542f62de19af31814aaa2bb979d38551efd211c89288a2d0",
+      "bytes": 7175,
       "mode": "0644",
       "source_identity": {
         "repository": "rupesh007/techmind_project_docker_space",

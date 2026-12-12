@@ -2243,8 +2243,8 @@
       "source_sha256": "e2f8f76adb79255599d3b7dd95ba6d3540eaad4d1dca633372eacf67d5b9b4c6",
       "destination_path": "verification_workspace/.claude/hooks/test_hooks.py",
       "destination_mode": "100644",
-      "destination_git_blob_oid": "e70348808379a977d0c8e498d3a1637689e495e4",
-      "destination_sha256": "720c1b3449a32b700c2c439f959e24510ed8c4d1bace581fe968f77a5f353e08",
+      "destination_git_blob_oid": "3b629f8e9f60f01cc8b3d58fc62c5eb0e451ff02",
+      "destination_sha256": "a04a76396022f995542f62de19af31814aaa2bb979d38551efd211c89288a2d0",
       "disposition": "MATERIALIZED_TRANSFORMED",
       "transformation_authorized_by": "NEX-MIG-ENGINEERING-CONTINUITY-001 contract permits justified path adaptations",
       "path_transformations": [
@@ -2274,16 +2274,16 @@
         },
         {
           "from": "generic mail.test address in blocking fixture",
-          "to": "synthetic reviewer@anthropic.com address with retained generic co-author placeholder",
+          "to": "synthetic reviewer@example.invalid address with retained generic co-author placeholder",
           "occurrences": 1,
-          "reason": "independent security review: preserve test intent after narrowing the privacy-hook allowlist; use a role placeholder, not personal data"
+          "reason": "independent security review: preserve test intent with a reserved non-deliverable domain; no real mailbox or personal data"
         }
       ],
       "rights_classification": "NexSutra internal engineering collateral; internal source transfer rights previously approved",
       "privacy_classification": "Reviewed engineering documentation/tooling; no subscriber or physical-camera fixture payload included",
       "historical_or_active_context": "Historical-only unless VVR continuity matrix explicitly marks a workspace/tool as reusable; no test result promoted",
-      "observed_destination_sha256": "720c1b3449a32b700c2c439f959e24510ed8c4d1bace581fe968f77a5f353e08",
-      "observed_destination_bytes": 7173,
+      "observed_destination_sha256": "a04a76396022f995542f62de19af31814aaa2bb979d38551efd211c89288a2d0",
+      "observed_destination_bytes": 7175,
       "observed_destination_mode": "0644"
     },
     {

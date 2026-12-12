@@ -62,7 +62,7 @@
     {
       "check": "personal_data_scan",
       "status": "PASS",
-      "detail": "no personal emails or local-home paths; only generic co-author, role, and reserved test placeholders remain"
+      "detail": "no personal emails or local-home paths; only generic co-author, reserved role, and reserved test placeholders remain"
     },
     {
       "check": "task_markdown_relative_links",
@@ -77,7 +77,7 @@
     {
       "check": "privacy_hook_static_review",
       "status": "PASS",
-      "detail": "Allowlist is limited to exact generic co-author placeholder and reserved test domains; synthetic reviewer fixture remains non-exempt; Python AST parsed, no hook/tests executed"
+      "detail": "Allowlist is limited to exact generic co-author placeholder and reserved test domains; synthetic reviewer@example.invalid fixture remains non-exempt; Python AST parsed, no hook/tests executed"
     }
   ],
   "overall": "PARTIAL",
