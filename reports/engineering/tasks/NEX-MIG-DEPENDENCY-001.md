@@ -50,7 +50,11 @@ No product feature, security control, Go module identity, test assertion, source
 
 Migrations were tested on a fresh PostgreSQL 16.16 database in a task-owned internal-only network without host ports or production credentials. The six product tables and 16 indexes created by migrations 001–004 were inspected. Go store integration tests then exercised the repository migration runner and persistence APIs. The PostgreSQL container and network were removed after evidence capture. The existing `ollama` container was left untouched. Built images remain local under task-specific `nexg3-*` tags; no registry push occurred.
 
+The PostgreSQL image also created one anonymous data volume. I identified it by its creation timestamp and anonymous-volume label, removed that exact volume, and confirmed the exact name no longer appears in Docker. No other Docker volumes were removed. The full command/result ledger is in `commands-and-results.json`.
+
 The only repository workflow is `workflow_dispatch` for live isolated ODM/browser acceptance. Repository Actions permission readback returned `enabled: false`; no dispatch occurred. Local equivalents for the workflow YAML and runner-safeguard step passed. Hosted CI proof is pending separate authorization. No browser/media acceptance, live IdP, physical camera, production system, or G4 qualification was run.
+
+The approved G2 extraction evidence records 69 inherited whitespace findings; the raw source files remain unchanged. The current candidate diff check reports zero new findings. A root-commit replay with the local Git version is recorded separately in `whitespace-validation.json` because its diagnostic-site and output-line counts differ from the historical extraction report's counter. No whitespace cleanup was performed.
 
 ## Engineering continuity and stop point
 

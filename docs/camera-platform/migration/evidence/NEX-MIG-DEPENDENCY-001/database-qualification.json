@@ -1,7 +1,7 @@
 {
   "schema_version":"1.0.0",
   "engine":"PostgreSQL 16.16 Alpine arm64",
-  "instance":"task-owned disposable container; no host ports, internal-only Docker network, no explicit persistent volume and no production credentials",
+  "instance":"task-owned disposable container; no host ports, internal-only Docker network, no production credentials. The PostgreSQL image created one anonymous data volume; its identity and removal are recorded in cleanup.json.",
   "clean_initialization":"PASS",
   "migration_order":[
     {"file":"001_metric_observations.sql","result":"PASS"},

@@ -2,6 +2,8 @@
   "schema_version":"1.0.0",
   "task_owned_disposable_postgres_container":"REMOVED",
   "task_owned_internal_network":"REMOVED",
+  "task_owned_anonymous_postgres_volume":{"name":"b79ce081da0171215a7359b25314d46403890e10f0bdab46f046d53b874f41b8","created_at_utc":"2026-12-12T05:56:58Z","label":"com.docker.volume.anonymous","status":"REMOVED after read-only identity verification; exact-name lookup returned no result afterward"},
+  "unrelated_docker_volumes":"UNCHANGED; only the one volume created at the task PostgreSQL startup time was removed",
   "product_services_started":false,
   "image_containers_started":false,
   "host_published_ports":false,

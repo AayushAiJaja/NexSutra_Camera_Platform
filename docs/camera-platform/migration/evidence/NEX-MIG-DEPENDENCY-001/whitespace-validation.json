@@ -1,0 +1,9 @@
+{
+  "schema_version":"1.0.0",
+  "authoritative_baseline_record":"NEX-MIG-EXTRACT-001 extraction-verification.json records 69 inherited whitespace findings in approved source blobs; raw blob content was preserved and no normalization is authorized.",
+  "baseline_replay_command":"git show --check --root --format= c58af76014ce90f382e6e00c030a846f5a0962ac",
+  "baseline_replay_result":{"exit_code":2,"output_lines":69,"diagnostic_sites":47,"trailing_whitespace_sites":22,"blank_line_at_eof_sites":25},
+  "candidate_new_diff_command":"git diff --check c58af76014ce90f382e6e00c030a846f5a0962ac..HEAD (HEAD is the final substantive review candidate)",
+  "candidate_new_diff_result":{"exit_code":0,"findings":0},
+  "interpretation":"The prior G2 report's 69 finding count is retained as the accepted preservation baseline. This task records the current Git replay's diagnostic count/output shape separately; neither baseline nor source files were normalized. The candidate introduces zero new diff-check findings."
+}

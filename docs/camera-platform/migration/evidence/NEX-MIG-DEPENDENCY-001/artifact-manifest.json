@@ -1,5 +1,5 @@
 {
-  "artifact_count": 20,
+  "artifact_count": 22,
   "artifacts": [
     {
       "bytes": 1946,
@@ -12,9 +12,14 @@
       "sha256": "58807257b87f062b57ee7ef97993eed8300c78c93a159b0de920882e3ee5e6eb"
     },
     {
-      "bytes": 545,
+      "bytes": 965,
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/cleanup.json",
-      "sha256": "ff49bd1657bc6f776e2c30984c36089b3791969be9292cc8d92c91659c1d407e"
+      "sha256": "ffd90d2ed0171380eca7bfe414e97e9281c664fd4f5bd03e9c91f427aafe9911"
+    },
+    {
+      "bytes": 8280,
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/commands-and-results.json",
+      "sha256": "ddfaddc64a2a5c235c5ce3324a5fa5ca7b8a288cc08b0f274d680161cfb195be"
     },
     {
       "bytes": 3422,
@@ -32,9 +37,9 @@
       "sha256": "b31c54add5e5e8a88dc83f50f77f84b98dd8297283181c0e52776eebed6a7a83"
     },
     {
-      "bytes": 1150,
+      "bytes": 1228,
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/database-qualification.json",
-      "sha256": "60bf4b9503699d7d4bcb60dd775317a930c785a43a76186bba0a3e6a4a7e188b"
+      "sha256": "e9c618f36ff1d44f6a77e66334bc1d23f6d5d00dc19ad18121806230ed872c70"
     },
     {
       "bytes": 3091,
@@ -97,9 +102,14 @@
       "sha256": "41c48f41160470b88110f976d0bb49978393e94ab4d2ff80f686f86affd97a78"
     },
     {
-      "bytes": 8805,
+      "bytes": 1011,
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/whitespace-validation.json",
+      "sha256": "b966a01708f4734e0962efda11599868c49ae60de46ecfd8aebf2b74691f9ae3"
+    },
+    {
+      "bytes": 9551,
       "path": "reports/engineering/tasks/NEX-MIG-DEPENDENCY-001.md",
-      "sha256": "ce0a39b7b8233a2c287672cb4d29cae005741e8898ef6c883802e0b4eab22edb"
+      "sha256": "5fbbed2f23a02403b2e17c9cecf271913df89a989cd2c1f55d883b45b0536a13"
     }
   ],
   "candidate_scope": "G3 corrections and qualification evidence; extraction baseline unchanged",
