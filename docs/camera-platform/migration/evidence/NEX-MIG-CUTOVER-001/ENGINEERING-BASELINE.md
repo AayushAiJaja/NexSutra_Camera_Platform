@@ -28,4 +28,4 @@ The source TechMind repository remains private with `main` as its default branch
 
 ## Final state
 
-The substantive cutover candidate, artifact digest, independent review receipt and final remote `main` identity are listed in `integrity-ledger.json` and the separate `cutover-receipt.json`. The receipt is kept on the execution branch so `main` is not advanced just to embed its own final commit identity.
+The substantive candidate paths and digests are recorded in `artifact-manifest.json`; its exact commit and reviewer decisions are bound in `independent-review-receipt.json`. The final remote `main` identity and control readback are recorded in the separate `cutover-receipt.json`. That receipt is kept on the execution branch so `main` is not advanced just to embed its own final commit identity.
