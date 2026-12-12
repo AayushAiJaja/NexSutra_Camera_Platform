@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0.0",
+  "source_repository": "rupesh007/techmind_project_docker_space",
+  "remote_snapshot_time": "2026-12-12 UTC",
+  "refs": [
+    {
+      "ref": "refs/heads/vvr/nex-vv-audit-001",
+      "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+      "role": "published VVR collateral baseline",
+      "state": "selected; tag nex-camera-baseline-vvr-a9353a2 peels to same commit"
+    },
+    {
+      "ref": "refs/heads/codex/nex-mig-extract-001",
+      "commit": "37c5e48e65b114e7935ba95c1d3d2a47f721bb61",
+      "role": "G2 extraction publication",
+      "state": "VVR paths absent; exact extraction source evidence and original repository remain preserved"
+    },
+    {
+      "ref": "refs/heads/codex/nex-mig-component-reconcile-001",
+      "commit": "e354d7d283f9a5cf2c84cc3229cf279e3f396aef",
+      "role": "G2 component reconciliation publication",
+      "state": "VVR paths absent; contains final 10-item obligation ledger and review receipt"
+    },
+    {
+      "ref": "refs/heads/main",
+      "commit": "844fffc35a766b5aeef6240e98abcb4ce2e2f043",
+      "role": "current source main at discovery snapshot",
+      "state": "66 selected VVR/workspace/report paths are deletion-only relative to the VVR baseline"
+    },
+    {
+      "ref": "refs/heads/codex/nex-work-preserve-001",
+      "commit": "a78705f10d5a5c4532bf92c9eb3a8d92a0b21cd7",
+      "role": "source preservation publication",
+      "state": "68 selected paths are deletion-only relative to the VVR baseline; not a replacement VVR source"
+    },
+    {
+      "ref": "refs/heads/test/verification-infra",
+      "commit": null,
+      "role": "earlier VVR verification code cited by the published draft/workspace",
+      "state": "no matching source remote ref; separate repository did not resolve with the configured GitHub identity; no code imported"
+    },
+    {
+      "ref": "refs/heads/vvr/nex-vvr-spec-002",
+      "commit": null,
+      "role": "Claude review task cited in published prompt",
+      "state": "no matching source remote ref; prompt exists, no result branch/report verified"
+    },
+    {
+      "ref": "refs/heads/vvr/nex-vvr-spec-003",
+      "commit": null,
+      "role": "Codex review task described by published prompt",
+      "state": "no matching source remote ref; prompt exists, no result branch/report verified"
+    }
+  ],
+  "published_vvr_draft": {
+    "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+    "path": "docs/vvr/NEX-VVR-SPEC-001.md",
+    "git_blob_oid": "9b45a17e2a7067f8f4c56d3844ea840ed99ca36f",
+    "sha256": "c6c64a4210937eb496695b176351642405b240dda816b3f6efacc7f16b70882e",
+    "bytes": 212089
+  },
+  "g2_component_report": {
+    "commit": "e354d7d283f9a5cf2c84cc3229cf279e3f396aef",
+    "path": "reports/engineering/tasks/NEX-MIG-COMPONENT-RECONCILE-001.md",
+    "git_blob_oid": "a3eac90c1757434d7e57a87652ac6d8c656aef99",
+    "sha256": "663f31ae3f9088bcf70b78211f9139c1cf4c92273546759be3a0c35589258e1f",
+    "bytes": 6884
+  },
+  "g2_extraction_report": {
+    "commit": "37c5e48e65b114e7935ba95c1d3d2a47f721bb61",
+    "path": "reports/engineering/tasks/NEX-MIG-EXTRACT-001.md",
+    "git_blob_oid": "afa30b75740678de730cc6e233b5f7e724557e05",
+    "sha256": "6cbeabccf9e5e37a5edee5f8bc5f9f4f5a97c6f59a4119867d36df402943f479",
+    "bytes": 6806
+  },
+  "g1_tag_contract": {
+    "commit": "37c5e48e65b114e7935ba95c1d3d2a47f721bb61",
+    "path": "docs/camera-platform/migration/contracts/NEX-MIG-BASELINE-TAG-001-C1.md",
+    "git_blob_oid": "5b16ed73aed33eec4ce90671d4e47d5b15865f34",
+    "sha256": "9dd3009540a06cb2f9693b6eb749558caa0ef5c7475fce2ed4c168d4ee0c4b79",
+    "bytes": 2413
+  },
+  "target_g3_report": {
+    "commit": "7639315e28b8cbfb59721b4ba01660293c624d75",
+    "path": "reports/engineering/tasks/NEX-MIG-DEPENDENCY-001.md",
+    "git_blob_oid": "d437561942e31cae89a186e6d6146f3e6779b61f",
+    "sha256": "785f98e1bbdc56b470a65cb3b3d5436fae725771d71b5d50d4d8fc0e8df3131d",
+    "bytes": 10167
+  },
+  "target_g3_review_receipt": {
+    "commit": "7639315e28b8cbfb59721b4ba01660293c624d75",
+    "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/review-receipt.json",
+    "git_blob_oid": "06f96c7eab4835a6042a0b2bea8c86ceaa135059",
+    "sha256": "47d8b37956d991258d670968e844ff29e83e6474bdb6e76165afe4a6d4c2543d",
+    "bytes": 7276
+  },
+  "target_g3_manifest": {
+    "commit": "7639315e28b8cbfb59721b4ba01660293c624d75",
+    "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/artifact-manifest.json",
+    "git_blob_oid": "f35d88a6d014755fd7e57fb9d8b555132e03639a",
+    "sha256": "933792cd57ac12b505d816a8ea8ecf54b2ac6d3eebe7dbed74e5f1427ed4451c",
+    "bytes": 5343
+  },
+  "target_g3_final_checksums": {
+    "commit": "7639315e28b8cbfb59721b4ba01660293c624d75",
+    "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/final-artifact-checksums.json",
+    "git_blob_oid": "526706963256d45053b3852bc8d9d569d092593f",
+    "sha256": "ffbd3a7965e4d85509225e2ccd010eda926175852ef73240de071050bf2ea3df",
+    "bytes": 5455
+  },
+  "target_baseline": {
+    "branch": "migration/extracted-baseline",
+    "commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+    "tree": "9d18f0b46521f7f3fe2e093a6782923a5045335c"
+  },
+  "target_g3_publication": {
+    "branch": "codex/nex-mig-dependency-001",
+    "commit": "7639315e28b8cbfb59721b4ba01660293c624d75",
+    "reviewed_candidate": "c6029f2decbceae3ba91331937ca90f0381fdbcc",
+    "artifact_manifest_sha256": "933792cd57ac12b505d816a8ea8ecf54b2ac6d3eebe7dbed74e5f1427ed4451c",
+    "verdict": "PARTIAL; accepted by continuity contract for migration baseline only"
+  },
+  "scope_note": "This branch selection preserves the last published VVR collateral source as a separate lineage. It does not merge VVR work into product history or elevate any draft/test result."
+}

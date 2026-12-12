@@ -1,0 +1,2035 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-MIG-ENGINEERING-CONTINUITY-001",
+  "repository": "rupesh007/NexSutra_Camera_Platform",
+  "execution_branch": "codex/nex-mig-engineering-continuity-001",
+  "candidate_base_commit": "fe2d860f7dd3f383f483ef8ab9495aa4f7cc6767",
+  "extraction_baseline": {
+    "branch": "migration/extracted-baseline",
+    "commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+    "tree": "9d18f0b46521f7f3fe2e093a6782923a5045335c"
+  },
+  "artifact_count": 134,
+  "artifacts": [
+    {
+      "path": ".codex/agents/camera_connectivity_device.toml",
+      "sha256": "c8b75ada848fe7e9c9990de84ce1adc4f9fa996d12d134439684e92f6679ee91",
+      "bytes": 924,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": ".codex/agents/camera_connectivity_device.toml",
+        "mode": "100644",
+        "git_blob_oid": "caeee54f7f69f05eb396d06512d43cec6f71f1a8"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": ".codex/agents/camera_control_audio.toml",
+      "sha256": "f60bcb76e62c48989b52e44a6a90f2e388cdbc67d3a6fda9827f7045e4bb24a3",
+      "bytes": 950,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": ".codex/agents/camera_control_audio.toml",
+        "mode": "100644",
+        "git_blob_oid": "bc21e399174950daa440ba00efd9dadce70597e1"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": ".codex/agents/camera_deployment_observability.toml",
+      "sha256": "668c334a4a95c7b95c8ebfc78df3224b2deab06d1016928e80397cef4fd55d9e",
+      "bytes": 899,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": ".codex/agents/camera_deployment_observability.toml",
+        "mode": "100644",
+        "git_blob_oid": "e264bdca3b5eab331fdbbd249df6ca2fc5d02e06"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": ".codex/agents/camera_frontend_ux.toml",
+      "sha256": "773859f674ced9b0124a59aec68e692beefd8ec53d79e1d486672e8f68a1f5c8",
+      "bytes": 957,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": ".codex/agents/camera_frontend_ux.toml",
+        "mode": "100644",
+        "git_blob_oid": "ba5559e24b8b30034afaf8ac3a981a77927effbb"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": ".codex/agents/camera_go_concurrency.toml",
+      "sha256": "589a1442f63b5cb3c27236ee143fdc3eb4497cfee7009045047279f5588409ac",
+      "bytes": 943,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": ".codex/agents/camera_go_concurrency.toml",
+        "mode": "100644",
+        "git_blob_oid": "6e6ce838bce289ded2a4c1546893c298c7e3789b"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": ".codex/agents/camera_lifecycle_reliability.toml",
+      "sha256": "13b4b40372b5f92e09e2c62774bfd8a068478f532bf7eac2a8d220551423fc24",
+      "bytes": 956,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": ".codex/agents/camera_lifecycle_reliability.toml",
+        "mode": "100644",
+        "git_blob_oid": "951375c50b77ba180584d92cb927c769dfae7910"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": ".codex/agents/camera_protocol_engineer.toml",
+      "sha256": "5aea851a295f3471e2ff3bba86719a02539e507fc61c6b8451c48eb231fdf0df",
+      "bytes": 968,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": ".codex/agents/camera_protocol_engineer.toml",
+        "mode": "100644",
+        "git_blob_oid": "5a2fbcce1037b522766d597b8eb07ab7ec6ca286"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": ".codex/agents/camera_webrtc_media.toml",
+      "sha256": "8025984f4105b5b3cb54988b20ed669079647ec3862b96d99d33df090ba7abe8",
+      "bytes": 1046,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": ".codex/agents/camera_webrtc_media.toml",
+        "mode": "100644",
+        "git_blob_oid": "75aa4ddd15a0960705a79b48eb29a07023314ff3"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/camera-platform/history/ENGINEERING-STATUS-2026-10-21.md",
+      "sha256": "a386bc389f659c5b5eddfd98b9da2fad5091d6c1acd1140179f3c3386062ce45",
+      "bytes": 11940,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/camera-platform/ENGINEERING-STATUS.md",
+        "mode": "100644",
+        "git_blob_oid": "afa9488d4c5bd90d3b2ddcd30a00fc8bf6aaf50e"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/camera-platform/migration/POST-MIGRATION-BACKLOG.json",
+      "sha256": "2b607610f0ec519d8ddb6ca7ab0e69f10da21711808b757bc5a8ffe292c9aeef",
+      "bytes": 43688,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/POST-MIGRATION-BACKLOG.md",
+      "sha256": "7a003c9afb1cd80fa9babbe122815f317345a5ae68022f8e39a7d5467648c897",
+      "bytes": 6966,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/POST-MIGRATION-BACKLOG.schema.json",
+      "sha256": "2ac99ff29fc31189f0b358249c4072c205c88f37a5ee4b53c7d70fbfb543340f",
+      "bytes": 1482,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/collateral-provenance.json",
+      "sha256": "9f3409a19f0373351603177b85ec76af4be947eaa6e74452830d8c4f04dcfd01",
+      "bytes": 2021,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/conflict-decisions.json",
+      "sha256": "7866a544607dc2eefeb71e9ade98bf336ad3c50a9aec1b5f3f4c3afed889d76d",
+      "bytes": 3192,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/excluded-and-unavailable-collateral.json",
+      "sha256": "026b280d2d0acd60fa5906a4485cfbd9623d3176997cc8a4e08f9322f4f57bdb",
+      "bytes": 2815,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/existing-product-collateral-verification.json",
+      "sha256": "3fc804e33682d4fd06567bd275fa2897631cd855c8e1df282373c2687f0f678e",
+      "bytes": 27720,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/path-adaptation-ledger.json",
+      "sha256": "310d895a5a1d29e4ef8b7acc3d9c737709dbfe38f3ab244b75a98dd8a07a61a4",
+      "bytes": 32961,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/rights-and-privacy-assessment.json",
+      "sha256": "769b730de83d347376d58f5e67280cd88fe0e125e0b77d5235fd238427d35485",
+      "bytes": 2334,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/scope-amendment.json",
+      "sha256": "35869994d1a8591d7f61651eb4edf5ddc42277991f5bdc3e254ecc49ff6ffe68",
+      "bytes": 1564,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/source-destination-inventory.json",
+      "sha256": "1ad4bba751607d5884480c75b1431663307f26a229ed80aea8b4ad90d46bb837",
+      "bytes": 215865,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/source-ref-reconciliation.json",
+      "sha256": "f81a808b6ab978158619339e71e284ad1c54376a1dec8643f7d605d990f55907",
+      "bytes": 5795,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/validation-results.json",
+      "sha256": "6dac305b411e6cf49445843307b2456a44e1cbe5ccc224c9238fac3dedd390ad",
+      "bytes": 2718,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/vvr-continuity-matrix.json",
+      "sha256": "42466377995a519cd3b30fc2c603c4cb323e62d47bbdfb434898a064d23cb853",
+      "bytes": 12202,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/coverage.md",
+      "sha256": "a6d38aba1672413c69dd07c2c3988139d85deaef662b39f63bad7473b573cdcb",
+      "bytes": 4197,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/coverage.md",
+        "mode": "100644",
+        "git_blob_oid": "4b8b66ae088449bc417121296d70214228b78706"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/evaluation-matrix.md",
+      "sha256": "17de73495c8f6dd035ad97c04c05dea073cf7426a8c8b701928e1cdf271d9bdd",
+      "bytes": 3063,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/evaluation-matrix.md",
+        "mode": "100644",
+        "git_blob_oid": "b473e1f508ed012098edbd412a9a2d467c940f99"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/findings.md",
+      "sha256": "b4dbc1a0adedb05806d990605c6edd3337a85a05b338ee58bfe8a49093fd0a0d",
+      "bytes": 6699,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/findings.md",
+        "mode": "100644",
+        "git_blob_oid": "1c27a97f999350e9c1fb71cf4e8b43c879106efd"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/follow-up.md",
+      "sha256": "26af20301973fbce7016613863193f94eaaae1b4574a17d4d9e4228bbed45899",
+      "bytes": 3326,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/follow-up.md",
+        "mode": "100644",
+        "git_blob_oid": "e430716a173285f2c1ef834f578b19dfad42e42d"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/summary.md",
+      "sha256": "8d423292efa97eac429098c5bfb25d34ff4d1dad0dc5be580cdcf670f2210217",
+      "bytes": 4798,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/summary.md",
+        "mode": "100644",
+        "git_blob_oid": "3b6b9d5205c51a0b5c8963a9e8f680bd2a260a29"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/verification.md",
+      "sha256": "60a4a0ebd055d4bd8998edfc816daa3fa0c99712ee99727bd6c8528d49c075d1",
+      "bytes": 3864,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-adversarial-evaluation-766f3a9/verification.md",
+        "mode": "100644",
+        "git_blob_oid": "8d556c840ee45b637bde19240ee482e24889dc4c"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/audit-results.json",
+      "sha256": "103f56317e6a946d4bd32e295943360e8d025abbfcb9b6927b11cd32848c54d0",
+      "bytes": 4970,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/audit-results.json",
+        "mode": "100644",
+        "git_blob_oid": "0e53eb3f0af55ef4375224cbdd85e69aec84b91f"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/audit_contracts.py",
+      "sha256": "c05d7992e9f21083cc6d247d97baed0fce487fc765c3e1d301a794122b45e4d9",
+      "bytes": 3135,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/audit_contracts.py",
+        "mode": "100644",
+        "git_blob_oid": "dc51f76436ac715867dafa2c610ac5374ac14001"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/coverage.md",
+      "sha256": "e3b9000272f6fe838ee27ea7427b4865feb937e100df2c54a6792204e7543fb9",
+      "bytes": 4213,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/coverage.md",
+        "mode": "100644",
+        "git_blob_oid": "88ecdf7a0038333413eeb38854444ed38b17c010"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/findings.md",
+      "sha256": "866acfc02537d4ae360233ef2012f3fc2bff389a38231c63aa393e86f5de8a64",
+      "bytes": 20190,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/findings.md",
+        "mode": "100644",
+        "git_blob_oid": "848cb020351b64d43dc42ae9a2c4c31676fd19f5"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/follow-up.md",
+      "sha256": "7410bc94c38d3b1975ff7bcb2d9f0b968b281b8b93296d0b41430e897b9f571a",
+      "bytes": 5801,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/follow-up.md",
+        "mode": "100644",
+        "git_blob_oid": "bf1b08715129ff0d3c640111ef6d32e322d97e05"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/summary.md",
+      "sha256": "d383490ce0e1832d19283eb7139d75dca9e69f44b45aebfa1e151268f221ecab",
+      "bytes": 2755,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/summary.md",
+        "mode": "100644",
+        "git_blob_oid": "a912bb6fb2e4ce80e66efc71438a2b0c2d2926d2"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/verification.md",
+      "sha256": "b9ad5f1fa9809d9ecbfbdaefce9437a5676f31fe0e751cb062e8a7acce13834a",
+      "bytes": 3739,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/verification.md",
+        "mode": "100644",
+        "git_blob_oid": "a70740fea2c1babad5e65deaffa256c5e9b8ed0b"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/coverage.md",
+      "sha256": "d4d0b521f8a7d73e02760a14f2624bf08a2ec315f0bb859b62df393cf4a62b83",
+      "bytes": 4914,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/coverage.md",
+        "mode": "100644",
+        "git_blob_oid": "b775a63825f4c735cae589469cc13d14f89e9807"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/findings.md",
+      "sha256": "dc664a55f5df750b17ea233a820cba0d452eb679227414315eb327ba4c0f82d4",
+      "bytes": 2370,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/findings.md",
+        "mode": "100644",
+        "git_blob_oid": "ded042223b269195a00dbeb29af4cd2042516c42"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/follow-up.md",
+      "sha256": "347f2f2b45756be569eaa3c374fa5b4b3b8cefd7b91cc0e25b47f2bbab068e69",
+      "bytes": 2106,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/follow-up.md",
+        "mode": "100644",
+        "git_blob_oid": "3397d02747ff211ed07c661ac2399724aeab5968"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/summary.md",
+      "sha256": "12c59baac82c67e4caa081b45f4e79035722f8933547968e396a2d6ce1e5972a",
+      "bytes": 2437,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/summary.md",
+        "mode": "100644",
+        "git_blob_oid": "c964a422e518448a7229bd69a8a1f733efac7811"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/verification.md",
+      "sha256": "e7de50f2d61e76b79ccd277e2aa62e342d8cb19a4b1c76bc269cf429eb9880c4",
+      "bytes": 2509,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/verification.md",
+        "mode": "100644",
+        "git_blob_oid": "4d7196bfeba5adf09ce9f58f27bda844c327295e"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/coverage.md",
+      "sha256": "824868d4572b092aa8e8a14f43c5ff2205f33651b9ad231a37525211b4e179db",
+      "bytes": 3776,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/coverage.md",
+        "mode": "100644",
+        "git_blob_oid": "07be1314fa59e24157bf5f0ce200d139f4ba9b0c"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/findings.md",
+      "sha256": "09cfe8054ccf3e7ac06dc19f215fd821b98719445efad9bcabbe803c657b79c3",
+      "bytes": 6909,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/findings.md",
+        "mode": "100644",
+        "git_blob_oid": "c4abec85799046032ce75902fb6dbb98c73b1679"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/follow-up.md",
+      "sha256": "12211002f5c8f7df5b633922effbe78054ce547c041fc6d06b42a3da5e54c3bc",
+      "bytes": 1931,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/follow-up.md",
+        "mode": "100644",
+        "git_blob_oid": "8f802905b45523add0650187a2652671e53560a6"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/summary.md",
+      "sha256": "d58ef5e0889d35799815302c9399cca02a2f8691d8d42cb8c4fc26cbb281a097",
+      "bytes": 2573,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/summary.md",
+        "mode": "100644",
+        "git_blob_oid": "32ab111d9cdacba13a53be1371358fb4db84c37b"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/verification.md",
+      "sha256": "3b886086076db8d912a6f80d2ff978866817a3eb2faab88daf9d70c0528a5bbc",
+      "bytes": 1916,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/verification.md",
+        "mode": "100644",
+        "git_blob_oid": "ba7cb341fb38bf4433069d6ce65579522677db2a"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/coverage.md",
+      "sha256": "6481170da33720d60e7472580d2de7adfcc3efebdc6cd848f0bce7bce75219af",
+      "bytes": 2848,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/coverage.md",
+        "mode": "100644",
+        "git_blob_oid": "5f0f0278eb17a3812b6ba7051827be6e91b62026"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/findings.md",
+      "sha256": "ef1df1549476ad16e81413bef0f8434f5d24bddc74451644d63534b39ddcd7d4",
+      "bytes": 6845,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/findings.md",
+        "mode": "100644",
+        "git_blob_oid": "078cde571b36c1f774c9015888da0478d94dc8cb"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/follow-up.md",
+      "sha256": "39b75130f6d1ac78b3a9993136f43933e65cbe9c38e4854821efdc7763d1e63b",
+      "bytes": 1711,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/follow-up.md",
+        "mode": "100644",
+        "git_blob_oid": "c3e6d151010b9f93d349418498912f2166d52144"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/summary.md",
+      "sha256": "591b967ac732511838e0fb9aa252f72d63a8ca6363bebdbe9c826fb198ccf21b",
+      "bytes": 2134,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/summary.md",
+        "mode": "100644",
+        "git_blob_oid": "0a810d80ebf9bd6ff364f51ad17f8afc0ef66bcd"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/verification.md",
+      "sha256": "5edbc4318d42ed2e56d58d93a2ad687f81b578ab2169e056adf5a79443722b99",
+      "bytes": 3152,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/verification.md",
+        "mode": "100644",
+        "git_blob_oid": "39d2932f745611db88448c0e636d238c35dc57be"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/coverage.md",
+      "sha256": "2f567429ad86e6e69628c4b77d081236cb60288fbda35ef7b14827e39e6cc868",
+      "bytes": 2787,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/coverage.md",
+        "mode": "100644",
+        "git_blob_oid": "93130f00da926952671bce67a77f15f1fc526d00"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/findings.md",
+      "sha256": "5c4accde0caf40dbe58400f3f062cc6da05fcb3c6b80625196515b010d23658f",
+      "bytes": 5040,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/findings.md",
+        "mode": "100644",
+        "git_blob_oid": "c334c81a410a3b8e2cf38ad91486703222c4d8bb"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/follow-up.md",
+      "sha256": "a186e45c88fd22af7b14bcf6b393de7a1a87bd4a46f52afe93c3a372316b8520",
+      "bytes": 1136,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/follow-up.md",
+        "mode": "100644",
+        "git_blob_oid": "d2607a3fdce4afbac6d01828dbcc5450e2f28421"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/summary.md",
+      "sha256": "9bdbff5242990dddabca8911c51d842ba169c53e01e9314e9e4def081d5126a0",
+      "bytes": 2355,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/summary.md",
+        "mode": "100644",
+        "git_blob_oid": "ad95e6ee68605f1ecf52eede6e95eb5eef8d32fc"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/verification.md",
+      "sha256": "93928b0f3ab33aee8233bf350b4afd825fefc759466897851b27365293e7d2d0",
+      "bytes": 2877,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/verification.md",
+        "mode": "100644",
+        "git_blob_oid": "34bc9d0ab813284506ef395ac1f5bb8b5868566c"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/README.md",
+      "sha256": "663143f75dace38ac43cf1de491438454f66e6fd492652b531dd5aedac37d5f0",
+      "bytes": 13361,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/README.md",
+        "mode": "100644",
+        "git_blob_oid": "441fa1480024d403a2a37a30dceaf57b34669f03"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/index.md",
+      "sha256": "3788a00f5f087814343a2493890862180a4e70e108b70cd9a04075254b7ec305",
+      "bytes": 3189,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/index.md",
+        "mode": "100644",
+        "git_blob_oid": "e912cce5585fd8260f02fde527c138079c2e4d47"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/templates/coverage.md",
+      "sha256": "64e4add0068f12956dd0d789138101fef247101b6429e24f202792f102fa73db",
+      "bytes": 1083,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/templates/coverage.md",
+        "mode": "100644",
+        "git_blob_oid": "99d51e59a2d95097fbe8f2001e561ee4d38711da"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/templates/findings.md",
+      "sha256": "0f42e1163afbeb8bb325fa8ebc4ae75daf0962406271007dfe570d0dbeefdd05",
+      "bytes": 656,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/templates/findings.md",
+        "mode": "100644",
+        "git_blob_oid": "70e246510757256a586a11fea663bc5044bfc61b"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/templates/follow-up.md",
+      "sha256": "329805777b1ba7a952450dceb725fc40ba3f8cb47b9170e5bc04f7dedef0f565",
+      "bytes": 561,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/templates/follow-up.md",
+        "mode": "100644",
+        "git_blob_oid": "a6fe94d6823436661e94d6435a007e016ea767ea"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/templates/summary.md",
+      "sha256": "b678928efd21193620399d75ba72cd966613b285abf235ecc9f3e55a130fc236",
+      "bytes": 657,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/templates/summary.md",
+        "mode": "100644",
+        "git_blob_oid": "02c0566fc4c0a5c3540fcbc96839e6b503903121"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/templates/verification.md",
+      "sha256": "39f79a03e2cb373697e39f9016adfc994e48e057b58d495a2c126eebebe89018",
+      "bytes": 1060,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/templates/verification.md",
+        "mode": "100644",
+        "git_blob_oid": "7510bcc4167a5e5c5ebcbc63402ab0d803223c08"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/reviews/validate_report.py",
+      "sha256": "e4e4078287963365518101bbf18f87fd9cbb365763b203d2031694f8f797ed9f",
+      "bytes": 4427,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/reviews/validate_report.py",
+        "mode": "100644",
+        "git_blob_oid": "7c6f1b1026d9df2132dacc0e05471b777d76f6e8"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/vvr/MIGRATION-CONTINUITY.md",
+      "sha256": "92f7206e143dea9970c546b3dbca682ed7c6d23435cd9edd218daccb772526da",
+      "bytes": 2194,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "docs/vvr/NEX-VVR-SPEC-001.md",
+      "sha256": "c6c64a4210937eb496695b176351642405b240dda816b3f6efacc7f16b70882e",
+      "bytes": 212089,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/vvr/NEX-VVR-SPEC-001.md",
+        "mode": "100644",
+        "git_blob_oid": "9b45a17e2a7067f8f4c56d3844ea840ed99ca36f"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/vvr/NEX-VVR-SPEC-002-CLAUDE-PROMPT.md",
+      "sha256": "428a45cb70e65fda38f4238c0a470b11893fd1c5a02f96f479c938c4b16f0cef",
+      "bytes": 12646,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/vvr/NEX-VVR-SPEC-002-CLAUDE-PROMPT.md",
+        "mode": "100644",
+        "git_blob_oid": "975bb1a6fe94056930b68b331f461acbe238deb0"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "docs/vvr/NEX-VVR-SPEC-003-CODEX-PROMPT.md",
+      "sha256": "564bc61ba3c7c0186a303ce9d653863ca42a0c6640f40f397318ac14b72db954",
+      "bytes": 11621,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "docs/vvr/NEX-VVR-SPEC-003-CODEX-PROMPT.md",
+        "mode": "100644",
+        "git_blob_oid": "65f3330eaaf64708dca581b4569c04b7a2ccd465"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "reports/engineering/tasks/NEX-MIG-ENGINEERING-CONTINUITY-001.md",
+      "sha256": "6c8be98bf8e48282021b53f3b3994083946908fa1dad030886d587a1a27db294",
+      "bytes": 9773,
+      "mode": "0644",
+      "source_identity": null,
+      "classification": "TASK_GENERATED_OR_REPORT"
+    },
+    {
+      "path": "reports/engineering/tasks/NEX-SUB-INTEGRATION-001.md",
+      "sha256": "0dc504f6a96356f77911e43347ce162c99947a4dc87014cb630502830ac76275",
+      "bytes": 13054,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "reports/engineering/tasks/NEX-SUB-INTEGRATION-001.md",
+        "mode": "100644",
+        "git_blob_oid": "8b8a9f3aed8ccb860159ffe59194c66922c690f9"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "reports/engineering/tasks/SUB-PILOT-02B-RELIABILITY-002.md",
+      "sha256": "0835780df3d8613f0c0413ea2c4c0b1d7f1c4f2b37f6f949a3b193ebd8d37c1d",
+      "bytes": 8241,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "reports/engineering/tasks/SUB-PILOT-02B-RELIABILITY-002.md",
+        "mode": "100644",
+        "git_blob_oid": "7150cd6bcdfde49fa3abcaf1d82aeafd0adec1ae"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "reports/vvr/tasks/NEX-VV-AUDIT-001.md",
+      "sha256": "3bba2a5767dfd10a93f95eecc08d8531f3073045b796976e7f28ddddf8f6e2fa",
+      "bytes": 27366,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "reports/vvr/tasks/NEX-VV-AUDIT-001.md",
+        "mode": "100644",
+        "git_blob_oid": "b74d91dc25c2c60f4ad50153aa573ff96f3c9bc6"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification/README.md",
+      "sha256": "bf5a86479275a208dbc4ea1551a6669a9e144b51ecc47454637889fabde297ce",
+      "bytes": 2171,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "isp_management_abstraction/verification/README.md",
+        "mode": "100644",
+        "git_blob_oid": "166b602f55780205246a169d8539ada1472f10e9"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/README.md",
+      "sha256": "75edb6141c8523a8eace78e91c2574be04e82c3e7dc6188613607e800aafc99d",
+      "bytes": 383,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agent-memory/README.md",
+        "mode": "100644",
+        "git_blob_oid": "0f214347dda7c190975d57b0c0dce15b1ec43c3f"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/code-formatter/MEMORY.md",
+      "sha256": "494067754a18e75d704df6d5a4d0063cefd969f6dedb7ddf337ed2f33e873e6c",
+      "bytes": 1159,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agent-memory/code-formatter/MEMORY.md",
+        "mode": "100644",
+        "git_blob_oid": "d3fa862b3348f3da4cb70846cf91c37cc0d3a9ab"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/contract-mapper/MEMORY.md",
+      "sha256": "266b53295a6de419f3118c47afe766cde27aaa33d287d971c5d93ee017bc19b2",
+      "bytes": 1570,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agent-memory/contract-mapper/MEMORY.md",
+        "mode": "100644",
+        "git_blob_oid": "d941629104135eab4cc33bfead736eda0d647f49"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/test-reviewer/MEMORY.md",
+      "sha256": "77a76dd8aa8444a9e24e1f299444cc7fd5c2e7c7a36c130a66465995150f8057",
+      "bytes": 2226,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agent-memory/test-reviewer/MEMORY.md",
+        "mode": "100644",
+        "git_blob_oid": "9e8b8786a8eb17bc8b4bfcac630e3c6d9dc9ba53"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/test-writer/MEMORY.md",
+      "sha256": "986751c30044131251548aca284470677c906a07e0c21cf5366e2c9a2301d053",
+      "bytes": 2052,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agent-memory/test-writer/MEMORY.md",
+        "mode": "100644",
+        "git_blob_oid": "ced2d9ed2939d111dbd1ae915e22a832a015512d"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agent-memory/test-writer/hook_blocks_git_words.md",
+      "sha256": "09c86a5b008d7c65887b123ece516379837bfe6d92b2a651a9227c2243183f03",
+      "bytes": 782,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agent-memory/test-writer/hook_blocks_git_words.md",
+        "mode": "100644",
+        "git_blob_oid": "436a23688791669947ce8cd76d1472df1f57c3bb"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agents/code-formatter.md",
+      "sha256": "3d6b5e519e104e71f94853dac8f53b895f5731dc41191444b6cf03e72b1223fe",
+      "bytes": 4244,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agents/code-formatter.md",
+        "mode": "100644",
+        "git_blob_oid": "1186a6202610ac361d2cc10b04a70af72cd58cdf"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agents/contract-mapper.md",
+      "sha256": "227710c921fc023b265fa22d13e1301a571b85f1ffc9420b25fada0db5c2a5cd",
+      "bytes": 5817,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agents/contract-mapper.md",
+        "mode": "100644",
+        "git_blob_oid": "752930a1bebef6c29677b621f9a6191a3c4119c2"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agents/test-reviewer.md",
+      "sha256": "22604011c4c6155c8bd1811fe00296d5765bfdb00f473e6d3ebe396c441e2035",
+      "bytes": 7685,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agents/test-reviewer.md",
+        "mode": "100644",
+        "git_blob_oid": "062ee970af0910e19ab4f688afe20247488bd094"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/agents/test-writer.md",
+      "sha256": "b5fbe24e4f68236d642c3521861937776fb631f9cb5449c929de8c34475cb825",
+      "bytes": 8165,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/agents/test-writer.md",
+        "mode": "100644",
+        "git_blob_oid": "38c97efc9273cb683c1c7565b05e1c60fd5ebd74"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/fetch-leaf.md",
+      "sha256": "480bf7b855a4a2fda55d6ca872d9251d6fb8ac30e1942839b3a0fc6b7e4beb16",
+      "bytes": 163,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/fetch-leaf.md",
+        "mode": "100644",
+        "git_blob_oid": "1b350a021913df7b1abd67f162b29ee3cd22e92b"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/format.md",
+      "sha256": "50c9f45c893bb63258fc4040ffa21581bb3966b98e42f9a83c57b56b9f141b3f",
+      "bytes": 315,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/format.md",
+        "mode": "100644",
+        "git_blob_oid": "2e1b16d2a373cfdf98c788b814794cbbbc0037f2"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/handoff.md",
+      "sha256": "56f682ec74eb68b212323e15bdfdb7c8a28ccde27260caca66ab9f6f76480ffa",
+      "bytes": 169,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/handoff.md",
+        "mode": "100644",
+        "git_blob_oid": "03e745bbbe80b429252924246b6614b01aa702ea"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/log.md",
+      "sha256": "be69e03f17511310669adfdc43988c308a9621e4f81fb3135e322aec38873628",
+      "bytes": 207,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/log.md",
+        "mode": "100644",
+        "git_blob_oid": "31fc5df2893222bea30988aa825a56b4aceaae3f"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/next-leaf.md",
+      "sha256": "078a4ad53da88384e60d38bf6c316df8c64f2b08fe9f8c214a0c400786ad47d2",
+      "bytes": 514,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/next-leaf.md",
+        "mode": "100644",
+        "git_blob_oid": "945a98f4c79becc0ea270cecc81393c14b43df61"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/pages.md",
+      "sha256": "89497adea41086bc5142fabb95f16d21f9f6cad055faf6d0f5f11f468d99a2b4",
+      "bytes": 90,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/pages.md",
+        "mode": "100644",
+        "git_blob_oid": "638a8505d68895e1bcc139a1663ec1241968e68c"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/record.md",
+      "sha256": "8c7d382ed71c573f19c44ab4b20f95a5399f6beb3cc6bf3d50fa745d3086eed5",
+      "bytes": 110,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/record.md",
+        "mode": "100644",
+        "git_blob_oid": "f91cc98a3fa15c0e4d13738e89a1444c4258efa8"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/rollup.md",
+      "sha256": "5545830ac6274f55ecc6b58e4bdbc7ef4eec5caf285bd36c7e623db4524b9fc9",
+      "bytes": 132,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/rollup.md",
+        "mode": "100644",
+        "git_blob_oid": "33c467725e49494d90e3133c1bcb9875e0a2bc09"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/run.md",
+      "sha256": "0169908fe34ba2cee3539d3083ab91bef748bc55ba9530f6c2b045de42683870",
+      "bytes": 195,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/run.md",
+        "mode": "100644",
+        "git_blob_oid": "172dd09e2a12e68533776e0099bec4119fdb2ff1"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/commands/status.md",
+      "sha256": "8a45cd14bc81c803d41217ef8eecba137c05c2cc9850327ecf0f01fe3e2ab184",
+      "bytes": 307,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/commands/status.md",
+        "mode": "100644",
+        "git_blob_oid": "926127a887b845df4ff673cd8f909e6f027fd886"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/README.md",
+      "sha256": "d02b6b2403e5b027be445c130f7a263d88de1b6f770a0b01f04fa238cdc7f5a7",
+      "bytes": 2696,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/hooks/README.md",
+        "mode": "100644",
+        "git_blob_oid": "2cbce2e73652290eebd756b376a9cdafe4c0a385"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/check_written.py",
+      "sha256": "cc113a82a0b32749d1efed04954406d4c2ad5ebe5224533cd9ae9caa4544892c",
+      "bytes": 2039,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/hooks/check_written.py",
+        "mode": "100644",
+        "git_blob_oid": "dc427365b2154665b4160bc0d51d7a2d958eb00b"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/format_go.py",
+      "sha256": "7a8b3dc63a5f6130940d81678d40bf7c6457e3959dbb7b1bba5fba328d229a63",
+      "bytes": 2384,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/hooks/format_go.py",
+        "mode": "100644",
+        "git_blob_oid": "14708c68b7f86c9efbe159dea4fdfd895e4736af"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/guard_bash.py",
+      "sha256": "f4de25105e50b1e58d0adee022b4c693a83ca29ef8a9e8543fde96ebe24837e9",
+      "bytes": 3820,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/hooks/guard_bash.py",
+        "mode": "100644",
+        "git_blob_oid": "01f12faba535b281f9ef4ddb2d6d60e681201298"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/guard_edit.py",
+      "sha256": "6dba662e558bd6a3de03728db61f65160912659c6cc1d1ec62d164945a08917c",
+      "bytes": 2827,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/hooks/guard_edit.py",
+        "mode": "100644",
+        "git_blob_oid": "d4a4f2d012855f35094d2baa5be51269a35a9ece"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/session_start.py",
+      "sha256": "ad5d53981e3d2329888a2bab35f3ab9d40c7c44259a136a7480fc26a077cdd3f",
+      "bytes": 999,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/hooks/session_start.py",
+        "mode": "100644",
+        "git_blob_oid": "a9972888162b13e2379265878ec2a954b5f57808"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/hooks/test_hooks.py",
+      "sha256": "336275456513dcc9c0e71cd156ac3b7de15392da55906f7e75a83df5b0abf8a6",
+      "bytes": 7168,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/hooks/test_hooks.py",
+        "mode": "100644",
+        "git_blob_oid": "ea77d92067acaa8b2ff0d22455418a0be921e2fb"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/README.md",
+      "sha256": "f22df69e4df3f82ddc68123d153b3daef674b5545031b002dba124d8b54314a9",
+      "bytes": 1005,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/rules/README.md",
+        "mode": "100644",
+        "git_blob_oid": "46bb48cbc17aa37eb16fcfe70d9777448fd59664"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/delegation.md",
+      "sha256": "5876096af027eb69552deb4efb5cc1411bed33ba5ab769590a1b22aaea5690b3",
+      "bytes": 1411,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/rules/delegation.md",
+        "mode": "100644",
+        "git_blob_oid": "9d108119d940eaf7881a2d70a51ec2d6c296f2be"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/git.md",
+      "sha256": "ced97edb9364a9681684f56447ee9e79d146929de467cb10ee1d79ed592728db",
+      "bytes": 1384,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/rules/git.md",
+        "mode": "100644",
+        "git_blob_oid": "fe02c34c10f5290db5fa33bccf3773f7c8d7ed6a"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/goal-tree.md",
+      "sha256": "6d63a90625dbeafdf874c95a93925f0c2bc68d93e10c39d834843accc836bbf9",
+      "bytes": 3330,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/rules/goal-tree.md",
+        "mode": "100644",
+        "git_blob_oid": "846f29fb5df10e7430b185ef7139d463de07ffa6"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/judging.md",
+      "sha256": "4c9c795aa2f9dcb7778cbf2e490470ed1387451e8f03e86da22f80c0386004c9",
+      "bytes": 1820,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/rules/judging.md",
+        "mode": "100644",
+        "git_blob_oid": "7e374111cd22ca64f16867f2a53ce50dac5ba1ba"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/runs-and-evidence.md",
+      "sha256": "cacdae17da1f00d6da2d78243cd10df4083039c6cdd275bb04917567e534b181",
+      "bytes": 1502,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/rules/runs-and-evidence.md",
+        "mode": "100644",
+        "git_blob_oid": "fbdcc489b90557fc0854a2f6be921ada27790001"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/security-handling.md",
+      "sha256": "d5a524851dfc6eeb25005325e4670b9332ad3cf35b8a58d584002f228f31d7a5",
+      "bytes": 658,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/rules/security-handling.md",
+        "mode": "100644",
+        "git_blob_oid": "34859a66eaff204b588048275da91d860c87b10c"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/session.md",
+      "sha256": "ccdecb8b5bd6948e877f78bbc1a5f69c4aa037a9822de62c5148a7c105136b73",
+      "bytes": 1558,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/rules/session.md",
+        "mode": "100644",
+        "git_blob_oid": "e4c67d06889e9ce94030ed4b16aaa5242e7df895"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/rules/verification-code.md",
+      "sha256": "fe2bffc23c11f3207efc249770be70c5e2f3b2d01fa527e0e1658d1700ecad9f",
+      "bytes": 1588,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/rules/verification-code.md",
+        "mode": "100644",
+        "git_blob_oid": "78edfe2915d5b79c2c7b475d82cae4fd56ad7e7a"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/settings.json",
+      "sha256": "af627a35fd4dd530506413e9518ecd93985892e5f21c6f7a8254cdecb25844e6",
+      "bytes": 1305,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/settings.json",
+        "mode": "100644",
+        "git_blob_oid": "4ea8f1d7795856ce42f15d2aaba8e4204cd39979"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/delegate-leaf/SKILL.md",
+      "sha256": "4067875f790f88e921e084e5d07358b018afa707bb9f3b67b3a9ccbd49ae2f39",
+      "bytes": 1594,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/delegate-leaf/SKILL.md",
+        "mode": "100644",
+        "git_blob_oid": "fa327dcf789435c4efe274cc285902cbd6e99788"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/fetch-leaf/SKILL.md",
+      "sha256": "a1d7256cb1b1aaa639ed37baadf5b967c07c5127e42daaf2dbbb9ed0766fc505",
+      "bytes": 2102,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/fetch-leaf/SKILL.md",
+        "mode": "100644",
+        "git_blob_oid": "17e97064e273ab99fd1c7c292b1ab29c9cb3c54b"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/format-code/SKILL.md",
+      "sha256": "29e2567253c9479a17379be8759891372f9f684920d51153d66984a8cac9ad0d",
+      "bytes": 2223,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/format-code/SKILL.md",
+        "mode": "100644",
+        "git_blob_oid": "a23b00f69fa90fe13417f954239caa48609fbd61"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/format-code/invariants.py",
+      "sha256": "05a93adb39d9651d3bb04df0ce26958eca984838ade675511159f25e5dd07dad",
+      "bytes": 3378,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/format-code/invariants.py",
+        "mode": "100644",
+        "git_blob_oid": "f0661591d79939e74e43ba804d056a050d072b35"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/format-code/test_invariants.py",
+      "sha256": "7a859f5bebfc8d3422475d4f59a4ad59af9f416e0490836ac8a24581b0856227",
+      "bytes": 2237,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/format-code/test_invariants.py",
+        "mode": "100644",
+        "git_blob_oid": "503ef8109e7cb2807c56eba0a7b19be59415928d"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/record-result/SKILL.md",
+      "sha256": "aaa764ab0707e29def04792a6efc776c6ce13e681846470db585b8de21d97297",
+      "bytes": 1306,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/record-result/SKILL.md",
+        "mode": "100644",
+        "git_blob_oid": "228b72971141ad077183fca63c01caf451a78820"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/refresh-pages/SKILL.md",
+      "sha256": "939b103ef6a36b5821d8c0f38b06eba6cbbdc5200ba5864cf2b2b28892283ae0",
+      "bytes": 1152,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/refresh-pages/SKILL.md",
+        "mode": "100644",
+        "git_blob_oid": "067ad7c631fa6141f6f4ae81c0aca8a305405461"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/rollup/SKILL.md",
+      "sha256": "1b0a32ec8dee451da1f20364453427769521263b7713af368e53de772ae8c29d",
+      "bytes": 969,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/rollup/SKILL.md",
+        "mode": "100644",
+        "git_blob_oid": "d95046fbfbbdaecb3a5c621c198428e54f729379"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/run-module/SKILL.md",
+      "sha256": "46e4d1f64c797faeb08c43711e8dbfa56b965203d247febbe0984f3db57eb24b",
+      "bytes": 1351,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/run-module/SKILL.md",
+        "mode": "100644",
+        "git_blob_oid": "04fa2dd38b04f41bb5451cbebcf29ad845297dfc"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.claude/skills/uvm-component/SKILL.md",
+      "sha256": "c9b35ee56e3b5dd523202fa906003054c952b0c28037afa1869caa8fb0680ed5",
+      "bytes": 3967,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.claude/skills/uvm-component/SKILL.md",
+        "mode": "100644",
+        "git_blob_oid": "80f60b1db658b92d3ad5962611f0478af75e0e92"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/.gitignore",
+      "sha256": "70e0e9c09c64b19f5d7f80a93ae3fedd8f1e9a7bdaf763f370b06c2780a074b7",
+      "bytes": 298,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/.gitignore",
+        "mode": "100644",
+        "git_blob_oid": "87cb1b4a2053b48490a66c3c5fe284ab42f4b140"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/AGENTS.md",
+      "sha256": "d96df7e867f964755c0517d0ab7a8627e32d4ce1969bfcd5b9546b1151cfab80",
+      "bytes": 4270,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/AGENTS.md",
+        "mode": "100644",
+        "git_blob_oid": "da6f29ada6e34043a5beaf954c8ea85426965a96"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/CLAUDE.md",
+      "sha256": "56673d24dae3f9adc15f974c0723e899f47fdf4cfc16e019a44d39bd091f325a",
+      "bytes": 163,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/CLAUDE.md",
+        "mode": "100644",
+        "git_blob_oid": "8c4bc815d77805e0c889a417e08f06c5dd6f714c"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/README.md",
+      "sha256": "80f476ff26eaa1d36ff95058b1235574f5ccc208d1426616d43bd6a7dcae4067",
+      "bytes": 288,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/README.md",
+        "mode": "100644",
+        "git_blob_oid": "480133286b8a20d9e6cb756845d61bcbd43fd169"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/status.sh",
+      "sha256": "5a101e0d04b9455f152d03ee52256f8cc6b07ff32217ffb9788b0bd34960b79a",
+      "bytes": 147,
+      "mode": "0755",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/status.sh",
+        "mode": "100755",
+        "git_blob_oid": "d69ee9a239fe9894ae0d516fcaaa0eb60e317d1c"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/tools/contracts_view.py",
+      "sha256": "9104da4d7b6e0f57e5addc2cb3a2dfe63678e94ac3dec7e31c0ffa6b89728967",
+      "bytes": 52686,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/tools/contracts_view.py",
+        "mode": "100644",
+        "git_blob_oid": "efd439961d677bf8d247fa1d35405b1c42a646be"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/tools/level0_view.html",
+      "sha256": "5e394933d4eadc9355680a423c28daf89dad0e2fd0f46751a0e203aac4aab045",
+      "bytes": 50040,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/tools/level0_view.html",
+        "mode": "100644",
+        "git_blob_oid": "fe1cf0a0f613ce922dd90cfb874b76fd847956de"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/tools/level0_view.py",
+      "sha256": "001cef6fd80c889fea6a9984d2fd082f0d3af16dc5461caf1e2485e6c080a31d",
+      "bytes": 6776,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/tools/level0_view.py",
+        "mode": "100644",
+        "git_blob_oid": "c0115b943c62e7678cd550d9dff8b5b3c6a8c391"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/tools/plan_view.py",
+      "sha256": "2be9ab002add7be30cd2383e70d8cf2d63d0ebdedf504164fcb51bb3cbc54812",
+      "bytes": 5476,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/tools/plan_view.py",
+        "mode": "100644",
+        "git_blob_oid": "7d1bcb7277bfb95f57804906d66f9d21c3ea0c7b"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/tools/plan_view.template.html",
+      "sha256": "56b0f19af80870406c6bf6f0aef909be852f280082abf909feb37ae872f9eab7",
+      "bytes": 13152,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/tools/plan_view.template.html",
+        "mode": "100644",
+        "git_blob_oid": "f77e8f8a34ca541bb7a910e50474f97674fa6a9d"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/tools/state.py",
+      "sha256": "2a8f4072a5f9312cf618953650f4e085d44bcf9cc7cc0d08005aa0d16a14b8f2",
+      "bytes": 41654,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/tools/state.py",
+        "mode": "100644",
+        "git_blob_oid": "fa2c0c6012b208adaddf470b3902f07eef5be48a"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/tools/status.py",
+      "sha256": "06b78f8658715b3e56e67fbcac03cd350b68e009b347de07703fd2c16dcd7986",
+      "bytes": 20177,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/tools/status.py",
+        "mode": "100644",
+        "git_blob_oid": "7c549b1e1dc5f9083331ec1b90f031285303c648"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/tools/test_state.py",
+      "sha256": "f7e0878e89bdef5530afd319faa481238980cc0ac367b9a7dd4e0a0a2559eb96",
+      "bytes": 19861,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/tools/test_state.py",
+        "mode": "100644",
+        "git_blob_oid": "e7a20a299cc3f26c5816037a9fd2a681a0a0ce55"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    },
+    {
+      "path": "verification_workspace/tools/test_status_summary.py",
+      "sha256": "1cd28a1c4652e5d663d9dc4c5cffebb2fd08c3f1ae656402388d8f7d71f3583d",
+      "bytes": 14466,
+      "mode": "0644",
+      "source_identity": {
+        "repository": "rupesh007/techmind_project_docker_space",
+        "ref": "vvr/nex-vv-audit-001",
+        "commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+        "tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+        "path": "verification_workspace/tools/test_status_summary.py",
+        "mode": "100644",
+        "git_blob_oid": "86acfb27549057204232e754d31118de1a264278"
+      },
+      "classification": "SOURCE_MATERIALIZED"
+    }
+  ],
+  "digest_exclusions": [
+    "This manifest excludes its own digest to avoid recursion.",
+    "The independent review receipt and final checksum index are appended after reviewers bind to this candidate; their digests are recorded in final-artifact-checksums.json."
+  ]
+}

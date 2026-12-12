@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "source_repository": "rupesh007/techmind_project_docker_space",
+  "selected_vvr_ref": "refs/heads/vvr/nex-vv-audit-001",
+  "selected_vvr_commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+  "selected_vvr_tree": "a25fadce4a781ada3591b4059e0bbc1ef81a84f8",
+  "target_repository": "rupesh007/NexSutra_Camera_Platform",
+  "target_extraction_baseline": {
+    "ref": "refs/heads/migration/extracted-baseline",
+    "commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+    "tree": "9d18f0b46521f7f3fe2e093a6782923a5045335c"
+  },
+  "g3_input": {
+    "publication_commit": "7639315e28b8cbfb59721b4ba01660293c624d75",
+    "reviewed_candidate": "c6029f2decbceae3ba91331937ca90f0381fdbcc",
+    "artifact_manifest_sha256": "933792cd57ac12b505d816a8ea8ecf54b2ac6d3eebe7dbed74e5f1427ed4451c",
+    "verdict": "PARTIAL; accepted for migration only under the current owner amendment"
+  },
+  "source_file_inventory": {
+    "path": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/source-destination-inventory.json",
+    "sha256": "1ad4bba751607d5884480c75b1431663307f26a229ed80aea8b4ad90d46bb837",
+    "source_paths_accounted": 121,
+    "new_target_files": 118,
+    "existing_identical_target_files": 3,
+    "byte_identical_materializations": 86,
+    "materializations_with_path_adaptations": 32
+  },
+  "path_adaptation_ledger": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/path-adaptation-ledger.json",
+  "source_ref_reconciliation": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/source-ref-reconciliation.json",
+  "conflict_decisions": "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/conflict-decisions.json",
+  "target_file_identity_evidence": "Each source file's full source commit, source Git blob/mode, source SHA-256, destination path/mode, and destination SHA-256 are itemized in source-destination-inventory.json. Historical documents are not treated as current test evidence."
+}

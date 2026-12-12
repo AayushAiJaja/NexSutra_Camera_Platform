@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-MIG-ENGINEERING-CONTINUITY-001",
+  "owner_direction_source": "Published contract commit fe2d860f7dd3f383f483ef8ab9495aa4f7cc6767",
+  "migration_objective": "Establish an independent engineering baseline with maintained source integrity and engineering continuity; migration is not product qualification or pilot readiness.",
+  "accepted_g3": {
+    "verdict": "PARTIAL",
+    "publication_commit": "7639315e28b8cbfb59721b4ba01660293c624d75",
+    "reviewed_candidate": "c6029f2decbceae3ba91331937ca90f0381fdbcc",
+    "manifest_sha256": "933792cd57ac12b505d816a8ea8ecf54b2ac6d3eebe7dbed74e5f1427ed4451c",
+    "migration_disposition": "ACCEPTED AS SUFFICIENT FOR MIGRATION ONLY; factual verdict and every limitation retained"
+  },
+  "g3_limits_preserved": [
+    "G3-BLOCK-001",
+    "G3-LIMIT-002",
+    "G3-LIMIT-003"
+  ],
+  "g4": {
+    "status": "DEFERRED_TO_POST-MIGRATION_PRODUCT_DEVELOPMENT",
+    "qualification_claim": "NONE"
+  },
+  "g5_continuity_result": "PARTIAL_PENDING_OWNER_REVIEW; published collateral is materialized, while referenced VVR code/state/review results remain inaccessible or absent",
+  "g6": {
+    "status": "PENDING",
+    "owner_authorization": "NOT GRANTED",
+    "cutover_or_default_branch_change": "NOT AUTHORIZED"
+  },
+  "controls_preserved": [
+    "security",
+    "privacy",
+    "source provenance",
+    "exact baseline",
+    "independent specialist reviews",
+    "human approval for G6",
+    "no product implementation changes",
+    "no hosted CI dispatch",
+    "no NEAF dependency"
+  ]
+}

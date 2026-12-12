@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "decisions": [
+    {
+      "id": "COLL-CONFLICT-001",
+      "area": "Published VVR collateral baseline versus later source main/extraction refs",
+      "candidates": [
+        {"ref": "vvr/nex-vv-audit-001", "commit": "a9353a2479f945165e92bc0d542f024af7d70c97", "state": "contains the current published VVR 0.4 draft, Claude/Codex prompts, and tracked verification workspace"},
+        {"ref": "main", "commit": "844fffc35a766b5aeef6240e98abcb4ce2e2f043", "state": "VVR/workspace paths deleted relative to the VVR branch"},
+        {"ref": "codex/nex-mig-extract-001", "commit": "37c5e48e65b114e7935ba95c1d3d2a47f721bb61", "state": "66 selected VVR/workspace/report paths deleted relative to the VVR branch"}
+      ],
+      "decision": "Materialize the pinned VVR branch collateral set as a separate lineage, preserve its draft/historical statuses, do not merge branches, and do not infer deletion as superseding the published VVR work.",
+      "rationale": "The owner-directed continuity contract names the exact VVR branch/commit and requires preservation without promoting drafts.",
+      "status": "RESOLVED_FOR_COLLATERAL_PRESERVATION; VVR approval remains open"
+    },
+    {
+      "id": "COLL-CONFLICT-002",
+      "area": "Existing camera contracts and design proposals",
+      "candidates": ["VVR source branch a9353a2", "target extraction baseline c58af76"],
+      "decision": "Reuse target files unchanged where source path/mode/blob match; do not duplicate or overwrite.",
+      "evidence": "existing-product-collateral-verification.json: all 72 source contract files and six source design proposals have identical target mode/blob identities.",
+      "status": "RESOLVED_IDENTICAL"
+    },
+    {
+      "id": "COLL-CONFLICT-003",
+      "area": "Camera specialist Codex configuration",
+      "candidates": ["11 camera agent files at source VVR commit", "three camera agent files already in target baseline"],
+      "decision": "Reuse the three byte/mode-identical files; add only the eight missing camera specialist definitions. Do not copy ISP-wide agents or NEAF orchestrator configuration.",
+      "status": "RESOLVED_WITHOUT_OVERWRITE"
+    },
+    {
+      "id": "COLL-PATH-001",
+      "area": "Verification README and dated engineering status path",
+      "decision": "Map `isp_management_abstraction/verification/README.md` to `verification/README.md`; archive the dated `docs/camera-platform/ENGINEERING-STATUS.md` as `docs/camera-platform/history/ENGINEERING-STATUS-2026-10-21.md`.",
+      "rationale": "The Go module is at repository root; the source status is explicitly dated and must not be presented as current.",
+      "status": "RESOLVED; mappings recorded per file"
+    },
+    {
+      "id": "VVR-EXT-001",
+      "area": "External verification code and review result references",
+      "decision": "Do not select or synthesize missing `test/verification-infra`, `nexsutra_verification`, SPEC-002 result, or SPEC-003 result. Preserve the published prompts and record exact missing-ref evidence as a continuation blocker.",
+      "status": "UNRESOLVED_EXTERNAL_SOURCE; exact owner remediation is in POST-MIGRATION-BACKLOG.json"
+    }
+  ]
+}

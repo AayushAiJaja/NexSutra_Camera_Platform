@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "items": [
+    {
+      "id": "EX-VVR-CODE-001",
+      "item": "Earlier VVR verification framework on test/verification-infra / nexsutra_verification",
+      "class": "UNAVAILABLE_REQUIRED_CONTINUITY_INPUT",
+      "evidence": "No matching branch in the complete source remote ref snapshot; gh repo view and git ls-remote for rupesh007/nexsutra_verification returned repository not found; no local checkout exists.",
+      "action": "Request exact accessible repository/ref/commit and rights confirmation, or separately authorize a new VVR framework task. Do not write replacement tests in this migration task."
+    },
+    {
+      "id": "EX-VVR-STATE-001",
+      "item": "Ignored workspace test_plan/test_status/state/inventory/rules/evidence and local settings",
+      "class": "NOT_PUBLISHED_OR_PRESENT",
+      "evidence": "Source README/.gitignore state these are excluded from Git; source worktree scan found zero ignored/untracked verification_workspace files.",
+      "action": "Recover only sanitized approved workspace state/evidence through owner-held source; otherwise establish a new plan only under separately authorized VVR work."
+    },
+    {
+      "id": "EX-VVR-REVIEW-002",
+      "item": "NEX-VVR-SPEC-002 completed review/report",
+      "class": "RESULT_NOT_FOUND",
+      "evidence": "Prompt exists on vvr/nex-vv-audit-001; no vvr/nex-vvr-spec-002 ref/report in remote snapshot, and v0.4 says the task branch/report were not taken.",
+      "action": "Treat prompt as input only; recover and reconcile results or obtain a new review."
+    },
+    {
+      "id": "EX-VVR-REVIEW-003",
+      "item": "NEX-VVR-SPEC-003 completed review/report",
+      "class": "RESULT_NOT_FOUND",
+      "evidence": "Codex prompt exists on vvr/nex-vv-audit-001; no vvr/nex-vvr-spec-003 ref/report in remote snapshot.",
+      "action": "Do not assert the requested review occurred; authorize and publish review if still required."
+    },
+    {
+      "id": "EX-RAW-001",
+      "item": "Raw VVR/subscriber/media run evidence and personal local settings",
+      "class": "EXCLUDED_PROTECTED_OR_ABSENT",
+      "evidence": "No raw evidence was present as Git-tracked collateral; historical reports cite private records but do not embed them.",
+      "action": "Keep raw evidence in owner-controlled restricted storage; reference only sanitized metadata and digest if later used."
+    },
+    {
+      "id": "EX-VENDOR-001",
+      "item": "Vendor SDKs, manuals, firmware, binaries and physical ODM materials",
+      "class": "EXCLUDED_RIGHTS_AND_PHYSICAL_QUALIFICATION",
+      "evidence": "Not present in the selected collateral set; prior approved extraction excludes restricted assets.",
+      "action": "Acquire only after written rights, privacy and hardware qualification decisions."
+    }
+  ]
+}

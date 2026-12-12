@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexSutra — Level 0: how each goal is verified</title>
+<style>
+  :root { --bg:#0f1420; --panel:#161d2c; --card:#1c2437; --line:#2c3650; --text:#e6eaf2; --mute:#93a0b8; --accent:#7fb4ff;
+          --good:#5fd39a; --bad:#ff7b7b; --warn:#ffc266; --part:#c59bff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .wrap { max-width:1320px; margin:0 auto; padding:16px 22px 30px; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .sub { color:var(--mute); font-size:12.5px; }
+  code, .mono { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; }
+  a { color:var(--accent); }
+  .how { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; margin:12px 0 6px; }
+  .how div { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:12.5px; position:relative; }
+  .how div b { display:block; color:var(--accent); font-size:12px; }
+  .how div:not(:last-child)::after { content:"▶"; position:absolute; right:-9px; top:40%; color:var(--mute); font-size:10px; }
+  .tabs { display:flex; gap:6px; margin:14px 0 10px; flex-wrap:wrap; }
+  .tabs a { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:8px; padding:6px 12px; text-decoration:none; font-size:13px; }
+  .tabs a b { color:var(--accent); margin-right:6px; }
+  .tabs a.on { border-color:var(--accent); background:#22304d; }
+  .goal h2 { font-size:17px; margin:0; } .goal .purpose { color:var(--mute); margin:2px 0 8px; }
+  .row { display:grid; grid-template-columns:minmax(0, 1fr) 380px; gap:12px; }
+  .stage { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:6px; }
+  svg.scene { width:100%; height:auto; display:block; }
+  .cap { min-height:44px; padding:6px 10px 2px; font-size:13.5px; }
+  .cap .n { color:var(--mute); font-size:12px; margin-right:6px; }
+  .ctl { display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:6px 8px 4px; border-top:1px solid var(--line); }
+  button { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button:hover { border-color:var(--accent); } button.on { border-color:var(--accent); color:var(--accent); }
+  .seg { display:inline-flex; } .seg button { border-radius:0; } .seg button:first-child { border-radius:6px 0 0 6px; } .seg button:last-child { border-radius:0 6px 6px 0; }
+  .seg button.bad.on { border-color:var(--bad); color:var(--bad); }
+  .spacer { flex:1; }
+  .leaves { display:flex; gap:5px; flex-wrap:wrap; padding:4px 8px 8px; }
+  .leaves button { font-family:ui-monospace, Menlo, monospace; font-size:11.5px; padding:3px 7px; }
+  .leaves button.done { border-color:#3c5a48; } .leaves button.donef { border-color:#6a3c44; }
+  .leaves button.cur { border-color:var(--accent); background:#22304d; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13px; align-self:start; }
+  .panel h3 { margin:0 0 2px; font-size:14px; } .panel .lid { font-family:ui-monospace, Menlo, monospace; color:var(--accent); }
+  .panel .k { color:var(--mute); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; margin-top:9px; }
+  .panel .v { font-family:ui-monospace, Menlo, monospace; font-size:11.5px; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:5px 7px; word-break:break-word; white-space:pre-wrap; }
+  .panel .v.wait { color:var(--mute); font-style:italic; font-family:inherit; }
+  .panel .v.diff { border-color:var(--bad); }
+  .verdict { margin-top:10px; padding:7px 10px; border-radius:8px; font-weight:650; display:none; }
+  .verdict.show { display:block; animation:pop .45s ease-out both; }
+  .verdict.pass { background:#173327; color:var(--good); border:1px solid #2f6b4c; }
+  .verdict.fail { background:#3a1d23; color:var(--bad); border:1px solid #7a3340; }
+  .verdict small { display:block; font-weight:400; color:var(--text); margin-top:2px; }
+  .fault { border-left:3px solid var(--bad); padding:4px 8px; margin-top:8px; background:#26171c; border-radius:4px; display:none; }
+  .fault.show { display:block; }
+  footer { margin-top:18px; color:var(--mute); font-size:12px; border-top:1px solid var(--line); padding-top:8px; }
+  footer li { margin:2px 0; }
+
+  /* SVG */
+  .bx { fill:var(--card); stroke:var(--line); stroke-width:1.3; }
+  .bxa { fill:#1b2a45; stroke:var(--accent); stroke-width:1.6; }
+  .bxg { fill:#163126; stroke:var(--good); stroke-width:1.4; }
+  .bxb { fill:#3a1d23; stroke:var(--bad); stroke-width:1.4; }
+  .bxw { fill:#3a301a; stroke:var(--warn); stroke-width:1.4; }
+  .bxp { fill:#2a2145; stroke:var(--part); stroke-width:1.4; }
+  .bxs { fill:#141a27; stroke:#262f45; stroke-width:1; stroke-dasharray:4 3; }
+  .bxn { fill:none; stroke:var(--line); stroke-width:1.2; stroke-dasharray:5 4; }
+  text { fill:var(--text); font-size:13px; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  text.m { fill:var(--mute); font-size:11.5px; }
+  text.h { font-weight:650; font-size:13.5px; }
+  text.hd { fill:var(--mute); font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
+  text.c { font-family:ui-monospace, Menlo, monospace; font-size:11.5px; }
+  text.g { fill:var(--good); } text.b { fill:var(--bad); } text.a { fill:var(--accent); } text.w { fill:var(--warn); } text.p { fill:var(--part); }
+  text.strike { text-decoration:line-through; fill:var(--mute); }
+  .ar { stroke:var(--mute); stroke-width:1.4; fill:none; }
+  .ara { stroke:var(--accent); stroke-width:1.8; fill:none; }
+  .arb { stroke:var(--bad); stroke-width:1.8; fill:none; stroke-dasharray:5 4; }
+  .arg { stroke:var(--good); stroke-width:1.6; fill:none; }
+  .mv { animation:mv 1.6s cubic-bezier(.45,.05,.35,1) both; }
+  @keyframes mv { 0% { transform:translate(var(--x1), var(--y1)); opacity:0; } 10% { opacity:1; }
+                  75% { transform:translate(var(--x2), var(--y2)); opacity:1; } 100% { transform:translate(var(--x2), var(--y2)); opacity:0; } }
+  .mv.d1 { animation-delay:.35s; } .mv.d2 { animation-delay:.7s; } .mv.d3 { animation-delay:1.05s; }
+  .pop { animation:pop .55s ease-out both; transform-box:fill-box; transform-origin:center; }
+  .pop.d1 { animation-delay:.3s; } .pop.d2 { animation-delay:.6s; } .pop.d3 { animation-delay:.9s; }
+  @keyframes pop { from { opacity:0; transform:scale(.6); } to { opacity:1; transform:scale(1); } }
+  .grow { transform-box:fill-box; transform-origin:left center; animation:grow 1.3s ease-out both; }
+  @keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  .pulse { animation:pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.45; } }
+  .shake { animation:shake .5s ease-in-out .5s both; transform-box:fill-box; }
+  @keyframes shake { 20%,60% { transform:translateX(-5px); } 40%,80% { transform:translateX(5px); } }
+  @media (prefers-reduced-motion: reduce) { .mv, .pop, .grow, .pulse, .shake, .verdict.show { animation-duration:.01s !important; animation-delay:0s !important; } }
+  @media (max-width:1000px) { .row { grid-template-columns:1fr; } .how { grid-template-columns:repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Level 0: how each goal of the testbench base is verified</h1>
+  <div class="sub">Level 0 checks the testbench itself (<code>verification/uvm/</code>), not the camera platform. Five goals, 19 leaves; one animation per goal walks through its leaves. Switch to <b>Broken copy</b> to see the leaf's negative control (<code>VERIFY_FAULT</code>) make it fail.</div>
+
+  <div class="how">
+    <div><b>1 · One run</b><code>TestL0</code> calls <code>core.Start</code> once (module <code>uvm</code>, level L0, unit evidence).</div>
+    <div><b>2 · Expect</b>For each leaf: <code>run.Expect(id, action, expected)</code>, the outcome written in spec 10.2.</div>
+    <div><b>3 · Drive the part</b>The leaf's <code>observe</code> feeds one input to the real part (or to its broken copy).</div>
+    <div><b>4 · Observe</b>What the part did, as text: <code>run.Observe(id, observed)</code>.</div>
+    <div><b>5 · Compare</b>The core scoreboard compares expected with observed: equal is PASS, anything else FAIL.</div>
+    <div><b>6 · Record</b>One <code>record.json</code> per run: 19 checks, commit, baseline, Go version.</div>
+  </div>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div class="goal" id="goal"></div>
+
+  <footer>
+    <ul>
+      <li><b>Sources.</b> Leaves, inputs and expected outcomes: <code>verification/uvm/*_test.go</code> and spec <code>docs/vvr/NEX-VVR-SPEC-001.md</code> section 10.2, at branch commit <code id="fcommit"></code> (<code>vvr/nex-vv-framework-001</code>). Broken copies: <code>uvm/faults_test.go</code>.</li>
+      <li><b>Observed values</b> come from the runs <code>tools/level0_view.py</code> made when it generated this page (<span id="fdate"></span>): one normal run (<span id="fnormal"></span>) and one run per <code>VERIFY_FAULT</code> control (<span id="fctl"></span>), Go <span id="fgo"></span>, product base <code id="fbase"></code><span id="fdirty"></span>. <b>These are scratch runs, not evidence</b>: written to a temporary folder outside <code>evidence/</code>, then deleted; they are not counted.</li>
+      <li><b>Status</b> (from <code>verification_state.json</code>): <span id="fstatus"></span></li>
+      <li><b>Written by hand</b> in the page template <code>tools/level0_view.html</code>: the scenes, the captions and the one-line summaries of the broken copies. The generator refuses to run if the Level 0 leaves or controls no longer match the scenes. Generated <span id="fgen"></span>, on demand only.</li>
+    </ul>
+  </footer>
+</div>
+<script>
+const DATA = __DATA__;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- SVG helpers ---------- */
+const R = (x, y, w, h, cls = "bx", extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="${cls}" ${extra}/>`;
+const T = (x, y, s, cls = "", anchor = "start") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(s)}</text>`;
+const L = (x1, y1, x2, y2, cls = "ar") => `<path d="M${x1},${y1} L${x2},${y2}" class="${cls}" marker-end="url(#ah${cls === "arb" ? "b" : cls === "arg" ? "g" : ""})"/>`;
+const tw = s => s.length * 7 + 18;
+function chip(cx, cy, label, cls = "bxa", tcls = "c") {
+  const w = tw(label);
+  return `<g>${R(cx - w / 2, cy - 12, w, 24, cls)}${T(cx, cy + 4, label, tcls, "middle")}</g>`;
+}
+function mv(x1, y1, x2, y2, label, cls = "bxa", d = 0, tcls = "c") {
+  return `<g class="mv${d ? " d" + d : ""}" style="--x1:${x1}px;--y1:${y1}px;--x2:${x2}px;--y2:${y2}px">${chip(0, 0, label, cls, tcls)}</g>`;
+}
+const pop = (inner, d = 0) => `<g class="pop${d ? " d" + d : ""}">${inner}</g>`;
+const DEFS = `<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#93a0b8"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff7b7b"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5fd39a"/></marker></defs>`;
+
+/* ---------- T01 Factory ---------- */
+function drawFactory(s) {
+  let o = T(20, 26, "The test asks", "hd") + T(300, 26, "Factory (one per run)", "hd") + T(680, 26, "What it made", "hd");
+  (s.req || []).forEach((r, i) => {
+    const on = i === (s.req.length - 1);
+    o += R(16, 40 + i * 44, 250, 34, on ? "bxa" : "bx") + T(26, 62 + i * 44, r, "c");
+  });
+  o += R(296, 36, 360, 344, "bxs");
+  // registry
+  o += T(312, 60, "Registry: constructors and faults", "m");
+  const reg = [["driver", "normal"], ["driver", "slow"], ["fault", "driver-drops-items"]];
+  reg.forEach(([k, n], i) => {
+    const hi = s.hiReg === i, y = 68 + i * 30;
+    const swapped = s.faultOn && i === 0;
+    o += R(312, y, 328, 25, hi ? "bxa" : (i === 2 && s.faultOn ? "bxb" : "bx"));
+    o += T(322, y + 17, k + " → " + n, "c" + (swapped ? " strike" : "") + (i === 2 ? " b" : ""));
+    if (i === 2 && s.faultOn) o += pop(T(630, y + 17, "replaces normal driver", "m b", "end"));
+    if (s.regDup && s.regDup[i]) o += pop(T(630, y + 17, s.regDup[i], s.regDup[i].includes("accepted") ? "c b" : "c g", "end"), 1);
+  });
+  // overrides
+  o += T(312, 182, "Overrides", "m");
+  o += R(312, 190, 328, 25, s.typeOv ? "bxw" : "bx") + T(322, 207, "type: driver → " + (s.typeOv || "—"), "c" + (s.typeOv ? " w" : ""));
+  o += R(312, 220, 328, 25, s.instOv ? "bxw" : "bx") + T(322, 237, "instance: phone[1] → " + (s.instOv || "—"), "c" + (s.instOv ? " w" : ""));
+  // decisions
+  o += T(312, 268, "Decisions (recorded in order)", "m");
+  (s.log || []).forEach((d, i) => { o += pop(R(312, 276 + i * 30, 328, 25, "bxp") + T(322, 293 + i * 30, (i + 1) + ". " + d, "c"), 0); });
+  if (s.log && !s.log.length) o += T(322, 293, "(none)", "m");
+  // made
+  (s.made || []).forEach((m, i) => {
+    const y = 40 + i * 58, bad = m.bad;
+    o += pop(R(676, y, 210, 48, bad ? "bxb" : "bxg") + T(688, y + 20, m.name, "h " + (bad ? "b" : "g")) + T(688, y + 38, m.path, "c m"), i);
+  });
+  (s.refused || []).forEach((r, i) => {
+    const y = 40 + i * 44, acc = r.startsWith("accepted");
+    o += pop(R(676, y, 210, 34, acc ? "bxb" : "bxg") + T(688, y + 22, r, "c " + (acc ? "b" : "g")), i);
+  });
+  (s.mv || []).forEach(m => o += mv(...m));
+  return o;
+}
+const P = i => `phone[${i}]`;
+const T01 = {
+  "L0-T01-F01": f => [
+    { cap: "The test asks the factory for kind “driver” at instance path l2.claim.phone[0].driver. No override is set.",
+      req: ["Create(driver, …phone[0].driver)"], log: [], made: [], mv: [[140, 57, 470, 80, "Create driver"]] },
+    { cap: "The registry has one constructor named “normal” for driver, and no override applies.", hiReg: 0 },
+    { cap: f ? "The broken copy builds the normal driver but loses its instance path." : "The factory builds the normal driver and gives it the path it was asked for.",
+      made: [{ name: "normal", path: f ? "(path lost)" : "l2.claim.phone[0].driver", bad: f }], mv: [[476, 80, 780, 64, "normal", "bxg"]] },
+  ],
+  "L0-T01-F02": f => [
+    { cap: "The test sets a type override: every “driver” is to be the “slow” one.", req: ["OverrideType(driver, slow)"], typeOv: "slow", log: [], made: [], hiReg: 1 },
+    { cap: "Then it creates three drivers, for phone[0], phone[1] and phone[2].", req: ["OverrideType(driver, slow)", "Create × 3"],
+      mv: [[140, 101, 470, 120, P(0), "bxa", 0], [140, 101, 470, 120, P(1), "bxa", 1], [140, 101, 470, 120, P(2), "bxa", 2]] },
+    { cap: f ? "The broken copy applies the type override to the first instance only." : "The type override applies to every instance of the kind: all three are slow.",
+      made: [0, 1, 2].map(i => ({ name: f && i ? "normal" : "slow", path: `…${P(i)}.driver`, bad: f && i > 0 })) },
+  ],
+  "L0-T01-F03": f => [
+    { cap: "Type override: driver → slow. Instance override: only phone[1] → normal.", req: ["OverrideType(driver, slow)", "OverrideInstance(phone[1], normal)"],
+      typeOv: "slow", instOv: "normal", log: [], made: [] },
+    { cap: "The test creates three drivers.", req: ["OverrideType(driver, slow)", "OverrideInstance(phone[1], normal)", "Create × 3"],
+      mv: [[140, 145, 470, 220, P(0), "bxa", 0], [140, 145, 470, 220, P(1), "bxa", 1], [140, 145, 470, 220, P(2), "bxa", 2]] },
+    { cap: f ? "The broken copy ignores instance overrides: phone[1] is slow too." : "Only phone[1] changes: the instance override wins over the type override.",
+      made: [0, 1, 2].map(i => ({ name: i === 1 && !f ? "normal" : "slow", path: `…${P(i)}.driver`, bad: f && i === 1 })) },
+  ],
+  "L0-T01-F04": f => {
+    const log = ["driver a normal normal", "driver b slow type override", "driver c normal instance override"];
+    return [
+      { cap: "Create “a” with no override: decision 1 is recorded.", req: ["Create a"], log: [log[0]], made: [{ name: "normal", path: "a" }] },
+      { cap: "Set a type override to slow, create “b”: decision 2, reason “type override”.", req: ["Create a", "OverrideType → slow; Create b"], typeOv: "slow",
+        log: log.slice(0, 2), made: [{ name: "normal", path: "a" }, { name: "slow", path: "b" }] },
+      { cap: "Set an instance override for c, create “c”: decision 3, reason “instance override”.", req: ["Create a", "OverrideType → slow; Create b", "OverrideInstance(c); Create c"],
+        instOv: "normal", log, made: [{ name: "normal", path: "a" }, { name: "slow", path: "b" }, { name: "normal", path: "c" }] },
+      { cap: f ? "The test reads Decisions(). The broken copy returns them reversed." : "The test reads Decisions(): kind, path, name and reason, in creation order.",
+        log: f ? log.slice().reverse() : log },
+    ];
+  },
+  "L0-T01-F05": f => [
+    { cap: "A fault control is named: ApplyFault(\"driver-drops-items\"). The fault is registered for kind driver.", req: ["ApplyFault(driver-drops-items)"], log: [], made: [], hiReg: 2, faultOn: !f },
+    { cap: "The test creates a driver at path x.", req: ["ApplyFault(driver-drops-items)", "Create(driver, x)"], mv: [[140, 101, 470, 80, "Create driver"]] },
+    { cap: f ? "The broken copy accepts the fault but still builds the normal driver." : "The fault replaces the normal component of its kind, and is recorded as an override.",
+      made: [{ name: f ? "normal" : "driver-drops-items", path: "x", bad: f }], log: [f ? "driver x normal type override" : "driver x driver-drops-items type override"] },
+  ],
+  "L0-T01-S01": f => [
+    { cap: "Register driver “normal” a second time.", req: ["Register(driver, normal) again"], log: [], made: [], hiReg: 0, mv: [[140, 57, 470, 80, "normal again", "bxw"]] },
+    { cap: f ? "The broken copy accepts the duplicate." : "Refused: a name is registered once, and the first one is kept.", regDup: { 0: f ? "accepted" : "refused" } },
+    { cap: "Register the fault name driver-drops-items again, for another kind.", req: ["Register(driver, normal) again", "RegisterFault(other, driver-drops-items)"], hiReg: 2,
+      regDup: { 0: f ? "accepted" : "refused", 2: f ? "accepted" : "refused" } },
+    { cap: "Create a driver: the first registration is still the one used.", made: [{ name: "normal", path: "made" }] },
+  ],
+  "L0-T01-S02": f => [
+    { cap: "A misspelt control must fail loudly. First: override to a name that is not registered.", req: ["OverrideType(driver, nosuch)", "OverrideInstance(…, nosuch)"],
+      log: [], made: [], refused: ["refused: type override", "refused: instance override"] },
+    { cap: f ? "Apply a misspelt fault name: the broken copy accepts it." : "Apply a misspelt fault name: refused.", req: ["OverrideType(driver, nosuch)", "OverrideInstance(…, nosuch)", "ApplyFault(misspelt)"],
+      refused: ["refused: type override", "refused: instance override", f ? "accepted: misspelt fault" : "refused: misspelt fault"] },
+    { cap: "Create an unknown kind: refused. Nothing was created and no decision recorded. An empty fault name is no fault.",
+      req: ["OverrideType(driver, nosuch)", "OverrideInstance(…, nosuch)", "ApplyFault(misspelt)", "Create(unknown kind)"],
+      refused: ["refused: type override", "refused: instance override", f ? "accepted: misspelt fault" : "refused: misspelt fault", "refused: unknown kind"] },
+  ],
+};
+
+/* ---------- T02 Runner and phases ---------- */
+const PH = ["build", "connect", "run", "check", "report"];
+function drawRunner(s) {
+  if (s.kind === "time") return drawTimeline(s);
+  let o = T(20, 26, "Components", "hd") + T(560, 26, "Phases, in order: each one for all components before the next", "hd", "middle");
+  PH.forEach((p, j) => {
+    const x = 150 + j * 140, on = s.col === p;
+    o += R(x, 36, 128, 28, on ? "bxa" : "bx") + T(x + 64, 55, p, on ? "h a" : "h", "middle");
+  });
+  (s.rows || []).forEach((r, i) => {
+    const y = 76 + i * 62;
+    o += R(16, y, 120, 50, r === "checker" ? "bxp" : "bx") + T(76, y + 30, r, "h", "middle");
+    PH.forEach((p, j) => {
+      const v = (s.cells || {})[r + ":" + p];
+      if (!v) return o += R(150 + j * 140, y, 128, 50, "bxn");
+      const [st, lab] = v.split("|");
+      const cls = { ok: "bxg", bad: "bxb", skip: "bxs", rep: "bxg" }[st];
+      const d = st === "rep" ? +lab - 1 : 0;
+      o += pop(R(150 + j * 140, y, 128, 50, cls) + T(214 + j * 140, y + 30, st === "ok" ? "✓" : st === "bad" ? "✕ fails" : st === "skip" ? "skipped" : "#" + lab, st === "bad" ? "h b" : st === "skip" ? "m" : "h g", "middle"), st === "rep" ? d : 0);
+    });
+  });
+  const yb = 76 + (s.rows || []).length * 62 + 10;
+  if (s.sb !== undefined) {
+    o += R(570, yb, 300, 40, s.sbOn ? "bxp" : "bx") + T(720, yb + 25, "Scoreboard  expect " + s.sb + " · observe " + s.sb, "c", "middle");
+    if (s.sbOn) o += mv(570, 76 + 2 * 62 + 25, 720, yb + 20, "Expect + Observe", "bxp");
+  }
+  if (s.note) o += pop(T(150, yb + 25, s.note, s.noteCls || "m"));
+  if (s.err) o += pop(R(16, 360, 870, 30, "bxb") + T(30, 380, s.err, "c b"));
+  return o;
+}
+const xOf = ms => ms <= 200 ? 160 + ms / 200 * 320 : 480 + Math.min(ms - 200, 3000) / 3000 * 390;
+function drawTimeline(s) {
+  let o = T(20, 26, "Run phase on a clock (stretched below 200 ms)", "hd");
+  o += `<path d="M160,330 L875,330" class="ar"/>`;
+  [0, 50, 100, 200, 1000, 2000, 3000].forEach(t => o += `<path d="M${xOf(t)},326 L${xOf(t)},334" class="ar"/>` + T(xOf(t), 350, t < 1000 ? t + " ms" : t / 1000 + " s", "m", "middle"));
+  (s.marks || []).forEach(m => o += pop(`<path d="M${xOf(m.t)},44 L${xOf(m.t)},326" class="${m.cls}" stroke-dasharray="6 4"/>` + T(xOf(m.t) + (m.left ? -4 : 4), 56 + (m.dy || 0), m.label, "c " + (m.tc || "m"), m.left ? "end" : "start")));
+  (s.bars || []).forEach((b, i) => {
+    const y = 80 + i * 70;
+    o += R(16, y, 120, 46, "bx") + T(76, y + 28, b.name, "h", "middle");
+    const x1 = xOf(0), x2 = xOf(b.to);
+    o += `<rect x="${x1}" y="${y + 8}" width="${Math.max(3, x2 - x1)}" height="30" rx="5" class="grow ${b.cls}"/>`;
+    if (b.label) o += pop(T(x2 + 8, y + 28, b.label, "c " + (b.tc || ""), "start"), 2);
+  });
+  if (s.end) o += pop(`<path d="M${xOf(s.end.t)},70 L${xOf(s.end.t)},230" class="${s.end.cls}" stroke-width="3"/>` + T(xOf(s.end.t) + 6, 246, s.end.label, "h " + (s.end.tc || ""), s.end.t > 2000 ? "end" : "start"), 2);
+  if (s.after) o += pop(T(160, 290, s.after, "c " + (s.afterCls || "")), 3);
+  if (s.err) o += pop(R(16, 360, 870, 30, s.errCls || "bxb") + T(30, 380, s.err, "c " + (s.errCls === "bxg" ? "g" : "b")));
+  return o;
+}
+const cells = (rows, phases, st = "ok") => Object.fromEntries(rows.flatMap(r => phases.map(p => [r + ":" + p, st])));
+const T02 = {
+  "L0-T02-F01": f => {
+    const rows = ["c[0]", "c[1]", "checker"];
+    const up = n => cells(rows, PH.slice(0, n));
+    const rep = f ? { "c[0]:report": "rep|1", "c[1]:report": "rep|2", "checker:report": "rep|3" } : { "checker:report": "rep|1", "c[1]:report": "rep|2", "c[0]:report": "rep|3" };
+    return [
+      { cap: "Two plain components and one checker go to the runner. Build runs for all three before anything connects.", rows, col: "build", cells: up(1), sb: 0 },
+      { cap: "Connect for all, then run for all.", col: "run", cells: up(3) },
+      { cap: "Check: only the checker talks to the scoreboard (one Expect, one Observe).", col: "check", cells: up(4), sb: 1, sbOn: true },
+      { cap: f ? "The broken copy reports in build order: c[0] first." : "Report runs in reverse build order: the checker first, then c[1], then c[0].", col: "report", sbOn: false, cells: { ...up(4), ...rep } },
+    ];
+  },
+  "L0-T02-F02": f => {
+    const rows = ["c[0]", "c[1]", "c[2]"];
+    const caseOf = (ph, n) => {
+      const c = {}; const k = PH.indexOf(ph);
+      rows.forEach((r, i) => {
+        PH.slice(0, k).forEach(p => c[r + ":" + p] = "ok");
+        if (ph === "build") { if (i === 0) c[r + ":build"] = "ok"; if (i === 1) c[r + ":build"] = "bad"; }
+        else c[r + ":" + ph] = i === 1 ? "bad" : "ok";
+        PH.slice(k + 1, 4).forEach(p => c[r + ":" + p] = "skip");
+        if (!f && (ph !== "build" || i < 2)) c[r + ":report"] = "rep|" + (ph === "build" ? 2 - i : 3 - i);
+        if (f) c[r + ":report"] = "skip";
+      });
+      return c;
+    };
+    const txt = ph => f ? `c[1] fails in ${ph}: later phases skipped, and the broken copy skips report too.` :
+      `c[1] fails in ${ph}: later phases are skipped, but report still runs for every component built (${ph === "build" ? 2 : 3}).`;
+    return ["build", "connect", "run"].map(ph => ({ cap: txt(ph), rows, col: ph, cells: caseOf(ph), err: `error names the phase: c[1] broken in ${ph}` }));
+  },
+  "L0-T02-F03": f => [
+    { cap: "Two components; c[0]'s run takes 20 ms, c[1]'s returns at once. The deadline is 2 s.", kind: "time",
+      marks: [{ t: 2000, cls: "arb", label: "deadline 2 s", left: true, tc: "b" }],
+      bars: [{ name: "c[0]", to: 20, cls: "bxg", label: "returns at 20 ms", tc: "g" }, { name: "c[1]", to: 1, cls: "bxg", label: "returns at once", tc: "g" }] },
+    { cap: f ? "The broken copy waits for the deadline anyway: the run phase ends at 2.001 s." : "Every run has returned, so the run phase ends at once, long before the deadline (within 1 s).",
+      end: f ? { t: 2001, cls: "arb", label: "ends at 2.001 s", tc: "b" } : { t: 20, cls: "arg", label: "run phase ends", tc: "g" } },
+  ],
+  "L0-T02-S01": f => [
+    { cap: "Deadline 50 ms, grace 50 ms. Both components would run for a minute; c[1] also ignores cancellation.", kind: "time",
+      marks: f ? [{ t: 3000, cls: "ara", label: "caller's own 3 s bound", left: true, tc: "a" }] : [{ t: 50, cls: "arb", label: "deadline", tc: "b" }, { t: 100, cls: "arb", label: "+ grace", tc: "b", dy: 16 }, { t: 3000, cls: "ara", label: "caller's own 3 s bound", left: true, tc: "a" }],
+      bars: [{ name: "c[0]", to: f ? 3000 : 50, cls: f ? "bxw" : "bxg", label: f ? "" : "stops when cancelled", tc: "g" },
+             { name: "c[1]", to: f ? 3000 : 100, cls: "bxw", label: f ? "" : "ignores cancel, still running", tc: "w" }] },
+    { cap: f ? "The broken copy has no deadline: nothing stops the run until the caller's own bound at 3.05 s." : "At the deadline the run is cancelled; after the grace the runner gives up on c[1] instead of waiting.",
+      end: f ? { t: 3052, cls: "arb", label: "3.05 s, no deadline error", tc: "b" } : { t: 100, cls: "arg", label: "runner stops waiting", tc: "g" } },
+    { cap: f ? "The error is not a deadline error. Report still ran for both." : "The error names the deadline and c[1]. Report runs for both; no unbounded wait (under 2 s).",
+      after: "then: report runs for c[1], c[0]", afterCls: "g",
+      err: f ? "error: caller's context ended (not ErrDeadline)" : "ErrDeadline: still running [c[1]] after the deadline", errCls: "bxb" },
+  ],
+};
+
+/* ---------- T03 Hand-off ports ---------- */
+function drawPort(s) {
+  let o = T(20, 26, "Publisher", "hd") + T(400, 26, s.secret ? "Secret port" : "Port", "hd", "middle") + T(720, 26, "Subscribers", "hd");
+  o += R(16, 160, 160, 60, "bx") + T(96, 186, s.secret ? "injector" : "publisher", "h", "middle") + T(96, 206, "Publish(item)", "c m", "middle");
+  o += R(300, 150, 200, 80, "bxa") + T(400, 182, s.portName, "h", "middle") + T(400, 204, s.secret ? (s.noVault ? "no vault" : "secrets first") : "fan-out, in order", "m", "middle");
+  o += L(176, 190, 298, 190);
+  if (s.secret && !s.noVault) {
+    o += R(320, 42, 160, 62, s.vaultBad ? "bxb" : "bxp") + T(400, 66, s.vaultBad ? "vault (failing)" : "vault", "h " + (s.vaultBad ? "b" : "p"), "middle") + T(400, 88, "registers secrets", "m", "middle");
+    o += `<path d="M400,150 L400,106" class="ar" marker-end="url(#ah)"/>`;
+    if (s.vaultGot) o += pop(T(486, 72, "registered: " + s.vaultGot, "c p"));
+  }
+  (s.subs || []).forEach((n, i) => {
+    const y = s.subs.length === 1 ? 160 : 70 + i * 180;
+    o += R(680, y, 200, 60, "bx") + T(696, y + 24, "subscriber " + n, "h") + T(696, y + 46, "got " + (s.got[n] || "[]"), "c " + (s.gotCls && s.gotCls[n] || "g"));
+    o += L(500, 190, 678, y + 30);
+  });
+  (s.notes || []).forEach((n, i) => o += pop(T(16, 290 + i * 24, n[0], "c " + n[1]), i));
+  (s.mv || []).forEach(m => o += mv(...m));
+  return o;
+}
+const T03 = {
+  "L0-T03-F01": f => {
+    const two = n => [[96, 160, 400, 190, String(n), "bxa", 0], [400, 190, 780, 100, String(n), "bxa", 1], [400, 190, 780, 280, String(n), f ? "bxb" : "bxa", 1]];
+    const g = k => ({ a: `[${[1, 2, 3].slice(0, k).join(" ")}]`, b: f ? "[]" : `[${[1, 2, 3].slice(0, k).join(" ")}]` });
+    return [
+      { cap: "A port with two subscribers, a and b. The test publishes 1.", portName: "H-test", subs: ["a", "b"], got: g(1), gotCls: f ? { b: "b" } : {}, mv: f ? two(1).slice(0, 2) : two(1) },
+      { cap: "Then 2.", got: g(2), mv: f ? two(2).slice(0, 2) : two(2) },
+      { cap: f ? "Then 3. The broken copy delivers to the first subscriber only: b got nothing." : "Then 3. Every subscriber received every item, in publish order.", got: g(3), mv: f ? two(3).slice(0, 2) : two(3) },
+    ];
+  },
+  "L0-T03-S01": f => [
+    { cap: "A secret port H-03 with a working vault. The item carries a secret (a sentinel, never written to records).", secret: true, portName: "H-03", subs: ["s"], got: { s: "[]" },
+      mv: [[96, 160, 400, 190, "ticket 1"]] },
+    { cap: f ? "The broken copy hands the ticket to the subscriber before the vault has registered the secret." : "First the vault registers the ticket's secret; only then does the subscriber get it.",
+      vaultGot: "secret 1", got: { s: "[ticket 1]" }, gotCls: f ? { s: "b" } : {},
+      mv: f ? [[400, 190, 780, 190, "ticket 1", "bxb", 0], [400, 190, 400, 74, "secret", "bxp", 2]] : [[400, 190, 400, 74, "secret", "bxp", 0], [400, 190, 780, 190, "ticket 1", "bxa", 2]],
+      notes: [[f ? "registered before delivery: false" : "registered before delivery: true", f ? "b" : "g"]] },
+    { cap: f ? "The vault now fails. Publish is refused, yet the broken copy still delivers the ticket." : "The vault now fails: Publish is refused and the ticket is not delivered.",
+      vaultBad: true, got: { s: f ? "[ticket 1, ticket 2]" : "[ticket 1]" }, gotCls: f ? { s: "b" } : {},
+      mv: f ? [[96, 160, 400, 190, "ticket 2", "bxa", 0], [400, 190, 780, 190, "ticket 2", "bxb", 2]] : [[96, 160, 400, 190, "ticket 2", "bxa", 0], [400, 190, 400, 74, "secret", "bxb", 2]],
+      notes: [[f ? "registered before delivery: false" : "registered before delivery: true", f ? "b" : "g"], ["failing vault: refused, delivered after failure: " + (f ? 1 : 0), f ? "b" : "g"]] },
+    { cap: f ? "A secret port with no vault: refused, but the broken copy delivered it anyway." : "A secret port with no vault at all: refused, nothing delivered.",
+      noVault: true, vaultBad: false, vaultGot: "", got: { s: f ? "[ticket]" : "[]" }, gotCls: f ? { s: "b" } : {},
+      mv: f ? [[96, 160, 400, 190, "ticket", "bxa", 0], [400, 190, 780, 190, "ticket", "bxb", 2]] : [[96, 160, 400, 190, "ticket", "bxa", 0]],
+      notes: [["no vault: refused, delivered: " + (f ? 1 : 0), f ? "b" : "g"]] },
+  ],
+};
+
+/* ---------- T04 Configuration and run matrix ---------- */
+function drawConfig(s) {
+  if (s.kind === "matrix") return drawMatrix(s);
+  if (s.kind === "refuse") return drawRefuse(s);
+  let o = T(20, 26, "Typed configuration", "hd") + T(330, 26, "record.json", "hd") + T(640, 26, "Read back", "hd");
+  const rows = ["leaf L2-T08-F01", "seed 42", "2 cameras, 1 to many", "phone→camera [0 1 0 1]", "timing slots: 1", "decision: driver …phone[0] normal"];
+  const card = (x, show, dropDec) => R(x, 40, 270, 210, "bx") + rows.map((r, i) => T(x + 14, 66 + i * 30, (i === 5 && dropDec) ? "decisions: []" : r, "c" + ((i === 5 && dropDec) ? " b" : i === 5 ? " p" : ""))).join("");
+  o += card(16, true, false);
+  if (s.json) o += pop(R(326, 40, 270, 210, "bxs") + T(340, 66, "{", "c m") + ["\"leaf\": \"L2-T08-F01\",", "\"seed\": 42,", "\"point\": {2, 1-to-many},", "\"phone_to_camera\": [0,1,0,1],", s.f ? "\"decisions\": []" : "\"decisions\": [{driver …}]"].map((r, i) => T(352, 90 + i * 28, r, "c" + (i === 4 ? (s.f ? " b" : " p") : ""))).join("") + T(340, 238, "}", "c m"));
+  if (s.json) o += mv(150, 140, 460, 140, "Setup → JSON", "bxa");
+  if (s.back) o += pop(card(636, true, s.f)) + mv(460, 140, 770, 140, "JSON → Setup", "bxa", 1);
+  if (s.eq) o += pop(R(16, 280, 870, 40, s.f ? "bxb" : "bxg") + T(30, 305, s.eq, "c " + (s.f ? "b" : "g")));
+  return o;
+}
+function drawMatrix(s) {
+  let o = T(20, 26, s.setting === "1-to-1" ? "1 to 1: N cameras, N phones, phone i watches camera i" : "1 to many: 4 phones shared across N cameras", "hd");
+  (s.rows || []).forEach((a, k) => {
+    const N = k + 1, y = 46 + k * 80;
+    o += T(20, y + 36, "N = " + N, "h");
+    const camX = c => 110 + c * 120;
+    for (let c = 0; c < N; c++) o += R(camX(c), y + 6, 90, 26, "bxa") + T(camX(c) + 45, y + 24, "camera " + c, "c", "middle");
+    const want = s.want[k];
+    a.forEach((cam, i) => {
+      const px = 110 + i * 120 + 22, bad = cam !== want[i];
+      o += pop(`<path d="M${px + 22},${y + 50} L${camX(cam) + 45},${y + 33}" class="${bad ? "arb" : "arg"}"/>` + R(px, y + 50, 44, 22, bad ? "bxb" : "bxg") + T(px + 22, y + 66, "ph " + i, "c", "middle"), Math.min(i, 3));
+    });
+    if (s.counts) o += pop(T(620, y + 36, "phones per camera: [" + s.counts[k].join(" ") + "]", "c " + (s.f ? "b" : "g")), 1);
+  });
+  if (s.matrix) o += pop(R(16, 362, 870, 30, "bxs") + T(30, 382, "matrix: " + s.matrix, "c a"));
+  return o;
+}
+function drawRefuse(s) {
+  let o = T(20, 26, "Input", "hd") + T(520, 26, "Result", "hd");
+  s.items.forEach((it, i) => {
+    const y = 42 + i * 58, acc = it[1] === "accepted";
+    o += R(16, y, 420, 44, "bx") + T(30, y + 28, it[0], "c");
+    o += L(440, y + 22, 512, y + 22, acc ? "arb" : "ar");
+    if (i < s.shown) o += pop(R(516, y, 180, 44, acc ? "bxb" : "bxg") + T(606, y + 28, it[1], "h " + (acc ? "b" : "g"), "middle") + (acc ? T(712, y + 28, "should be refused", "m b") : ""), 0);
+  });
+  return o;
+}
+const asg = (setting, f) => [1, 2, 3, 4].map(N => {
+  const phones = setting === "1-to-1" || f ? N : 4;
+  return Array.from({ length: phones }, (_, i) => f && setting === "1-to-1" ? 0 : i % N);
+});
+const T04 = {
+  "L0-T04-F01": f => [
+    { cap: "A Setup for leaf L2-T08-F01: seed 42, 2 cameras 1 to many, one timing point, one factory decision.", f },
+    { cap: f ? "Written as JSON for record.json. The broken copy drops the factory decisions." : "Written as JSON for record.json: configuration and the factory's decisions.", json: true },
+    { cap: "Read back from JSON.", back: true },
+    { cap: f ? "The round trip is equal, but the decisions never reached the record." : "Read back equal to what was written: the record holds everything that changed the run.",
+      eq: f ? "round_trip=equal … decisions=[]  (factory decision missing)" : "round_trip=equal … decisions=[{driver l2.claim.phone[0].driver normal normal}]" },
+  ],
+  "L0-T04-F02": f => {
+    const want = asg("1-to-1", false), got = asg("1-to-1", f);
+    return [1, 2, 3, 4].map(n => ({ cap: n < 4 ? `N = ${n}: assign phones for 1 to 1.` : (f ? "The broken copy puts every phone on camera 0." : "N phones, phone i on camera i, for N = 1 to 4."),
+      kind: "matrix", setting: "1-to-1", want, rows: got.slice(0, n), f }));
+  },
+  "L0-T04-F03": f => {
+    const want = asg("1-to-many", false), got = asg("1-to-many", f);
+    const counts = got.map((a, k) => Array.from({ length: k + 1 }, (_, c) => a.filter(x => x === c).length));
+    return [
+      ...[1, 2, 3, 4].map(n => ({ cap: n === 1 ? "1 to many, N = 1: all four phones watch the one camera." : n < 4 ? `N = ${n}: four phones spread over ${n} cameras.` :
+        (f ? "The broken copy gives one phone per camera, as if 1 to 1." : "4 / 2+2 / 2+1+1 / 1+1+1+1 phones per camera."), kind: "matrix", setting: "1-to-many", want, rows: got.slice(0, n), counts: counts.slice(0, n), f })),
+      { cap: "The run matrix: 1 to 4 cameras, each 1 to 1 and 1 to many, 8 points in this order.", matrix: "1/1-to-1  1/1-to-many  2/1-to-1  2/1-to-many  3/1-to-1  3/1-to-many  4/1-to-1  4/1-to-many" },
+    ];
+  },
+  "L0-T04-S01": f => {
+    const items = [["Assignment: 0 cameras, 1 to 1", "refused"], ["Assignment: 5 cameras, 1 to 1", f ? "accepted" : "refused"], ["Assignment: −1 cameras, 1 to many", "refused"],
+      ["Assignment: 2 cameras, many to many (unknown setting)", "refused"], ["Setup with 5 cameras", "refused"]];
+    return [1, 3, 5].map((n, i) => ({ cap: ["Cameras outside 1 to 4 must be refused: 0 and 5.", "−1 cameras, and a setting the matrix does not know.", f ? "The broken copy lets 5 cameras through Assignment." : "Every input outside the matrix is refused, in Assignment and in Setup."][i],
+      kind: "refuse", items, shown: n + (i === 0 ? 1 : 0) }));
+  },
+};
+
+/* ---------- T05 Timing plan ---------- */
+function drawTiming(s) {
+  let o = T(20, 26, "Points, in the order given", "hd") + T(360, 26, "NewTimingPlan", "hd") + T(640, 26, "Plan", "hd");
+  (s.inputs || []).forEach((list, k) => {
+    const y = 40 + k * 150;
+    o += T(20, y + 10, list.label, "m");
+    list.pts.forEach((p, i) => o += R(16, y + 18 + i * 32, 230, 26, p.dup ? "bxw" : "bx") + T(28, y + 36 + i * 32, p.id, "c" + (p.dup ? " w" : "")));
+    o += L(250, y + 60, 346, y + 60);
+  });
+  o += R(350, 60, 200, 260, "bxa") + T(450, 90, s.call || "", "c", "middle") + T(450, 112, "every slot: required @ 0s", "m", "middle") + T(450, 134, "slots sorted by point ID", "m", "middle");
+  (s.plans || []).forEach((pl, k) => {
+    const y = 40 + k * 150;
+    o += pop(R(636, y, 250, 30 + pl.slots.length * 28, pl.bad ? "bxb" : "bxg") + T(648, y + 20, pl.title, "m") +
+      pl.slots.map((sl, i) => T(648, y + 44 + i * 28, sl, "c " + (pl.bad ? "b" : "g"))).join(""), k);
+    o += L(550, 190, 632, y + 40);
+  });
+  (s.lookups || []).forEach((l, i) => o += pop(T(360 + (i % 3) * 180, 350 + Math.floor(i / 3) * 24, l[0], "c " + l[1]), i % 4));
+  if (s.res) o += pop(R(16, 362, 870, 30, s.resBad ? "bxb" : "bxg") + T(30, 382, s.res, "c " + (s.resBad ? "b" : "g")));
+  return o;
+}
+const PTS = ["INJ-06.heartbeat", "H-03", "H-08"], SORTED = ["H-03", "H-08", "INJ-06.heartbeat"];
+const slotTxt = id => id + "  required @0s";
+const T05 = {
+  "L0-T05-F01": f => [
+    { cap: "Seed 7, Phase A, three points in one order.", call: "seed 7 · Phase A", inputs: [{ label: "order 1", pts: PTS.map(id => ({ id })) }],
+      plans: [{ title: "plan 1", slots: (f ? PTS : SORTED).map(slotTxt) }] },
+    { cap: "Same seed, same points, another order.", inputs: [{ label: "order 1", pts: PTS.map(id => ({ id })) }, { label: "order 2", pts: ["H-08", "INJ-06.heartbeat", "H-03"].map(id => ({ id })) }],
+      plans: [{ title: "plan 1", slots: (f ? PTS : SORTED).map(slotTxt) }, { title: "plan 2", slots: (f ? ["H-08", "INJ-06.heartbeat", "H-03"] : SORTED).map(slotTxt), bad: f }] },
+    { cap: f ? "The broken copy keeps the input order, so the two plans differ." : "The two plans are equal: the order of the input does not matter.",
+      res: f ? "reordered = differs" : "reordered = equal", resBad: f },
+    { cap: "One point listed twice: refused.", inputs: [{ label: "order 1", pts: PTS.map(id => ({ id })) }, { label: "with a repeat", pts: [...PTS.map(id => ({ id })), { id: "INJ-06.heartbeat", dup: true }].slice(0, 4) }],
+      plans: [{ title: "plan 1", slots: (f ? PTS : SORTED).map(slotTxt) }, { title: "repeated point", slots: ["refused"], bad: false }], res: (f ? "reordered = differs" : "reordered = equal") + " · repeated = refused", resBad: f },
+  ],
+  "L0-T05-F02": f => [
+    { cap: "Seed 99, Phase A, three points.", call: "seed 99 · Phase A", inputs: [{ label: "points", pts: PTS.map(id => ({ id })) }],
+      plans: [{ title: "seed 99 · phase A · 3 slots", slots: SORTED.map(slotTxt) }] },
+    { cap: "In Phase A every point is “required” at offset 0. Look each one up.", lookups: SORTED.map(id => [id + " → required@0s", "g"]) },
+    { cap: f ? "Look up H-99, not in the plan: the broken copy invents a default slot." : "Look up H-99, which is not in the plan: an error.",
+      lookups: [...SORTED.map(id => [id + " → required@0s", "g"]), ["H-99 → " + (f ? "accepted (default slot)" : "refused"), f ? "b" : "g"]] },
+    { cap: "Ask for a Phase B plan: refused, Phase B timing is not built yet.", call: "seed 99 · Phase B",
+      res: "phase_b = refused" + (f ? " · but H-99 was accepted" : ""), resBad: f },
+  ],
+};
+
+/* ---------- Goals ---------- */
+const GOALS = [
+  { id: "T01", name: "Factory", refs: "VVR-MOD-040, 041", file: "factory_test.go",
+    purpose: "Every component is created through the factory. Type and instance overrides choose which constructor runs; faults are overrides; every choice is recorded.", draw: drawFactory, scenes: T01 },
+  { id: "T02", name: "Runner and phases", refs: "VVR-MOD-044", file: "runner_test.go",
+    purpose: "The runner drives every component through build, connect, run, check and report, keeps going to report after a failure, and never waits without bound.", draw: drawRunner, scenes: T02 },
+  { id: "T03", name: "Hand-off ports", refs: "VVR-MOD-004, 006", file: "port_test.go",
+    purpose: "Ports carry every hand-off to every subscriber in order. On a secret port the secrets are registered with the vault before anyone sees the item.", draw: drawPort, scenes: T03 },
+  { id: "T04", name: "Configuration and run matrix", refs: "VVR-MOD-026, 045", file: "config_test.go",
+    purpose: "One typed configuration, written whole into the record. The run matrix: 1 to 4 cameras, 1 to 1 and 1 to many, at most 4 phones; anything else refused.", draw: drawConfig, scenes: T04 },
+  { id: "T05", name: "Timing plan", refs: "VVR-MOD-011, 016", file: "timing_test.go",
+    purpose: "Every run records its seed and timing plan from the first run. The same seed and points always give the same plan; Phase A is all “required” at offset 0.", draw: drawTiming, scenes: T05 },
+];
+const BROKEN = {
+  "factory-misplaces-instance": "builds the right component but loses its instance path",
+  "factory-type-override-first-instance-only": "applies a type override to the first instance only",
+  "factory-ignores-instance-override": "ignores instance overrides",
+  "factory-decisions-reversed": "returns the decision log in reverse order",
+  "factory-fault-not-applied": "accepts ApplyFault but keeps building the normal component",
+  "factory-accepts-duplicate": "accepts a name or fault name registered twice",
+  "factory-accepts-unknown-fault": "accepts a misspelt fault name",
+  "runner-reports-in-build-order": "runs report in build order instead of reverse",
+  "runner-skips-report-after-failure": "skips report after a phase fails",
+  "runner-waits-for-deadline": "waits for the deadline even when every run has returned",
+  "runner-ignores-deadline": "runs with no deadline at all",
+  "port-delivers-to-first-subscriber-only": "delivers to the first subscriber only",
+  "port-delivers-before-secret": "delivers before the secrets are registered, even when registration fails",
+  "setup-drops-decisions": "drops the factory decisions from the setup it records",
+  "matrix-one-to-one-all-on-camera-0": "puts every phone on camera 0 in 1 to 1",
+  "matrix-one-to-many-one-phone-per-camera": "gives one phone per camera in 1 to many",
+  "matrix-accepts-five-cameras": "accepts 5 cameras",
+  "timing-keeps-input-order": "keeps the points in the order given instead of sorting them",
+  "timing-gives-default-slot": "gives a point outside the plan a default slot",
+};
+
+/* ---------- Player ---------- */
+let G = 0, LI = 0, FI = 0, fault = false, playing = true, timer = null, speed = 1;
+const seen = {};
+function leafIds(g) { return Object.keys(GOALS[g].scenes); }
+function frames() {
+  const g = GOALS[G], id = leafIds(G)[LI];
+  const fr = g.scenes[id](fault);
+  const merged = []; let acc = {};
+  fr.forEach(f => { acc = { ...acc, mv: undefined, ...f }; merged.push(acc); });
+  const d = DATA.leaves[id], res = fault ? d.control.result : d.result, want = fault ? "FAIL" : "PASS";
+  merged.push({ ...acc, mv: undefined, compare: true, cap: res !== want ? `Unexpected: this run gave ${res}. The animation shows the intended behaviour; read the observed value.` :
+    fault ? "The scoreboard compares: observed differs from expected → FAIL. The control did its job." : "The scoreboard compares observed with expected: equal → PASS." });
+  return merged;
+}
+function render() {
+  const g = GOALS[G], ids = leafIds(G), id = ids[LI], fr = frames(), st = fr[Math.min(FI, fr.length - 1)];
+  const d = DATA.leaves[id];
+  document.querySelectorAll("#tabs a").forEach((a, i) => a.classList.toggle("on", i === G));
+  const ctl = d.control, res = fault ? ctl.result : d.result, ok = res === (fault ? "FAIL" : "PASS");
+  document.getElementById("goal").innerHTML = `
+    <h2>L0-${g.id} · ${esc(g.name)} <span class="sub">(${esc(g.refs)} · <code>uvm/${g.file}</code> · ${ids.length} leaves)</span></h2>
+    <p class="purpose">${esc(g.purpose)}</p>
+    <div class="row">
+      <div class="stage">
+        <svg class="scene" viewBox="0 0 900 400" role="img" aria-label="${esc(id)} animation">${DEFS}${g.draw(st)}</svg>
+        <div class="cap"><span class="n">${FI + 1}/${fr.length}</span>${esc(st.cap || "")}</div>
+        <div class="ctl">
+          <button id="bPrev" title="Previous step">◀</button><button id="bPlay">${playing ? "❚❚ Pause" : "▶ Play"}</button><button id="bNext" title="Next step">▶</button>
+          <button id="bRe" title="Replay this leaf">↺ Replay</button>
+          <span class="seg"><button id="bN" class="${fault ? "" : "on"}">Normal part</button><button id="bF" class="bad ${fault ? "on" : ""}">Broken copy (VERIFY_FAULT)</button></span>
+          <span class="spacer"></span>
+          <span class="seg"><button id="bS1" class="${speed === 1 ? "on" : ""}">1×</button><button id="bS2" class="${speed === 2 ? "on" : ""}">slow</button></span>
+        </div>
+        <div class="leaves">${ids.map((x, i) => `<button data-i="${i}" class="${i === LI ? "cur" : ""} ${seen[x + fault] ? (fault ? "donef" : "done") : ""}">${x.slice(3)}</button>`).join("")}</div>
+      </div>
+      <div class="panel">
+        <h3><span class="lid">${esc(id)}</span></h3>
+        <div class="sub">${esc(d.spec)}</div>
+        <div class="k">Input (action)</div><div class="v">${esc(d.action)}</div>
+        <div class="k">Expected</div><div class="v">${esc(d.expected)}</div>
+        <div class="k">Observed ${fault ? "(broken copy)" : ""}</div>
+        <div class="v ${st.compare ? (fault ? "diff" : "") : "wait"}">${st.compare ? esc(fault ? ctl.observed : d.observed) : "…the part is being driven"}</div>
+        <div class="verdict ${st.compare ? "show" : ""} ${res === "PASS" ? "pass" : "fail"}">${esc(res)}
+          <small>${!ok ? (fault ? "The control did not make the check fail: the check cannot catch this fault." : "The normal part did not pass this check.") :
+            fault ? "Expected and observed differ, so this control proves the check can fail." + (ctl.alsoFails.length ? " This fault also fails " + ctl.alsoFails.join(", ") + "." : "") : "Recorded as one check under " + esc(id) + "."}</small></div>
+        <div class="fault ${fault ? "show" : ""}"><code>VERIFY_FAULT=${esc(ctl.fault)}</code><br>The broken copy ${esc(BROKEN[ctl.fault] || "")}. It is built in <code>faults_test.go</code> only; the part itself has no fault branch.</div>
+      </div>
+    </div>`;
+  const $ = s => document.getElementById(s);
+  $("bPrev").onclick = () => step(-1, true); $("bNext").onclick = () => step(1, true);
+  $("bPlay").onclick = () => { playing = !playing; schedule(); render(); };
+  $("bRe").onclick = () => { FI = 0; playing = true; schedule(); render(); };
+  $("bN").onclick = () => { fault = false; FI = 0; schedule(); render(); };
+  $("bF").onclick = () => { fault = true; FI = 0; schedule(); render(); };
+  $("bS1").onclick = () => { speed = 1; schedule(); render(); }; $("bS2").onclick = () => { speed = 2; schedule(); render(); };
+  document.querySelectorAll(".leaves button").forEach(b => b.onclick = () => { LI = +b.dataset.i; FI = 0; schedule(); render(); });
+  if (st.compare) seen[id + fault] = true;
+}
+function step(dir, manual) {
+  const n = frames().length, ids = leafIds(G);
+  FI += dir;
+  if (FI >= n) { FI = 0; LI = (LI + 1) % ids.length; }
+  if (FI < 0) { if (LI > 0) { LI--; FI = frames().length - 1; } else FI = 0; }
+  if (manual) { playing = false; }
+  schedule(); render();
+}
+function schedule() {
+  clearTimeout(timer);
+  if (!playing) return;
+  const last = FI === frames().length - 1;
+  timer = setTimeout(() => step(1, false), (last ? 3600 : 2600) * speed);
+}
+function goTo(g) { G = g; LI = 0; FI = 0; playing = true; schedule(); render(); }
+document.getElementById("tabs").innerHTML = GOALS.map(g => `<a href="#${g.id}"><b>L0-${g.id}</b>${esc(g.name)}</a>`).join("");
+const fromHash = () => { const i = GOALS.findIndex(g => "#" + g.id === location.hash); goTo(i < 0 ? 0 : i); };
+window.addEventListener("hashchange", fromHash);
+document.getElementById("fcommit").textContent = DATA.run.commit;
+document.getElementById("fbase").textContent = DATA.run.base;
+document.getElementById("fgo").textContent = DATA.run.go;
+document.getElementById("fdate").textContent = DATA.run.date;
+document.getElementById("fnormal").textContent = DATA.run.normal;
+document.getElementById("fctl").textContent = DATA.run.controls;
+document.getElementById("fdirty").textContent = DATA.run.dirty ? " — the tree had uncommitted changes" : ", clean tree";
+document.getElementById("fstatus").textContent = DATA.status;
+document.getElementById("fgen").textContent = DATA.generated;
+fromHash();
+</script>
+</body>
+</html>

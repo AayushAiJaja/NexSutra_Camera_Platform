@@ -1,0 +1,603 @@
+{
+  "schema_version": "1.0.0",
+  "count": 32,
+  "items": [
+    {
+      "source_path": "docs/camera-platform/ENGINEERING-STATUS.md",
+      "destination_path": "docs/camera-platform/history/ENGINEERING-STATUS-2026-10-21.md",
+      "source_blob_oid": "afa9488d4c5bd90d3b2ddcd30a00fc8bf6aaf50e",
+      "source_sha256": "a386bc389f659c5b5eddfd98b9da2fad5091d6c1acd1140179f3c3386062ce45",
+      "destination_sha256": "a386bc389f659c5b5eddfd98b9da2fad5091d6c1acd1140179f3c3386062ce45",
+      "reason": "Use the standalone target's verification/ path and archive the dated status report to avoid implying it is current.",
+      "transformations": [],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/summary.md",
+      "destination_path": "docs/reviews/2026-10-12-camera-contracts-rereview-766f3a9/summary.md",
+      "source_blob_oid": "a912bb6fb2e4ce80e66efc71438a2b0c2d2926d2",
+      "source_sha256": "3fb59e613258b1f31efe32f0fb3f985794554ff13fcda8ea9d4711f2a0d3469d",
+      "destination_sha256": "d383490ce0e1832d19283eb7139d75dca9e69f44b45aebfa1e151268f221ecab",
+      "reason": "Redact the source collaborator email and adapt repository-relative layout references while preserving the original source blob in the provenance record.",
+      "transformations": [
+        {
+          "from": "local home path [redacted]",
+          "to": "[local-home-redacted]",
+          "occurrences": 1,
+          "reason": "privacy redaction required by migration contract"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/coverage.md",
+      "destination_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/coverage.md",
+      "source_blob_oid": "b775a63825f4c735cae589469cc13d14f89e9807",
+      "source_sha256": "a91b6601fc3c841f42211e453c39e27a5900fd8046400a1439557f1f5769e680",
+      "destination_sha256": "d4d0b521f8a7d73e02760a14f2624bf08a2ec315f0bb859b62df393cf4a62b83",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "extra trailing blank line",
+          "to": "single final newline",
+          "occurrences": 1,
+          "reason": "satisfy repository whitespace validation without changing review content"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/findings.md",
+      "destination_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/findings.md",
+      "source_blob_oid": "ded042223b269195a00dbeb29af4cd2042516c42",
+      "source_sha256": "caabf2a2645e5457e54adeac542050e3bd881af483b2c9f9b673209b52c797dd",
+      "destination_sha256": "dc664a55f5df750b17ea233a820cba0d452eb679227414315eb327ba4c0f82d4",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "extra trailing blank line",
+          "to": "single final newline",
+          "occurrences": 1,
+          "reason": "satisfy repository whitespace validation without changing review content"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/follow-up.md",
+      "destination_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/follow-up.md",
+      "source_blob_oid": "3397d02747ff211ed07c661ac2399724aeab5968",
+      "source_sha256": "00cdb298070291511eae2444ecf1f0665d1094c13237ec8be4fc76d58580a4d0",
+      "destination_sha256": "347f2f2b45756be569eaa3c374fa5b4b3b8cefd7b91cc0e25b47f2bbab068e69",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "extra trailing blank line",
+          "to": "single final newline",
+          "occurrences": 1,
+          "reason": "satisfy repository whitespace validation without changing review content"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/summary.md",
+      "destination_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/summary.md",
+      "source_blob_oid": "c964a422e518448a7229bd69a8a1f733efac7811",
+      "source_sha256": "3835121b996f9dd4edcf0bd6d2f4606e56f95ab73a6c8431e53282118ec0fd84",
+      "destination_sha256": "12c59baac82c67e4caa081b45f4e79035722f8933547968e396a2d6ce1e5972a",
+      "reason": "Redact the source collaborator email and adapt repository-relative layout references while preserving the original source blob in the provenance record.",
+      "transformations": [
+        {
+          "from": "extra trailing blank line",
+          "to": "single final newline",
+          "occurrences": 1,
+          "reason": "satisfy repository whitespace validation without changing review content"
+        },
+        {
+          "from": "local home path [redacted]",
+          "to": "[local-home-redacted]",
+          "occurrences": 1,
+          "reason": "privacy redaction required by migration contract"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/verification.md",
+      "destination_path": "docs/reviews/2026-10-12-camera-platform-contracts-766f3a9/verification.md",
+      "source_blob_oid": "4d7196bfeba5adf09ce9f58f27bda844c327295e",
+      "source_sha256": "b5fc94d1c6a49842e70da6b92757eb474f38cf2b61c4d5cb9720d6e87ed5dafd",
+      "destination_sha256": "e7de50f2d61e76b79ccd277e2aa62e342d8cb19a4b1c76bc269cf429eb9880c4",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "extra trailing blank line",
+          "to": "single final newline",
+          "occurrences": 1,
+          "reason": "satisfy repository whitespace validation without changing review content"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/summary.md",
+      "destination_path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/summary.md",
+      "source_blob_oid": "32ab111d9cdacba13a53be1371358fb4db84c37b",
+      "source_sha256": "d3c0d9d1eae796d8d9f3dabd40b58b9e76d4f80a02c7f3e776a16acda924bfe1",
+      "destination_sha256": "d58ef5e0889d35799815302c9399cca02a2f8691d8d42cb8c4fc26cbb281a097",
+      "reason": "Redact the source collaborator email and adapt repository-relative layout references while preserving the original source blob in the provenance record.",
+      "transformations": [
+        {
+          "from": "local home path [redacted]",
+          "to": "[local-home-redacted]",
+          "occurrences": 1,
+          "reason": "privacy redaction required by migration contract"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/verification.md",
+      "destination_path": "docs/reviews/2026-10-12-targeted-media-service-766f3a9/verification.md",
+      "source_blob_oid": "ba7cb341fb38bf4433069d6ce65579522677db2a",
+      "source_sha256": "96e09d8a4ebd9d6581ff5e0a37f4b126856ece11bc864987464c3f6f771f57ac",
+      "destination_sha256": "3b886086076db8d912a6f80d2ff978866817a3eb2faab88daf9d70c0528a5bbc",
+      "reason": "Redact the source collaborator email and adapt repository-relative layout references while preserving the original source blob in the provenance record.",
+      "transformations": [
+        {
+          "from": "local home path [redacted]",
+          "to": "[local-home-redacted]",
+          "occurrences": 1,
+          "reason": "privacy redaction required by migration contract"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/summary.md",
+      "destination_path": "docs/reviews/2026-10-13-camera-contract-rework-02-766f3a9/summary.md",
+      "source_blob_oid": "0a810d80ebf9bd6ff364f51ad17f8afc0ef66bcd",
+      "source_sha256": "68e5f1d392d66a65451037c90afa6246580959430ef781bf5a21d584c3390036",
+      "destination_sha256": "591b967ac732511838e0fb9aa252f72d63a8ca6363bebdbe9c826fb198ccf21b",
+      "reason": "Redact the source collaborator email and adapt repository-relative layout references while preserving the original source blob in the provenance record.",
+      "transformations": [
+        {
+          "from": "local home path [redacted]",
+          "to": "[local-home-redacted]",
+          "occurrences": 1,
+          "reason": "privacy redaction required by migration contract"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/summary.md",
+      "destination_path": "docs/reviews/2026-10-13-camera-contract-rework-766f3a9/summary.md",
+      "source_blob_oid": "ad95e6ee68605f1ecf52eede6e95eb5eef8d32fc",
+      "source_sha256": "decb641511182a59a7e70f24d28a1543327a15e457414502cef3b140f3d6d90d",
+      "destination_sha256": "9bdbff5242990dddabca8911c51d842ba169c53e01e9314e9e4def081d5126a0",
+      "reason": "Redact the source collaborator email and adapt repository-relative layout references while preserving the original source blob in the provenance record.",
+      "transformations": [
+        {
+          "from": "local home path [redacted]",
+          "to": "[local-home-redacted]",
+          "occurrences": 1,
+          "reason": "privacy redaction required by migration contract"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "isp_management_abstraction/verification/README.md",
+      "destination_path": "verification/README.md",
+      "source_blob_oid": "166b602f55780205246a169d8539ada1472f10e9",
+      "source_sha256": "bf5a86479275a208dbc4ea1551a6669a9e144b51ecc47454637889fabde297ce",
+      "destination_sha256": "bf5a86479275a208dbc4ea1551a6669a9e144b51ecc47454637889fabde297ce",
+      "reason": "Use the standalone target's verification/ path and archive the dated status report to avoid implying it is current.",
+      "transformations": [],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/agent-memory/code-formatter/MEMORY.md",
+      "destination_path": "verification_workspace/.claude/agent-memory/code-formatter/MEMORY.md",
+      "source_blob_oid": "d3fa862b3348f3da4cb70846cf91c37cc0d3a9ab",
+      "source_sha256": "208b50b5fce7e4d8200b29fa31b726674bbb0bbe01ed25f54f1b38c4a4dbfe5f",
+      "destination_sha256": "494067754a18e75d704df6d5a4d0063cefd969f6dedb7ddf337ed2f33e873e6c",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "isp_management_abstraction/verification/",
+          "to": "verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/agents/code-formatter.md",
+      "destination_path": "verification_workspace/.claude/agents/code-formatter.md",
+      "source_blob_oid": "1186a6202610ac361d2cc10b04a70af72cd58cdf",
+      "source_sha256": "2235054775cb7823c98a4eb99dcc7406ef11e71007af78fb6ee2511f9263221a",
+      "destination_sha256": "3d6b5e519e104e71f94853dac8f53b895f5731dc41191444b6cf03e72b1223fe",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification/",
+          "to": "../verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/agents/contract-mapper.md",
+      "destination_path": "verification_workspace/.claude/agents/contract-mapper.md",
+      "source_blob_oid": "752930a1bebef6c29677b621f9a6191a3c4119c2",
+      "source_sha256": "088732bc6a05ed3909afc089a121186dffed9ad1bf31a3ea2220485bee859e23",
+      "destination_sha256": "227710c921fc023b265fa22d13e1301a571b85f1ffc9420b25fada0db5c2a5cd",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification/",
+          "to": "../verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "../isp_management_abstraction",
+          "to": "..",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "isp_management_abstraction/verification/",
+          "to": "verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/agents/test-reviewer.md",
+      "destination_path": "verification_workspace/.claude/agents/test-reviewer.md",
+      "source_blob_oid": "062ee970af0910e19ab4f688afe20247488bd094",
+      "source_sha256": "ecf6dade51f36955317c6e9e3d8136cfd80e48e2a625aacbf85221561f3d415c",
+      "destination_sha256": "22604011c4c6155c8bd1811fe00296d5765bfdb00f473e6d3ebe396c441e2035",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "isp_management_abstraction/verification/",
+          "to": "verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/agents/test-writer.md",
+      "destination_path": "verification_workspace/.claude/agents/test-writer.md",
+      "source_blob_oid": "38c97efc9273cb683c1c7565b05e1c60fd5ebd74",
+      "source_sha256": "0e843285f0e78c06ba135e96c1a53a2f3cc645b6ffa989732c0641fa37f6ad28",
+      "destination_sha256": "b5fbe24e4f68236d642c3521861937776fb631f9cb5449c929de8c34475cb825",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification/",
+          "to": "../verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "isp_management_abstraction/verification/",
+          "to": "verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/hooks/README.md",
+      "destination_path": "verification_workspace/.claude/hooks/README.md",
+      "source_blob_oid": "2cbce2e73652290eebd756b376a9cdafe4c0a385",
+      "source_sha256": "2f7bbff5d45cb24d350d218ced55d9c0397a03905887114431b95c5104970648",
+      "destination_sha256": "d02b6b2403e5b027be445c130f7a263d88de1b6f770a0b01f04fa238cdc7f5a7",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "isp_management_abstraction/verification/",
+          "to": "verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/hooks/format_go.py",
+      "destination_path": "verification_workspace/.claude/hooks/format_go.py",
+      "source_blob_oid": "14708c68b7f86c9efbe159dea4fdfd895e4736af",
+      "source_sha256": "d6d4e7ba56458ba6eed216d1837c3393c1e3b9c6053ffad18c2c2b3e244aeba7",
+      "destination_sha256": "7a8b3dc63a5f6130940d81678d40bf7c6457e3959dbb7b1bba5fba328d229a63",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification/",
+          "to": "../verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "WORKSPACE.parent / \"isp_management_abstraction\" / \"verification\"",
+          "to": "WORKSPACE.parent / \"verification\"",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/hooks/guard_edit.py",
+      "destination_path": "verification_workspace/.claude/hooks/guard_edit.py",
+      "source_blob_oid": "d4a4f2d012855f35094d2baa5be51269a35a9ece",
+      "source_sha256": "53337e7b9ac9860e4a47f85d4a20df7bc05e7b4048d779cdb405b421fb86a077",
+      "destination_sha256": "6dba662e558bd6a3de03728db61f65160912659c6cc1d1ec62d164945a08917c",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "REPO / \"isp_management_abstraction\" / \"verification\"",
+          "to": "REPO / \"verification\"",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/hooks/test_hooks.py",
+      "destination_path": "verification_workspace/.claude/hooks/test_hooks.py",
+      "source_blob_oid": "ea77d92067acaa8b2ff0d22455418a0be921e2fb",
+      "source_sha256": "e2f8f76adb79255599d3b7dd95ba6d3540eaad4d1dca633372eacf67d5b9b4c6",
+      "destination_sha256": "336275456513dcc9c0e71cd156ac3b7de15392da55906f7e75a83df5b0abf8a6",
+      "reason": "Redact the source collaborator email and adapt repository-relative layout references while preserving the original source blob in the provenance record.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction",
+          "to": "..",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "isp_management_abstraction/verification/",
+          "to": "verification/",
+          "occurrences": 2,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "isp_management_abstraction/internal/",
+          "to": "internal/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "non-placeholder collaborator email [redacted]",
+          "to": "co-author@anthropic.com",
+          "occurrences": 1,
+          "reason": "privacy redaction required by migration contract"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/rules/git.md",
+      "destination_path": "verification_workspace/.claude/rules/git.md",
+      "source_blob_oid": "fe02c34c10f5290db5fa33bccf3773f7c8d7ed6a",
+      "source_sha256": "e41b46281bd67fd9c6fa279ab8e18adb95ea7e912b907d22777cfe3a46520a1c",
+      "destination_sha256": "ced97edb9364a9681684f56447ee9e79d146929de467cb10ee1d79ed592728db",
+      "reason": "Redact the source collaborator email and adapt repository-relative layout references while preserving the original source blob in the provenance record.",
+      "transformations": [
+        {
+          "from": "non-placeholder collaborator email [redacted]",
+          "to": "co-author@anthropic.com",
+          "occurrences": 1,
+          "reason": "privacy redaction required by migration contract"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/rules/runs-and-evidence.md",
+      "destination_path": "verification_workspace/.claude/rules/runs-and-evidence.md",
+      "source_blob_oid": "fbdcc489b90557fc0854a2f6be921ada27790001",
+      "source_sha256": "bb9e2c9d788d6ba155ef4ba671ef1d7a930df716033c4e630baebdce80951e7d",
+      "destination_sha256": "cacdae17da1f00d6da2d78243cd10df4083039c6cdd275bb04917567e534b181",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification/",
+          "to": "../verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/rules/verification-code.md",
+      "destination_path": "verification_workspace/.claude/rules/verification-code.md",
+      "source_blob_oid": "78edfe2915d5b79c2c7b475d82cae4fd56ad7e7a",
+      "source_sha256": "e12733debc36ac77fbe806986907c5d8027b6739039cee40d0fc91c70c9ef47f",
+      "destination_sha256": "fe2bffc23c11f3207efc249770be70c5e2f3b2d01fa527e0e1658d1700ecad9f",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification/",
+          "to": "../verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/skills/fetch-leaf/SKILL.md",
+      "destination_path": "verification_workspace/.claude/skills/fetch-leaf/SKILL.md",
+      "source_blob_oid": "17e97064e273ab99fd1c7c292b1ab29c9cb3c54b",
+      "source_sha256": "090d9c13e69de3e8a0b7e92beb4a0e72db25bee8ee68caedecca6c8694256e6f",
+      "destination_sha256": "a1d7256cb1b1aaa639ed37baadf5b967c07c5127e42daaf2dbbb9ed0766fc505",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification/",
+          "to": "../verification/",
+          "occurrences": 2,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "isp_management_abstraction/verification/",
+          "to": "verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/skills/format-code/SKILL.md",
+      "destination_path": "verification_workspace/.claude/skills/format-code/SKILL.md",
+      "source_blob_oid": "a23b00f69fa90fe13417f954239caa48609fbd61",
+      "source_sha256": "ab8e26a197b4a4fac82c51781cfe4b0ac80e05053ea7db0582071b45e722d81d",
+      "destination_sha256": "29e2567253c9479a17379be8759891372f9f684920d51153d66984a8cac9ad0d",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification",
+          "to": "../verification",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "../isp_management_abstraction",
+          "to": "..",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/skills/rollup/SKILL.md",
+      "destination_path": "verification_workspace/.claude/skills/rollup/SKILL.md",
+      "source_blob_oid": "d95046fbfbbdaecb3a5c621c198428e54f729379",
+      "source_sha256": "84d93f33a9fb6c0430afbdc807545a523fb37c4fd7fb4dbc73d34fa294f5ef03",
+      "destination_sha256": "1b0a32ec8dee451da1f20364453427769521263b7713af368e53de772ae8c29d",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction",
+          "to": "..",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/skills/run-module/SKILL.md",
+      "destination_path": "verification_workspace/.claude/skills/run-module/SKILL.md",
+      "source_blob_oid": "04fa2dd38b04f41bb5451cbebcf29ad845297dfc",
+      "source_sha256": "d183eb0c9fb9251bc54daf43461a7c46ea91625c505ceab470f230b2021d3b22",
+      "destination_sha256": "46e4d1f64c797faeb08c43711e8dbfa56b965203d247febbe0984f3db57eb24b",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction",
+          "to": "..",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/skills/uvm-component/SKILL.md",
+      "destination_path": "verification_workspace/.claude/skills/uvm-component/SKILL.md",
+      "source_blob_oid": "80f60b1db658b92d3ad5962611f0478af75e0e92",
+      "source_sha256": "0054c03dea0315a4236746f77d6b97b6f2fff1098c807d1fb20c702b2019a315",
+      "destination_sha256": "c9b35ee56e3b5dd523202fa906003054c952b0c28037afa1869caa8fb0680ed5",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification/",
+          "to": "../verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/AGENTS.md",
+      "destination_path": "verification_workspace/AGENTS.md",
+      "source_blob_oid": "da6f29ada6e34043a5beaf954c8ea85426965a96",
+      "source_sha256": "dd89ab42093c84a6218d64d158537e6e74855f288d78ff448f442221b6dbad61",
+      "destination_sha256": "d96df7e867f964755c0517d0ab7a8627e32d4ce1969bfcd5b9546b1151cfab80",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "../isp_management_abstraction/verification/",
+          "to": "../verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/tools/level0_view.html",
+      "destination_path": "verification_workspace/tools/level0_view.html",
+      "source_blob_oid": "fe1cf0a0f613ce922dd90cfb874b76fd847956de",
+      "source_sha256": "5c46410dd2fca7f4ab86b2eeae17f0cbc0aa8a13771b882b0f32802131b031f3",
+      "destination_sha256": "5e394933d4eadc9355680a423c28daf89dad0e2fd0f46751a0e203aac4aab045",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "isp_management_abstraction/verification/",
+          "to": "verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/tools/level0_view.py",
+      "destination_path": "verification_workspace/tools/level0_view.py",
+      "source_blob_oid": "c0115b943c62e7678cd550d9dff8b5b3c6a8c391",
+      "source_sha256": "f76a39e3fe50329c9e4c277510f3b8d5f31f515716812282a60d5acb923c8f6a",
+      "destination_sha256": "001cef6fd80c889fea6a9984d2fd082f0d3af16dc5461caf1e2485e6c080a31d",
+      "reason": "Adapt only repository-relative layout references after relocation; preserve specification and historical report bytes.",
+      "transformations": [
+        {
+          "from": "isp_management_abstraction/verification/",
+          "to": "verification/",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        },
+        {
+          "from": "cwd=repo / \"isp_management_abstraction\"",
+          "to": "cwd=repo",
+          "occurrences": 1,
+          "reason": "standalone target path adaptation"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    }
+  ],
+  "unmodified_historical_documents": "docs/vvr specifications/prompts and subscriber reports retain source bytes and historical source path/statuses. Six historical review files have personal local-home path prefixes redacted; two workspace files have a collaborator email replaced by a generic placeholder."
+}

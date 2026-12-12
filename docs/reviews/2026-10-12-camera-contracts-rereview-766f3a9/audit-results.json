@@ -1,0 +1,190 @@
+{
+  "functional_files": 36,
+  "contract_records": 36,
+  "requirements": 108,
+  "unique_requirement_ids": 108,
+  "test_cases": 108,
+  "unique_test_ids": 108,
+  "broken_fr_to_tc": [],
+  "broken_tc_to_fr": [],
+  "distinct_state_machine_sections": 1,
+  "test_steps_using_generic_template": 105,
+  "shall_lines_outside_numbered_fr_clauses": [
+    "docs/camera-platform/contracts/functional/CAM-01-device-identity.md:81",
+    "docs/camera-platform/contracts/functional/CAM-01-device-identity.md:159",
+    "docs/camera-platform/contracts/functional/CAM-02-device-onboarding.md:81",
+    "docs/camera-platform/contracts/functional/CAM-03-secure-connectivity.md:81",
+    "docs/camera-platform/contracts/functional/CAM-04-capability-discovery.md:81",
+    "docs/camera-platform/contracts/functional/CAM-05-camera-control.md:81",
+    "docs/camera-platform/contracts/functional/CAM-06-firmware-ota.md:81",
+    "docs/camera-platform/contracts/functional/CAM-07-odm-integration.md:81",
+    "docs/camera-platform/contracts/functional/CAM-08-media-ingestion.md:81",
+    "docs/camera-platform/contracts/functional/CAM-09-live-viewing.md:81",
+    "docs/camera-platform/contracts/functional/CAM-10-nat-traversal.md:81",
+    "docs/camera-platform/contracts/functional/CAM-11-multi-viewer.md:81",
+    "docs/camera-platform/contracts/functional/CAM-12-two-way-audio.md:81",
+    "docs/camera-platform/contracts/functional/CAM-13-recording.md:81",
+    "docs/camera-platform/contracts/functional/CAM-14-events-notifications.md:81",
+    "docs/camera-platform/contracts/functional/CAM-15-subscriber-identity.md:81",
+    "docs/camera-platform/contracts/functional/CAM-16-ownership-authorization.md:81",
+    "docs/camera-platform/contracts/functional/CAM-17-subscriber-portal.md:81",
+    "docs/camera-platform/contracts/functional/CAM-18-mobile-app.md:81",
+    "docs/camera-platform/contracts/functional/CAM-19-tenant-management.md:81",
+    "docs/camera-platform/contracts/functional/CAM-20-isp-billing.md:81",
+    "docs/camera-platform/contracts/functional/CAM-21-admin-console.md:81",
+    "docs/camera-platform/contracts/functional/CAM-22-device-registry.md:81",
+    "docs/camera-platform/contracts/functional/CAM-23-plane-separation.md:81",
+    "docs/camera-platform/contracts/functional/CAM-24-persistence.md:81",
+    "docs/camera-platform/contracts/functional/CAM-25-observability.md:81",
+    "docs/camera-platform/contracts/functional/CAM-26-security-privacy.md:81",
+    "docs/camera-platform/contracts/functional/CAM-27-deployment.md:81",
+    "docs/camera-platform/contracts/functional/CAM-28-reliability.md:81",
+    "docs/camera-platform/contracts/functional/CAM-29-api-sdk.md:81",
+    "docs/camera-platform/contracts/functional/CAM-30-metering-quotas.md:81",
+    "docs/camera-platform/contracts/functional/CAM-31-simulation.md:81",
+    "docs/camera-platform/contracts/functional/CAM-32-e2e-verification.md:81",
+    "docs/camera-platform/contracts/functional/CAM-33-isp-pilot.md:81",
+    "docs/camera-platform/contracts/functional/CAM-34-white-label.md:81",
+    "docs/camera-platform/contracts/functional/CAM-35-unit-economics.md:81",
+    "docs/camera-platform/contracts/functional/CAM-36-data-governance.md:81"
+  ],
+  "self_dependencies": [
+    "CAM-18"
+  ],
+  "mutual_dependency_pairs": [
+    [
+      "CAM-01",
+      "CAM-07"
+    ],
+    [
+      "CAM-01",
+      "CAM-22"
+    ],
+    [
+      "CAM-03",
+      "CAM-08"
+    ],
+    [
+      "CAM-03",
+      "CAM-22"
+    ],
+    [
+      "CAM-04",
+      "CAM-07"
+    ],
+    [
+      "CAM-04",
+      "CAM-22"
+    ],
+    [
+      "CAM-08",
+      "CAM-10"
+    ],
+    [
+      "CAM-08",
+      "CAM-23"
+    ],
+    [
+      "CAM-09",
+      "CAM-10"
+    ],
+    [
+      "CAM-09",
+      "CAM-23"
+    ],
+    [
+      "CAM-11",
+      "CAM-30"
+    ],
+    [
+      "CAM-13",
+      "CAM-30"
+    ],
+    [
+      "CAM-15",
+      "CAM-19"
+    ],
+    [
+      "CAM-15",
+      "CAM-20"
+    ],
+    [
+      "CAM-15",
+      "CAM-26"
+    ],
+    [
+      "CAM-15",
+      "CAM-29"
+    ],
+    [
+      "CAM-16",
+      "CAM-19"
+    ],
+    [
+      "CAM-16",
+      "CAM-22"
+    ],
+    [
+      "CAM-16",
+      "CAM-26"
+    ],
+    [
+      "CAM-16",
+      "CAM-29"
+    ],
+    [
+      "CAM-19",
+      "CAM-20"
+    ],
+    [
+      "CAM-19",
+      "CAM-21"
+    ],
+    [
+      "CAM-19",
+      "CAM-24"
+    ],
+    [
+      "CAM-19",
+      "CAM-26"
+    ],
+    [
+      "CAM-20",
+      "CAM-30"
+    ],
+    [
+      "CAM-22",
+      "CAM-24"
+    ],
+    [
+      "CAM-23",
+      "CAM-27"
+    ],
+    [
+      "CAM-24",
+      "CAM-28"
+    ],
+    [
+      "CAM-25",
+      "CAM-28"
+    ]
+  ],
+  "invalid_dependency_identifiers": {
+    "CAM-26": [
+      "All; especially CAM-01"
+    ],
+    "CAM-32": [
+      "All contracts"
+    ]
+  },
+  "conflicting_status_records": [
+    "CAM-03"
+  ],
+  "documented_existing_device_route": "/v1/camera/session",
+  "actual_device_routes": [
+    "POST /device/v1/enroll",
+    "GET /device/v1/connect"
+  ],
+  "documented_device_route_exists": false,
+  "journey_sequence_blocks": 30
+}

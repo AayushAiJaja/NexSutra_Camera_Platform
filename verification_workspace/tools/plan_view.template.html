@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexSutra verification plan</title>
+<style>
+  :root { --bg:#0f1420; --panel:#171e2e; --card:#1d2638; --line:#33425e; --text:#e6ebf5; --mute:#93a0b8;
+          --blue:#5aa9ff; --green:#6fd3a0; --amber:#ffd166; --red:#ff6b6b; --violet:#b78cff; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f4f6fa; --panel:#fff; --card:#f0f3f9; --line:#c2cbdc; --text:#1a2233; --mute:#566178;
+            --blue:#1f6fd1; --green:#1a8f5c; --amber:#a87500; --red:#c0392b; --violet:#7a4fd0; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+  h1 { font-size:16px; margin:0; font-weight:650; }
+  .mute { color:var(--mute); } .sp { flex:1; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { background:var(--panel); color:var(--text); border:0; padding:5px 12px; cursor:pointer; font:inherit; }
+  .seg button + button { border-left:1px solid var(--line); }
+  .seg button.on { background:var(--blue); color:#fff; }
+  a.l { color:var(--blue); text-decoration:none; }
+  #now { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; padding:10px 16px; }
+  #now > div { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 10px; }
+  #now h3, .col h2, .box h2 { margin:0 0 4px; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); font-weight:600; }
+  main { padding:4px 16px 16px; }
+  section.p { display:none; } section.p.on { display:block; }
+  .board { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; align-items:start; }
+  .col { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .step { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--c); border-radius:7px; padding:6px 9px; margin-top:7px; cursor:pointer; }
+  .step.on { box-shadow:0 0 0 2px var(--blue); }
+  .step b { font-weight:650; } .step small { color:var(--mute); }
+  .pill { font-size:10.5px; padding:0 6px; border-radius:9px; border:1px solid currentColor; white-space:nowrap; }
+  .PASS,.DONE { color:var(--green); } .FAIL { color:var(--red); } .BLOCKED,.PLANNED,.PROPOSED { color:var(--amber); }
+  .NOTRUN,.IN { color:var(--blue); } .no { color:var(--mute); }
+  #detail { margin-top:12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; min-height:70px; }
+  #detail h3 { margin:0 0 4px; font-size:14px; }
+  .kv { display:grid; grid-template-columns:110px 1fr; gap:3px 10px; margin:6px 0; }
+  .kv > span:nth-child(odd) { color:var(--mute); }
+  code { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:12px; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  .chip { display:inline-block; margin:1px 3px 1px 0; padding:0 6px; border:1px solid var(--line); border-radius:5px; background:var(--card); cursor:pointer; font-size:11.5px; }
+  .chip:hover, .chip.on { border-color:var(--blue); color:var(--blue); }
+  .cases { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+  .box.r { border-top:4px solid var(--c); }
+  .three { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; align-items:start; }
+  .three ul { margin:0; padding-left:16px; } .three li { margin:3px 0; }
+  .out { display:grid; grid-template-columns:1fr 70px; gap:2px 10px; align-items:center; }
+  .bar { height:7px; background:var(--blue); border-radius:4px; opacity:.7; }
+  .out .l2 { padding-left:18px; color:var(--mute); }
+  .tl { border-left:2px solid var(--line); margin-left:6px; padding-left:14px; }
+  .tl .d { color:var(--mute); font-weight:600; margin-top:10px; position:relative; }
+  .tl .d::before { content:""; position:absolute; left:-20px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--blue); }
+  .tl div.e { margin:3px 0; }
+  footer { padding:0 16px 14px; color:var(--mute); font-size:11.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>NexSutra verification plan</h1>
+  <span class="mute" id="meta"></span>
+  <span class="sp"></span>
+  <a class="l" href="architecture.html#verification">architecture and modules →</a>
+  <span class="seg" id="tabs">
+    <button data-p="road" class="on">Roadmap</button><button data-p="deleg">Delegations</button><button data-p="cases">CAM cases</button>
+    <button data-p="gaps">Gaps and risks</button><button data-p="struct">Plan structure</button><button data-p="log">Change log</button>
+  </span>
+</header>
+<div id="now"></div>
+<main>
+  <section class="p on" id="road">
+    <div class="board" id="board"></div>
+    <div id="detail"><span class="mute">Pick a step to see what it was, how it ended and who worked on it.</span></div>
+  </section>
+  <section class="p" id="deleg"></section>
+  <section class="p" id="cases"></section>
+  <section class="p" id="gaps"></section>
+  <section class="p" id="struct"></section>
+  <section class="p" id="log"></section>
+</main>
+<footer>Generated by <code>tools/plan_view.py</code> from <code>test_plan.md</code>, <code>test_status.md</code> and <code>verification_state.json</code>; nothing here is typed by hand. Run it again after the plan changes. Case results are those in the generated summary block of <code>test_status.md</code>; <code>./status.sh</code> is the live check.</footer>
+
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const key = s => s.replace(/ /g, '');
+const SC = { DONE:'var(--green)', 'IN PROGRESS':'var(--blue)', PLANNED:'var(--amber)', PROPOSED:'var(--amber)' };
+const stepsOf = w => w.step.split(/\s*,\s*/).filter(Boolean);
+const forStep = id => D.delegations.filter(w => stepsOf(w).includes(id));
+
+$('meta').textContent = `made ${D.made} · tree ${D.tree || '?'} · state saved ${D.saved} at ${D.state_commit}`;
+$('now').innerHTML =
+  `<div><h3>Next</h3>${md(D.next) || '-'}</div>
+   <div><h3>Waiting on you</h3>${D.waiting.length ? D.waiting.map(md).join('<br>') : 'nothing'}</div>
+   <div><h3>Blockers</h3>${D.blockers.length ? D.blockers.map(md).join('<br>') : 'none'}</div>`;
+
+// Roadmap board
+const cols = [['Done', s => s.state === 'DONE'], ['In progress', s => s.state === 'IN PROGRESS'], ['Planned or proposed', s => s.state === 'PLANNED' || s.state === 'PROPOSED']];
+$('board').innerHTML = cols.map(([t, f]) => {
+  const items = D.steps.filter(f);
+  return `<div class="col"><h2>${t} (${items.length})</h2>` + items.map(s =>
+    `<div class="step" data-id="${s.id}" style="--c:${SC[s.state]}"><b>${s.id}</b> ${md(s.name)}
+      <div><small>${esc(s.contract)}</small> <span class="pill ${s.approved ? 'DONE' : 'no'}">${s.approved ? 'approved' : 'not approved'}</span>
+      <small>${forStep(s.id).length} delegation${forStep(s.id).length === 1 ? '' : 's'}</small></div></div>`).join('') + '</div>';
+}).join('');
+function showStep(id) {
+  document.querySelectorAll('.step').forEach(e => e.classList.toggle('on', e.dataset.id === id));
+  const s = D.steps.find(x => x.id === id), w = forStep(id);
+  $('detail').innerHTML = `<h3>${s.id} · ${md(s.name)} <span class="pill ${key(s.state)}">${s.state}</span> <span class="pill ${s.approved ? 'DONE' : 'no'}">${s.approved ? 'approved' : 'not approved'}</span></h3>
+    <div class="kv"><span>Contract</span><span>${esc(s.contract)}</span>
+    <span>Done when</span><span>${md(s.done_when) || '-'}</span>
+    <span>Output</span><span>${md(s.output) || '-'}</span>
+    <span>Notes</span><span>${md(s.notes) || '-'}</span>
+    <span>Delegations</span><span>${w.length ? w.map(x => `<span class="chip" data-w="${x.id}">${x.id} · ${esc(x.worker)}</span>`).join('') : '<span class="mute">none logged</span>'}</span></div>`;
+}
+$('board').onclick = e => { const s = e.target.closest('.step'); if (s) showStep(s.dataset.id); };
+$('detail').onclick = e => { const c = e.target.closest('[data-w]'); if (c) openDeleg(c.dataset.w); };
+
+// Delegations: step x worker matrix, then the full log
+const workers = [...new Set(D.delegations.map(w => w.worker))];
+const stepIds = [...new Set(D.delegations.flatMap(stepsOf))];
+const order = id => { const m = id.match(/^S(\d+)(.*)/); return m ? [0, +m[1], m[2]] : [1, 0, id]; };
+stepIds.sort((a, b) => { const x = order(a), y = order(b); return x[0] - y[0] || x[1] - y[1] || (x[2] < y[2] ? -1 : 1); });
+$('deleg').innerHTML = `<div class="box"><h2>Who worked on which step (click a W number)</h2><table><tr><th>Step</th>${workers.map(w => `<th>${esc(w)}</th>`).join('')}</tr>` +
+  stepIds.map(id => `<tr><td><b>${esc(id)}</b></td>${workers.map(w => `<td>${D.delegations.filter(x => x.worker === w && stepsOf(x).includes(id)).map(x => `<span class="chip" data-w="${x.id}">${x.id}</span>`).join('')}</td>`).join('')}</tr>`).join('') +
+  `</table></div><div class="box" style="margin-top:12px"><h2>Delegation log</h2><div id="wd" class="mute">Pick a W number.</div>
+  <table id="wt"><tr><th>ID</th><th>Date</th><th>Step</th><th>Worker</th><th>Task</th><th>Outcome</th></tr>` +
+  D.delegations.map(x => `<tr data-w="${x.id}"><td>${x.id}</td><td>${esc(x.date)}</td><td>${esc(x.step)}</td><td>${esc(x.worker)}</td><td>${md(x.task)}</td><td>${md(x.outcome)}</td></tr>`).join('') + '</table></div>';
+function openDeleg(id) {
+  tab('deleg'); const x = D.delegations.find(w => w.id === id);
+  $('wd').innerHTML = `<b>${x.id}</b> · ${esc(x.worker)} · ${esc(x.step)}<br>${md(x.task)}<br><span class="mute">Outcome:</span> ${md(x.outcome)}<br><span class="mute">Source:</span> ${md(x.source)}`;
+  document.querySelectorAll('#wt tr[data-w]').forEach(r => { r.style.background = r.dataset.w === id ? 'var(--card)' : ''; });
+}
+$('deleg').onclick = e => { const c = e.target.closest('[data-w]'); if (c) openDeleg(c.dataset.w); };
+
+// CAM cases
+$('cases').innerHTML = '<div class="cases">' + D.cases.map(c => {
+  const spec = D.cam_cases.find(r => (r['Test case'] || '').startsWith(c.id)) || {};
+  return `<div class="box r" style="--c:${c.result === 'PASS' ? 'var(--green)' : c.result === 'FAIL' ? 'var(--red)' : c.result === 'BLOCKED' ? 'var(--amber)' : 'var(--mute)'}">
+    <h2>${esc(c.id)}</h2><span class="pill ${key(c.result)}" style="font-size:13px">${c.result}</span>
+    <p>${md(c.note)}</p><div class="kv"><span>Must show</span><span>${md(spec['What it must show'] || '-')}</span><span>Evidence needed</span><span>${md(spec['Evidence level needed'] || '-')}</span></div></div>`;
+}).join('') + '</div><p class="mute">Results are the mechanical roll-up of the six modules at the commit the summary names; a PASS in a module is partial coverage, not a verified case.</p>';
+
+// Gaps
+const list = (t, a) => `<div class="box"><h2>${t} (${a.length})</h2><ul>${a.map(x => `<li>${md(x)}</li>`).join('')}</ul></div>`;
+$('gaps').innerHTML = '<div class="three">' + list('Gaps found', D.gaps) + list('Suspected risks (read, not confirmed)', D.risks) + list('Open points', D.open) + '</div>';
+
+// Structure: one file, sub-topics
+const max = Math.max(...D.outline.map(o => o.lines));
+$('struct').innerHTML = `<div class="box"><h2>test_plan.md — one file, ${D.outline.filter(o => o.level === 2).length} topics (bar = lines)</h2><div class="out">` +
+  D.outline.map(o => `<div class="${o.level === 3 ? 'l2' : ''}">${o.level === 3 ? '↳ ' : ''}${md(o.title)} <span class="mute">· line ${o.line}</span></div><div class="bar" style="width:${Math.max(3, o.lines / max * 100)}%"></div>`).join('') + '</div></div>';
+
+// Change log timeline
+const days = [...new Set(D.log.map(l => l.date))];
+$('log').innerHTML = '<div class="box"><h2>Change log (oldest first)</h2><div class="tl">' + days.map(d => `<div class="d">${d}</div>` + D.log.filter(l => l.date === d).map(l => `<div class="e">${md(l.text)}</div>`).join('')).join('') + '</div></div>';
+
+function tab(p) {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  document.querySelectorAll('section.p').forEach(s => s.classList.toggle('on', s.id === p));
+}
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab(b.dataset.p); history.replaceState(null, '', '#' + b.dataset.p); } };
+if (D.steps.length) showStep((D.steps.find(s => s.state === 'IN PROGRESS') || D.steps[D.steps.length - 1]).id);
+if (location.hash) { const h = location.hash.slice(1); if (document.querySelector(`#tabs [data-p=${h}]`)) tab(h); }
+</script>
+</body>
+</html>

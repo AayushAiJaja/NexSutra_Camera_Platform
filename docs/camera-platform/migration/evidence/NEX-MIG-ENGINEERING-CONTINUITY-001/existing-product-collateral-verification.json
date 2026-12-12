@@ -1,0 +1,716 @@
+{
+  "schema_version": "1.0.0",
+  "source_commit": "a9353a2479f945165e92bc0d542f024af7d70c97",
+  "target_baseline_commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+  "counts": {
+    "contracts_source": 72,
+    "contracts_identical": 72,
+    "design_proposals_source": 6,
+    "design_proposals_identical": 6
+  },
+  "items": [
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/00-product-scope.md",
+      "source_mode": "100644",
+      "source_blob_oid": "ce1784ee4e1cb9c33ab24309d2ac5fbd0ea26539",
+      "target_mode": "100644",
+      "target_blob_oid": "ce1784ee4e1cb9c33ab24309d2ac5fbd0ea26539",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/01-current-implementation-assessment.md",
+      "source_mode": "100644",
+      "source_blob_oid": "d03e6df1c0983a143db39b8ed40d5dc5a2b486c4",
+      "target_mode": "100644",
+      "target_blob_oid": "d03e6df1c0983a143db39b8ed40d5dc5a2b486c4",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/02-end-to-end-architecture.md",
+      "source_mode": "100644",
+      "source_blob_oid": "a09a5a0f48b8400036b1e4412b03142a66d00036",
+      "target_mode": "100644",
+      "target_blob_oid": "a09a5a0f48b8400036b1e4412b03142a66d00036",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/03-contract-index.md",
+      "source_mode": "100644",
+      "source_blob_oid": "602bdc21d2b3b99acd9ad8f73025d6a6dbf1f782",
+      "target_mode": "100644",
+      "target_blob_oid": "602bdc21d2b3b99acd9ad8f73025d6a6dbf1f782",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/04-dependency-map.md",
+      "source_mode": "100644",
+      "source_blob_oid": "42a32b2e4d3c12ce15f10a0f4341ca8a02830193",
+      "target_mode": "100644",
+      "target_blob_oid": "42a32b2e4d3c12ce15f10a0f4341ca8a02830193",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/05-implementation-roadmap.md",
+      "source_mode": "100644",
+      "source_blob_oid": "6e2c8be7a44db638e24fc5416955a432fc1a965e",
+      "target_mode": "100644",
+      "target_blob_oid": "6e2c8be7a44db638e24fc5416955a432fc1a965e",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/06-readiness-gates.md",
+      "source_mode": "100644",
+      "source_blob_oid": "55fa7ea1e7045adff8fbb3d51be854d71120914e",
+      "target_mode": "100644",
+      "target_blob_oid": "55fa7ea1e7045adff8fbb3d51be854d71120914e",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/07-risk-register.md",
+      "source_mode": "100644",
+      "source_blob_oid": "5a8eb8e7359ef39a2ca0669cb4cf702e27e977cf",
+      "target_mode": "100644",
+      "target_blob_oid": "5a8eb8e7359ef39a2ca0669cb4cf702e27e977cf",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/08-open-decisions.md",
+      "source_mode": "100644",
+      "source_blob_oid": "c194b8451185d02b238231daa9eb9a6df5b93904",
+      "target_mode": "100644",
+      "target_blob_oid": "c194b8451185d02b238231daa9eb9a6df5b93904",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/09-build-vs-buy.md",
+      "source_mode": "100644",
+      "source_blob_oid": "c3c07a5a878b2e4ca7f92c409b6b8f88bcae20a7",
+      "target_mode": "100644",
+      "target_blob_oid": "c3c07a5a878b2e4ca7f92c409b6b8f88bcae20a7",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/10-commercial-readiness.md",
+      "source_mode": "100644",
+      "source_blob_oid": "734ccbe148d006d6819cac3eb4dbaa99ad726099",
+      "target_mode": "100644",
+      "target_blob_oid": "734ccbe148d006d6819cac3eb4dbaa99ad726099",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/11-end-to-end-journeys.md",
+      "source_mode": "100644",
+      "source_blob_oid": "3db97e83f1f99d9c78704206076021355df0fde8",
+      "target_mode": "100644",
+      "target_blob_oid": "3db97e83f1f99d9c78704206076021355df0fde8",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/12-odm-integration-prerequisites.md",
+      "source_mode": "100644",
+      "source_blob_oid": "72f2ccc8871e9b55e56f2daff0dc17bc77c09d78",
+      "target_mode": "100644",
+      "target_blob_oid": "72f2ccc8871e9b55e56f2daff0dc17bc77c09d78",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/13-requirements-traceability.md",
+      "source_mode": "100644",
+      "source_blob_oid": "5ec1dda81fd21bcdf8a46060d9b647b26b50f07d",
+      "target_mode": "100644",
+      "target_blob_oid": "5ec1dda81fd21bcdf8a46060d9b647b26b50f07d",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/14-verification-strategy.md",
+      "source_mode": "100644",
+      "source_blob_oid": "b342c836edb070ec94b97d36b16d489ef4f43ee8",
+      "target_mode": "100644",
+      "target_blob_oid": "b342c836edb070ec94b97d36b16d489ef4f43ee8",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/15-assumptions-and-evidence.md",
+      "source_mode": "100644",
+      "source_blob_oid": "877a3a362174058b532a233f2cee4e695a6971df",
+      "target_mode": "100644",
+      "target_blob_oid": "877a3a362174058b532a233f2cee4e695a6971df",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/16-interface-inventory.md",
+      "source_mode": "100644",
+      "source_blob_oid": "36b6d707657e7121ac456d928ee79668312b4174",
+      "target_mode": "100644",
+      "target_blob_oid": "36b6d707657e7121ac456d928ee79668312b4174",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/17-production-readiness-checklist.md",
+      "source_mode": "100644",
+      "source_blob_oid": "8c6390517a5b4a741ed1d9c7234b5471892bff0b",
+      "target_mode": "100644",
+      "target_blob_oid": "8c6390517a5b4a741ed1d9c7234b5471892bff0b",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/18-review-remediation.md",
+      "source_mode": "100644",
+      "source_blob_oid": "55d34175195199a66d93cbe1a87fc29094726a02",
+      "target_mode": "100644",
+      "target_blob_oid": "55d34175195199a66d93cbe1a87fc29094726a02",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/19-implementation-readiness.md",
+      "source_mode": "100644",
+      "source_blob_oid": "a9c617cff62d3073ca03a80e25cacc494221e566",
+      "target_mode": "100644",
+      "target_blob_oid": "a9c617cff62d3073ca03a80e25cacc494221e566",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/20-performance-target-decisions.md",
+      "source_mode": "100644",
+      "source_blob_oid": "e6e441a663fb8304b7dd434a7bf9ba3c65621ecf",
+      "target_mode": "100644",
+      "target_blob_oid": "e6e441a663fb8304b7dd434a7bf9ba3c65621ecf",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/21-contract-reconciliation.md",
+      "source_mode": "100644",
+      "source_blob_oid": "6fe561e382f3999ad0da85a6f198b115caba9c35",
+      "target_mode": "100644",
+      "target_blob_oid": "6fe561e382f3999ad0da85a6f198b115caba9c35",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/22-pilot-contract-completion.md",
+      "source_mode": "100644",
+      "source_blob_oid": "5824943d95c630ac97a94a87c37dbf8724eba4e0",
+      "target_mode": "100644",
+      "target_blob_oid": "5824943d95c630ac97a94a87c37dbf8724eba4e0",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/CAM-EMU-CONFORMANCE.md",
+      "source_mode": "100644",
+      "source_blob_oid": "d7b0e8098cf6ed83479ab107d98129489059798b",
+      "target_mode": "100644",
+      "target_blob_oid": "d7b0e8098cf6ed83479ab107d98129489059798b",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/CAM-EMU-CONTRACT-01.md",
+      "source_mode": "100644",
+      "source_blob_oid": "25abe3b727690a8191312460bfb881639d7ca8ad",
+      "target_mode": "100644",
+      "target_blob_oid": "25abe3b727690a8191312460bfb881639d7ca8ad",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/CAM-EMU-GAPS.md",
+      "source_mode": "100644",
+      "source_blob_oid": "f4010825221afd54cc0b50e484b675fb76f2523f",
+      "target_mode": "100644",
+      "target_blob_oid": "f4010825221afd54cc0b50e484b675fb76f2523f",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/CAM-EMU-INTERFACES.md",
+      "source_mode": "100644",
+      "source_blob_oid": "465b8b7decfe1e7e0867b37edf9f16eba0215622",
+      "target_mode": "100644",
+      "target_blob_oid": "465b8b7decfe1e7e0867b37edf9f16eba0215622",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/README.md",
+      "source_mode": "100644",
+      "source_blob_oid": "c85ee69734e2c95e4acbf15cbe2ab7a12524b1ab",
+      "target_mode": "100644",
+      "target_blob_oid": "c85ee69734e2c95e4acbf15cbe2ab7a12524b1ab",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/component-dependencies.json",
+      "source_mode": "100644",
+      "source_blob_oid": "a24d4e99b7e4b28ce3e44415ac09c1fc600d806a",
+      "target_mode": "100644",
+      "target_blob_oid": "a24d4e99b7e4b28ce3e44415ac09c1fc600d806a",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/contract-inventory.json",
+      "source_mode": "100644",
+      "source_blob_oid": "c1bfad870bbbce630fb51d34e15f7ebf4ddad59d",
+      "target_mode": "100644",
+      "target_blob_oid": "c1bfad870bbbce630fb51d34e15f7ebf4ddad59d",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-01-device-identity.md",
+      "source_mode": "100644",
+      "source_blob_oid": "125d4285c5f2a2a61bf989be741f8e0f3e4cc41c",
+      "target_mode": "100644",
+      "target_blob_oid": "125d4285c5f2a2a61bf989be741f8e0f3e4cc41c",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-02-device-onboarding.md",
+      "source_mode": "100644",
+      "source_blob_oid": "e75f1730cc860bd86bdef6b7f2b2f39c5cf1a132",
+      "target_mode": "100644",
+      "target_blob_oid": "e75f1730cc860bd86bdef6b7f2b2f39c5cf1a132",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-03-secure-connectivity.md",
+      "source_mode": "100644",
+      "source_blob_oid": "73ea9a297452b92ab527b8f7279e35cf67586d48",
+      "target_mode": "100644",
+      "target_blob_oid": "73ea9a297452b92ab527b8f7279e35cf67586d48",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-04-capability-discovery.md",
+      "source_mode": "100644",
+      "source_blob_oid": "19418db2d4a3364b6e5687ff59ee629cc16e7a5c",
+      "target_mode": "100644",
+      "target_blob_oid": "19418db2d4a3364b6e5687ff59ee629cc16e7a5c",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-05-camera-control.md",
+      "source_mode": "100644",
+      "source_blob_oid": "02062a73b19550e420f3247f5b1ab5aa5a3b4f59",
+      "target_mode": "100644",
+      "target_blob_oid": "02062a73b19550e420f3247f5b1ab5aa5a3b4f59",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-06-firmware-ota.md",
+      "source_mode": "100644",
+      "source_blob_oid": "d11621ae8f74955361a8e6fc02a0ec3e3044b959",
+      "target_mode": "100644",
+      "target_blob_oid": "d11621ae8f74955361a8e6fc02a0ec3e3044b959",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-07-odm-integration.md",
+      "source_mode": "100644",
+      "source_blob_oid": "67c494a227b541dbaa2a6ae9bb56366e618202bf",
+      "target_mode": "100644",
+      "target_blob_oid": "67c494a227b541dbaa2a6ae9bb56366e618202bf",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-08-media-ingestion.md",
+      "source_mode": "100644",
+      "source_blob_oid": "f616211c7f501c77eeed8eda19a096b87dd9109f",
+      "target_mode": "100644",
+      "target_blob_oid": "f616211c7f501c77eeed8eda19a096b87dd9109f",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-09-live-viewing.md",
+      "source_mode": "100644",
+      "source_blob_oid": "f34dc4a9af60f836ae2c7530d32f298d43df0a1f",
+      "target_mode": "100644",
+      "target_blob_oid": "f34dc4a9af60f836ae2c7530d32f298d43df0a1f",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-10-nat-traversal.md",
+      "source_mode": "100644",
+      "source_blob_oid": "396e7f81898742a02497f4ec8d94e5f546dec3f5",
+      "target_mode": "100644",
+      "target_blob_oid": "396e7f81898742a02497f4ec8d94e5f546dec3f5",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-11-multi-viewer.md",
+      "source_mode": "100644",
+      "source_blob_oid": "c693012ef4a558b835ae82ae1c26557610f2713f",
+      "target_mode": "100644",
+      "target_blob_oid": "c693012ef4a558b835ae82ae1c26557610f2713f",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-12-two-way-audio.md",
+      "source_mode": "100644",
+      "source_blob_oid": "669934c92b529c3ac499617a733185fe3633d48f",
+      "target_mode": "100644",
+      "target_blob_oid": "669934c92b529c3ac499617a733185fe3633d48f",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-13-recording.md",
+      "source_mode": "100644",
+      "source_blob_oid": "28c4f0395863a5ca3b20bfbcdef791d16141a0e3",
+      "target_mode": "100644",
+      "target_blob_oid": "28c4f0395863a5ca3b20bfbcdef791d16141a0e3",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-14-events-notifications.md",
+      "source_mode": "100644",
+      "source_blob_oid": "a43799d308e0231d4ecee335bf77e431d793436a",
+      "target_mode": "100644",
+      "target_blob_oid": "a43799d308e0231d4ecee335bf77e431d793436a",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-15-subscriber-identity.md",
+      "source_mode": "100644",
+      "source_blob_oid": "7a0253d2a261e292f919efa518d4a57b2174a419",
+      "target_mode": "100644",
+      "target_blob_oid": "7a0253d2a261e292f919efa518d4a57b2174a419",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-16-ownership-authorization.md",
+      "source_mode": "100644",
+      "source_blob_oid": "8099a21edbdceb62fed22be4cf382f47e29fcde8",
+      "target_mode": "100644",
+      "target_blob_oid": "8099a21edbdceb62fed22be4cf382f47e29fcde8",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-17-subscriber-portal.md",
+      "source_mode": "100644",
+      "source_blob_oid": "3ecd56bf86b4875e163d7553d044f74332be5ebb",
+      "target_mode": "100644",
+      "target_blob_oid": "3ecd56bf86b4875e163d7553d044f74332be5ebb",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-18-mobile-app.md",
+      "source_mode": "100644",
+      "source_blob_oid": "7ddf692f32d20c46141c70ba6966d750137ee612",
+      "target_mode": "100644",
+      "target_blob_oid": "7ddf692f32d20c46141c70ba6966d750137ee612",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-19-tenant-management.md",
+      "source_mode": "100644",
+      "source_blob_oid": "4fe5cd92f55f0c71c69de49d4e3a07858ca77384",
+      "target_mode": "100644",
+      "target_blob_oid": "4fe5cd92f55f0c71c69de49d4e3a07858ca77384",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-20-isp-billing.md",
+      "source_mode": "100644",
+      "source_blob_oid": "4e035e77eb8eeecf3ec4385f58c9d6c86b0cd862",
+      "target_mode": "100644",
+      "target_blob_oid": "4e035e77eb8eeecf3ec4385f58c9d6c86b0cd862",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-21-admin-console.md",
+      "source_mode": "100644",
+      "source_blob_oid": "96af730b1ff8080be2088070a5d35afaee567cd0",
+      "target_mode": "100644",
+      "target_blob_oid": "96af730b1ff8080be2088070a5d35afaee567cd0",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-22-device-registry.md",
+      "source_mode": "100644",
+      "source_blob_oid": "549868361b5fa7beb066e8f717a495b131e14745",
+      "target_mode": "100644",
+      "target_blob_oid": "549868361b5fa7beb066e8f717a495b131e14745",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-23-plane-separation.md",
+      "source_mode": "100644",
+      "source_blob_oid": "8acd46dd11e1d738a7456ddbc05266447c8b7110",
+      "target_mode": "100644",
+      "target_blob_oid": "8acd46dd11e1d738a7456ddbc05266447c8b7110",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-24-persistence.md",
+      "source_mode": "100644",
+      "source_blob_oid": "4032be04f7d897cc87e18d187a6b82fde179f31a",
+      "target_mode": "100644",
+      "target_blob_oid": "4032be04f7d897cc87e18d187a6b82fde179f31a",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-25-observability.md",
+      "source_mode": "100644",
+      "source_blob_oid": "b3fadf9ee6743440b851538cba7426be2a426b3a",
+      "target_mode": "100644",
+      "target_blob_oid": "b3fadf9ee6743440b851538cba7426be2a426b3a",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-26-security-privacy.md",
+      "source_mode": "100644",
+      "source_blob_oid": "bc328a974e176b7712a8a6fed61b4284b9f07bb3",
+      "target_mode": "100644",
+      "target_blob_oid": "bc328a974e176b7712a8a6fed61b4284b9f07bb3",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-27-deployment.md",
+      "source_mode": "100644",
+      "source_blob_oid": "e1ebf61ede287f971c9d9a2d814934351efe4795",
+      "target_mode": "100644",
+      "target_blob_oid": "e1ebf61ede287f971c9d9a2d814934351efe4795",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-28-reliability.md",
+      "source_mode": "100644",
+      "source_blob_oid": "d43986183c4ce9b297f22bb4553ba994af733292",
+      "target_mode": "100644",
+      "target_blob_oid": "d43986183c4ce9b297f22bb4553ba994af733292",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-29-api-sdk.md",
+      "source_mode": "100644",
+      "source_blob_oid": "e83a5dba164cba5903ea8b91bed982a2cc2a6247",
+      "target_mode": "100644",
+      "target_blob_oid": "e83a5dba164cba5903ea8b91bed982a2cc2a6247",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-30-metering-quotas.md",
+      "source_mode": "100644",
+      "source_blob_oid": "2ca66c0c9824894a64f144eb054b729f47670bd3",
+      "target_mode": "100644",
+      "target_blob_oid": "2ca66c0c9824894a64f144eb054b729f47670bd3",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-31-simulation.md",
+      "source_mode": "100644",
+      "source_blob_oid": "883db9f24ada69bb77b64359a0b18eb10a4f339f",
+      "target_mode": "100644",
+      "target_blob_oid": "883db9f24ada69bb77b64359a0b18eb10a4f339f",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-32-e2e-verification.md",
+      "source_mode": "100644",
+      "source_blob_oid": "9f41f97814b8df1331dff179394c02e464a8bb4f",
+      "target_mode": "100644",
+      "target_blob_oid": "9f41f97814b8df1331dff179394c02e464a8bb4f",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-33-isp-pilot.md",
+      "source_mode": "100644",
+      "source_blob_oid": "a306726bbb2e0dc52a236307420a342466d3f7ff",
+      "target_mode": "100644",
+      "target_blob_oid": "a306726bbb2e0dc52a236307420a342466d3f7ff",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-34-white-label.md",
+      "source_mode": "100644",
+      "source_blob_oid": "0e08c724de47f5df54740511dd9f6756c481fcf8",
+      "target_mode": "100644",
+      "target_blob_oid": "0e08c724de47f5df54740511dd9f6756c481fcf8",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-35-unit-economics.md",
+      "source_mode": "100644",
+      "source_blob_oid": "c4566f6b6abcd0b17654a27c5f5f8048a24b37f4",
+      "target_mode": "100644",
+      "target_blob_oid": "c4566f6b6abcd0b17654a27c5f5f8048a24b37f4",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/CAM-36-data-governance.md",
+      "source_mode": "100644",
+      "source_blob_oid": "8d9d5389600c9376cfb19cff143f7a4107b0e385",
+      "target_mode": "100644",
+      "target_blob_oid": "8d9d5389600c9376cfb19cff143f7a4107b0e385",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/functional/README.md",
+      "source_mode": "100644",
+      "source_blob_oid": "fb60a35d28117e8d8c55836d2560ab07cedcf77f",
+      "target_mode": "100644",
+      "target_blob_oid": "fb60a35d28117e8d8c55836d2560ab07cedcf77f",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/implementation-readiness.json",
+      "source_mode": "100644",
+      "source_blob_oid": "5c4a4b45ab0aeb59cf3e66084f7159b83c9ccd74",
+      "target_mode": "100644",
+      "target_blob_oid": "5c4a4b45ab0aeb59cf3e66084f7159b83c9ccd74",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/interfaces.json",
+      "source_mode": "100644",
+      "source_blob_oid": "806f0c2d62a55bc56a6167a3877ffaa4a9130d75",
+      "target_mode": "100644",
+      "target_blob_oid": "806f0c2d62a55bc56a6167a3877ffaa4a9130d75",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/pilot-interface-schemas.json",
+      "source_mode": "100644",
+      "source_blob_oid": "b1f361daf6b559e72d5bc55d81bf547b31c786aa",
+      "target_mode": "100644",
+      "target_blob_oid": "b1f361daf6b559e72d5bc55d81bf547b31c786aa",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/requirements.json",
+      "source_mode": "100644",
+      "source_blob_oid": "7bc7d61b2efcc2475993c55f928dd89265ef1772",
+      "target_mode": "100644",
+      "target_blob_oid": "7bc7d61b2efcc2475993c55f928dd89265ef1772",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "contracts",
+      "path": "docs/camera-platform/contracts/test-traceability.json",
+      "source_mode": "100644",
+      "source_blob_oid": "7cc36c45a418154ad366d3e989299499940e9c3b",
+      "target_mode": "100644",
+      "target_blob_oid": "7cc36c45a418154ad366d3e989299499940e9c3b",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "design_proposals",
+      "path": "docs/camera-platform/design-proposals/CAM-CTRL-03.md",
+      "source_mode": "100644",
+      "source_blob_oid": "ed2e6cd100c3458de0e71163b7a4efebea3865fa",
+      "target_mode": "100644",
+      "target_blob_oid": "ed2e6cd100c3458de0e71163b7a4efebea3865fa",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "design_proposals",
+      "path": "docs/camera-platform/design-proposals/CAM-DEVICE-04.md",
+      "source_mode": "100644",
+      "source_blob_oid": "694bdb200d3869e8850ed8209a1456d4786c5392",
+      "target_mode": "100644",
+      "target_blob_oid": "694bdb200d3869e8850ed8209a1456d4786c5392",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "design_proposals",
+      "path": "docs/camera-platform/design-proposals/CAM-MEDIA-AUTH-02D.md",
+      "source_mode": "100644",
+      "source_blob_oid": "9c158a235745fbda2f34c9e2369e7653dcd5e590",
+      "target_mode": "100644",
+      "target_blob_oid": "9c158a235745fbda2f34c9e2369e7653dcd5e590",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "design_proposals",
+      "path": "docs/camera-platform/design-proposals/CAM-MEDIA-AUTH-02E.md",
+      "source_mode": "100644",
+      "source_blob_oid": "f8727556fb5ed3fe5e57340e661866315343945b",
+      "target_mode": "100644",
+      "target_blob_oid": "f8727556fb5ed3fe5e57340e661866315343945b",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "design_proposals",
+      "path": "docs/camera-platform/design-proposals/CAM-OWN-05A.md",
+      "source_mode": "100644",
+      "source_blob_oid": "8c3d3bbb122e4bb1ecce42cff5d985c1a8222b39",
+      "target_mode": "100644",
+      "target_blob_oid": "8c3d3bbb122e4bb1ecce42cff5d985c1a8222b39",
+      "result": "IDENTICAL"
+    },
+    {
+      "group": "design_proposals",
+      "path": "docs/camera-platform/design-proposals/CAM-SESSION-RELIABILITY-01.md",
+      "source_mode": "100644",
+      "source_blob_oid": "aa371fc60c782ac5806b913b1b4154d16a802e08",
+      "target_mode": "100644",
+      "target_blob_oid": "aa371fc60c782ac5806b913b1b4154d16a802e08",
+      "result": "IDENTICAL"
+    }
+  ],
+  "acceptance_note": "Camera acceptance specifications are preserved in the target extraction manifest from multiple approved source refs; the VVR collateral ref itself does not contain docs/camera-platform/acceptance at its root tree."
+}

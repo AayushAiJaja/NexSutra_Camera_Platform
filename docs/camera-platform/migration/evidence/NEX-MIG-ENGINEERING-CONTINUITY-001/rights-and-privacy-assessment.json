@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "rights": {
+    "internal_source_transfer": "Owner-approved in prior migration decisions; applied only to NexSutra-authored specs, workspace tooling, reports, and agent configs.",
+    "third_party_material": "No vendor SDK, manual, firmware, binary, or vendor-restricted material copied.",
+    "licenses": "No new third-party dependencies or license files were introduced by these collateral additions."
+  },
+  "privacy": {
+    "raw_subscriber_or_camera_fixture_payloads": "NOT COPIED",
+    "historical_reports": "Bounded review found no customer account credentials or raw fixture files; report outcomes remain explicitly historical.",
+    "secret_marker_scan": {
+      "markers": [
+        "PEM private keys",
+        "AWS access key IDs",
+        "GitHub tokens",
+        "Slack tokens",
+        "credential-bearing URLs"
+      ],
+      "result": "ZERO MATCHES across selected destination collateral"
+    },
+    "local_path_scan": {
+      "result": "Six historical review files contained local-home prefixes; all were replaced with [local-home-redacted] and recorded in the per-file transformation ledger. No local /Users path remains in selected target collateral."
+    },
+    "email_scan": {
+      "result": "Reserved test placeholders use example.com/mail.test; two non-placeholder collaborator addresses in test/rule collateral were replaced with the generic co-author@anthropic.com placeholder. No subscriber or personal email address was copied."
+    },
+    "evidence": "Sensitive/raw run records were not present in the Git-published collateral and were not copied; source report references remain historical provenance only."
+  },
+  "hooks_and_agents": {
+    "static_review": "Tracked VVR hooks/agents were read as source; no imported hook, command, skill, or agent was executed.",
+    "settings": "The published Claude settings that register local hooks are preserved; their commands are limited to local workspace guard/status/format behavior, as documented by the source hook README.",
+    "residual": "Workspace state/evidence files are absent and no run was initiated."
+  },
+  "rights_or_privacy_blockers": [
+    "The referenced VVR verification code source cannot be resolved from published source refs/current owner GitHub repository list; no code or prior evidence imported."
+  ]
+}

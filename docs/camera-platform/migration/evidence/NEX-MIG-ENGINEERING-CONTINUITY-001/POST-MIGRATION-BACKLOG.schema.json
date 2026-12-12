@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NexSutra post-migration engineering backlog",
+  "type": "object",
+  "required": ["schema_version", "task_id", "status", "source_obligation_ledger", "items", "migration_closure_policy"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "task_id": {"const": "NEX-MIG-ENGINEERING-CONTINUITY-001"},
+    "status": {"type": "string"},
+    "source_obligation_ledger": {"type": "object", "required": ["repository", "commit", "path", "git_blob_oid"]},
+    "owner_approved_scope": {"type": "object"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "priority", "status", "dependencies", "continuation_task", "acceptance_criteria", "separate_owner_authorization_required"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "priority": {"enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]},
+          "status": {"type": "string", "minLength": 1},
+          "dependencies": {"type": "array", "items": {"type": "string"}},
+          "continuation_task": {"type": "string"},
+          "acceptance_criteria": {"type": "string"},
+          "separate_owner_authorization_required": {"type": "boolean"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "migration_closure_policy": {"type": "string"}
+  },
+  "additionalProperties": false
+}

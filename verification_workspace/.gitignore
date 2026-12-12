@@ -1,0 +1,12 @@
+# The VVR working records stay local: they hold machine paths and security-candidate details.
+# Only the workspace's own instructions, agents and tools are tracked.
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/CLAUDE.md
+!/.claude/
+!/status.sh
+!/tools/
+/tools/__pycache__/
+/.claude/settings.local.json
