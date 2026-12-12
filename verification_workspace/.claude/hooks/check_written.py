@@ -13,7 +13,7 @@ WORKSPACE = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve(
 REPO = WORKSPACE.parent
 TRACKED_IN_WORKSPACE = {"AGENTS.md", "CLAUDE.md", "README.md", "status.sh", ".gitignore", ".claude", "tools"}
 HOME = str(Path.home())
-EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?!anthropic\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
 def tracked(path):
@@ -45,7 +45,7 @@ def main():
     found = []
     if HOME in text:
         found.append(f"the home folder path ({HOME})")
-    emails = {m for m in EMAIL.findall(text) if not m.endswith("@example.com")}
+    emails = {m for m in EMAIL.findall(text) if m.lower() != "co-author@anthropic.com" and not m.lower().endswith(("@example.com", "@mail.test"))}
     if emails:
         found.append("an email address")
     if found:

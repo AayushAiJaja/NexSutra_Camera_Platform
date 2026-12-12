@@ -2096,16 +2096,29 @@
       "source_sha256": "cc113a82a0b32749d1efed04954406d4c2ad5ebe5224533cd9ae9caa4544892c",
       "destination_path": "verification_workspace/.claude/hooks/check_written.py",
       "destination_mode": "100644",
-      "destination_git_blob_oid": "dc427365b2154665b4160bc0d51d7a2d958eb00b",
-      "destination_sha256": "cc113a82a0b32749d1efed04954406d4c2ad5ebe5224533cd9ae9caa4544892c",
-      "disposition": "MATERIALIZED_BYTE_IDENTICAL",
+      "destination_git_blob_oid": "3e2e02619e5bae0874913f8f38d078e57d8e8786",
+      "destination_sha256": "cf3de19634e4fc9d59feb30d31b6cc4f0fb1462246b0708e2c53b5c43501ade1",
+      "disposition": "MATERIALIZED_TRANSFORMED",
       "transformation_authorized_by": "NEX-MIG-ENGINEERING-CONTINUITY-001 contract permits justified path adaptations",
-      "path_transformations": [],
+      "path_transformations": [
+        {
+          "from": "broad exclusion of all anthropic.com email addresses and example.com domain suffix filtering",
+          "to": "allow only the exact co-author placeholder and explicit test placeholders",
+          "occurrences": 1,
+          "reason": "independent security review finding; prevent arbitrary collaborator addresses from bypassing the migrated privacy hook"
+        },
+        {
+          "from": "broad exclusion of all anthropic.com email addresses and example.com domain suffix filtering",
+          "to": "allow only the exact co-author placeholder and generic example.com/mail.test test domains",
+          "occurrences": 1,
+          "reason": "independent security review finding; prevent arbitrary collaborator addresses from bypassing the migrated privacy hook"
+        }
+      ],
       "rights_classification": "NexSutra internal engineering collateral; internal source transfer rights previously approved",
       "privacy_classification": "Reviewed engineering documentation/tooling; no subscriber or physical-camera fixture payload included",
       "historical_or_active_context": "Historical-only unless VVR continuity matrix explicitly marks a workspace/tool as reusable; no test result promoted",
-      "observed_destination_sha256": "cc113a82a0b32749d1efed04954406d4c2ad5ebe5224533cd9ae9caa4544892c",
-      "observed_destination_bytes": 2039,
+      "observed_destination_sha256": "cf3de19634e4fc9d59feb30d31b6cc4f0fb1462246b0708e2c53b5c43501ade1",
+      "observed_destination_bytes": 2086,
       "observed_destination_mode": "0644"
     },
     {

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "count": 32,
+  "count": 33,
   "items": [
     {
       "source_path": "docs/camera-platform/ENGINEERING-STATUS.md",
@@ -597,6 +597,29 @@
         }
       ],
       "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 allows justified path adaptations; no product source was changed."
+    },
+    {
+      "source_path": "verification_workspace/.claude/hooks/check_written.py",
+      "destination_path": "verification_workspace/.claude/hooks/check_written.py",
+      "source_blob_oid": "dc427365b2154665b4160bc0d51d7a2d958eb00b",
+      "source_sha256": "cc113a82a0b32749d1efed04954406d4c2ad5ebe5224533cd9ae9caa4544892c",
+      "destination_sha256": "cf3de19634e4fc9d59feb30d31b6cc4f0fb1462246b0708e2c53b5c43501ade1",
+      "reason": "Narrow the migrated email privacy hook allowlist after independent security review; only the exact co-author placeholder and generic test domains are exempt.",
+      "transformations": [
+        {
+          "from": "broad exclusion of all anthropic.com email addresses and example.com domain suffix filtering",
+          "to": "allow only the exact co-author placeholder and explicit test placeholders",
+          "occurrences": 1,
+          "reason": "independent security review finding; prevent arbitrary collaborator addresses from bypassing the migrated privacy hook"
+        },
+        {
+          "from": "broad exclusion of all anthropic.com email addresses and example.com domain suffix filtering",
+          "to": "allow only the exact co-author placeholder and generic example.com/mail.test test domains",
+          "occurrences": 1,
+          "reason": "independent security review finding; prevent arbitrary collaborator addresses from bypassing the migrated privacy hook"
+        }
+      ],
+      "authorization": "Contract NEX-MIG-ENGINEERING-CONTINUITY-001 permits justified collateral adaptation; security review finding logged in task evidence."
     }
   ],
   "unmodified_historical_documents": "docs/vvr specifications/prompts and subscriber reports retain source bytes and historical source path/statuses. Six historical review files have personal local-home path prefixes redacted; two workspace files have a collaborator email replaced by a generic placeholder."

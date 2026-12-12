@@ -22,12 +22,12 @@
     {
       "check": "source_inventory_denominator",
       "status": "PASS",
-      "detail": "121 paths: {'EXISTING_IDENTICAL': 3, 'MATERIALIZED_BYTE_IDENTICAL': 90, 'MATERIALIZED_TRANSFORMED': 28}"
+      "detail": "121 paths: {'EXISTING_IDENTICAL': 3, 'MATERIALIZED_BYTE_IDENTICAL': 85, 'MATERIALIZED_TRANSFORMED': 33}"
     },
     {
       "check": "source_destination_identity",
       "status": "PASS",
-      "detail": "121 source blobs, destination hashes and modes checked; all match"
+      "detail": "121 pinned source blobs, destination content hashes and file modes verified; all match"
     },
     {
       "check": "destination_uniqueness",
@@ -72,7 +72,12 @@
     {
       "check": "git_diff_check",
       "status": "PASS",
-      "detail": "git diff --cached --check passed after recording and normalizing inherited historical-document whitespace"
+      "detail": "git diff --cached --check passed on the reviewed candidate"
+    },
+    {
+      "check": "privacy_hook_static_review",
+      "status": "PASS",
+      "detail": "Email scanner allows only exact co-author placeholder and reserved test domains; Python AST parsed, hook not executed"
     }
   ],
   "overall": "PARTIAL",
