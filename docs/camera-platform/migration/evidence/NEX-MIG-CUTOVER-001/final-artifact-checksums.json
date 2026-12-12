@@ -4,7 +4,9 @@
   "reviewed_candidate_commit": "98443af79d7fe5a378e1c06d75512b064f0ad0b5",
   "reviewed_candidate_tree": "f9f9dd056ade896c4f42209944c17e4ef57df5ba",
   "artifact_manifest_sha256": "8e0eff6c896ebd0e45b54262ca595b07d9d6b113d959fc81baf2601897727ef2",
-  "file_count": 12,
+  "cutover_main_commit": "7e60c95d41d1513cb9e2893ed72ba59672492851",
+  "cutover_main_tree": "0984985644cc2d97923fe7cb86965714d3a35147",
+  "file_count": 13,
   "files": [
     {
       "path": "AGENTS.md",
@@ -77,8 +79,14 @@
       "sha256": "380f9436a686f3720a5d43c8a3a13234437062952b5e74c6b0ce5cb8b8028108",
       "bytes": 1923,
       "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/cutover-receipt.json",
+      "sha256": "2f6f06a6e365cc668df42e3a89f2d689e5ad4c1bf8539bec37d519f7922a8554",
+      "bytes": 2937,
+      "mode": "0644"
     }
   ],
   "self_digest_excluded": true,
-  "post_cutover_receipt_note": "Cutover receipt and final report addendum will be appended after remote main/default readback; index will then be refreshed on the execution branch."
+  "scope_note": "The candidate artifact manifest and review receipt remain bound to the reviewed substantive candidate. This final index also covers the post-cutover receipt."
 }

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-MIG-CUTOVER-001",
+  "outcome": "CUTOVER_COMPLETE; independent engineering baseline established; no product qualification claim",
+  "owner_authorization_contract_commit": "d2a4a87e31bc2f94066f5db81e5da91def5026a3",
+  "reviewed_candidate": {
+    "commit": "98443af79d7fe5a378e1c06d75512b064f0ad0b5",
+    "tree": "f9f9dd056ade896c4f42209944c17e4ef57df5ba",
+    "artifact_manifest_path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/artifact-manifest.json",
+    "artifact_manifest_sha256": "8e0eff6c896ebd0e45b54262ca595b07d9d6b113d959fc81baf2601897727ef2"
+  },
+  "reviewed_publication_commit": "7e60c95d41d1513cb9e2893ed72ba59672492851",
+  "reviewed_publication_tree": "0984985644cc2d97923fe7cb86965714d3a35147",
+  "independent_reviews": {
+    "receipt_path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/independent-review-receipt.json",
+    "receipt_sha256": "380f9436a686f3720a5d43c8a3a13234437062952b5e74c6b0ce5cb8b8028108",
+    "all_bound_to_candidate_and_manifest": true,
+    "recommendations": {
+      "architecture_odm": "ACCEPT",
+      "security_privacy": "PASS",
+      "verification_reliability": "ACCEPT"
+    }
+  },
+  "remote_cutover_readback": {
+    "repository": "rupesh007/NexSutra_Camera_Platform",
+    "visibility": "private",
+    "default_branch_before": "migration/extracted-baseline",
+    "default_branch_after": "main",
+    "github_actions_enabled": false,
+    "workflow_file_state": "active",
+    "workflow_trigger": "workflow_dispatch only",
+    "workflow_dispatched": false,
+    "main_created_without_force": true,
+    "main_commit": "7e60c95d41d1513cb9e2893ed72ba59672492851",
+    "main_tree": "0984985644cc2d97923fe7cb86965714d3a35147",
+    "main_readback_verified": true,
+    "repo_metadata_readback_verified": true
+  },
+  "preserved_remote_refs": {
+    "migration/extracted-baseline": {
+      "commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+      "tree": "9d18f0b46521f7f3fe2e093a6782923a5045335c"
+    },
+    "codex/nex-mig-dependency-001": "7639315e28b8cbfb59721b4ba01660293c624d75",
+    "codex/nex-mig-engineering-continuity-001": "e33ac5e83680c526cba30cc572fe96df4e1dd825"
+  },
+  "source_preservation_evidence_path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/source-preservation.json",
+  "qualification_status": {
+    "G3": "PARTIAL; accepted for migration only with limitations retained",
+    "G5": "PARTIAL; accepted for migration only with continuity blockers retained",
+    "G4": "DEFERRED to post-migration product development",
+    "product_tests_builds_runtime": "NOT RUN for cutover task",
+    "obligations_closed": 0
+  },
+  "rollback_reference": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/ROLLBACK-PLAN.md",
+  "self_reference_policy": "This receipt omits its own commit hash; it is published on codex/nex-mig-cutover-001 after main is established. It does not advance main."
+}
