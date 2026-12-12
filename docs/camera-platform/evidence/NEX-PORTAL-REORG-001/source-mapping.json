@@ -1,0 +1,61 @@
+{
+  "task": "NEX-PORTAL-REORG-001",
+  "contract_commit": "08d4949eabf27007959ed93862870b0eae9bad9b",
+  "baseline_main": "7e60c95d41d1513cb9e2893ed72ba59672492851",
+  "files": [
+    {
+      "source_ref": "origin/main at 7e60c95d41d1513cb9e2893ed72ba59672492851",
+      "source_path": "web_acs_integration/TechMind_GenieACS_Integration_FIXED/camera_service.py",
+      "source_git_blob": "ad9d90e9a71b822b417c24f20ddb58a98bba2dc2",
+      "source_mode": "100644",
+      "source_bytes": 3192,
+      "source_sha256": "d3a370b271b37ed5fba849bb51fdbc9d4685e58e561d1f977788d4904ae29048",
+      "destination_path": "legacy_subscriber_portal/camera_service.py",
+      "destination_mode": "100644",
+      "destination_bytes": 3192,
+      "destination_sha256": "9c0895cb4bc3b36ddad715df68fe7f8541b96feb673677e138f1240fc4cf8ae8",
+      "disposition": "moved with documented path-only adaptation",
+      "transformation": "path-only default registry root traversal: parents[2] to parents[1] so the pre-move repository-root virtual-devices/cameras.json lookup remains unchanged",
+      "test_assertions_changed": null,
+      "source_commit": "7e60c95d41d1513cb9e2893ed72ba59672492851",
+      "destination_git_blob": "97119154f416cbd60b1d78a1087204d46734ff9b"
+    },
+    {
+      "source_ref": "origin/main at 7e60c95d41d1513cb9e2893ed72ba59672492851",
+      "source_path": "web_acs_integration/TechMind_GenieACS_Integration_FIXED/cameras.js",
+      "source_git_blob": "ac38a6772037a25ff5c484fbf739e6ae075ad47c",
+      "source_mode": "100644",
+      "source_bytes": 17061,
+      "source_sha256": "5b4127585f1a789a82cb84ea900b3194d93af79b63dd9807265a8449cbf2f72c",
+      "destination_path": "legacy_subscriber_portal/cameras.js",
+      "destination_mode": "100644",
+      "destination_bytes": 17061,
+      "destination_sha256": "5b4127585f1a789a82cb84ea900b3194d93af79b63dd9807265a8449cbf2f72c",
+      "disposition": "moved byte-for-byte",
+      "transformation": null,
+      "test_assertions_changed": null,
+      "source_commit": "7e60c95d41d1513cb9e2893ed72ba59672492851",
+      "destination_git_blob": "ac38a6772037a25ff5c484fbf739e6ae075ad47c"
+    },
+    {
+      "source_ref": "origin/main at 7e60c95d41d1513cb9e2893ed72ba59672492851",
+      "source_path": "web_acs_integration/TechMind_GenieACS_Integration_FIXED/tests/test_cameras.py",
+      "source_git_blob": "e816ba7d61be303ade56ffd43cce381c97c8f47b",
+      "source_mode": "100644",
+      "source_bytes": 3478,
+      "source_sha256": "67759c86404a0114cb0045ade2cac5dc9491ede7112496d528e75f80212dc4bd",
+      "destination_path": "legacy_subscriber_portal/tests/test_cameras.py",
+      "destination_mode": "100644",
+      "destination_bytes": 3478,
+      "destination_sha256": "67759c86404a0114cb0045ade2cac5dc9491ede7112496d528e75f80212dc4bd",
+      "disposition": "moved byte-for-byte",
+      "transformation": null,
+      "test_assertions_changed": false,
+      "source_commit": "7e60c95d41d1513cb9e2893ed72ba59672492851",
+      "destination_git_blob": "e816ba7d61be303ade56ffd43cce381c97c8f47b"
+    }
+  ],
+  "inventory_count_expected": 3,
+  "inventory_count_observed": 3,
+  "source_tree": "0984985644cc2d97923fe7cb86965714d3a35147"
+}

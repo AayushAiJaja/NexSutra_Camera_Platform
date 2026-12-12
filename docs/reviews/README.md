@@ -102,7 +102,7 @@ Component map (actual paths should be reconfirmed for each run):
   `simulators/`.
 - Deployment and MediaMTX: `isp_management_abstraction/docker-compose*.yml`,
   `mediamtx*.yml`, camera `.env.example` files, and `virtual-devices/` Compose.
-- Browser camera experiences: `web_acs_integration/TechMind_GenieACS_Integration_FIXED/`
+- Browser camera experiences: `legacy_subscriber_portal/`
   and `simulators/mobile-client/`.
 - Governing architecture and validation: `isp_management_abstraction/docs/01`–`08`,
   camera ADRs, roadmap, phase evidence, and `.github/workflows/ci.yml`.

@@ -11,7 +11,7 @@ This private repository is the independent engineering baseline for future NexSu
 
 ## Scope and layout
 
-The repository preserves the original product paths and Go module identity (`isp_management_abstraction`). It contains the camera cloud/platform code, ODM agent, subscriber-facing portal, media/signaling components, simulators, verification collateral, deployment files, specifications and historical evidence. `web_acs_integration/` remains physically present as a frozen legacy subtree; it is not an allowed dependency for camera platform changes.
+The repository preserves the original product paths and Go module identity (`isp_management_abstraction`). It contains the camera cloud/platform code, ODM agent, subscriber-facing portal, media/signaling components, simulators, verification collateral, deployment files, specifications and historical evidence. The three legacy subscriber portal files formerly stored under `web_acs_integration/TechMind_GenieACS_Integration_FIXED/` are in `legacy_subscriber_portal/`; this remains an optional legacy integration with known missing dependencies, not a required camera platform dependency.
 
 The VVR specification at revision 0.4 is a draft with 453 proposed leaves. `verification_workspace/` contains the published tracked scaffold, not the missing VVR runner or ignored execution state. Historical reports and review packages are evidence of their recorded period, not current test results. Review hooks and agent definitions are executable code: inspect and review them before any use.
 

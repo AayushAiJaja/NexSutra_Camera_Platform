@@ -2,7 +2,7 @@
 
 - Work on the NexSutra camera platform only. Keep the product vendor-independent and independent of ACS, CPE management and unrelated ISP services.
 - Preserve the existing source paths and Go module name `isp_management_abstraction`. Avoid broad refactors, module renames, NEAF dependencies and Docker management redesign unless a separately approved product task requires them.
-- `web_acs_integration/` is physically present but frozen. Do not modify it or make camera functionality depend on it.
+- The three legacy subscriber portal files formerly under `web_acs_integration/TechMind_GenieACS_Integration_FIXED/` are now in `legacy_subscriber_portal/` under the authorized NEX-PORTAL-REORG-001 move. Preserve this legacy implementation without broadening it; do not make core camera functionality depend on ACS or the portal. Other migration-era references remain historical unless explicitly updated by a scoped task.
 - Treat G3 and G5 as **PARTIAL** migration evidence. G4 equivalence is deferred. Do not describe this repository as product-qualified, pilot-ready or release-qualified.
 - Keep all 23 backlog entries and original obligations OBL-001–OBL-010 open until their own acceptance evidence closes them. VVR 0.4 remains draft; the published workspace scaffold does not include its runner or historical ignored state.
 - Use scoped task branches and reviewed pull requests. Preserve source, tree, blob, mode and evidence provenance when selecting or changing files.

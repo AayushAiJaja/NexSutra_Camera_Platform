@@ -10,7 +10,7 @@
 - **Dependencies:** CAM-09, CAM-15, CAM-16, CAM-29
 - **Related contracts:** See dependency map; this list is informational, not a hard prerequisite.
 - **Existing repository implementation:** IMPLEMENTED_PARTIALLY_VERIFIED
-- **Evidence references:** Existing `TechMind.../cameras.js` portal uses demo middleware and MediaMTX iframe; no production auth evidence.
+- **Evidence references:** Existing `legacy_subscriber_portal/cameras.js` portal uses demo middleware and MediaMTX iframe; no production auth evidence.
 
 ## Functional purpose
 
