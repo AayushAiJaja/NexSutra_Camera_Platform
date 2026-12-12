@@ -2103,12 +2103,6 @@
       "path_transformations": [
         {
           "from": "broad exclusion of all anthropic.com email addresses and example.com domain suffix filtering",
-          "to": "allow only the exact co-author placeholder and explicit test placeholders",
-          "occurrences": 1,
-          "reason": "independent security review finding; prevent arbitrary collaborator addresses from bypassing the migrated privacy hook"
-        },
-        {
-          "from": "broad exclusion of all anthropic.com email addresses and example.com domain suffix filtering",
           "to": "allow only the exact co-author placeholder and generic example.com/mail.test test domains",
           "occurrences": 1,
           "reason": "independent security review finding; prevent arbitrary collaborator addresses from bypassing the migrated privacy hook"
