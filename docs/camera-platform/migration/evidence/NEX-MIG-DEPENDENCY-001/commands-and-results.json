@@ -47,7 +47,8 @@
     {"command":"docker build --pull --no-cache --memory=1g --cpuset-cpus=0-3 -f virtual-devices/camera-001/Dockerfile -t nexg3-camera-001:a85ee59 virtual-devices/camera-001","result":"PASS"},
     {"command":"docker build --pull --no-cache --memory=1g --cpuset-cpus=0-3 -f virtual-devices/dlink-relay/Dockerfile -t nexg3-dlink-relay:a85ee59 virtual-devices/dlink-relay","result":"BLOCKED: COPY main.go not found; source file is explicitly deferred and was not restored"},
     {"command":"docker rm -f nex-g3-dependency-001-postgres && docker network rm nex-g3-dependency-001","result":"PASS; task-owned container and network removed"},
-    {"command":"docker volume inspect b79ce081da0171215a7359b25314d46403890e10f0bdab46f046d53b874f41b8 && docker volume rm b79ce081da0171215a7359b25314d46403890e10f0bdab46f046d53b874f41b8","result":"PASS; removed exact anonymous volume created at 2026-12-12T05:56:58Z by the disposable PostgreSQL container"}
+    {"command":"docker volume inspect b79ce081da0171215a7359b25314d46403890e10f0bdab46f046d53b874f41b8 && docker volume rm b79ce081da0171215a7359b25314d46403890e10f0bdab46f046d53b874f41b8","result":"PASS; exact volume name and creation timestamp were inspected before removal; generated-ID/container association classifies it as anonymous, not as a recorded label"},
+    {"command":"docker volume inspect b79ce081da0171215a7359b25314d46403890e10f0bdab46f046d53b874f41b8 (read-only post-removal check)","result":"PASS; Docker returned no such volume"}
   ],
   "not_run":["GitHub Actions dispatch (disabled and unauthorized)","live acceptance, browser, MediaMTX runtime, production, physical camera/ODM, G4 equivalence"]
 }

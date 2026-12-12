@@ -12,14 +12,14 @@
       "sha256": "58807257b87f062b57ee7ef97993eed8300c78c93a159b0de920882e3ee5e6eb"
     },
     {
-      "bytes": 965,
+      "bytes": 1310,
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/cleanup.json",
-      "sha256": "ffd90d2ed0171380eca7bfe414e97e9281c664fd4f5bd03e9c91f427aafe9911"
+      "sha256": "b6808ad15c8cfcbdecc12dc94f8abd25cf8460ff9460fb148c801e93aef9ae8f"
     },
     {
-      "bytes": 8404,
+      "bytes": 8646,
       "path": "docs/camera-platform/migration/evidence/NEX-MIG-DEPENDENCY-001/commands-and-results.json",
-      "sha256": "ee65692a6cd19bc804a2828bb7e61b1716ff1b41d15a26c037e55ee83d60b071"
+      "sha256": "0a4d3d4a9e30bfd1e1db2a0de16c48853eea36de19e7ef71af0d97366e163c2f"
     },
     {
       "bytes": 3422,
