@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-MIG-CUTOVER-001",
+  "contract_commit": "d2a4a87e31bc2f94066f5db81e5da91def5026a3",
+  "execution_branch": "codex/nex-mig-cutover-001",
+  "immutable_inputs": {
+    "extraction_baseline_commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+    "extraction_baseline_tree": "9d18f0b46521f7f3fe2e093a6782923a5045335c",
+    "g3_publication": "7639315e28b8cbfb59721b4ba01660293c624d75",
+    "g3_reviewed_candidate": "c6029f2decbceae3ba91331937ca90f0381fdbcc",
+    "g3_manifest_sha256": "933792cd57ac12b505d816a8ea8ecf54b2ac6d3eebe7dbed74e5f1427ed4451c",
+    "g5_publication": "e33ac5e83680c526cba30cc572fe96df4e1dd825",
+    "g5_tree": "9e60b16fd8bca8e2cc12af15accd184fa4eb4e8f",
+    "g5_reviewed_candidate": "cad8f089d61f963641c9ebe96e4006f081106a31",
+    "g5_manifest_sha256": "bc00d5a6a9ce4f51308f931e673af9521cd3a7b6d0217a1143db5561f57aabc5",
+    "approved_g2_manifest_sha256": "2113b6f494e170f00b5e7f659696dec52a83d8d38352466cc4cceda3ec991361",
+    "source_g2_publication": "37c5e48e65b114e7935ba95c1d3d2a47f721bb61",
+    "source_component_reconciliation_publication": "e354d7d283f9a5cf2c84cc3229cf279e3f396aef"
+  },
+  "checks": [
+    {
+      "check": "G2 extraction baseline",
+      "status": "PASS",
+      "details": {
+        "commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+        "tree": "9d18f0b46521f7f3fe2e093a6782923a5045335c",
+        "file_count": 301,
+        "expected_tree": "9d18f0b46521f7f3fe2e093a6782923a5045335c"
+      }
+    },
+    {
+      "check": "G3 raw artifact manifest",
+      "status": "PASS",
+      "details": {
+        "sha256": "933792cd57ac12b505d816a8ea8ecf54b2ac6d3eebe7dbed74e5f1427ed4451c",
+        "entries": 22
+      }
+    },
+    {
+      "check": "G3 checksum index and receipt",
+      "status": "PASS",
+      "details": {
+        "checksum_entries": 24,
+        "manifest_entries": 22,
+        "receipt_candidate": "c6029f2decbceae3ba91331937ca90f0381fdbcc",
+        "receipt_manifest_sha256": "933792cd57ac12b505d816a8ea8ecf54b2ac6d3eebe7dbed74e5f1427ed4451c",
+        "mismatches": [],
+        "all_three_specialist_reviews_accept": true
+      }
+    },
+    {
+      "check": "G5 checksums and review receipt",
+      "status": "PASS",
+      "details": {
+        "manifest_sha256": "bc00d5a6a9ce4f51308f931e673af9521cd3a7b6d0217a1143db5561f57aabc5",
+        "manifest_entries": 134,
+        "checksum_entries": 136,
+        "receipt_candidate": "cad8f089d61f963641c9ebe96e4006f081106a31",
+        "receipt_sha256": "bc00d5a6a9ce4f51308f931e673af9521cd3a7b6d0217a1143db5561f57aabc5",
+        "mismatches": [],
+        "mode_comparison": "normalized Git mode to permission bits",
+        "receipt_bound_to_candidate": true,
+        "reviewer_count": 3,
+        "all_reviewers_accept": true
+      }
+    },
+    {
+      "check": "G2 approved 301-file extraction",
+      "status": "PASS",
+      "details": {
+        "approved_manifest_sha256": "2113b6f494e170f00b5e7f659696dec52a83d8d38352466cc4cceda3ec991361",
+        "approved_rows": 591,
+        "selected_files": 301,
+        "mapping_rows": 301,
+        "source_commits": 6,
+        "source_trees": 6,
+        "mapping_sha256": "2c023f84dd0b46347bf8dcfc3b7cda0d66fcb441e4098bfc59e2acf1da0103d9",
+        "errors": []
+      }
+    },
+    {
+      "check": "G3 corrections and G5 source preservation",
+      "status": "PASS",
+      "details": {
+        "G3_corrections": [
+          {
+            "id": "G3-CORR-001",
+            "path": "cmd/camera-platform/main.go"
+          },
+          {
+            "id": "G3-CORR-002",
+            "path": ".github/workflows/odm-emulator-acceptance.yml"
+          }
+        ],
+        "baseline_to_g3_selected_changes": [
+          ".github/workflows/odm-emulator-acceptance.yml",
+          "cmd/camera-platform/main.go"
+        ],
+        "g5_changes_to_extracted_files": []
+      }
+    },
+    {
+      "check": "G5 additions and publication delta",
+      "status": "PASS",
+      "details": {
+        "g5_candidate_changed_path_count": 135,
+        "manifest_path_count": 135,
+        "metadata_only_paths": [
+          "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/final-artifact-checksums.json",
+          "docs/camera-platform/migration/evidence/NEX-MIG-ENGINEERING-CONTINUITY-001/independent-review-receipt.json"
+        ]
+      }
+    },
+    {
+      "check": "23-item backlog and original obligations",
+      "status": "PASS",
+      "details": {
+        "item_count": 23,
+        "original_obligation_ids": [
+          "OBL-001",
+          "OBL-002",
+          "OBL-003",
+          "OBL-004",
+          "OBL-005",
+          "OBL-006",
+          "OBL-007",
+          "OBL-008",
+          "OBL-009",
+          "OBL-010"
+        ],
+        "g4_deferred": true,
+        "historical_g6_flag": false
+      }
+    },
+    {
+      "check": "frozen web_acs_integration",
+      "status": "PASS",
+      "details": {
+        "baseline_subtree_oid": "c5daa164f6402183a3cc750b552ade73c760bdc3",
+        "g5_subtree_oid": "c5daa164f6402183a3cc750b552ade73c760bdc3",
+        "file_count": 3
+      }
+    },
+    {
+      "check": "G1 eight checkpoint tag objects",
+      "status": "PASS",
+      "details": {
+        "tag_count": 8,
+        "tag_names": [
+          "nex-camera-baseline-main-844fffc",
+          "nex-camera-baseline-pr10-effd2d3",
+          "nex-camera-baseline-pr11-0388e12",
+          "nex-camera-baseline-vvr-a9353a2",
+          "nex-camera-baseline-odm-195636d",
+          "nex-camera-baseline-subscriber-5af6006",
+          "nex-camera-baseline-tested-7f04561",
+          "nex-camera-baseline-audit-21b147a"
+        ],
+        "tag_object_errors": [],
+        "remote_tag_objects_previously_confirmed": true
+      }
+    },
+    {
+      "check": "G1 residual and backup evidence",
+      "status": "PASS",
+      "details": {
+        "absent_worktrees": 18,
+        "unreachable_object_count": 24,
+        "original_bundle_sha256": "95b77f82c8d9a9b16e4180d44f3970e64286fce0f2f83f73ad51f6e8f0c1dd80",
+        "refreshed_bundle_sha256": "379af3dac762d2064164dc5557f42cfa449d26d8e1410132e78d371187a9fc9a",
+        "encryption_status": "UNKNOWN; host storage framework unavailable; not claimed encrypted",
+        "off_host": false,
+        "backup_bundle_digests_physically_found": "2/2",
+        "backup_root_mode": "0700 per pinned G1 evidence; owner-private storage locator was not published"
+      }
+    },
+    {
+      "check": "G3/G5 factual status, VVR and rights",
+      "status": "PASS",
+      "details": {
+        "g3_partial": true,
+        "g5_partial": true,
+        "g4_deferred": true,
+        "vvr_draft_leaf_count": 453,
+        "vvr_qualification_promoted": false,
+        "vvr_unavailable_items": [
+          "VVR-COLL-002",
+          "VVR-COLL-003",
+          "VVR-COLL-005"
+        ]
+      }
+    },
+    {
+      "check": "pre-cutover GitHub controls",
+      "status": "PASS",
+      "details": {
+        "repository_visibility": "private",
+        "actions_enabled": false,
+        "default_branch": "migration/extracted-baseline",
+        "default_branch_commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+        "main_ref": "absent",
+        "admin_permission": true
+      }
+    },
+    {
+      "check": "backlog gate interpretation",
+      "status": "PASS",
+      "details": {
+        "g4_required_before_cutover": false,
+        "G5_backlog_sha256_preserved": "2b607610f0ec519d8ddb6ca7ab0e69f10da21711808b757bc5a8ffe292c9aeef",
+        "G5_snapshot_flag_is_historical": true,
+        "current_g6_authorization_from_cutover_contract": true,
+        "obligations_closed": 0
+      }
+    },
+    {
+      "check": "G2 extraction execution artifacts and review receipt",
+      "status": "PASS",
+      "details": {
+        "artifact_manifest_sha256": "ed66912394196fd04c8b1959235aec12459bcae44a4bf8e400cab42a395e8c78",
+        "artifact_count": 10,
+        "artifact_mismatches": [],
+        "reviewed_candidate": "88c2909ec5d91ee036977d9b31a58108e925c20f",
+        "reviewed_manifest_sha256": "ed66912394196fd04c8b1959235aec12459bcae44a4bf8e400cab42a395e8c78",
+        "reviewers": 3,
+        "all_reviews_pass_or_nonblocking_pass": true,
+        "target_commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+        "target_tree": "9d18f0b46521f7f3fe2e093a6782923a5045335c",
+        "extraction_repository_private": true,
+        "actions_enabled_at_extraction": false
+      }
+    }
+  ],
+  "overall": "PASS",
+  "scope_notes": [
+    "G3 and G5 remain factually PARTIAL; owner accepted for migration only.",
+    "G4 remains deferred; no product qualification or pilot claim.",
+    "This evidence does not authorize cutover until exact candidate reviews and remote controls are independently verified."
+  ]
+}

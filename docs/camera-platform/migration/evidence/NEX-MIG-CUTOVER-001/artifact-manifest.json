@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-MIG-CUTOVER-001",
+  "repository": "rupesh007/NexSutra_Camera_Platform",
+  "execution_branch": "codex/nex-mig-cutover-001",
+  "candidate_base_commit": "d2a4a87e31bc2f94066f5db81e5da91def5026a3",
+  "preserved_extraction_baseline": {
+    "branch": "migration/extracted-baseline",
+    "commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+    "tree": "9d18f0b46521f7f3fe2e093a6782923a5045335c"
+  },
+  "artifact_count": 10,
+  "artifacts": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "4d49e176eb4d16f0fe7fe5ee90b9eda46ef0bde5bd72bf0c369b38377777ab37",
+      "bytes": 1863,
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6d1d0f5d52460e2904e5bde4a5da5275652ba855f437bef12d0c1ec07d2968e2",
+      "bytes": 4617,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/ENGINEERING-BASELINE.md",
+      "sha256": "ad95231f5ffde85f17822bde5e7fd4c1fb15451dbb809c009cce820ddba7d11a",
+      "bytes": 3889,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/ROLLBACK-PLAN.md",
+      "sha256": "83cfd7e2e79f6c51a01801edb128b98ffad03c8f9eedaac5c256ae4fd2769e17",
+      "bytes": 1370,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/backlog-reconciliation.json",
+      "sha256": "3302c67feb9100c11bf11afc5c78ea94530aae5f7cb31dfebbd605b7604b5dd3",
+      "bytes": 1179,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/integrity-ledger.json",
+      "sha256": "c6e9f9714878cad657310d366a0194d0923ad6168e653eb2d7e73d9c827e3e72",
+      "bytes": 8722,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/repository-controls.json",
+      "sha256": "3c34fed168bd1fb8668c4488d408d1f64d74f93c1f5c4dd7dababa81acff6d0d",
+      "bytes": 888,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/source-preservation.json",
+      "sha256": "cca8b3e35508b312f3be5c301d9fd362d700824c1b131aee43cafac5ed94e764",
+      "bytes": 4090,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/camera-platform/migration/evidence/NEX-MIG-CUTOVER-001/validation-results.json",
+      "sha256": "aeb0823a524d4d6be4bb69950aa75777623a0539cc763b61e3dbd37af93367b8",
+      "bytes": 970,
+      "mode": "0644"
+    },
+    {
+      "path": "reports/engineering/tasks/NEX-MIG-CUTOVER-001.md",
+      "sha256": "7beb2ced86e515f62eb21ffb2b2d77b0920975fb5ed486fb9bdf7e724a619c3a",
+      "bytes": 7331,
+      "mode": "0644"
+    }
+  ],
+  "digest_exclusions": [
+    "This manifest excludes itself to avoid recursive hashing.",
+    "Independent review receipt, final checksum index and post-cutover receipt are added as separate metadata after their relevant state is known."
+  ]
+}

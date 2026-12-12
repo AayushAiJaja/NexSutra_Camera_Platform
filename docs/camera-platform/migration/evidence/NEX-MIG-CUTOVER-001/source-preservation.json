@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "source_repository": "rupesh007/techmind_project_docker_space",
+  "source_repository_current_readback": {
+    "main": "844fffc35a766b5aeef6240e98abcb4ce2e2f043",
+    "private": true,
+    "default_branch": "main"
+  },
+  "local_source_worktree_clean": true,
+  "checkpoint_tags": [
+    {
+      "name": "nex-camera-baseline-main-844fffc",
+      "remote_tag_object_sha": "fb7a28a03b365d2a05882becf0bec2b54ff7efa8",
+      "peeled_commit_sha": "844fffc35a766b5aeef6240e98abcb4ce2e2f043",
+      "annotation_message_sha256": "33e24f0b5baecb1cbe85f871900b7292566b97980cb787658c340c8390c3452f",
+      "prior_g1_remote_api_verified": true
+    },
+    {
+      "name": "nex-camera-baseline-pr10-effd2d3",
+      "remote_tag_object_sha": "6033a32aa9aa13001a5f46e914663cdc0669ad75",
+      "peeled_commit_sha": "effd2d30365498c2d6b0fb76b0d5bf7102e6004e",
+      "annotation_message_sha256": "42eda5293f0ff97dd18a8cc49f1729ca7dfdda60f198cbfb2063bd3cf176e897",
+      "prior_g1_remote_api_verified": true
+    },
+    {
+      "name": "nex-camera-baseline-pr11-0388e12",
+      "remote_tag_object_sha": "073276a13cf9bc65cfcaa71c01720fbf4489035e",
+      "peeled_commit_sha": "0388e12e6c6d46d3300cffbafe6d53965784da48",
+      "annotation_message_sha256": "61589f55cb08c176040e3c37d51eafba393ec604beaa530d5b6b463fd17974a9",
+      "prior_g1_remote_api_verified": true
+    },
+    {
+      "name": "nex-camera-baseline-vvr-a9353a2",
+      "remote_tag_object_sha": "e60ac2b08f23dbe4eb4d203a4009a39ae1149641",
+      "peeled_commit_sha": "a9353a2479f945165e92bc0d542f024af7d70c97",
+      "annotation_message_sha256": "63cfa0a3fc1ca594c7237be1b23065181395dc22799e86e6937754def4bd9772",
+      "prior_g1_remote_api_verified": true
+    },
+    {
+      "name": "nex-camera-baseline-odm-195636d",
+      "remote_tag_object_sha": "6247acc792706f895c4cc1b2e1c42dc5b221ae73",
+      "peeled_commit_sha": "195636d7804305cc48b155d47e51c6c2fb428e77",
+      "annotation_message_sha256": "f51120718209f71e1cc17fa855fa27b259972e5dd4ff46ed7445c2c68bcb2e40",
+      "prior_g1_remote_api_verified": true
+    },
+    {
+      "name": "nex-camera-baseline-subscriber-5af6006",
+      "remote_tag_object_sha": "7c798a2812fe987df0575503042f2eb9907c1a29",
+      "peeled_commit_sha": "5af6006d18e05df69c5dcad7ac80aafb28cacdd2",
+      "annotation_message_sha256": "73814ff8be8057e19af198953b0be32583d15f4c8b2403f1d081f19cae12a164",
+      "prior_g1_remote_api_verified": true
+    },
+    {
+      "name": "nex-camera-baseline-tested-7f04561",
+      "remote_tag_object_sha": "e59116fa62963cd02b3fd1179e8e34e23f0b358f",
+      "peeled_commit_sha": "7f04561188990cccbf6d2c6f6729153ee1a789bc",
+      "annotation_message_sha256": "dd29495d1a5eb87f30364891dead7f3a0dfb7835622d37da9ed34fdcfb3b1e0c",
+      "prior_g1_remote_api_verified": true
+    },
+    {
+      "name": "nex-camera-baseline-audit-21b147a",
+      "remote_tag_object_sha": "7903aebe3d87866c93538655791aca6f74cd3562",
+      "peeled_commit_sha": "21b147ae0047d9bdd42f851a7a9a8c03721dc79b",
+      "annotation_message_sha256": "2e5072bfc4c8cd2fc5c0a49dffcaf0c9669f744292022ec81acb4e42422829a0",
+      "prior_g1_remote_api_verified": true
+    }
+  ],
+  "checkpoint_tag_count": 8,
+  "durable_backup": {
+    "owner_private_locator_present": true,
+    "backup_roots_scanned": 3,
+    "bundle_digest_matches": 2,
+    "expected_bundle_digests": 2,
+    "private_directory_mode": "0700",
+    "original_bundle_sha256": "95b77f82c8d9a9b16e4180d44f3970e64286fce0f2f83f73ad51f6e8f0c1dd80",
+    "supplemental_bundle_sha256": "379af3dac762d2064164dc5557f42cfa449d26d8e1410132e78d371187a9fc9a",
+    "encryption": "UNKNOWN",
+    "off_host_copy": false
+  },
+  "residual_preservation_state": {
+    "absent_worktrees": 18,
+    "unclassified_unreachable_objects": 24,
+    "owner_accepted_at_g1": true
+  },
+  "original_source_modified_by_cutover_task": false,
+  "notes": [
+    "Private locator paths are deliberately excluded from this publication.",
+    "G1 backup evidence and accepted same-host/off-host limitations are preserved; no backup was copied, replaced, or modified by this task."
+  ]
+}

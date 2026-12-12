@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "NEX-MIG-CUTOVER-001",
+  "validation_scope": "raw Git evidence, source/destination identity, cutover guidance and precondition review; no product tests/build/runtime/hooks",
+  "results": {
+    "pre_cutover_integrity_ledger": "PASS",
+    "task_json_files_parsed": 5,
+    "markdown_relative_links": "PASS",
+    "new_document_secret_privacy_scan": "PASS (preliminary bounded scan; final scan at candidate freeze)",
+    "git_diff_check": "PASS (re-run after staging)",
+    "baseline_commit_tree_and_web_acs": "PASS",
+    "formal_json_schema": "unavailable: jsonschema package not installed",
+    "product_tests_builds_runtime": "NOT RUN by contract"
+  },
+  "scope_assertions": {
+    "only_root_readme_agents_task_report_and_cutover_evidence_added": true,
+    "product_source_or_implementation_changed": false,
+    "go_module_docker_ci_web_acs_changed": false,
+    "actions_enabled_or_dispatched": false
+  },
+  "overall": "PASS"
+}

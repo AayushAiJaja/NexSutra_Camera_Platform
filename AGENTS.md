@@ -1,0 +1,12 @@
+# Engineering guidance
+
+- Work on the NexSutra camera platform only. Keep the product vendor-independent and independent of ACS, CPE management and unrelated ISP services.
+- Preserve the existing source paths and Go module name `isp_management_abstraction`. Avoid broad refactors, module renames, NEAF dependencies and Docker management redesign unless a separately approved product task requires them.
+- `web_acs_integration/` is physically present but frozen. Do not modify it or make camera functionality depend on it.
+- Treat G3 and G5 as **PARTIAL** migration evidence. G4 equivalence is deferred. Do not describe this repository as product-qualified, pilot-ready or release-qualified.
+- Keep all 23 backlog entries and original obligations OBL-001–OBL-010 open until their own acceptance evidence closes them. VVR 0.4 remains draft; the published workspace scaffold does not include its runner or historical ignored state.
+- Use scoped task branches and reviewed pull requests. Preserve source, tree, blob, mode and evidence provenance when selecting or changing files.
+- Never commit secrets, subscriber data, physical camera fixtures or restricted vendor assets. Use synthetic, non-deliverable test values and sanitized evidence.
+- Read imported scripts, review hooks and agent configuration before use. They are executable code; do not invoke them merely because they are present. Do not enable or dispatch GitHub Actions without separate authorization.
+- Before changing behavior, read the relevant camera specifications, execution contracts and open review findings. Run only the checks in the authorized task scope and report blocked or unavailable checks accurately.
+- Use the G3 report for the last recorded build/test commands and environment. Its blocked SUB-PILOT Python suites, optional D-Link limitation and hosted CI limitation remain open.

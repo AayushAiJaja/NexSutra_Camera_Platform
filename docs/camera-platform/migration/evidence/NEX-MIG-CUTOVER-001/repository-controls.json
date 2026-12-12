@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "observed_before_cutover": true,
+  "target_repository": "rupesh007/NexSutra_Camera_Platform",
+  "target_visibility": "private",
+  "target_default_branch": "migration/extracted-baseline",
+  "target_default_commit": "c58af76014ce90f382e6e00c030a846f5a0962ac",
+  "target_main_ref": "absent",
+  "github_actions_enabled": false,
+  "workflow_file_state": "active",
+  "workflow_trigger": "workflow_dispatch only",
+  "workflow_dispatch_run": "NOT REQUESTED OR DISPATCHED",
+  "target_admin_permission_confirmed": true,
+  "original_source_repository": "rupesh007/techmind_project_docker_space",
+  "original_source_visibility": "private",
+  "original_source_default_branch": "main",
+  "original_source_main_commit": "844fffc35a766b5aeef6240e98abcb4ce2e2f043",
+  "cutover_precondition": "PASS; repeat readback immediately before creating main and changing default"
+}

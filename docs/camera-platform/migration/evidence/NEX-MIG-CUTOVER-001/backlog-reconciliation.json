@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "source_publication_commit": "e33ac5e83680c526cba30cc572fe96df4e1dd825",
+  "source_backlog_path": "docs/camera-platform/migration/POST-MIGRATION-BACKLOG.json",
+  "source_backlog_sha256": "2b607610f0ec519d8ddb6ca7ab0e69f10da21711808b757bc5a8ffe292c9aeef",
+  "source_backlog_preserved_byte_for_byte": true,
+  "item_count": 23,
+  "original_obligation_ids": [
+    "OBL-001",
+    "OBL-002",
+    "OBL-003",
+    "OBL-004",
+    "OBL-005",
+    "OBL-006",
+    "OBL-007",
+    "OBL-008",
+    "OBL-009",
+    "OBL-010"
+  ],
+  "interpretation": "The G5 backlog is preserved as the historical checkpoint snapshot. Its G6 pending flag predates the current owner authorization in NEX-MIG-CUTOVER-001. G3 and G5 PARTIAL are accepted for migration; G4 is deferred and is not a prerequisite for this cutover. No product obligation is closed by G6.",
+  "g4_required_before_cutover": false,
+  "current_g6_authorization_source": "NEX-MIG-CUTOVER-001 owner authorization at d2a4a87e31bc2f94066f5db81e5da91def5026a3",
+  "no_product_obligation_closed": true,
+  "backlog_ids_preserved": true,
+  "g4_prerequisite_phrases_found": [],
+  "g4_not_a_cutover_prerequisite": true
+}
