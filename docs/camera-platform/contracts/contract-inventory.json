@@ -373,7 +373,7 @@
       "CAM-16",
       "CAM-29"
     ],
-    "evidence": "Existing `TechMind.../cameras.js` portal uses demo middleware and MediaMTX iframe; no production auth evidence",
+    "evidence": "Existing `legacy_subscriber_portal/cameras.js` portal uses demo middleware and MediaMTX iframe; no production auth evidence",
     "requirements": [
       "CAM-17-FR-001",
       "CAM-17-FR-002",

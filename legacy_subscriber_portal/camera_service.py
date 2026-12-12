@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 
 REGISTRY = Path(os.environ.get('TECHMIND_CAMERA_REGISTRY',
-    Path(__file__).resolve().parents[2] / 'virtual-devices' / 'cameras.json'))
+    Path(__file__).resolve().parents[1] / 'virtual-devices' / 'cameras.json'))
 MEDIA_API = os.environ.get('TECHMIND_MEDIA_API', 'http://127.0.0.1:9997').rstrip('/')
 PLAYER_BASE = os.environ.get('TECHMIND_MEDIA_PUBLIC_URL', 'http://localhost:8889').rstrip('/')
 PUBLIC_FIELDS = ('cameraId', 'name', 'associatedCpe', 'ip', 'mac', 'connectionType',

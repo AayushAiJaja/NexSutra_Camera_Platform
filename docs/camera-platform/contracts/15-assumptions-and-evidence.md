@@ -18,7 +18,7 @@
 | Media/session | `internal/media/service.go`, `internal/cameraapi/http.go`, `mediamtx.camera-only.yml` | Demo grants, in-memory state, direct URL; lab `user:any` path permissions. |
 | Virtual cameras | `internal/virtualcameralab/`, `virtual-cameras.example.json`, Compose files | FFmpeg/RTSP and video fixture lab; no physical ODM conclusion. |
 | Pion and audio | `internal/cameralink/`, `internal/cameratalkback/`, `docs/camera/phase-3c-5b-aud-*` | Local/synthetic transport tests, not production authorization, acoustic or hardware validation. |
-| Web subscriber | `web_acs_integration/TechMind_GenieACS_Integration_FIXED/cameras.js`, `camera_service.py` | Demo assignment/API and MediaMTX iframe; control stop may be publisher-wide. |
+| Web subscriber | `legacy_subscriber_portal/cameras.js`, `legacy_subscriber_portal/camera_service.py` | Demo assignment/API and MediaMTX iframe; control stop may be publisher-wide. |
 | SIM-01 | `simulators/mobile-client/README.md`, `test_simulator.py`, fixtures | Browser test definitions and local fixture configs; this task did not execute live tests. |
 | Deployment and CI | camera/ISP/combined Compose and `.github/workflows/ci.yml` | Local loopback mode and four current CI jobs; no CI run inspected here. |
 

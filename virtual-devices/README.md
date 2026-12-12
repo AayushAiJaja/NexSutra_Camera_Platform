@@ -369,7 +369,7 @@ docker compose -f virtual-devices/docker-compose.yml ps
 docker compose -f genieacs-lab/docker-compose.yml ps
 docker compose -f virtual-devices/docker-compose.yml logs --tail 20 virtual-camera-001
 docker compose -f virtual-devices/docker-compose.yml logs --tail 20 mediamtx
-tail -20 web_acs_integration/TechMind_GenieACS_Integration_FIXED/techmind-server.log
+# Legacy TechMind server log is not included in this repository snapshot.
 curl -s http://localhost:8080/api/health
 curl -s http://localhost:9997/v3/paths/list
 curl -I http://localhost:8889/cam001
@@ -465,10 +465,10 @@ transport-enforced subscriber authorization. Keep the middleware and media
 ports bound to loopback. The selected `TM-SUB-*` value is a demo identity claim,
 not authenticated subscriber identity.
 
-Python backend tests, including the existing status and telemetry regressions:
+Legacy subscriber portal tests (the tracked camera test currently cannot import the absent `test_status` module; the excluded `virtual-devices/cameras.json` registry fixture is also unavailable):
 
 ```sh
-(cd web_acs_integration/TechMind_GenieACS_Integration_FIXED && python3 -m unittest discover -s tests -v)
+(cd legacy_subscriber_portal && PYTHONPATH=. python3 -m unittest discover -s tests -v)
 ```
 
 Optional browser tests use the installed Google Chrome with an isolated profile.
