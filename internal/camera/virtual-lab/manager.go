@@ -14,6 +14,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"isp_management_abstraction/internal/camera/ffmpegcmd"
 )
 
 const ffmpegDiagnosticLimit = 8 * 1024
@@ -845,7 +847,7 @@ func redactURLs(value string) string {
 }
 
 func launchFFmpeg(ctx context.Context, camera CameraConfig, file, target string) (Process, error) {
-	probe := exec.CommandContext(ctx, "ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "default=noprint_wrappers=1:nokey=1", file)
+	probe := ffmpegcmd.CommandContext(ctx, "ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "default=noprint_wrappers=1:nokey=1", file)
 	probeStderr := &boundedBuffer{limit: ffmpegDiagnosticLimit}
 	probe.Stderr = probeStderr
 	out, err := probe.Output()
@@ -863,7 +865,7 @@ func launchFFmpeg(ctx context.Context, camera CameraConfig, file, target string)
 	}
 	args := ffmpegArgs(camera, file, target, hasAudio)
 	procCtx, cancel := context.WithCancel(ctx)
-	cmd := exec.CommandContext(procCtx, "ffmpeg", args...)
+	cmd := ffmpegcmd.CommandContext(procCtx, "ffmpeg", args...)
 	// Keep a bounded stderr tail so codec/input/publisher failures are diagnosable.
 	cmd.Stdout = nil
 	stderr := &boundedBuffer{limit: ffmpegDiagnosticLimit}

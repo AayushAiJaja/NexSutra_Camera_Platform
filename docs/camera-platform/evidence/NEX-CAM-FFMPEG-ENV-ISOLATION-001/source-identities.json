@@ -1,0 +1,25 @@
+{
+  "task": "NEX-CAM-FFMPEG-ENV-ISOLATION-001",
+  "product_repository": "rupesh007/NexSutra_Camera_Platform",
+  "instruction_commit": "e9e2ae13803b75dbc152f3f96bbef843fe57a725",
+  "execution_branch": "codex/nex-cam-ffmpeg-env-isolation-001",
+  "neaf_commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+  "digest_algorithm": "sha256",
+  "files": [
+    {"path": "internal/camera/ffmpegcmd/command.go", "digest": "034ed3431f8de4f32a07b517aeb326ee9441ab7c952cdc70f0a7b6f358aeabdf"},
+    {"path": "internal/camera/ffmpegcmd/command_test.go", "digest": "e9c4295f562e63bac7612bc9577b1766e9e194300b7dc85871bd98017e83825f"},
+    {"path": "internal/camera/signaling/media_file.go", "digest": "31fdbef155dd434392e195b48f37bafeec61bed8897cc197225167066805ff7e"},
+    {"path": "internal/camera/signaling/media_file_integration_test.go", "digest": "9cbd54039dca567ee4472223d14ae154937f3108b11a9bd6c8d948b8142f36d6"},
+    {"path": "internal/camera/signaling/media_test.go", "digest": "3321cf64ba291d7e7d99d20769aa9e39daa59646b63b1e4123cc82f1cb53f3b0"},
+    {"path": "internal/camera/signaling/video_source.go", "digest": "ad9b4fbc2aa53ba9bef8f6faa80e371b7a22ad1beb83c4dd76da67fa1d30eaea"},
+    {"path": "internal/camera/signaling/video_source_h264.go", "digest": "c89777d002bc225dcd7cb23675bfea9a543a58d5b537b9621e644384738f8328"},
+    {"path": "internal/camera/virtual-lab/manager.go", "digest": "e5c260502b8894ca1463b733ee99d664b5b7a5fdac77145a4e399a63c5f6d79a"},
+    {"path": "virtual-camera/virtual_camera/service.py", "digest": "abfef15f75d907592b1623d77c3ba1c7a2378e490fdcabe45bf923732b4755f9"},
+    {"path": "virtual-camera/tests/test_ffmpeg_environment.py", "digest": "e25c751fe3cdad1af37bad47127c0c79165dee35a51a7d877750e856797c9332"},
+    {"path": "docs/camera-platform/evidence/NEX-CAM-FFMPEG-ENV-ISOLATION-001/cleanup-attestation.md", "digest": "17e58974336925dc293b75d550d48db5a30359518736956fa905195196e6a3ba"},
+    {"path": "docs/camera-platform/evidence/NEX-CAM-FFMPEG-ENV-ISOLATION-001/launch-inventory.md", "digest": "cc943c9748a73cfb5db1bf2a654c800e094924c35927c698d1f0004e90406019"},
+    {"path": "docs/camera-platform/evidence/NEX-CAM-FFMPEG-ENV-ISOLATION-001/review-findings.md", "digest": "416a7454e75993999b6c0c5dc9c63729107ffb682d4c19ea606e254d2954f124"},
+    {"path": "docs/camera-platform/evidence/NEX-CAM-FFMPEG-ENV-ISOLATION-001/test-results.md", "digest": "d4a5ae08ba55cf3eb3016b4fe64eeddb05c5e2e6b472e4c74bdc6732a57478e7"},
+    {"path": "reports/engineering/tasks/NEX-CAM-FFMPEG-ENV-ISOLATION-001.md", "digest": "ef4415bc714b6e34a03032c97353a5380ae0c52a64638fbc3319895b0b4aa117"}
+  ]
+}

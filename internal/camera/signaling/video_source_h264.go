@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/pion/webrtc/v4"
+	"isp_management_abstraction/internal/camera/ffmpegcmd"
 )
 
 const maxH264NALSize = 4 << 20
@@ -97,7 +98,7 @@ func (s *syntheticH264Source) Open(ctx context.Context) error {
 		"-g", fmt.Sprint(keyint), "-bf", "0", "-x264-params", x264,
 		"-f", "h264", "pipe:1",
 	}
-	cmd := s.command(ctx, "ffmpeg", args...)
+	cmd := ffmpegcmd.New(ctx, s.command, "ffmpeg", args...)
 	cmd.Stderr = io.Discard
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
