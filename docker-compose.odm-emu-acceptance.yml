@@ -126,6 +126,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.camera-device-agent
+      target: acceptance
     restart: "no"
     environment:
       APP_ENV: development
@@ -159,6 +160,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.camera-device-agent
+      target: acceptance
     restart: "no"
     environment:
       APP_ENV: development

@@ -69,6 +69,7 @@ def main() -> int:
     checks: dict[str, object] = {}
     command_results: list[dict[str, object]] = []
     latest_commands: dict[str, dict[str, object]] = {}
+    initial_video_packet_counts: dict[str, int] = {}
 
     def req(url, expected=200, **kwargs):
         status, payload = api_request(url, **kwargs)
@@ -188,6 +189,11 @@ def main() -> int:
         for name in ("get_status", "get_capabilities"):
             if not command(camera, name):
                 raise AssertionError(f"empty {name} response from {camera}")
+        status = signaling_status(camera)
+        packet_count = status.get("video_packets_received")
+        if not isinstance(packet_count, int) or isinstance(packet_count, bool) or packet_count < 0:
+            raise AssertionError(f"{camera} signaling status returned an invalid initial video packet counter")
+        initial_video_packet_counts[camera] = packet_count
         command(camera, "start_stream")
     for camera, spec in specs.items():
         try:
@@ -271,12 +277,27 @@ def main() -> int:
                 page = pages[camera]
                 prior = page.evaluate(snapshot_js)["framesDecoded"]
                 wait_until(f"{camera} concurrent frame advance", lambda p=page, n=prior: p.evaluate(snapshot_js)["framesDecoded"] > n)
+            rtp_counters = {}
+            for camera in specs:
+                final_packets = wait_until(
+                    f"{camera} advancing signaling video packet counter",
+                    lambda c=camera: (
+                        lambda value: value if isinstance(value, int) and not isinstance(value, bool)
+                        and value > initial_video_packet_counts[c] else False
+                    )(signaling_status(camera).get("video_packets_received")),
+                )
+                rtp_counters[camera] = {
+                    "initial_video_packets_received": initial_video_packet_counts[camera],
+                    "final_video_packets_received": final_packets,
+                    "advanced": True,
+                }
             checks["gate_a_two_camera_h264_browser_playback"] = {
                 "result": "PASS", "cameras": {
                     c: {"path": specs[c]["path"], "grant_isolated": True,
                         "resolution": f"{pages[c].evaluate(snapshot_js)['width']}x{pages[c].evaluate(snapshot_js)['height']}",
                         "codec": "video/H264", "decoded_frames": pages[c].evaluate(snapshot_js)["framesDecoded"]}
                     for c in specs},
+                "rtp_counters": rtp_counters,
             }
 
             # Keep A actively decoding while revoking its platform-issued grant.

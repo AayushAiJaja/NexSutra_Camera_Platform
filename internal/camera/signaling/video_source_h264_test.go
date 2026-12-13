@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"context"
 	"io"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"testing"
 	"time"
 )
@@ -12,6 +14,37 @@ import (
 type blockingH264Reader struct {
 	started chan struct{}
 	closed  chan struct{}
+}
+
+func TestSyntheticH264SourceFailsClosedForMissingOrInvalidExecutable(t *testing.T) {
+	invalid := filepath.Join(t.TempDir(), "not-an-executable-format")
+	if err := os.WriteFile(invalid, []byte("not an executable"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	for name, executable := range map[string]string{
+		"missing": filepath.Join(t.TempDir(), "missing-ffmpeg"),
+		"invalid": invalid,
+	} {
+		t.Run(name, func(t *testing.T) {
+			source := newSyntheticH264Source(320, 240, 15, func(ctx context.Context, _ string, args ...string) *exec.Cmd {
+				return exec.CommandContext(ctx, executable, args...)
+			})
+			ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+			defer cancel()
+			if err := source.Open(ctx); err == nil {
+				t.Fatal("source opened without a usable FFmpeg executable")
+			}
+			if source.cmd != nil {
+				t.Fatal("failed FFmpeg startup retained a child command")
+			}
+			if _, err := source.Read(ctx); err == nil {
+				t.Fatal("source produced a frame after FFmpeg startup failed")
+			}
+			if err := source.Close(); err != nil {
+				t.Fatal("close after failed startup:", err)
+			}
+		})
+	}
 }
 
 func (r *blockingH264Reader) Read([]byte) (int, error) {

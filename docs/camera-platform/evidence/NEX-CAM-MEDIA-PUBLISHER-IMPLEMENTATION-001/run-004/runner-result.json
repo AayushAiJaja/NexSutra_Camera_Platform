@@ -1,0 +1,8 @@
+{
+  "project": "camodmf05187aa4537",
+  "result": "PASS",
+  "external_ports_published": false,
+  "runtime_networks_internal": true,
+  "docker_socket_mounted": false,
+  "ca_signing_key_mounted": false
+}

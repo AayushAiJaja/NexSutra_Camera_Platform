@@ -5,6 +5,16 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/camera-device-agent ./cmd/camera-device-agent
 
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM mwader/static-ffmpeg@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822 AS ffmpeg-source
+
+FROM gcr.io/distroless/static-debian12:nonroot AS production
 COPY --from=build /out/camera-device-agent /camera-device-agent
 ENTRYPOINT ["/camera-device-agent"]
+
+FROM production AS acceptance
+COPY --from=ffmpeg-source /ffmpeg /usr/local/bin/ffmpeg
+COPY --from=ffmpeg-source /doc /usr/share/licenses/ffmpeg
+COPY --from=ffmpeg-source /versions.json /usr/share/licenses/ffmpeg/versions.json
+
+# Keep the implicit Docker build target free of FFmpeg.
+FROM production AS default

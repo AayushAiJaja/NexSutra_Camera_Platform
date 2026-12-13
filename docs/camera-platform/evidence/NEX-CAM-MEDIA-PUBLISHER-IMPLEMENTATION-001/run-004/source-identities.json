@@ -1,0 +1,26 @@
+{
+  "repository": "rupesh007/NexSutra_Camera_Platform",
+  "execution_branch": "codex/nex-cam-media-publisher-implementation-001",
+  "pre_implementation_commit": "aba792888f4b25ddc9ba9e7ff61906cf130e6d60",
+  "instruction_commit": "aba792888f4b25ddc9ba9e7ff61906cf130e6d60",
+  "accepted_containment_commit": "013e597f935d94e568b47d0e3c93382399c6e6a3",
+  "accepted_containment_is_ancestor": true,
+  "scan_method_authorization_commit": "a8206584108f283ab645371f1a1500810d3ba827",
+  "scan_method_authorization_is_ancestor_verified": true,
+  "original_approved_specification": "docs/camera-platform/tasks/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001.md revision 1.0; unchanged",
+  "neaf": {
+    "tag": "v0.1.0-operational.2",
+    "commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+    "checkout": "read-only detached checkout; no changes"
+  },
+  "source_file_sha256": {
+    "Dockerfile.camera-device-agent": "fe1ba5a507464dd7b07c3c7dfccc2a7218a76d44fba328771a460530b03a699e",
+    "docker-compose.odm-emu-acceptance.yml": "e4f6cbfe5d3503db0f31568b1b34371645dd7dbf1eba42c4aea8a460d8678bfb",
+    "scripts/run-camera-odm-emu-browser-acceptance.py": "405dd4764f419fde14e14930d77790be12da09efcba9aabc0d223dd60f18a933",
+    "internal/camera/signaling/video_source_h264_test.go": "386a4f7146fbfc434fb1fb9ccc0d3f7b2a2543b01d0fe8aa27e4ea0a41d9d128",
+    "scripts/tests/test_camera_device_agent_image_targets.py": "0b8dbdbf59686d0ee197575eba2a171e81fe4fa437bc0061beae0aa180cf11ee"
+  },
+  "integrated_compose_project": "camodmf05187aa4537",
+  "compose_config_evidence": "compose-security.json and runner-result.json show internal networks, no published ports, no Docker socket, and no mounted CA signing key",
+  "final_run_evidence": "full-acceptance.json and command-results.json in this directory"
+}
