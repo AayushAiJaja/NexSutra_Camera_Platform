@@ -4,7 +4,7 @@
 **Execution branch:** `codex/nex-cam-media-publisher-implementation-001`
 **Integrated instruction baseline:** `aba792888f4b25ddc9ba9e7ff61906cf130e6d60`
 **Accepted containment ancestor:** `013e597f935d94e568b47d0e3c93382399c6e6a3`
-**Status:** implementation and synthetic runtime acceptance complete; owner-approved Trivy scan pending; publication awaits scan and independent review
+**Status:** implementation and synthetic runtime acceptance complete; Trivy scan executed; publication blocked by material vulnerability findings and image identity discrepancy
 
 ## Summary
 
@@ -12,7 +12,7 @@ Implemented an explicit ARM64-capable `acceptance` target for the camera-agent i
 
 The original two-camera synthetic acceptance passed on the integrated branch. Both agents authenticated and came online, their `start_stream` results were semantically `COMPLETED`, independent MediaMTX publishing paths were active, signaling RTP counters advanced, and authorized WHEP readers decoded H.264 at each configured resolution. Existing denial, revocation, stop/restart, WSS reconnect, independent-camera continuity and cleanup checks passed.
 
-The initial Docker Scout scan attempt could not run because its CLI required unavailable Docker ID authentication and returned no findings. The owner has authorized Trivy in commit `a8206584108f283ab645371f1a1500810d3ba827` without changing the security criteria. Trivy 0.77.0 has been obtained from the official immutable release and verified; database freshness and the image scan are pending. Publication remains stopped until scan results are evaluated and independently reviewed. No pilot or release qualification is claimed.
+The initial Docker Scout scan attempt could not run because its CLI required unavailable Docker ID authentication and returned no findings. The owner authorized Trivy in commit `a8206584108f283ab645371f1a1500810d3ba827`, without changing the security criteria. Trivy 0.77.0 was obtained from its official immutable release and signature-verified. Its vulnerability database was successfully retrieved and fresh at scan time. The scan found 66 vulnerabilities: 2 Critical, 23 High, 27 Medium, 1 Low, and 13 Unknown; all had fixed-version metadata, with no unfixed findings. The Critical and High findings are material unresolved findings under the unchanged security criteria. Publication is stopped for owner direction. The scan result's image config ID also differs from the previously recorded run-004 local image ID, and Docker daemon readback was unavailable to resolve that discrepancy. No pilot or release qualification is claimed.
 
 ## Change set
 
@@ -42,7 +42,7 @@ Exact image IDs, provenance, runtime checks, and scan status are in [`dependency
 | Image target and mutation unit tests | PASS | `test-results.json` |
 | Go FFmpeg command and signaling packages, including negative source startup | PASS | [`focused-go-tests.log`](../../../docs/camera-platform/evidence/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001/run-004/focused-go-tests.log), `test-results.json` |
 | Acceptance runner Python regression tests | PASS | `test-results.json` |
-| Trivy vulnerability scan | NOT RUN | `dependency-provenance.json`; owner-approved pinned scanner verified, database and scan pending |
+| Trivy vulnerability scan | BLOCKED | [`run-005/scan-summary.json`](../../../docs/camera-platform/evidence/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001/run-005/scan-summary.json), [`run-005/trivy-results.json`](../../../docs/camera-platform/evidence/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001/run-005/trivy-results.json); 66 findings including 2 Critical and 23 High; stop for owner direction |
 | Authenticated independent synthetic agents and semantic start-stream results | PASS | [`command-results.json`](../../../docs/camera-platform/evidence/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001/run-004/command-results.json) |
 | Independent MediaMTX publishers and advancing RTP counters | PASS | [`full-acceptance.json`](../../../docs/camera-platform/evidence/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001/run-004/full-acceptance.json) |
 | Authorized H.264 browser playback | PASS | Camera A: 111 decoded frames at 320x240; Camera B: 50 decoded frames at 480x270; same `full-acceptance.json` |
@@ -59,13 +59,15 @@ The MacBook is Apple Silicon ARM64 with 8 GiB host RAM; Docker Desktop reported 
 
 ## Independent reviews
 
-Architecture/security review found the production/acceptance boundary and integration of accepted containment sound, with no implementation defect. Its initial evidence findings were addressed by adding exact image identities, provenance, actual image-content checks, post-teardown inventories and the test ledger. Verification review confirmed the integrated two-agent/browser evidence and the same evidence closure. Both final reviews identify Docker Scout authentication as the material blocker. Findings are in [`review-findings.md`](../../../docs/camera-platform/evidence/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001/review-findings.md).
+Architecture/security review found the production/acceptance boundary and integration of accepted containment sound, with no implementation defect. Its initial evidence findings were addressed by adding image identities, provenance, actual image-content checks, post-teardown inventories and the test ledger. Verification review confirmed the integrated two-agent/browser evidence and the same evidence closure. Those reviews predate the Trivy result and do not review its findings. The new scan is not independently reviewed; publication remains blocked pending owner disposition, image identity reconciliation and independent reviews of the scan result. Findings are in [`review-findings.md`](../../../docs/camera-platform/evidence/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001/review-findings.md).
 
 Verification review confirmed the integrated two-agent/browser evidence and likewise requested exact identities, test results and post-teardown evidence; those artifacts are now present. Final review status is recorded in [`review-findings.md`](../../../docs/camera-platform/evidence/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001/review-findings.md).
 
 ## Remaining blockers and acceptance boundary
 
-1. **PENDING:** the owner-approved Trivy database freshness check and image scan must complete and pass independent review. The previous Docker Scout attempt has no result and is superseded by the authorization commit.
-2. Owner acceptance remains pending. Implementation and synthetic acceptance do not establish pilot, production, physical-camera, release, OIDC/BFF, canonical A05/A06, or VVR qualification.
+1. **BLOCKED / OWNER DIRECTION REQUIRED:** resolve the 2 Critical and 23 High findings in the scanned acceptance image. Trivy lists fixed versions for every finding, but applying upgrades changes the image and may require rerunning affected image, regression, runtime and browser gates. No vulnerability waiver or suppression is requested.
+2. **BLOCKED:** reconcile the scan result's image config ID `sha256:61e6b9023a7353e7881dbab7be3b4b6b46dcbd1f0147c8958af000d26eb38389` with run-004's recorded image ID `sha256:2b407cbd58e4031c36e229517f489bfccc809c231b904183ace8635edcf822a9`. Docker daemon readback failed during this turn, so exact candidate-image identity is not yet independently confirmed.
+3. **PENDING:** obtain independent architecture/security and verification reviews of the Trivy findings after owner disposition and any approved remediation.
+4. Owner acceptance remains pending. Implementation and synthetic acceptance do not establish pilot, production, physical-camera, release, OIDC/BFF, canonical A05/A06, or VVR qualification.
 
 The separate Go RTSP publisher remains independent and untouched. Accepted PR #8 containment remains integrated in ancestry; Phase B did not restore or bypass the disabled virtual-lab publishing path.
