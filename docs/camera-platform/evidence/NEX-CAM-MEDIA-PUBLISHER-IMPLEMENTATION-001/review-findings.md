@@ -22,4 +22,18 @@
 
 ## Review history and disposition
 
-The first review pass requested source/image identities, test results, RTP counter evidence, post-teardown inventories and this review record. Those evidence gaps were closed in the final `run-004` bundle. Reviews of the Trivy result will be appended after scanning. No reviewer modified files or ran tests.
+The first review pass requested source/image identities, test results, RTP counter evidence, post-teardown inventories and this review record. Those evidence gaps were closed in the final `run-004` bundle.
+
+## Trivy run-005 independent review
+
+**Architecture/security review:** the Trivy result is a successful scan against a fresh database, with all severities, unfixed findings, and no suppressions. The 2 Critical and 23 High findings are material pending CVE applicability review; Pion DTLS is part of the exercised WebRTC path. The earlier image-ID discrepancy, absent process exit status, and missing static FFmpeg package record were publication blockers. Do not waive package-scan findings on reachability alone.
+
+**Verification review:** the machine-readable result is internally consistent: 66 findings with 2 Critical, 23 High, 27 Medium, 1 Low, and 13 Unknown; zero without fix metadata. Database freshness and result/log hashes were verified. The scan-to-candidate binding and captured exit status were initially incomplete.
+
+## NEX-CAM-DEPENDENCY-SECURITY-REMEDIATION-001 Phase A evidence update
+
+The Phase A run-006 bundle now records a byte-identical fresh export of the run-005 acceptance-image archive, matching config blob and rootfs DiffIDs, and the actual Trivy recheck exit code 1. It also retains Trivy database metadata, the scanner distribution/signature verification receipt, and the initial govulncheck source result. The FFmpeg static-binary coverage limitation remains open; run-005's lack of a package record is not a clean FFmpeg scan.
+
+The Phase A dependency remediation plan and FFmpeg advisory applicability are under independent review. No product dependency or image changes have been made. These Phase A reviews do not review or qualify any later remediation candidate.
+
+The earlier reviewers did not edit files or run product tests. Review identities and exact candidate revision are recorded in the associated remediation report when Phase A reviews complete.

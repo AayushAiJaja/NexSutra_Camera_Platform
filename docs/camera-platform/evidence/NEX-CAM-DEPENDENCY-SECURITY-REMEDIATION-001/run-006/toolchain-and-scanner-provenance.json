@@ -1,0 +1,64 @@
+{
+  "verified_at": "2026-12-13",
+  "neaf": {
+    "tag": "v0.1.0-operational.2",
+    "resolved_commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+    "checkout": "/private/tmp/neaf-operational-2-readonly",
+    "dirty": false
+  },
+  "go_toolchain": {
+    "version": "go1.27.5",
+    "host_platform": "darwin/arm64",
+    "archive": "go1.27.5.darwin-arm64.tar.gz",
+    "source": "https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz",
+    "official_sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
+    "observed_sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
+    "installed_outside_system_paths": true
+  },
+  "govulncheck": {
+    "version": "v1.11.0",
+    "source_module": "golang.org/x/vuln",
+    "source_tag_commit": "039e9e7ff8de846d324f0c5d818718b35cb10194",
+    "module_sum": "h1:iRXbH7VKDQgmgSut6EX60AYCaBK9i5DWWe7jpwj7QWw=",
+    "go_mod_sum": "h1:deI1+msYNevCuipdZeBMI1N1btUfe3d0Oj4pxrdkSQ8=",
+    "module_proxy": "https://proxy.golang.org",
+    "checksum_database": "sum.golang.org",
+    "binary_sha256": "abfa88e76649fee04a6d2dec981e44e9bcb1590a3b8f4a1d99d2265525ea6eab",
+    "vulnerability_database": "https://vuln.go.dev",
+    "vulnerability_database_last_modified_utc": "2026-12-11T21:51:05Z"
+  },
+  "trivy": {
+    "version": "0.77.0",
+    "release_asset": "trivy_0.77.0_macOS-ARM64.tar.gz",
+    "official_release_sha256": "83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5",
+    "observed_release_sha256": "83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5",
+    "sigstore_bundle_sha256": "7813f86fce102fb041a62a8ee5aa1882d5e937b52d61b828f35f52a9e099b468",
+    "signature_verified": true,
+    "signature_identity": "https://github.com/aquasecurity/trivy/.github/workflows/reusable-release.yaml@refs/tags/v0.77.0",
+    "signature_oidc_issuer": "https://token.actions.githubusercontent.com",
+    "binary_sha256": "eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2",
+    "scanner_database_metadata_file": "trivy-db-metadata.json",
+    "scanner_database_metadata_sha256": "2479a093fee973d8d9d2a9880a1639eeda902843494dddb361b1da9006000cc2"
+  },
+  "cosign": {
+    "version": "3.1.6",
+    "release_binary_sha256": "0ce6045c42e9f21427b3a8b70d54b130ca35cdd88a38358cc303fc6fec7366ba",
+    "sigstore_bundle_sha256": "29c63ec008241c7e82da1a291047cc9f6609af3d05eb23c94c5c02b6276e5a7b",
+    "self_signature_verified_in_prior_trivy_scan_session": true
+  },
+  "build_inputs_preflight": {
+    "golang_builder": {
+      "tag": "golang:1.27.5-alpine",
+      "platform": "linux/arm64",
+      "resolved_image_id": "sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1"
+    },
+    "distroless_debian13_candidate": {
+      "tag": "gcr.io/distroless/static-debian13:nonroot",
+      "platform": "linux/arm64",
+      "resolved_image_digest": "sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5",
+      "trivy_exit_code": 0,
+      "trivy_findings": 0
+    }
+  },
+  "limitation": "Trivy did not identify FFmpeg/libx264 as package records in the acceptance image. The exact static binary and source manifest are recorded by the prior Phase B dependency provenance, but separate vulnerability coverage and external advisory applicability remain under review."
+}
