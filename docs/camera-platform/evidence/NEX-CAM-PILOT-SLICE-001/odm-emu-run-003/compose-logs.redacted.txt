@@ -1,0 +1,75 @@
+signaling-gateway-a-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+signaling-gateway-a-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+signaling-gateway-a-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+signaling-gateway-a-1  | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+signaling-gateway-a-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+signaling-gateway-a-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+signaling-gateway-a-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+signaling-gateway-a-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: using the "epoll" event method
+tls-gateway-1          | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+tls-gateway-1          | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+tls-gateway-1          | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+tls-gateway-1          | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+tls-gateway-1          | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+tls-gateway-1          | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+tls-gateway-1          | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+tls-gateway-1          | /docker-entrypoint.sh: Configuration complete; ready for start up
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: using the "epoll" event method
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: nginx/1.29.8
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0)
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: OS: Linux 6.12.76-linuxkit
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: start worker processes
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: start worker process 21
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: start worker process 22
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: start worker process 23
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: start worker process 24
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: start worker process 25
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: start worker process 26
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: start worker process 27
+tls-gateway-1          | 2026/12/12 14:04:39 [notice] 1#1: start worker process 28
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: nginx/1.29.8
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0)
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: OS: Linux 6.12.76-linuxkit
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker processes
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 21
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 22
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 23
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 24
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 25
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 26
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 27
+signaling-gateway-a-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 28
+mediamtx-1             | 2026/12/12 14:04:28 INF MediaMTX v1.21.1, linux, arm64
+mediamtx-1             | 2026/12/12 14:04:28 INF configuration loaded from /mediamtx.yml
+mediamtx-1             | 2026/12/12 14:04:28 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE), :8189 (TCP/ICE)
+mediamtx-1             | 2026/12/12 14:04:28 INF [API] started with listener on :9997 (TCP/HTTP)
+signaling-gateway-b-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+signaling-gateway-b-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+signaling-gateway-b-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+signaling-gateway-b-1  | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+signaling-gateway-b-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+signaling-gateway-b-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+signaling-gateway-b-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+signaling-gateway-b-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: using the "epoll" event method
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: nginx/1.29.8
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0)
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: OS: Linux 6.12.76-linuxkit
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker processes
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 21
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 22
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 23
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 24
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 25
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 26
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 27
+signaling-gateway-b-1  | 2026/12/12 14:04:33 [notice] 1#1: start worker process 28
+camera-webrtc-server-1  | 2026/12/12 14:04:27 INFO camera WebRTC receiver listening address=:8095 camera_media_mappings=2
+camera-agent-a-1        | 2026/12/12 14:04:39 ERROR camera device agent stopped error="mock SDK source requires the development-only H.264 opt-in"
+camera-agent-b-1        | 2026/12/12 14:04:39 ERROR camera device agent stopped error="mock SDK source requires the development-only H.264 opt-in"
+camera-platform-1       | {"time":"2026-12-12T14:04:33.864795341Z","level":"INFO","msg":"camera platform listening","address":":8080","environment":"development"}
+camera-platform-1       | {"time":"2026-12-12T14:04:33.883167216Z","level":"INFO","msg":"camera device endpoint listening","address":":8097","tls":true}

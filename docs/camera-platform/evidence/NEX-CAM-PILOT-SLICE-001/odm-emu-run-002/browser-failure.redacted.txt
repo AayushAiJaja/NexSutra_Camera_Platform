@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 379, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 139, in main
+    wait_until(f"{camera} HTTPS enrollment heartbeat", lambda: req(
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 29, in wait_until
+    raise TimeoutError(f"timed out waiting for {label}; last error={last_error or 'not ready'}")
+TimeoutError: timed out waiting for odm-camera-a HTTPS enrollment heartbeat; last error=not ready

@@ -129,6 +129,7 @@ services:
     restart: "no"
     environment:
       APP_ENV: development
+      CAMERA_AGENT_MODE: unified
       CAMERA_ID: odm-camera-a
       CAMERA_DEVICE_PROVISION_JSON: ${ODM_EMU_AGENT_PROVISION_A:?set agent A enrollment credential}
       CAMERA_DEVICE_SERVER_URL: https://camera-platform:8097
@@ -161,6 +162,7 @@ services:
     restart: "no"
     environment:
       APP_ENV: development
+      CAMERA_AGENT_MODE: unified
       CAMERA_ID: odm-camera-b
       CAMERA_DEVICE_PROVISION_JSON: ${ODM_EMU_AGENT_PROVISION_B:?set agent B enrollment credential}
       CAMERA_DEVICE_SERVER_URL: https://camera-platform:8097
