@@ -1,0 +1,15 @@
+{
+  "agent_services": [
+    {
+      "ExitCode": 0,
+      "Service": "camera-agent-a",
+      "State": "exited"
+    },
+    {
+      "ExitCode": 0,
+      "Service": "camera-agent-b",
+      "State": "exited"
+    }
+  ],
+  "agents_exited": true
+}

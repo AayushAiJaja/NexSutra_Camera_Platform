@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 427, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 186, in main
+    if not command(camera, name):
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 84, in command
+    record = validate_command_result(camera, name, request_id, status, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/camera-h264-test/camera_acceptance_commands.py", line 30, in validate_command_result
+    raise CommandResultError("correlation", f"{camera} {command} response correlation mismatch", record)
+camera_acceptance_commands.CommandResultError: odm-camera-a get_status response correlation mismatch

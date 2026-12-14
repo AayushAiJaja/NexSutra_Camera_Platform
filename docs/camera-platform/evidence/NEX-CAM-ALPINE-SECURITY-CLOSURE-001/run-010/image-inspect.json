@@ -1,0 +1,99 @@
+[
+    {
+        "Id": "sha256:a0700573dd48ac8fa4f3e64fa3f129c7c03633617cfb0f57f57f599b49f48fe1",
+        "RepoTags": [
+            "nex-cam-remediation-001:virtual-camera"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:a0700573dd48ac8fa4f3e64fa3f129c7c03633617cfb0f57f57f599b49f48fe1"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-14T06:52:44.128590842Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Entrypoint": [
+                "/virtual-camera-agent"
+            ],
+            "WorkingDir": "/"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 58719280,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:d0af45c05d06b9fef7731c3ddeeb7141f22477266bb3895a68d3492af49d191b",
+                "sha256:517f3446c5d1e4eb65d98995ee923c72cdf2113ef5f4fb41954e443d8f239fd4",
+                "sha256:7ba1dd3a1ce5d51a5ae4997b5ed8e8e1c757f8b1497cecd65ab250144b004ce6"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-14T06:52:47.23103676Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:a0700573dd48ac8fa4f3e64fa3f129c7c03633617cfb0f57f57f599b49f48fe1",
+            "size": 855
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "prwvccufxnmowkqojj9d1nw42",
+                    "CreatedAt": "2026-12-14T06:52:47.884238719Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:75e1838c5a3dff80e4ba233e281978585beaae97f97135941e6b593702f928b0",
+        "RepoTags": [
+            "nex-cam-remediation-001:virtual-camera-lab"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:75e1838c5a3dff80e4ba233e281978585beaae97f97135941e6b593702f928b0"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-14T06:53:02.843375003Z",
+        "Config": {
+            "ExposedPorts": {
+                "8096/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Entrypoint": [
+                "/virtual-camera-lab"
+            ],
+            "WorkingDir": "/"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 57198216,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:d0af45c05d06b9fef7731c3ddeeb7141f22477266bb3895a68d3492af49d191b",
+                "sha256:517f3446c5d1e4eb65d98995ee923c72cdf2113ef5f4fb41954e443d8f239fd4",
+                "sha256:01f013ec646742c22f9a05c1e11f72deecb89f976c264388840d2b0526936c37"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-14T06:53:03.13424967Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:75e1838c5a3dff80e4ba233e281978585beaae97f97135941e6b593702f928b0",
+            "size": 855
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "wyg8dyf1vfy33w5njw4k6t36x",
+                    "CreatedAt": "2026-12-14T06:53:03.176237462Z"
+                }
+            ]
+        }
+    }
+]

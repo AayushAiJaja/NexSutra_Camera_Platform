@@ -145,9 +145,7 @@ func TestMediaControllerUnexpectedProcessExitAndRecovery(t *testing.T) {
 			mode = "block"
 		}
 		return runTestMediaWithCommand(ctx, video, audio, ready, func(ctx context.Context, _ string, _ ...string) *exec.Cmd {
-			cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestMediaProcessHelper$")
-			cmd.Env = append(os.Environ(), "TECHMIND_MEDIA_HELPER=1", "TECHMIND_MEDIA_HELPER_MODE="+mode)
-			return cmd
+			return exec.CommandContext(ctx, os.Args[0], "-test.run=^TestMediaProcessHelper$", "--", "--media-helper", mode)
 		})
 	}
 	controller := newMediaController(runner, video, audio, nil)
@@ -218,7 +216,13 @@ func waitForMediaState(t *testing.T, controller *mediaController, expected strin
 }
 
 func TestMediaProcessHelper(t *testing.T) {
-	if os.Getenv("TECHMIND_MEDIA_HELPER") != "1" {
+	mode := ""
+	for i, arg := range os.Args {
+		if arg == "--media-helper" && i+1 < len(os.Args) {
+			mode = os.Args[i+1]
+		}
+	}
+	if mode == "" {
 		return
 	}
 	header := make([]byte, 32)
@@ -231,7 +235,7 @@ func TestMediaProcessHelper(t *testing.T) {
 	_, _ = os.Stdout.Write(header)
 	_, _ = os.Stdout.Write(frameHeader)
 	_, _ = os.Stdout.Write([]byte{0})
-	if os.Getenv("TECHMIND_MEDIA_HELPER_MODE") == "block" {
+	if mode == "block" {
 		select {}
 	}
 	time.Sleep(400 * time.Millisecond)

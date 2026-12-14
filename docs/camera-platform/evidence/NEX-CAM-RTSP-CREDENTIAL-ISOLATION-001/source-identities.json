@@ -1,0 +1,31 @@
+{
+  "task": "NEX-CAM-RTSP-CREDENTIAL-ISOLATION-001",
+  "product_repository": "rupesh007/NexSutra_Camera_Platform",
+  "parent_baseline": "7966f3764b5a31e340d549825f5b85d5d87803e6",
+  "parent_tree": "77d61d296094adeda6f34af64c3c3c904d858af2",
+  "instruction_commit": "60159c73e62a5bc5f3566d7bee31e6533f27cf71",
+  "neaf_commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+  "digest_algorithm": "sha256",
+  "source_files_at_parent": [
+    {"path": "internal/camera/virtual-lab/manager.go", "digest": "e5c260502b8894ca1463b733ee99d664b5b7a5fdac77145a4e399a63c5f6d79a"},
+    {"path": "internal/camera/ffmpegcmd/command.go", "digest": "034ed3431f8de4f32a07b517aeb326ee9441ab7c952cdc70f0a7b6f358aeabdf"},
+    {"path": "internal/camera/api/http.go", "digest": "7b612139170bc7a4517eb47904e3788f209c4835a98dbe4653798ff72a23b06f"},
+    {"path": "docker-compose.camera.yml", "digest": "19ea8b64bc71da1cd6f0072cbd4e2cfedce9ab5c0b0dec1b94740ebeb6133b93"},
+    {"path": "mediamtx.camera-only.yml", "digest": "dba97acf2ffd3b864db2cc9a6dd8dd0ae33aa5027ae7ccf075760bb322f0fd01"},
+    {"path": "Dockerfile.virtual-camera-lab", "digest": "b7fd7929e34af368a1e13507779e6ddb563e905b2161737a1640b6fe86baf60e"},
+    {"path": "go.mod", "digest": "e8b7025880e593f483e98c6258c2a02a2a0272cac6dcfbef1db11886df785d6b"},
+    {"path": "scripts/run-camera-h264-browser-acceptance.py", "digest": "b6238492db1910927df1039f72c262b287d07e415e6cf3e186d6cdce8b1bf548"},
+    {"path": "docs/camera-platform/tasks/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001.md", "digest": "bed027100062a933ac1d65abb0d3707dd0f55b76c8b6cea0da8baa2ede8f7a57"}
+  ],
+  "evidence_files": [
+    {"path": "docs/camera-platform/evidence/NEX-CAM-RTSP-CREDENTIAL-ISOLATION-001/launch-inventory.md", "digest": "e5ec9da2fe147af1093834456bdcddb3fd98159a2599fc3a9b06264ee2b01ab1"},
+    {"path": "docs/camera-platform/evidence/NEX-CAM-RTSP-CREDENTIAL-ISOLATION-001/review-findings.md", "digest": "e709342a72baefd22ca89bc4568c76df195d378da2b60536f4e9bcf4a7a4499e"},
+    {"path": "docs/camera-platform/evidence/NEX-CAM-RTSP-CREDENTIAL-ISOLATION-001/test-results.md", "digest": "e2232d91af7245eb90c55ca7d55a91ed4fa8466fb75abeabfd31a4068625ebee"}
+  ],
+  "upstream_references": [
+    "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavformat/rtsp.c",
+    "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/doc/protocols.texi",
+    "https://github.com/bluenviron/mediamtx/blob/v1.21.1/mediamtx.yml",
+    "https://mediamtx.org/docs/features/authentication"
+  ]
+}

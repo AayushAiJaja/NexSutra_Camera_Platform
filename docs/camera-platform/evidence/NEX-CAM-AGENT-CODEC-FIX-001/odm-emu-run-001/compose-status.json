@@ -1,0 +1,14 @@
+{
+  "note": "sanitized startup health summary from captured Compose output; not a current resource inventory",
+  "services": [
+    {"service":"mediamtx","health_at_start":"healthy"},
+    {"service":"camera-webrtc-server","health_at_start":"healthy"},
+    {"service":"camera-platform","health_at_start":"healthy"},
+    {"service":"tls-gateway","health_at_start":"healthy"},
+    {"service":"signaling-gateway-a","health_at_start":"healthy"},
+    {"service":"signaling-gateway-b","health_at_start":"healthy"},
+    {"service":"camera-agent-a","health_at_start":"healthy"},
+    {"service":"camera-agent-b","health_at_start":"healthy"},
+    {"service":"browser-test","health_at_start":"healthy"}
+  ]
+}

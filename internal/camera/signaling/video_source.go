@@ -13,6 +13,7 @@ import (
 
 	"github.com/pion/webrtc/v4"
 	"github.com/pion/webrtc/v4/pkg/media"
+	"isp_management_abstraction/internal/camera/ffmpegcmd"
 )
 
 // videoCodec and videoFormat are private agent-side descriptions. They do not
@@ -360,7 +361,7 @@ func (s *syntheticVP8Source) Open(ctx context.Context) error {
 	s.opened = true
 	s.mu.Unlock()
 	args := []string{"-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", fmt.Sprintf("testsrc2=size=%dx%d:rate=%d", s.width, s.height, s.fps), "-an", "-c:v", "libvpx", "-deadline", "realtime", "-cpu-used", "8", "-f", "ivf", "pipe:1"}
-	cmd := s.command(ctx, "ffmpeg", args...)
+	cmd := ffmpegcmd.New(ctx, s.command, "ffmpeg", args...)
 	cmd.Stderr = io.Discard
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {

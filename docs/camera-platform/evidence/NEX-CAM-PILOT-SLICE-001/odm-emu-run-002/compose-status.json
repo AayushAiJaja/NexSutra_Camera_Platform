@@ -1,0 +1,77 @@
+{
+  "note": "sanitized pre-teardown snapshot; not a current resource inventory",
+  "services": [
+    {
+      "service": "browser-test",
+      "state_at_snapshot": "running",
+      "health_at_snapshot": "healthy",
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:39c1fc54d6624a8282280af8a75b6165006c6a7e648c5b4e582fbd708fdc049b",
+      "ports_published": false
+    },
+    {
+      "service": "camera-agent-a",
+      "state_at_snapshot": "running",
+      "health_at_snapshot": null,
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:f553a16176cf17e8f5a768368ca5d31cfe5c2eac3665708d71c6ac84c2207e9e",
+      "ports_published": false
+    },
+    {
+      "service": "camera-agent-b",
+      "state_at_snapshot": "running",
+      "health_at_snapshot": null,
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:203cd558a8d56a1c0b5d6a1c5d3cdd2cf0e59163aaefb7c77d75c02bee6a31ed",
+      "ports_published": false
+    },
+    {
+      "service": "camera-platform",
+      "state_at_snapshot": "running",
+      "health_at_snapshot": "healthy",
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:598a267ca4106a3eaf4ab4eb4be24451778c8638e7f7266a666168a17493aeba",
+      "ports_published": false
+    },
+    {
+      "service": "camera-webrtc-server",
+      "state_at_snapshot": "running",
+      "health_at_snapshot": "healthy",
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:2d4a274ef20619443f25c483e8775630f6ef2ece02937acecd8c5de28ee3816a",
+      "ports_published": false
+    },
+    {
+      "service": "mediamtx",
+      "state_at_snapshot": "running",
+      "health_at_snapshot": null,
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:00ef3d1a243f3769ca36769b47df241a0c269c83a7735005b817505c49adb651",
+      "ports_published": false
+    },
+    {
+      "service": "signaling-gateway-a",
+      "state_at_snapshot": "running",
+      "health_at_snapshot": null,
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "ports_published": false
+    },
+    {
+      "service": "signaling-gateway-b",
+      "state_at_snapshot": "running",
+      "health_at_snapshot": null,
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "ports_published": false
+    },
+    {
+      "service": "tls-gateway",
+      "state_at_snapshot": "running",
+      "health_at_snapshot": null,
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "ports_published": false
+    }
+  ]
+}

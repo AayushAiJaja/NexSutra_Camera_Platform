@@ -1,0 +1,41 @@
+{
+  "run": "NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001 Phase B resumed",
+  "results": [
+    {
+      "check": "Dockerfile image target boundary unit tests and mutation",
+      "command": "python3 -B -m unittest scripts.tests.test_camera_device_agent_image_targets",
+      "result": "PASS",
+      "details": "Both target tests passed. The mutation test added an FFmpeg copy to the implicit default target and verified the invariant rejected it."
+    },
+    {
+      "check": "Acceptance runner regression tests",
+      "command": "python3 -B -m unittest scripts.tests.test_camera_odm_emu_acceptance_runner",
+      "result": "PASS",
+      "details": "The combined image-boundary and acceptance-runner unittest invocation completed 14 tests successfully."
+    },
+    {
+      "check": "Go FFmpeg command and signaling regression packages",
+      "command": "go test -p 1 -parallel 1 -count=1 ./internal/camera/ffmpegcmd ./internal/camera/signaling (Go 1.25 Alpine ARM64 container; read-only source; pinned ffmpeg and ffprobe mounted read-only)",
+      "result": "PASS",
+      "details": "ffmpegcmd and signaling packages passed, including missing/invalid FFmpeg executable failure, H.264 valid access units, child cleanup, mock-SDK lifecycle, codec policy, and file-media tests."
+    },
+    {
+      "check": "Static H.264 source negative startup cases",
+      "command": "Included in the focused signaling package test run",
+      "result": "PASS",
+      "details": "Missing and invalid executable variants failed to open, retained no child command, produced no frame, and closed cleanly."
+    },
+    {
+      "check": "Docker Scout vulnerability scan",
+      "command": "docker scout cves --platform linux/arm64 --format sarif --output docker-scout.sarif.json local://nex-cam-agent:phase-b-acceptance",
+      "result": "BLOCKED",
+      "details": "Docker Scout 1.23.1 stopped at its Docker ID login requirement; no vulnerability findings were returned."
+    },
+    {
+      "check": "Git diff whitespace validation and Python AST parse",
+      "command": "git diff --check; python3 -c 'import ast,pathlib; ast.parse(pathlib.Path(\"scripts/run-camera-odm-emu-browser-acceptance.py\").read_text())'",
+      "result": "PASS"
+    }
+  ],
+  "test_environment_note": "An initial Go run mounted ffmpeg but not ffprobe and failed the file-media helper test at fixture probing. The test environment was corrected to mount both executables from the same immutable artifact; the complete focused package rerun passed. This was a test-container setup issue, not a product defect."
+}

@@ -1,0 +1,30 @@
+{
+  "platform": "linux/arm64",
+  "user": "65532",
+  "entrypoint": ["/camera-device-agent"],
+  "default_production_image": {
+    "reference": "nex-cam-agent:phase-b-default",
+    "id": "sha256:5e76989641a079eb0faee860f93f5caed083faf8808aba83261630369df55ab5",
+    "size_bytes": 4956306,
+    "ffmpeg_path_check": "docker run ... --entrypoint /usr/local/bin/ffmpeg ... -version returned exit 127: executable absent",
+    "result": "PASS"
+  },
+  "explicit_synthetic_acceptance_image": {
+    "reference": "nex-cam-agent:phase-b-acceptance",
+    "id": "sha256:2b407cbd58e4031c36e229517f489bfccc809c231b904183ace8635edcf822a9",
+    "size_bytes": 62096142,
+    "ffmpeg_version": "9.0.2",
+    "license_report": "GPLv3-or-later",
+    "libx264_encoder": "present",
+    "restricted_execution": "PASS: uid 65532, --network none, --read-only, --cap-drop=ALL, --security-opt=no-new-privileges",
+    "result": "PASS"
+  },
+  "integrated_acceptance_camera_agent_images": {
+    "camera_agent_a": "sha256:2295333e232200043fb82c20d6bba8c0b300188e56d43c3032c49e0498c025fd",
+    "camera_agent_b": "sha256:28ef1b2485abfcb4b71bacf231b7429174eb34e197774296e7481268486f1d84",
+    "platform": "linux/arm64",
+    "user": "65532"
+  },
+  "production_compose_target": "No acceptance build target is selected in docker-compose.camera.yml; default target remains production.",
+  "acceptance_compose_target": "Both synthetic camera-agent services explicitly select target acceptance in docker-compose.odm-emu-acceptance.yml."
+}

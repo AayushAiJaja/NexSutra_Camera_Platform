@@ -28,20 +28,18 @@ type CameraConfig struct {
 }
 
 type Config struct {
-	Cameras                   []CameraConfig
-	MediaRoot                 string
-	RTSPBaseURL               string
-	MediaMTXAPI               string
-	MediaMTXAPIUsername       string
-	MediaMTXAPIPassword       string
-	MediaMTXPublisherUsername string
-	MediaMTXPublisherPassword string
-	ControlToken              string
-	Environment               string
-	TestHooks                 bool
+	Cameras             []CameraConfig
+	MediaRoot           string
+	RTSPBaseURL         string
+	MediaMTXAPI         string
+	MediaMTXAPIUsername string
+	MediaMTXAPIPassword string
+	ControlToken        string
+	Environment         string
+	TestHooks           bool
 }
 
-func LoadConfig(path, mediaRoot, rtspBase, mediaAPI, token, environment string, testHooks bool, credentials ...string) (Config, error) {
+func LoadConfig(path, mediaRoot, rtspBase, mediaAPI, token, environment string, testHooks bool, apiUsername, apiPassword string) (Config, error) {
 	if strings.TrimSpace(path) == "" || strings.TrimSpace(mediaRoot) == "" || strings.TrimSpace(token) == "" {
 		return Config{}, errors.New("camera lab config, media root, and control token are required")
 	}
@@ -135,10 +133,7 @@ func LoadConfig(path, mediaRoot, rtspBase, mediaAPI, token, environment string, 
 		}
 		_ = f.Close()
 	}
-	if len(credentials) != 4 {
-		credentials = []string{"", "", "", ""}
-	}
-	return Config{Cameras: cameras, MediaRoot: root, RTSPBaseURL: strings.TrimRight(rtspBase, "/"), MediaMTXAPI: strings.TrimRight(mediaAPI, "/"), MediaMTXAPIUsername: credentials[0], MediaMTXAPIPassword: credentials[1], MediaMTXPublisherUsername: credentials[2], MediaMTXPublisherPassword: credentials[3], ControlToken: token, Environment: environment, TestHooks: testHooks}, nil
+	return Config{Cameras: cameras, MediaRoot: root, RTSPBaseURL: strings.TrimRight(rtspBase, "/"), MediaMTXAPI: strings.TrimRight(mediaAPI, "/"), MediaMTXAPIUsername: apiUsername, MediaMTXAPIPassword: apiPassword, ControlToken: token, Environment: environment, TestHooks: testHooks}, nil
 }
 
 func validBaseURL(raw string, schemes ...string) error {

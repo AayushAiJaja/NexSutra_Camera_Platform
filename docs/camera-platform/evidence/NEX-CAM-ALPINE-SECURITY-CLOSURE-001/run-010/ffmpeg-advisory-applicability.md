@@ -1,0 +1,15 @@
+# FFmpeg advisory applicability inventory
+
+Pinned artifact: `mwader/static-ffmpeg@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822` (ARM64 binary SHA-256 `fd63f670fb1ad8a9ce069bbdf01ffcba5de9b3a33531c220df139b3c1a8f7b0a`). The existing approved Phase B call site remains fixed `lavfi testsrc2` to libx264 raw H.264 `pipe:1`, launched without a shell with an explicitly empty child environment. No file, external URL, RTSP input, HDR metadata, or untrusted media bytes are passed to this command.
+
+| Advisory | Confirmed affected feature | Present in exact artifact? | Trigger available on fixed Phase B call site? | Result for this call site |
+|---|---|---:|---:|---|
+| CVE-2026-107675 | libssh SFTP host-key verification | Yes; `--enable-libssh` and SFTP protocol were already recorded in run-007 | No; no SFTP address or external input is passed | Not applicable to this fixed invocation; binary remains affected at a feature level |
+| CVE-2026-107676 | HDR10+ metadata serializer | HDR-related utility is included in existing build evidence | No HDR metadata is generated or supplied by the fixed synthetic source | Not applicable to this fixed invocation; not a binary-wide result |
+| CVE-2026-107678 | MOV/MP4 PSSH demux and recursive free | Yes; MOV/MP4 demuxer is recorded in run-007 | No media file is opened | Not applicable to this fixed invocation; binary remains affected at a feature level |
+| [CVE-2026-125175](https://nvd.nist.gov/vuln/detail/CVE-2026-125175) | `flashsv` decoder may disclose uninitialized heap data from crafted FSV1/FLV input | Yes; exact acceptance binary inventory lists `flashsv` and `flashsv2` | No; synthetic `testsrc2` generates frames and no FLV/FSV1 bytes reach a decoder | Not applicable to this fixed invocation; binary remains feature-vulnerable. Upstream tracks the fix at [FFmpeg PR 24464](https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24464). |
+| [CVE-2026-107696](https://nvd.nist.gov/vuln/detail/CVE-2026-107696) | RTSP redirect loop can consume CPU when an RTSP server responds with unbounded 3xx redirects | Yes; RTSP input demuxer and protocol are present in run-007 inventories | No; there is no RTSP URL or network input in the fixed command | Not applicable to this fixed invocation; binary remains feature-vulnerable. Upstream tracks the fix at [FFmpeg PR 24902](https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24902). |
+
+The two newly recovered leads were checked against NVD and the linked FFmpeg upstream tracking references. The artifact and invocation are unchanged. The findings are scoped call-site assessments only; Trivy does not identify this static FFmpeg binary as a package and no binary-wide vulnerability-free claim is made.
+
+**Superseded by run-011.** This run-010 record accurately describes the information available at that time. The owner later bounded the assessment to five identified leads plus one authoritative inventory check. Run-011 contains that final check and two additional concrete version-matching advisories it surfaced. No finding was suppressed or waived.

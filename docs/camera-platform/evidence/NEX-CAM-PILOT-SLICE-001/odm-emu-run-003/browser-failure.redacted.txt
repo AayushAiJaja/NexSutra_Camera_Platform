@@ -1,0 +1,1 @@
+Browser acceptance did not start: Compose --wait stopped after camera-agent-a exited (1). Both synthetic agents logged `mock SDK source requires the development-only H.264 opt-in`; see `compose-logs.redacted.txt`. Runner exit status: 1. No browser assertion was executed in this run.

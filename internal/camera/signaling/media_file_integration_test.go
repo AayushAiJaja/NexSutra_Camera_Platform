@@ -250,8 +250,7 @@ func TestFileMediaReapsProcessWhenFirstFrameFails(t *testing.T) {
 	var child *exec.Cmd
 	runner := func(ctx context.Context, video, audio *webrtc.TrackLocalStaticSample, ready func(error)) error {
 		return runFileMediaWithRootAndCommand(ctx, video, audio, ready, root, fixture, 640, 360, 15, func(ctx context.Context, _ string, _ ...string) *exec.Cmd {
-			child = exec.CommandContext(ctx, os.Args[0], "-test.run=^TestFileProducerProcessHelper$")
-			child.Env = append(os.Environ(), "TECHMIND_FILE_PRODUCER_HELPER=1")
+			child = exec.CommandContext(ctx, os.Args[0], "-test.run=^TestFileProducerProcessHelper$", "--", "--file-producer-helper")
 			return child
 		})
 	}
@@ -271,7 +270,13 @@ func TestFileMediaReapsProcessWhenFirstFrameFails(t *testing.T) {
 }
 
 func TestFileProducerProcessHelper(t *testing.T) {
-	if os.Getenv("TECHMIND_FILE_PRODUCER_HELPER") != "1" {
+	helper := false
+	for _, arg := range os.Args {
+		if arg == "--file-producer-helper" {
+			helper = true
+		}
+	}
+	if !helper {
 		return
 	}
 	header := make([]byte, 32)

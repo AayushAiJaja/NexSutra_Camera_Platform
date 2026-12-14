@@ -12,15 +12,62 @@ RUNNER = pathlib.Path(__file__).resolve().parents[1] / "run-camera-odm-emu-accep
 SPEC = importlib.util.spec_from_file_location("camera_odm_emu_acceptance_runner", RUNNER)
 runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
+COMMANDS = pathlib.Path(__file__).resolve().parents[1] / "camera_acceptance_commands.py"
+COMMAND_SPEC = importlib.util.spec_from_file_location("camera_acceptance_commands", COMMANDS)
+commands = importlib.util.module_from_spec(COMMAND_SPEC)
+COMMAND_SPEC.loader.exec_module(commands)
 
 
 class AcceptanceRunnerTests(unittest.TestCase):
+    def test_command_semantic_failure_over_http_200_is_rejected(self):
+        response = {"request_id": "req-1", "accepted": True, "execution": {"state": "FAILED",
+                    "error": {"code": "MEDIA_SOURCE_FAILED", "message": "source unavailable"}}}
+        with self.assertRaises(commands.CommandResultError) as raised:
+            commands.validate_command_result("cam-a", "start_stream", "req-1", 200, response)
+        self.assertEqual("semantic_rejection", raised.exception.kind)
+        self.assertEqual("MEDIA_SOURCE_FAILED", raised.exception.result["error_code"])
+
+    def test_command_semantic_success_requires_matching_correlation(self):
+        response = {"request_id": "req-1", "accepted": True, "execution": {"state": "COMPLETED",
+                    "result": {"streaming": True, "stream_state": "STREAMING"}}}
+        self.assertEqual("PASS", commands.validate_command_result("cam-a", "start_stream", "req-1", 200, response)["result"])
+        response["request_id"] = "other"
+        with self.assertRaises(commands.CommandResultError) as raised:
+            commands.validate_command_result("cam-a", "start_stream", "req-1", 200, response)
+        self.assertEqual("correlation", raised.exception.kind)
+
+    def test_targeted_success_bit_mutation_is_detected(self):
+        response = {"request_id": "req-1", "accepted": True, "execution": {"state": "COMPLETED",
+                    "result": {"streaming": True, "stream_state": "STREAMING"}}}
+        self.assertEqual("PASS", commands.validate_command_result("cam-a", "start_stream", "req-1", 200, response)["result"])
+        response["execution"]["state"] = "FAILED"
+        with self.assertRaises(commands.CommandResultError):
+            commands.validate_command_result("cam-a", "start_stream", "req-1", 200, response)
+
+    def test_publisher_timeout_keeps_start_command_correlation(self):
+        diagnostic = commands.publisher_timeout_result("cam-a", {"request_id": "start-req-9"}, "publisher absent")
+        self.assertEqual("start-req-9", diagnostic["request_id"])
+        self.assertEqual("publisher_timeout", diagnostic["kind"])
+
     def test_subprocess_timeout_is_passed_to_child_process(self):
         with mock.patch.object(runner.subprocess, "run", return_value=mock.sentinel.result) as child:
             result = runner.run(["fake-command"], timeout=7)
 
         self.assertIs(result, mock.sentinel.result)
         self.assertEqual(child.call_args.kwargs["timeout"], 7)
+
+    def test_runtime_images_are_built_one_service_at_a_time_before_start(self):
+        env_file = pathlib.Path("/tmp/acceptance.env")
+        with mock.patch.object(runner, "run") as execute:
+            runner.build_runtime_images("project", env_file)
+
+        commands = [call.args[0] for call in execute.call_args_list]
+        self.assertEqual(["build", "camera-platform"], commands[0][-2:])
+        self.assertEqual(["build", "camera-webrtc-server"], commands[1][-2:])
+        self.assertEqual(["build", "camera-agent-a"], commands[2][-2:])
+        self.assertEqual(["build", "camera-agent-b"], commands[3][-2:])
+        self.assertEqual(["build", "browser-test"], commands[4][-2:])
+        self.assertEqual(["up", "-d", "--no-build", "--wait", "--wait-timeout", "300"], commands[5][-6:])
 
     def test_generated_environment_rejects_line_injection(self):
         for value in ("a\nb", "a\rb", "a'b"):
@@ -30,10 +77,12 @@ class AcceptanceRunnerTests(unittest.TestCase):
     def test_standalone_enrollment_and_session_credentials_are_redacted(self):
         enrollment = "enroll-credential-0123456789abcdef"
         session = "playback-grant-0123456789abcdef"
-        redacted = runner.redact_sensitive(f"device={enrollment} grant={session}", [enrollment, session])
+        redacted = runner.redact_sensitive(f"device={enrollment} grant={session}  \n", [enrollment, session])
         self.assertNotIn(enrollment, redacted)
         self.assertNotIn(session, redacted)
         self.assertIn("[REDACTED]", redacted)
+        self.assertTrue(redacted.endswith("\n"))
+        self.assertFalse(redacted.splitlines()[0].endswith(" "))
 
     def test_agent_shutdown_requires_successful_exit_status(self):
         stopped = [
@@ -46,6 +95,11 @@ class AcceptanceRunnerTests(unittest.TestCase):
         stopped[1] = {"Service": "camera-agent-a", "State": "exited", "ExitCode": 0}
         self.assertFalse(runner.agents_stopped_successfully(stopped))
         self.assertFalse(runner.agents_stopped_successfully(stopped[:1]))
+
+    def test_service_inventory_omits_host_paths_and_project_labels(self):
+        raw = '[{"Service":"camera-agent-a","State":"exited","ExitCode":0,"Labels":"/private/tmp/sensitive","Name":"random-project-agent"}]'
+        inventory = json.loads(runner.sanitized_service_inventory(raw))
+        self.assertEqual([{"Service": "camera-agent-a", "State": "exited", "ExitCode": 0}], inventory)
 
     def test_tls_services_get_distinct_leaves_with_scoped_sans(self):
         with tempfile.TemporaryDirectory(prefix="camodm-cert-test-") as temp:

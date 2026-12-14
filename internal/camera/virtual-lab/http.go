@@ -119,7 +119,7 @@ func (s *Server) capabilities(w http.ResponseWriter, r *http.Request) {
 		writeSourceError(w, err)
 		return
 	}
-	writeJSON(w, 200, map[string]any{"camera_ref": item.CameraID, "features": []any{map[string]string{"feature": "DEVICE_MANAGEMENT", "device": "SUPPORTED", "read": "SUPPORTED"}, map[string]string{"feature": "MEDIA", "device": "SUPPORTED", "read": "SUPPORTED"}, map[string]string{"feature": "PTZ", "device": "UNSUPPORTED", "read": "UNSUPPORTED"}, map[string]string{"feature": "EVENTS", "device": "UNSUPPORTED", "read": "UNSUPPORTED"}, map[string]string{"feature": "IMAGING", "device": "UNSUPPORTED", "read": "UNSUPPORTED"}}})
+	writeJSON(w, 200, map[string]any{"camera_ref": item.CameraID, "features": []any{map[string]string{"feature": "DEVICE_MANAGEMENT", "device": "SUPPORTED", "read": "SUPPORTED"}, map[string]string{"feature": "MEDIA", "device": "UNSUPPORTED", "read": "UNSUPPORTED"}, map[string]string{"feature": "PTZ", "device": "UNSUPPORTED", "read": "UNSUPPORTED"}, map[string]string{"feature": "EVENTS", "device": "UNSUPPORTED", "read": "UNSUPPORTED"}, map[string]string{"feature": "IMAGING", "device": "UNSUPPORTED", "read": "UNSUPPORTED"}}})
 }
 func (s *Server) status(w http.ResponseWriter, r *http.Request) {
 	_, status, err := s.sourceCamera(r.PathValue("cameraID"))
@@ -152,7 +152,7 @@ func (s *Server) command(w http.ResponseWriter, r *http.Request) {
 		_, payload, err = s.statusValue(id)
 	case "get_capabilities":
 		_, _, err = s.sourceCamera(id)
-		payload = map[string]any{"ptz": false, "events": false, "imaging": false, "streaming": true}
+		payload = map[string]any{"ptz": false, "events": false, "imaging": false, "streaming": false}
 	case "start_stream":
 		payload, err = s.manager.Start(r.Context(), id)
 	case "stop_stream":

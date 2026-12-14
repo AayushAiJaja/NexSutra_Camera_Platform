@@ -1,0 +1,10 @@
+{
+  "compose_project": "camodmf05187aa4537",
+  "captured_after_runner_teardown": true,
+  "containers": [],
+  "networks": [],
+  "task_owned_compose_containers_remaining": 0,
+  "task_owned_networks_remaining": 0,
+  "separate_runner_cleanup": "cleanup.json",
+  "pre_teardown_service_snapshot_note": "compose-stopped-services.json records the stopped camera agents before Compose down; infrastructure services can still be running in that snapshot. Final resource absence is recorded by this post-teardown inventory and cleanup.json."
+}

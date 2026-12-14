@@ -1,0 +1,52 @@
+fork/exec /tmp/go-build738174348/b001/camera-device-agent.test: permission denied
+FAIL	isp_management_abstraction/cmd/camera-device-agent	0.001s
+fork/exec /tmp/go-build738174348/b327/camera-platform.test: permission denied
+FAIL	isp_management_abstraction/cmd/camera-platform	0.000s
+?   	isp_management_abstraction/cmd/camera-talkback-lab	[no test files]
+?   	isp_management_abstraction/cmd/camera-webrtc-server	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-agent	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-lab	[no test files]
+?   	isp_management_abstraction/internal/adapters	[no test files]
+fork/exec /tmp/go-build738174348/b396/onvif.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/adapters/onvif	0.000s
+fork/exec /tmp/go-build738174348/b398/virtualcameralab.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/adapters/virtualcameralab	0.000s
+fork/exec /tmp/go-build738174348/b400/api.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/api	0.000s
+fork/exec /tmp/go-build738174348/b402/catalog.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/catalog	0.000s
+fork/exec /tmp/go-build738174348/b404/connectivity.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/connectivity	0.000s
+fork/exec /tmp/go-build738174348/b408/postgresstore.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/connectivity/postgresstore	0.000s
+fork/exec /tmp/go-build738174348/b410/deviceagent.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/deviceagent	0.000s
+fork/exec /tmp/go-build738174348/b412/ffmpegcmd.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/ffmpegcmd	0.000s
+fork/exec /tmp/go-build738174348/b414/identity.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/identity	0.000s
+fork/exec /tmp/go-build738174348/b416/postgresstore.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/identity/postgresstore	0.000s
+fork/exec /tmp/go-build738174348/b418/media.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/media	0.000s
+fork/exec /tmp/go-build738174348/b419/mediaio.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/mediaio	0.000s
+fork/exec /tmp/go-build738174348/b422/ownership.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/ownership	0.000s
+fork/exec /tmp/go-build738174348/b424/postgresstore.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/ownership/postgresstore	0.001s
+fork/exec /tmp/go-build738174348/b426/signaling.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/signaling	0.001s
+fork/exec /tmp/go-build738174348/b428/talkback.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/talkback	0.000s
+fork/exec /tmp/go-build738174348/b430/virtual-lab.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/virtual-lab	0.000s
+fork/exec /tmp/go-build738174348/b432/virtualcamera.test: permission denied
+FAIL	isp_management_abstraction/internal/camera/virtualcamera	0.000s
+fork/exec /tmp/go-build738174348/b434/config.test: permission denied
+FAIL	isp_management_abstraction/internal/config	0.000s
+fork/exec /tmp/go-build738174348/b436/domain.test: permission denied
+FAIL	isp_management_abstraction/internal/domain	0.000s
+?   	isp_management_abstraction/internal/repository	[no test files]
+?   	isp_management_abstraction/internal/repository/postgres	[no test files]
+FAIL

@@ -84,6 +84,7 @@ func managerFixture(t *testing.T, ready readinessCheck) (*Manager, *processSet) 
 	if err != nil {
 		t.Fatal(err)
 	}
+	m.allowPublisher = true
 	m.startupTimeout = 500 * time.Millisecond
 	m.removeTimeout = 25 * time.Millisecond
 	return m, processes
@@ -158,6 +159,40 @@ func TestIndependentCameraStreamsAndFailureIsolation(t *testing.T) {
 	}
 	if _, err = manager.Start(ctx, "TM-CAM-0007"); err != nil {
 		t.Fatalf("interrupted camera did not recover: %v", err)
+	}
+}
+
+func TestRTSPPublisherIsDisabledBeforeReadinessOrProcessCreation(t *testing.T) {
+	manager, processes := managerFixture(t, func(context.Context, string) (bool, error) {
+		t.Fatal("readiness must not be checked while publishing is contained")
+		return false, nil
+	})
+	manager.allowPublisher = false
+	manager.config.RTSPBaseURL = "rtsp://synthetic-user:synthetic-password@mediamtx:8554"
+
+	runtime, err := manager.Start(context.Background(), "TM-CAM-0005")
+	if !errors.Is(err, ErrRTSPPublishingDisabled) {
+		t.Fatalf("Start error = %v, want ErrRTSPPublishingDisabled", err)
+	}
+	if runtime.CameraID != "" {
+		t.Fatalf("disabled Start returned runtime: %+v", runtime)
+	}
+	if process := processes.get("TM-CAM-0005"); process != nil {
+		t.Fatal("disabled Start created a publisher process")
+	}
+	status, err := manager.Status("TM-CAM-0005")
+	if err != nil || status.StreamState != "STOPPED" {
+		t.Fatalf("disabled Start changed state: status=%+v err=%v", status, err)
+	}
+}
+
+func TestFFmpegFactoryIsDisabledBeforeLaunchingChildren(t *testing.T) {
+	process, err := launchFFmpeg(context.Background(), CameraConfig{}, "synthetic-media.mp4", "rtsp://sentinel:sentinel@mediamtx:8554/cam001")
+	if process != nil {
+		t.Fatal("disabled FFmpeg factory returned a process")
+	}
+	if !errors.Is(err, ErrRTSPPublishingDisabled) {
+		t.Fatalf("launchFFmpeg error = %v, want ErrRTSPPublishingDisabled", err)
 	}
 }
 

@@ -27,7 +27,7 @@ services:
       CAMERA_ID: TM-CAM-0001
       RTSP_URL: rtsp://mediamtx:8554/cam001
     healthcheck:
-      test: ["CMD-SHELL", "ffprobe -v error -rtsp_transport tcp -i $$RTSP_URL -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 | grep -q h264"]
+      test: ["CMD", "/healthcheck.sh"]
       interval: 15s
       timeout: 8s
       retries: 3

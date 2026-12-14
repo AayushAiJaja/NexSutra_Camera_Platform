@@ -1,0 +1,19 @@
+{
+  "task": "NEX-CAM-STACK-CONSOLIDATION-001",
+  "repository": "rupesh007/NexSutra_Camera_Platform",
+  "authorization_commit": "7ac0bc3569f10c0bcb75a39c649ad0931c137373",
+  "pinned_main": "893552e009eb16d41634d1d1c86b39cb5fe305f9",
+  "neaf_tag": "v0.1.0-operational.2",
+  "neaf_commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+  "pr_readback": {
+    "2": {"head_branch":"codex/nex-cam-pilot-readiness-001","head_sha":"2640b7252ba96aca7c4cef99d49b7efae3521d43","base_branch":"main","base_sha":"893552e009eb16d41634d1d1c86b39cb5fe305f9","state":"open","draft":true,"merged":false,"review_submissions":0},
+    "3": {"head_branch":"codex/nex-cam-pilot-slice-001","head_sha":"e1ca86e0d53caa1a6cd883ca572d054d4f7f0dfa","base_branch":"main","base_sha":"893552e009eb16d41634d1d1c86b39cb5fe305f9","state":"open","draft":true,"merged":false,"review_submissions":0},
+    "4": {"head_branch":"codex/nex-cam-agent-codec-fix-001","head_sha":"6b74785ff0987db5a7953e17f6c5010e57dcbdda","base_branch":"codex/nex-cam-pilot-slice-001","base_sha":"e1ca86e0d53caa1a6cd883ca572d054d4f7f0dfa","state":"open","draft":true,"merged":false,"review_submissions":0},
+    "5": {"head_branch":"codex/nex-cam-media-publisher-fix-001","head_sha":"2fb688aa33e18b228f577bdd6d5598f2c541e019","base_branch":"codex/nex-cam-agent-codec-fix-001","base_sha":"6b74785ff0987db5a7953e17f6c5010e57dcbdda","state":"open","draft":true,"merged":false,"review_submissions":0},
+    "6": {"head_branch":"codex/nex-cam-ffmpeg-env-isolation-001","head_sha":"7966f3764b5a31e340d549825f5b85d5d87803e6","base_branch":"codex/nex-cam-media-publisher-fix-001","base_sha":"2fb688aa33e18b228f577bdd6d5598f2c541e019","state":"open","draft":true,"merged":false,"review_submissions":0},
+    "7": {"head_branch":"codex/nex-cam-rtsp-credential-isolation-001","head_sha":"f4766434ac9277a84e44a4b8184d63a78592a8b7","base_branch":"codex/nex-cam-ffmpeg-env-isolation-001","base_sha":"7966f3764b5a31e340d549825f5b85d5d87803e6","state":"open","draft":true,"merged":false,"review_submissions":0},
+    "8": {"head_branch":"codex/nex-cam-rtsp-containment-001","head_sha":"013e597f935d94e568b47d0e3c93382399c6e6a3","base_branch":"codex/nex-cam-rtsp-credential-isolation-001","base_sha":"f4766434ac9277a84e44a4b8184d63a78592a8b7","state":"open","draft":true,"merged":false,"review_submissions":0},
+    "9": {"head_branch":"codex/nex-cam-media-publisher-implementation-001","head_sha":"090bd291d34d7159e67d8a59eaef74c3e7582acd","base_branch":"codex/nex-cam-rtsp-containment-001","base_sha":"013e597f935d94e568b47d0e3c93382399c6e6a3","state":"open","draft":true,"merged":false,"review_submissions":0}
+  },
+  "readback_result": "All eight remote head and base identities match the published task specification; all eight PRs remain open drafts with no submitted GitHub review records."
+}

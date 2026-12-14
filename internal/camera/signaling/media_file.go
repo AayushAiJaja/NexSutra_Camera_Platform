@@ -15,6 +15,7 @@ import (
 
 	"github.com/pion/webrtc/v4"
 	"github.com/pion/webrtc/v4/pkg/media"
+	"isp_management_abstraction/internal/camera/ffmpegcmd"
 )
 
 const virtualCameraMediaRoot = "/sim_videos"
@@ -130,7 +131,7 @@ func runFileMediaWithRootAndCommand(ctx context.Context, video, audio *webrtc.Tr
 		args = append(args, "-af", "aresample=async=1:first_pts=0", "-ar", "8000", "-ac", "1", "-c:a", "pcm_mulaw")
 	}
 	args = append(args, "-f", "mulaw", "pipe:3")
-	cmd := command(ctx, "ffmpeg", args...)
+	cmd := ffmpegcmd.New(ctx, command, "ffmpeg", args...)
 	cmd.Stderr = io.Discard
 	cmd.ExtraFiles = []*os.File{audioWrite}
 	stdout, err := cmd.StdoutPipe()
@@ -302,7 +303,7 @@ var errNoMediaStream = errors.New("requested media stream is absent")
 func probeMediaStream(ctx context.Context, path, selector, entries string) ([]string, error) {
 	probeCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(probeCtx, "ffprobe", "-v", "error", "-select_streams", selector, "-show_entries", "stream="+entries, "-of", "csv=p=0", path)
+	cmd := ffmpegcmd.CommandContext(probeCtx, "ffprobe", "-v", "error", "-select_streams", selector, "-show_entries", "stream="+entries, "-of", "csv=p=0", path)
 	cmd.Stderr = io.Discard
 	output, err := cmd.Output()
 	if err != nil {

@@ -8,11 +8,15 @@ import base64
 import json
 import os
 import pathlib
+import sys
 import time
 import urllib.error
 import urllib.request
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, "/opt/camera-h264-test")
+from camera_acceptance_commands import CommandResultError, publisher_timeout_result, validate_command_result
 
 
 def wait_until(label, action, timeout=45, interval=0.25):
@@ -63,6 +67,9 @@ def main() -> int:
         "odm-camera-b": {"profile": "camprof_odm_emu_b", "path": "odm-camera-b", "width": 480, "height": 270},
     }
     checks: dict[str, object] = {}
+    command_results: list[dict[str, object]] = []
+    latest_commands: dict[str, dict[str, object]] = {}
+    initial_video_packet_counts: dict[str, int] = {}
 
     def req(url, expected=200, **kwargs):
         status, payload = api_request(url, **kwargs)
@@ -71,9 +78,22 @@ def main() -> int:
         return payload
 
     def command(camera, name):
-        return req(f"{platform}/internal/lab/cameras/{camera}/commands", 200, method="POST",
-                   payload={"command": name, "request_id": f"b2b-{camera}-{name}-{time.monotonic_ns()}"},
+        request_id = f"b2b-{camera}-{name}-{time.monotonic_ns()}"
+        status, payload = api_request(f"{platform}/internal/lab/cameras/{camera}/commands", method="POST",
+                   payload={"command": name, "request_id": request_id},
                    headers={"Authorization": "Bearer " + operator})
+        try:
+            record = validate_command_result(camera, name, request_id, status, payload)
+            command_results.append(record)
+            latest_commands[camera] = record
+            (evidence / "command-results.json").write_text(json.dumps(command_results, indent=2, sort_keys=True) + "\n")
+            return payload
+        except CommandResultError as exc:
+            command_results.append(exc.result)
+            latest_commands[camera] = exc.result
+            (evidence / "command-results.json").write_text(json.dumps(command_results, indent=2, sort_keys=True) + "\n")
+            capture_diagnostics(camera, exc.result)
+            raise
 
     def signaling_status(camera):
         return req(f"{signaling}/v1/cameras/{camera}/status", 200,
@@ -125,6 +145,32 @@ def main() -> int:
             raise AssertionError("MediaMTX WebRTC session list is incomplete")
         return items
 
+    def safe_fields(source, keys):
+        return {key: source.get(key) for key in keys if isinstance(source, dict) and key in source}
+
+    def capture_diagnostics(camera, terminal):
+        """Write only bounded status/counter and publisher inventory fields."""
+        diagnostic = {"camera_id": camera, "terminal_result": terminal}
+        try:
+            lab = req(f"{platform}/internal/lab/cameras/{camera}/status",
+                      headers={"Authorization": "Bearer " + operator})
+            diagnostic["device"] = safe_fields(lab, ("camera_id", "device_connectivity", "heartbeat_freshness",
+                                                        "streaming", "stream_state", "stream_error", "last_seen_at"))
+        except Exception as exc:
+            diagnostic["device_error"] = type(exc).__name__
+        try:
+            status = signaling_status(camera)
+            diagnostic["signaling"] = safe_fields(status, ("camera_id", "state", "streaming", "stream_state",
+                "stream_error", "video_packets_received", "audio_packets_received", "connected_at", "last_seen_at"))
+        except Exception as exc:
+            diagnostic["signaling_error"] = type(exc).__name__
+        try:
+            diagnostic["publisher_inventory"] = [safe_fields(item, ("path", "state")) for item in media_sessions()]
+        except Exception as exc:
+            diagnostic["publisher_inventory_error"] = type(exc).__name__
+        diagnostic["captured_at_monotonic_ns"] = time.monotonic_ns()
+        (evidence / "runtime-diagnostics.json").write_text(json.dumps(diagnostic, indent=2, sort_keys=True) + "\n")
+
     def media_session_present(path, state):
         return any(item.get("path") == path and item.get("state") == state for item in media_sessions())
 
@@ -143,9 +189,18 @@ def main() -> int:
         for name in ("get_status", "get_capabilities"):
             if not command(camera, name):
                 raise AssertionError(f"empty {name} response from {camera}")
+        status = signaling_status(camera)
+        packet_count = status.get("video_packets_received")
+        if not isinstance(packet_count, int) or isinstance(packet_count, bool) or packet_count < 0:
+            raise AssertionError(f"{camera} signaling status returned an invalid initial video packet counter")
+        initial_video_packet_counts[camera] = packet_count
         command(camera, "start_stream")
     for camera, spec in specs.items():
-        wait_until(f"{camera} active MediaMTX publisher session", lambda path=spec["path"]: publisher_present(path), timeout=20)
+        try:
+            wait_until(f"{camera} active MediaMTX publisher session", lambda path=spec["path"]: publisher_present(path), timeout=20)
+        except TimeoutError as exc:
+            capture_diagnostics(camera, publisher_timeout_result(camera, latest_commands.get(camera, {}), str(exc)))
+            raise
     checks["independent_enrollment_wss_and_control"] = "PASS"
 
     # Anonymous and cross-camera grant attempts must be denied by the platform-backed callback.
@@ -222,12 +277,27 @@ def main() -> int:
                 page = pages[camera]
                 prior = page.evaluate(snapshot_js)["framesDecoded"]
                 wait_until(f"{camera} concurrent frame advance", lambda p=page, n=prior: p.evaluate(snapshot_js)["framesDecoded"] > n)
+            rtp_counters = {}
+            for camera in specs:
+                final_packets = wait_until(
+                    f"{camera} advancing signaling video packet counter",
+                    lambda c=camera: (
+                        lambda value: value if isinstance(value, int) and not isinstance(value, bool)
+                        and value > initial_video_packet_counts[c] else False
+                    )(signaling_status(camera).get("video_packets_received")),
+                )
+                rtp_counters[camera] = {
+                    "initial_video_packets_received": initial_video_packet_counts[camera],
+                    "final_video_packets_received": final_packets,
+                    "advanced": True,
+                }
             checks["gate_a_two_camera_h264_browser_playback"] = {
                 "result": "PASS", "cameras": {
                     c: {"path": specs[c]["path"], "grant_isolated": True,
                         "resolution": f"{pages[c].evaluate(snapshot_js)['width']}x{pages[c].evaluate(snapshot_js)['height']}",
                         "codec": "video/H264", "decoded_frames": pages[c].evaluate(snapshot_js)["framesDecoded"]}
                     for c in specs},
+                "rtp_counters": rtp_counters,
             }
 
             # Keep A actively decoding while revoking its platform-issued grant.

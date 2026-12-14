@@ -80,16 +80,7 @@ func runUnified() error {
 		return errors.New("CAMERA_DEVICE_HEARTBEAT_INTERVAL must be a positive duration")
 	}
 
-	mediaAgent, err := cameralink.NewAgent(cameralink.AgentConfig{
-		CameraID: cameraID, Token: os.Getenv("CAMERA_AUTH_TOKEN"), SignalingURL: signalingURL,
-		Environment: environment, AllowInsecureDevelopment: signalingAllowInsecure,
-		ICEURLs: splitURLs(os.Getenv("WEBRTC_ICE_SERVERS")), VideoSource: firstNonEmpty(os.Getenv("VIRTUAL_CAMERA_MEDIA_SOURCE"), "mock-sdk"),
-		MockSDKProfile: os.Getenv("CAMERA_MOCK_SDK_PROFILE"),
-		AudioSource:    firstNonEmpty(os.Getenv("CAMERA_AUDIO_SOURCE"), "tone"), VideoFile: os.Getenv("VIRTUAL_CAMERA_VIDEO_FILE"),
-		OutputWidth:  positiveInt(os.Getenv("VIRTUAL_CAMERA_OUTPUT_WIDTH"), 640),
-		OutputHeight: positiveInt(os.Getenv("VIRTUAL_CAMERA_OUTPUT_HEIGHT"), 360),
-		OutputFPS:    positiveInt(os.Getenv("VIRTUAL_CAMERA_OUTPUT_FPS"), 15),
-	})
+	mediaAgent, err := cameralink.NewAgent(unifiedMediaAgentConfig(cameraID, signalingURL, environment, signalingAllowInsecure))
 	if err != nil {
 		return err
 	}
@@ -121,6 +112,19 @@ func runUnified() error {
 		return nil
 	}
 	return err
+}
+
+func unifiedMediaAgentConfig(cameraID, signalingURL, environment string, allowInsecure bool) cameralink.AgentConfig {
+	return cameralink.AgentConfig{
+		CameraID: cameraID, Token: os.Getenv("CAMERA_AUTH_TOKEN"), SignalingURL: signalingURL,
+		Environment: environment, AllowInsecureDevelopment: allowInsecure,
+		ICEURLs: splitURLs(os.Getenv("WEBRTC_ICE_SERVERS")), VideoSource: firstNonEmpty(os.Getenv("VIRTUAL_CAMERA_MEDIA_SOURCE"), "mock-sdk"),
+		VideoCodec: os.Getenv("CAMERA_VIDEO_CODEC"), MockSDKProfile: os.Getenv("CAMERA_MOCK_SDK_PROFILE"),
+		AudioSource: firstNonEmpty(os.Getenv("CAMERA_AUDIO_SOURCE"), "tone"), VideoFile: os.Getenv("VIRTUAL_CAMERA_VIDEO_FILE"),
+		OutputWidth:  positiveInt(os.Getenv("VIRTUAL_CAMERA_OUTPUT_WIDTH"), 640),
+		OutputHeight: positiveInt(os.Getenv("VIRTUAL_CAMERA_OUTPUT_HEIGHT"), 360),
+		OutputFPS:    positiveInt(os.Getenv("VIRTUAL_CAMERA_OUTPUT_FPS"), 15),
+	}
 }
 
 func runLegacy() error {

@@ -1,0 +1,33 @@
+{
+  "camera_id": "odm-camera-a",
+  "captured_at_monotonic_ns": 296165604181832,
+  "device": {
+    "camera_id": "odm-camera-a",
+    "device_connectivity": "ONLINE",
+    "heartbeat_freshness": "FRESH",
+    "last_seen_at": "2026-12-12T15:16:12.531138886Z",
+    "stream_error": "",
+    "stream_state": "STOPPED",
+    "streaming": false
+  },
+  "publisher_inventory": [],
+  "signaling": {
+    "audio_packets_received": 0,
+    "camera_id": "odm-camera-a",
+    "connected_at": "2026-12-12T15:15:58.747186588Z",
+    "last_seen_at": "2026-12-12T15:16:13.752298637Z",
+    "state": "online",
+    "stream_state": "STOPPED",
+    "streaming": false,
+    "video_packets_received": 0
+  },
+  "terminal_result": {
+    "camera_id": "odm-camera-a",
+    "command": "get_status",
+    "http_status": 200,
+    "kind": "correlation",
+    "message": "command response correlation did not match request",
+    "request_id": "b2b-odm-camera-a-get_status-296165583983207",
+    "result": "FAIL"
+  }
+}

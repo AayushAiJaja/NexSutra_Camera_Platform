@@ -126,9 +126,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.camera-device-agent
+      target: acceptance
     restart: "no"
     environment:
       APP_ENV: development
+      CAMERA_AGENT_MODE: unified
       CAMERA_ID: odm-camera-a
       CAMERA_DEVICE_PROVISION_JSON: ${ODM_EMU_AGENT_PROVISION_A:?set agent A enrollment credential}
       CAMERA_DEVICE_SERVER_URL: https://camera-platform:8097
@@ -158,9 +160,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.camera-device-agent
+      target: acceptance
     restart: "no"
     environment:
       APP_ENV: development
+      CAMERA_AGENT_MODE: unified
       CAMERA_ID: odm-camera-b
       CAMERA_DEVICE_PROVISION_JSON: ${ODM_EMU_AGENT_PROVISION_B:?set agent B enrollment credential}
       CAMERA_DEVICE_SERVER_URL: https://camera-platform:8097
@@ -202,6 +206,7 @@ services:
       ODM_EMU_API_PASSWORD: ${ODM_EMU_API_PASSWORD:?set MediaMTX API credential}
     volumes:
       - ./scripts/run-camera-odm-emu-browser-acceptance.py:/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py:ro
+      - ./scripts/camera_acceptance_commands.py:/opt/camera-h264-test/camera_acceptance_commands.py:ro
       - ${ODM_EMU_CERT_DIR:?set temporary certificate directory}/ca.crt:/run/camera-tls/ca.crt:ro
       - ${ODM_EMU_EVIDENCE_DIR:?set evidence directory}:/evidence
     networks: [control, media]

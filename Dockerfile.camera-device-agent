@@ -1,10 +1,20 @@
-FROM golang:1.25-alpine AS build
+FROM --platform=linux/arm64 golang:1.27.5-alpine@sha256:65d3a95d796975da5652187b1a07f045db323be4f36a9549d40b7a6ae36f51dc AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/camera-device-agent ./cmd/camera-device-agent
 
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM mwader/static-ffmpeg@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822 AS ffmpeg-source
+
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:1bc76f0b74a48a40fc9856f2d412d6dded9c796c5bd36d7a3f4381f24b5f6bd3 AS production
 COPY --from=build /out/camera-device-agent /camera-device-agent
 ENTRYPOINT ["/camera-device-agent"]
+
+FROM production AS acceptance
+COPY --from=ffmpeg-source /ffmpeg /usr/local/bin/ffmpeg
+COPY --from=ffmpeg-source /doc /usr/share/licenses/ffmpeg
+COPY --from=ffmpeg-source /versions.json /usr/share/licenses/ffmpeg/versions.json
+
+# Keep the implicit Docker build target free of FFmpeg.
+FROM production AS default

@@ -1,0 +1,81 @@
+{
+  "checks": {
+    "all_issued_media_grants_revoked": {
+      "result": "PASS",
+      "session_count": 6
+    },
+    "anonymous_whep_401_both_paths": "PASS",
+    "both_active_readers_terminated_on_stream_stop": "PASS",
+    "both_publishers_terminated_on_stream_stop": "PASS",
+    "gate_a_two_camera_h264_browser_playback": {
+      "cameras": {
+        "odm-camera-a": {
+          "codec": "video/H264",
+          "decoded_frames": 128,
+          "grant_isolated": true,
+          "path": "odm-camera-a",
+          "resolution": "320x240"
+        },
+        "odm-camera-b": {
+          "codec": "video/H264",
+          "decoded_frames": 67,
+          "grant_isolated": true,
+          "path": "odm-camera-b",
+          "resolution": "480x270"
+        }
+      },
+      "result": "PASS",
+      "rtp_counters": {
+        "odm-camera-a": {
+          "advanced": true,
+          "final_video_packets_received": 1807,
+          "initial_video_packets_received": 0
+        },
+        "odm-camera-b": {
+          "advanced": true,
+          "final_video_packets_received": 2746,
+          "initial_video_packets_received": 0
+        }
+      }
+    },
+    "gate_b_active_revocation_and_camera_b_continuity": {
+      "bounded_seconds": 12,
+      "camera_b_advanced": true,
+      "reader_terminated": true,
+      "result": "PASS",
+      "revoked_reconnect_http": 401
+    },
+    "gate_c_camera_a_restart_isolated_from_b": {
+      "a_resumed": true,
+      "b_advanced_after_restart": true,
+      "b_advanced_during_stop": true,
+      "result": "PASS"
+    },
+    "gate_d_camera_a_wss_reconnect": {
+      "a_reconnected": true,
+      "b_operational": true,
+      "post_reconnect_command": "PASS",
+      "result": "PASS"
+    },
+    "gate_e_integrated_cleanup": {
+      "agent_logs_secret_scan_clear": true,
+      "agent_processes": "gracefully exited",
+      "agents_stopped_before_teardown": true,
+      "cleanup_check_complete": true,
+      "containers_removed": true,
+      "credentials_and_certificates_removed": true,
+      "mock_sdk_encoder_stop": "commanded before exit; shutdown covered by existing SDK lifecycle tests",
+      "networks_removed": true,
+      "published_ports": false,
+      "result": "PASS"
+    },
+    "independent_enrollment_wss_and_control": "PASS",
+    "mediamtx_basic_auth_not_accepted_for_playback": "PASS",
+    "streams_stopped_and_grants_revoked_before_agent_shutdown": "PASS"
+  },
+  "profiles": {
+    "odm-camera-a": "generic-linux",
+    "odm-camera-b": "illustrative reference profile"
+  },
+  "topology": "isolated internal Compose networks; no published ports; per-camera WSS proxies"
+}

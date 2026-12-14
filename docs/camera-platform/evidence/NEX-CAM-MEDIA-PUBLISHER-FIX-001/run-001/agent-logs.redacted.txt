@@ -1,0 +1,2 @@
+camera-agent-b-1  | 2026/12/12 15:15:58 INFO unified camera agent starting camera_id=odm-camera-b device_id=odm-device-b
+camera-agent-a-1  | 2026/12/12 15:15:58 INFO unified camera agent starting camera_id=odm-camera-a device_id=odm-device-a

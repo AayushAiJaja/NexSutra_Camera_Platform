@@ -1,0 +1,46 @@
+ok  	isp_management_abstraction/cmd/camera-device-agent	0.015s
+ok  	isp_management_abstraction/cmd/camera-platform	0.022s
+?   	isp_management_abstraction/cmd/camera-talkback-lab	[no test files]
+?   	isp_management_abstraction/cmd/camera-webrtc-server	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-agent	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-lab	[no test files]
+?   	isp_management_abstraction/internal/adapters	[no test files]
+ok  	isp_management_abstraction/internal/camera/adapters/onvif	0.019s
+ok  	isp_management_abstraction/internal/camera/adapters/virtualcameralab	0.265s
+ok  	isp_management_abstraction/internal/camera/api	0.006s
+ok  	isp_management_abstraction/internal/camera/catalog	0.002s
+ok  	isp_management_abstraction/internal/camera/connectivity	1.687s
+ok  	isp_management_abstraction/internal/camera/connectivity/postgresstore	0.005s
+ok  	isp_management_abstraction/internal/camera/deviceagent	0.002s
+ok  	isp_management_abstraction/internal/camera/ffmpegcmd	0.003s
+ok  	isp_management_abstraction/internal/camera/identity	0.050s
+ok  	isp_management_abstraction/internal/camera/identity/postgresstore	0.003s
+ok  	isp_management_abstraction/internal/camera/media	0.441s
+ok  	isp_management_abstraction/internal/camera/mediaio	0.001s
+ok  	isp_management_abstraction/internal/camera/ownership	0.002s
+ok  	isp_management_abstraction/internal/camera/ownership/postgresstore	0.004s
+--- FAIL: TestRootCancellationStopsActiveSessionMedia (10.01s)
+    agent_lifecycle_test.go:94: camera did not reconnect: context deadline exceeded
+--- FAIL: TestSignalingReconnectRestartsEncodedVideoSource (12.00s)
+    agent_lifecycle_test.go:170: camera did not reconnect: context deadline exceeded
+--- FAIL: TestFileMediaVideoOnlyProducesSilentPCMU (5.33s)
+    media_file_integration_test.go:47: local WebRTC peers did not connect
+--- FAIL: TestFileMediaLoopTimestampResetKeepsVideoAndAudio (5.12s)
+    media_file_integration_test.go:128: local WebRTC peers did not connect
+--- FAIL: TestWebRTCDataChannelCommandRoundTripAndAuth (12.06s)
+    session_test.go:78: camera did not become online: status={CameraID:TM-CAM-TEST State:signaling Streaming:false StreamState:STOPPED StreamError: ConnectedAt:0001-01-01 00:00:00 +0000 UTC LastSeenAt:0001-01-01 00:00:00 +0000 UTC VideoPackets:0 AudioPackets:0} err=<nil>
+camera session ended: session interrupted
+--- FAIL: TestWebRTCSessionReconnectsTwentyTimesWithoutGoroutineGrowth (45.01s)
+    session_test.go:153: camera did not reconnect: context deadline exceeded
+--- FAIL: TestH264PionTrackEmitsRFC6184RTPAnd90KHzTimestamps (8.01s)
+    video_codec_test.go:151: Pion peers did not connect
+FAIL
+FAIL	isp_management_abstraction/internal/camera/signaling	103.216s
+ok  	isp_management_abstraction/internal/camera/talkback	0.020s
+ok  	isp_management_abstraction/internal/camera/virtual-lab	4.430s
+ok  	isp_management_abstraction/internal/camera/virtualcamera	0.003s
+ok  	isp_management_abstraction/internal/config	0.003s
+ok  	isp_management_abstraction/internal/domain	0.002s
+?   	isp_management_abstraction/internal/repository	[no test files]
+?   	isp_management_abstraction/internal/repository/postgres	[no test files]
+FAIL
