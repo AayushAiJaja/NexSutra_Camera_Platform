@@ -9,6 +9,7 @@ The historical SIM-01 instructions using `sim01`, the VirtualCamera lab, RTSP vi
 - macOS with Docker Desktop running and Google Chrome installed.
 - Python 3 and OpenSSL available on `PATH`.
 - The repository checkout and task helper at `scripts/run-camera-subscriber-lab.py`.
+- A clean committed working tree; the helper records the exact source commit and refuses to build from modified or untracked source.
 - Loopback ports `18443` (subscriber HTTPS), `18444` (Authentik HTTPS), `18445` (MediaMTX HTTPS), and `18189` (WebRTC ICE over UDP and TCP) available.
 - Enough local disk and Docker memory for the Authentik and camera images. The helper uses serial image builds and a unique Compose project; it does not prune shared Docker resources.
 

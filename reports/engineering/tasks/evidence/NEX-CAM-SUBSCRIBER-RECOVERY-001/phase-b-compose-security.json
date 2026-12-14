@@ -1,0 +1,81 @@
+{
+  "allowlist": [
+    "acceptance-provisioner",
+    "authentik-gateway",
+    "authentik-postgres",
+    "authentik-redis",
+    "authentik-server",
+    "authentik-worker",
+    "camera-platform",
+    "camera-postgres",
+    "camera-webrtc-server",
+    "mediamtx",
+    "mediamtx-edge",
+    "odm-agent-a",
+    "odm-agent-b",
+    "subscriber-dashboard",
+    "subscriber-edge"
+  ],
+  "compose_model_sha256": "5bce90c63c16916f54e3c14c0f87e72926eea707c3f118bd0a08402ae2aa6bf7",
+  "dependency_closure": [
+    "acceptance-provisioner",
+    "authentik-gateway",
+    "authentik-postgres",
+    "authentik-redis",
+    "authentik-server",
+    "authentik-worker",
+    "camera-platform",
+    "camera-postgres",
+    "camera-webrtc-server",
+    "mediamtx",
+    "mediamtx-edge",
+    "odm-agent-a",
+    "odm-agent-b",
+    "subscriber-dashboard",
+    "subscriber-edge"
+  ],
+  "forbidden_profile_services": [],
+  "networks_internal": true,
+  "published_loopback_bindings": [
+    {
+      "container_port": 18189,
+      "host_ip": "127.0.0.1",
+      "host_port": 18189,
+      "protocol": "tcp"
+    },
+    {
+      "container_port": 18189,
+      "host_ip": "127.0.0.1",
+      "host_port": 18189,
+      "protocol": "udp"
+    },
+    {
+      "container_port": 443,
+      "host_ip": "127.0.0.1",
+      "host_port": 18443,
+      "protocol": "tcp"
+    },
+    {
+      "container_port": 18444,
+      "host_ip": "127.0.0.1",
+      "host_port": 18444,
+      "protocol": "tcp"
+    },
+    {
+      "container_port": 443,
+      "host_ip": "127.0.0.1",
+      "host_port": 18445,
+      "protocol": "tcp"
+    }
+  ],
+  "published_loopback_ports": [
+    18189,
+    18189,
+    18443,
+    18444,
+    18445
+  ],
+  "result": "PASS",
+  "source_commit": "120029a271cd6e7bc8ea5e768fc301551f8b3674",
+  "virtual_camera_lab_url_empty": true
+}
