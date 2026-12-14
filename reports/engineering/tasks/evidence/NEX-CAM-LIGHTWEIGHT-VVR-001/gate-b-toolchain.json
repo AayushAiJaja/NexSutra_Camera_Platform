@@ -1,0 +1,161 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001 Gate B toolchain preparation",
+  "status": "GATE_B_PASS_LIMITED_TOOLCHAIN_ONLY",
+  "instruction_branch": "docs/nex-cam-lightweight-gate-b-approval",
+  "approval_commit": "34cdd158b873dd9dba1a85427d8890ae2030d48c",
+  "decision_commit": "5d73199303c4080ea8f8e274abe79694c41c5c29",
+  "execution_branch": "codex/nex-cam-lightweight-vvr-001",
+  "pre_fast_forward_execution_head": "86b9e79b3d326ace6604551fe3909590531d2c9e",
+  "pr13_pre_fast_forward_head": "86b9e79b3d326ace6604551fe3909590531d2c9e",
+  "post_fast_forward_head": "34cdd158b873dd9dba1a85427d8890ae2030d48c",
+  "product_baseline": "099d0828f252b6aba60d37204c8ba69734218da8",
+  "neaf": {
+    "tag": "v0.1.0-operational.2",
+    "commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+    "checkout": "/private/tmp/neaf-operational-2-readonly",
+    "clean": true,
+    "skills_applied": [
+      "git-isolation",
+      "linux",
+      "secure-engineering",
+      "software-verification",
+      "reliability-recovery"
+    ]
+  },
+  "authorization": {
+    "decision": "D-B1 APPROVED",
+    "owner": "Rupesh Basnet",
+    "risk": "LOW",
+    "expiry": "2026-12-15T22:00:00Z"
+  },
+  "artifact": {
+    "filename": "go1.27.5.darwin-arm64.tar.gz",
+    "version": "go1.27.5",
+    "platform": "darwin/arm64",
+    "official_expected_size_bytes": 68324942,
+    "download_url": "https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz",
+    "effective_url": "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz",
+    "transport": "HTTPS only; final HTTP status 200",
+    "official_metadata_url": "https://go.dev/dl/?mode=json",
+    "official_metadata_rechecked": "2026-12-14; stable=true; artifact platform, size and digest matched owner approval",
+    "expected_sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
+    "observed_sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
+    "observed_size_bytes": 68324942,
+    "archive_path": "/private/tmp/nex-cam-lightweight-vvr-001/download/go1.27.5.darwin-arm64.tar.gz",
+    "archive_retained_for_gate_c": true,
+    "go_binary_sha256": "36596af896fb5cf4601a7a061e2df0df2a9367179692a0bf11a230908ffbf972"
+  },
+  "archive_safety": {
+    "members": 17391,
+    "regular_file_uncompressed_bytes": 240446415,
+    "symlink_count": 0,
+    "path_traversal_or_absolute_entries": 0,
+    "all_members_under": "go/",
+    "extractor": "Python tarfile extractall(filter=\"data\")",
+    "extraction_root": "/private/tmp/nex-cam-lightweight-vvr-001/toolchain",
+    "go_root": "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go"
+  },
+  "footprint": {
+    "approved_max_bytes": 1073741824,
+    "task_dir_allocated_kib": 344824,
+    "download_dir_allocated_kib": 66724,
+    "extracted_toolchain_allocated_kib": 278100,
+    "within_limit": true,
+    "task_directory_permissions": "0700 on task root, download directory and toolchain directory; task owner rbasnet.",
+    "task_dir_modes": {
+      "/private/tmp/nex-cam-lightweight-vvr-001": "0700",
+      "/private/tmp/nex-cam-lightweight-vvr-001/download": "0700",
+      "/private/tmp/nex-cam-lightweight-vvr-001/toolchain": "0700"
+    }
+  },
+  "readback": {
+    "command": "GOROOT=/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go GOENV=off GOWORK=off GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go version",
+    "exit_code": 0,
+    "stdout": "go version go1.27.5 darwin/arm64",
+    "go_env_command": "GOROOT=/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go GOENV=off GOWORK=off GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go env GOROOT GOOS GOARCH GOTOOLCHAIN GOPROXY GOSUMDB GOENV GOWORK",
+    "go_env_values": [
+      "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go",
+      "darwin",
+      "arm64",
+      "local",
+      "off",
+      "off",
+      "",
+      "off"
+    ],
+    "binary_file": "Mach-O 64-bit executable arm64"
+  },
+  "resource_preflight": {
+    "host": "macOS 15.7.4 arm64",
+    "host_memory_bytes": 8589934592,
+    "cpus": 8,
+    "before": {
+      "timestamp_utc": "2026-12-14T19:45:21Z",
+      "disk_free_kib": 9704900,
+      "memory_pressure_free_percent": 39,
+      "task_dir_existed": false
+    },
+    "after_download_checksum": {
+      "disk_free_kib": 9637808,
+      "timestamp": "not separately captured"
+    },
+    "after_extraction": {
+      "disk_free_kib": 9352904,
+      "task_dir_allocated_kib": 344824,
+      "timestamp": "not separately captured"
+    },
+    "after_version_readback": {
+      "timestamp_utc": "2026-12-14T19:47:54Z",
+      "disk_free_kib": 9346832,
+      "memory_pressure_free_percent": 37,
+      "task_dir_allocated_kib": 344824
+    },
+    "swap": "NOT_READABLE: host denied sysctl vm.swapusage; no swap threshold can be asserted",
+    "process_inventory": "NOT_READABLE: host denied ps process enumeration",
+    "docker_api": "NOT_READABLE: permission denied; no Docker command that changes or starts services was executed",
+    "module_cache": "Not touched; no Go module command or module network endpoint used",
+    "host_uname": "Darwin 24.6.0 arm64 (Apple T8103); macOS 15.7.4"
+  },
+  "scope_attestation": {
+    "go_modules_downloaded": false,
+    "source_compiled": false,
+    "go_tests_executed": false,
+    "system_configuration_changed": false,
+    "system_wide_install": false,
+    "docker_started": false,
+    "subscriber_b1_b2_b3_resumed": false,
+    "neaf_modified": false,
+    "product_source_modified": false
+  },
+  "gate_c_proposal": {
+    "first_smoke_test": "Use first_smoke_test_wrapper; the wrapper executes `go test -p=1 -count=1 -timeout=90s -run ^TestEntityIdentifierIsSourceScoped$ ./internal/domain` with an enforced 120-second subprocess wall timeout.",
+    "package_import_review": "internal/domain and its test import only Go standard library packages net/netip, testing, time, fmt, errors; no external module package found by source inspection.",
+    "dependency_prerequisite": "Use only already cached standard Go toolchain assets. Keep GOPROXY=off and GOSUMDB=off. If module graph resolution requests any external module or network, stop; no module fetch approved.",
+    "proposed_resource_limits": {
+      "disk_free_before_kib_min": 8388608,
+      "hard_stop_disk_free_kib": 5242880,
+      "task_owned_cache_budget_kib": 524288,
+      "memory_pressure_free_before_percent_min": 35,
+      "hard_stop_memory_pressure_free_percent": 30,
+      "serial_compile_parallelism_p": 1,
+      "gomaxprocs": 2,
+      "test_timeout_seconds": 90,
+      "wall_timeout_seconds": 120,
+      "swap_readback_required_if_host_permission_allows": true
+    },
+    "owner_decision_required": "Separate explicit Gate C authorization must approve this exact smoke test, isolated cache paths/budget, offline-only dependency behavior, resource limits and unchanged expiry before execution.",
+    "expiry": "2026-12-15T22:00:00Z",
+    "wall_timeout_seconds": 120,
+    "wall_timeout_enforcement": "Python subprocess.run(timeout=120) wrapper encloses the complete go test process, including compilation and module graph resolution.",
+    "first_smoke_test_wrapper": "python3 - <<'PY'\nimport os\nimport subprocess\nimport sys\nenv = os.environ.copy()\nenv.update({\"GOROOT\":\"/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go\",\"GOENV\":\"off\",\"GOWORK\":\"off\",\"GOTOOLCHAIN\":\"local\",\"GOPROXY\":\"off\",\"GOSUMDB\":\"off\",\"GOMODCACHE\":\"/private/tmp/nex-cam-lightweight-vvr-001/gomod\",\"GOCACHE\":\"/private/tmp/nex-cam-lightweight-vvr-001/gocache\",\"GOMAXPROCS\":\"2\"})\ncommand = [\"/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go\",\"test\",\"-p=1\",\"-count=1\",\"-timeout=90s\",\"-run\",\"^TestEntityIdentifierIsSourceScoped$\",\"./internal/domain\"]\ntry:\n    result = subprocess.run(command, env=env, timeout=120, check=False)\nexcept subprocess.TimeoutExpired:\n    print(\"Gate C smoke command exceeded 120-second wall limit\", file=sys.stderr)\n    raise SystemExit(124)\nraise SystemExit(result.returncode)\nPY",
+    "timeout_cleanup": "Python subprocess.run(timeout=120) bounds the Go parent process. Child process group cleanup was not tested. Gate C authorization must specify how to inspect and terminate only task-owned Go descendants after timeout (proposed SIGTERM, 5-second grace, then SIGKILL to that process group) and require cleanup verification."
+  },
+  "disposition": "STOPPED_AT_GATE_C_AUTHORIZATION_BOUNDARY",
+  "independent_verification_review": {
+    "status": "PASS_AFTER_CORRECTION",
+    "reviewer_role": "Independent camera testing and verification reviewer",
+    "gate_b_disposition": "PASS for bounded toolchain acquisition and version/environment readback only",
+    "finding": "REV-LVVR-GATEB-F-001: Gate C wall timeout did not bound compilation. Closed by wrapping the complete go test process with Python subprocess.run(timeout=120).",
+    "gate_c_status": "NOT AUTHORIZED; no Go compile/test executed."
+  }
+}

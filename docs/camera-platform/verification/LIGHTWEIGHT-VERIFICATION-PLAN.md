@@ -101,3 +101,48 @@ Use serial test execution. Record a timestamped host/Docker preflight and post-b
 ## Evidence and disposition
 
 For each command record exact source SHA, command, tool version, exit code, test count, skipped/blocked count and a sanitized summary. Classify results PASS, FAIL, BLOCKED, NOT RUN or INCONCLUSIVE. Distinguish product test result from missing toolchain/dependency. Hash the final report and inventory after review. Independent verification checks inventory counts, requirement mapping, exclusions, command results, resource readings and claims. Owner acceptance remains separate; no merge or pilot qualification is authorized.
+
+
+### Gate B execution record — D-B1
+
+D-B1 was verified at instruction commit `34cdd158b873dd9dba1a85427d8890ae2030d48c`; the execution branch was clean at exact PR #13 head `86b9e79b3d326ace6604551fe3909590531d2c9e` and fast-forwarded along the approved ancestry. Fresh preflight showed 9.25 GiB free disk and 39% memory-pressure free. Swap and process enumeration remained permission-denied.
+
+Official release JSON was independently rechecked. Only `go1.27.5.darwin-arm64.tar.gz` was fetched over HTTPS from go.dev, redirecting to dl.google.com. The observed size was 68,324,942 bytes and SHA-256 matched the owner-approved digest before extraction. Archive inspection found 17,391 members, all under `go/`, no symlinks or unsafe paths. Safe extraction produced a 344,824 KiB task-owned footprint, below the 1 GiB limit. `go version` and `go env` identify Go 1.27.5, darwin/arm64, and the isolated GOROOT. No module, compilation, test, global setting, Docker or product source operation occurred. Full provenance/resource evidence: [`gate-b-toolchain.json`](../../../reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/gate-b-toolchain.json).
+
+### Gate C authorization boundary — proposed first smoke test
+
+Do not execute until separately authorized. Proposed exact command:
+
+```sh
+python3 - <<'PY'
+import os
+import subprocess
+import sys
+
+env = os.environ.copy()
+env.update({
+    "GOROOT": "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go",
+    "GOENV": "off",
+    "GOWORK": "off",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOMODCACHE": "/private/tmp/nex-cam-lightweight-vvr-001/gomod",
+    "GOCACHE": "/private/tmp/nex-cam-lightweight-vvr-001/gocache",
+    "GOMAXPROCS": "2",
+})
+command = [
+    "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go", "test",
+    "-p=1", "-count=1", "-timeout=90s",
+    "-run", "^TestEntityIdentifierIsSourceScoped$", "./internal/domain",
+]
+try:
+    result = subprocess.run(command, env=env, timeout=120, check=False)
+except subprocess.TimeoutExpired:
+    print("Gate C smoke command exceeded 120-second wall limit", file=sys.stderr)
+    raise SystemExit(124)
+raise SystemExit(result.returncode)
+PY
+```
+
+The selected package and test were inspected and import only the Go standard library. Run with offline module resolution. If the Go command requests a missing module or network access, stop; no module download has been authorized. Proposed Gate C limits: at least 8 GiB free disk before starting; stop below 5 GiB; maximum 512 MiB task-owned cache; at least 35% memory-pressure free before, stop below 30%; `GOMAXPROCS=2`, `-p=1`, 90-second test timeout and a Python `subprocess.run(timeout=120)` wall limit that covers compilation and test execution. Swap access is currently denied, so readback should be attempted before any Gate C run and recorded. `subprocess.run(timeout=120)` bounds the Go parent; child-process group cleanup on timeout is unverified. Gate C authorization must approve a task-owned child cleanup policy (proposed SIGTERM, 5-second grace, then SIGKILL only within that task-owned process group) and require cleanup verification. Obtain explicit owner authorization of the exact command, cache/network policy, limits, timeout cleanup, and unchanged absolute expiry `2026-12-15T22:00:00Z`.
