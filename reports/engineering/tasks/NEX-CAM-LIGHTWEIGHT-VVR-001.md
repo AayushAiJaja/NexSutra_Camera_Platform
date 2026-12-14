@@ -76,6 +76,25 @@ No product or test source changes, dependency installs, Docker service changes, 
 Independent verification review: **PASS**. The reviewer confirmed the baseline and inventory counts, Python result arithmetic, missing-runner blocker, Go disposition, resource evidence, and no-service/suspended B1 boundaries. The reviewer’s correction to label API requirement links as path-level candidates and to split the 282 toolchain-blocked Go functions from the one no-service integration exclusion was incorporated before final review. The review does not qualify runtime behavior. Publication is a draft PR to `main`; merge is not authorized.
 
 
+## Continuation checkpoint — Gate C1 (2026-12-14)
+
+**Disposition: Gate C1 PASS for one selected smoke test; broader verification remains PARTIAL / NOT QUALIFIED. Gate C2 is not authorized.** The clean execution branch `codex/nex-cam-lightweight-vvr-001` was at owner approval commit `3276f42c57971d196178a4ca6f9a17c9984eba18`, fast-forwarded from exact prior PR #13 head `d3d7b1ac5440a3e23a94735320ecb40d7774c5f1`. The verified product source baseline is `099d0828f252b6aba60d37204c8ba69734218da8`; NEAF v0.1.0-operational.2 stayed at `fe35da4d1180d7b1fb17bf0cec0f1dc025c41854`.
+
+### Approved execution
+
+The isolated Go 1.27.5 darwin/arm64 archive and executable hashes matched the Gate B approved values. Committed Go sources and module manifests were identical to the product baseline; no local tracked or untracked source changes existed. Resource thresholds passed before and throughout the run. The only test command selected `TestEntityIdentifierIsSourceScoped` in `./internal/domain`, with `-json` for event evidence, serial compilation, a 90-second Go timeout, 120-second wall enforcement, `GOMAXPROCS=2`, and fully offline module/toolchain settings.
+
+The test ran and passed exactly once: exit 0, one structured `run`, one structured `pass`, zero failures, 0.177 seconds test elapsed. Total command time was 11.098 seconds; the package-start event at 10.007 seconds is an approximation of compile/startup time. No Go module was downloaded. The task cache peaked at 74.77 MiB; minimum memory-pressure free was 41%, minimum disk free was 11,421,036,544 bytes, and the sampled process-group RSS peak was 151,392 KiB. The process group was verified empty after natural completion. Swap remained unreadable due host permission limits.
+
+An initial wrapper invocation did not reach the selected test because macOS rejected the unsupported `ps sid` field. The wrapper terminated/reaped its process group; no test JSON was emitted, caches remained zero, and follow-up process readback found no Go/compiler/linker process. After correction, an independent verification reviewer passed the wrapper controls before the successful run. Final independent review of the result/evidence also passed after correcting the sanitized event timestamps to UTC and recording review status; it confirmed the test count, exit code, resource thresholds, cleanup, and C2 boundary.
+
+Evidence: [gate-c1-execution.json](evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/gate-c1-execution.json). No product source changed, no other test ran, no modules were fetched, no Docker services were started, and subscriber B1/B2/B3 remained suspended. This result is not broad verification or product qualification.
+
+### Gate C2 boundary and proposed next batch
+
+Stop for owner authorization. The proposed next progressive batch is the two U0 claim-secret tests in `internal/camera/ownership`, using the exact command and preconditions in the [verification plan](../../../docs/camera-platform/verification/LIGHTWEIGHT-VERIFICATION-PLAN.md#gate-c2-proposal--owner-authorization-required). This small in-process package advances camera ownership coverage while avoiding the separately inventoried PostgreSQL integration tests. Confirm imported package initialization and dependency closure before any later Gate C2 approval.
+
+
 ## Continuation checkpoint — Gate A (2026-12-14)
 
 **Disposition: PARTIAL / NOT QUALIFIED; Gate A complete, Gate B not authorized.** The existing execution branch was clean at accepted PR #13 head `c287aa6d672a5e5f978b96b134c5b1bada3be282`, then fast-forwarded to verified continuation instruction commit `b235d612bd3e613959eb121cfd92e9e6eb79402d`. The source under verification remains the engineering baseline `099d0828f252b6aba60d37204c8ba69734218da8`; NEAF remains `v0.1.0-operational.2` / `fe35da4d1180d7b1fb17bf0cec0f1dc025c41854`. Existing LOW authorization expires `2026-12-15T22:00:00Z`.

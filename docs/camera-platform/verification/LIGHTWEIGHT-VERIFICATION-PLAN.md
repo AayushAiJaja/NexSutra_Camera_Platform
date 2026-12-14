@@ -103,6 +103,37 @@ Use serial test execution. Record a timestamped host/Docker preflight and post-b
 For each command record exact source SHA, command, tool version, exit code, test count, skipped/blocked count and a sanitized summary. Classify results PASS, FAIL, BLOCKED, NOT RUN or INCONCLUSIVE. Distinguish product test result from missing toolchain/dependency. Hash the final report and inventory after review. Independent verification checks inventory counts, requirement mapping, exclusions, command results, resource readings and claims. Owner acceptance remains separate; no merge or pilot qualification is authorized.
 
 
+### Gate C1 execution record — D-C1 (2026-12-14)
+
+**Gate C1 disposition: PASS for one selected domain identity smoke test only. Stop at Gate C2.** Owner approval D-C1 was verified at `3276f42c57971d196178a4ca6f9a17c9984eba18`; the prior execution branch and PR #13 head matched `d3d7b1ac5440a3e23a94735320ecb40d7774c5f1`, and the branch was fast-forwarded along the approved ancestry. The product source remains baseline `099d0828f252b6aba60d37204c8ba69734218da8`. NEAF remains `v0.1.0-operational.2` / `fe35da4d1180d7b1fb17bf0cec0f1dc025c41854`.
+
+Go 1.27.5 darwin/arm64 was reverified from the isolated Gate B toolchain: archive SHA-256 `fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0`; executable SHA-256 `36596af896fb5cf4601a7a061e2df0df2a9367179692a0bf11a230908ffbf972`. Before launch, committed Go sources and `go.mod`/`go.sum` matched the product baseline and the checkout had no tracked or untracked changes.
+
+One wrapper invocation stopped before the selected test ran because the initial process inspector used unsupported macOS `ps sid`; it emitted no Go test JSON, and both task caches remained empty. The process group was terminated/reaped; a subsequent process-table filter found no Go/compiler/linker process. The wrapper was corrected to use macOS-supported PGID/process start-time fields, and the independent reviewer approved the bounded timeout, SIGTERM handling, offline policy, source binding, threshold monitoring, structured test proof and process-group cleanup before the successful run.
+
+The successful exact selection was:
+
+```text
+/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go test -json -p=1 -count=1 -timeout=90s -run '^TestEntityIdentifierIsSourceScoped$' ./internal/domain
+```
+
+The `-json` option supplied structured proof without changing the selected package or test. Exit status was 0; the selected test emitted exactly one `run`, one `pass`, zero `fail`, and 0.177 seconds test elapsed. Whole-command wall time was 11.098 seconds. The package `start` event occurred about 10.007 seconds after command start; this approximates compile/startup time and is not separate compiler instrumentation. No stderr was emitted. `GOPROXY=off`, `GOSUMDB=off`, `GOTOOLCHAIN=local`, `GOENV=off`, and `GOWORK=off` were enforced; no module download occurred.
+
+Fresh preflight had 11,311,452 KiB disk free and 45% memory-pressure free. Eleven one-second monitor samples recorded minimum disk free of 11,421,036,544 bytes, minimum memory-pressure free of 41%, maximum combined task cache allocation of 78,417,920 bytes (74.77 MiB), maximum sampled Go process-group RSS of 151,392 KiB and maximum `ps %cpu` sample of 97.2%. The latter is a sampled process value, not an interval CPU integral. Child-process usage including monitor helpers was 10.38378 user and 2.014488 system CPU seconds; macOS reported max-RSS platform units as 275,955,712. Post-run disk free was 11,221,664 KiB, memory-pressure free 42%, and the task directory occupied 421,444 KiB. Swap readback remained denied. No resource stop threshold was reached.
+
+The Go process group ended naturally and process-table readback verified it empty; no signal was needed. Evidence, sanitized monitor aggregates, event counts, source/toolchain identities, wrapper checksum, prior startup failure and limitations are in [gate-c1-execution.json](../../../reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/gate-c1-execution.json). Only this one test ran. No additional Go/Python tests, module downloads, product edits, Docker services or subscriber B1/B2/B3 work occurred.
+
+### Gate C2 proposal — owner authorization required
+
+Based on the small successful offline run and the inventory, propose one progressive batch containing only the two U0 in-process ownership proof tests in `./internal/camera/ownership`:
+
+```text
+go test -p=1 -count=1 -timeout=90s -run '^(TestNewClaimSecretIsHighEntropyEncodedAndHashOnly|TestClaimSecretParsersRejectWrongLengthAndEncoding)$' ./internal/camera/ownership
+```
+
+This package is small and its direct source imports standard-library crypto plus internal identity/domain packages; the PostgreSQL store is a separate package and its integration cases remain excluded. Before Gate C2, review the complete imported dependency/init graph again. If approved, reuse the pinned toolchain and reviewed wrapper, remain offline, start at 8 GiB disk / 35% free memory pressure, stop below 5 GiB / 30%, and keep the combined cache below 512 MiB with `GOMAXPROCS=2`, `-p=1`, a 90-second test timeout and a 120-second whole-command deadline. The current task cache is 74.77 MiB. No Gate C2 activity begins without separate owner approval.
+
+
 ### Gate B execution record — D-B1
 
 D-B1 was verified at instruction commit `34cdd158b873dd9dba1a85427d8890ae2030d48c`; the execution branch was clean at exact PR #13 head `86b9e79b3d326ace6604551fe3909590531d2c9e` and fast-forwarded along the approved ancestry. Fresh preflight showed 9.25 GiB free disk and 39% memory-pressure free. Swap and process enumeration remained permission-denied.

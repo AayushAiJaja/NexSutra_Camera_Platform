@@ -1,0 +1,197 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001 Gate C1",
+  "status": "PASS_SINGLE_APPROVED_SMOKE_ONLY",
+  "authorization": {
+    "owner": "Rupesh Basnet",
+    "decision": "D-C1 APPROVED",
+    "risk": "LOW",
+    "expiry_utc": "2026-12-15T22:00:00Z",
+    "instruction_branch": "docs/nex-cam-lightweight-gate-c1-decision",
+    "approval_commit": "3276f42c57971d196178a4ca6f9a17c9984eba18",
+    "execution_branch": "codex/nex-cam-lightweight-vvr-001",
+    "pre_execution_head": "3276f42c57971d196178a4ca6f9a17c9984eba18",
+    "prior_pr13_head": "d3d7b1ac5440a3e23a94735320ecb40d7774c5f1"
+  },
+  "baselines": {
+    "product_source_baseline": "099d0828f252b6aba60d37204c8ba69734218da8",
+    "execution_commit": "3276f42c57971d196178a4ca6f9a17c9984eba18",
+    "source_binding": "Before launch, committed *.go files and go.mod/go.sum matched the approved product baseline; git status --porcelain --untracked-files=all was empty.",
+    "neaf": {
+      "tag": "v0.1.0-operational.2",
+      "commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+      "checkout": "/private/tmp/neaf-operational-2-readonly",
+      "clean": true,
+      "applicable_skills": [
+        "git-isolation",
+        "linux",
+        "secure-engineering",
+        "software-verification",
+        "reliability-recovery"
+      ]
+    }
+  },
+  "toolchain": {
+    "version": "go1.27.5 darwin/arm64",
+    "goroot": "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go",
+    "archive_sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
+    "go_binary_sha256": "36596af896fb5cf4601a7a061e2df0df2a9367179692a0bf11a230908ffbf972"
+  },
+  "command": {
+    "argv": [
+      "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+      "test",
+      "-json",
+      "-p=1",
+      "-count=1",
+      "-timeout=90s",
+      "-run",
+      "^TestEntityIdentifierIsSourceScoped$",
+      "./internal/domain"
+    ],
+    "selection": "Exactly TestEntityIdentifierIsSourceScoped in ./internal/domain; -json was added only to prove the selected test emitted run/pass events.",
+    "environment": {
+      "GOENV": "off",
+      "GOWORK": "off",
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "GOMODCACHE": "/private/tmp/nex-cam-lightweight-vvr-001/gomod",
+      "GOCACHE": "/private/tmp/nex-cam-lightweight-vvr-001/gocache",
+      "GOMAXPROCS": "2",
+      "module_downloads_authorized": false
+    },
+    "test_timeout_seconds": 90,
+    "whole_command_deadline_seconds": 120,
+    "wrapper_sha256": "5f701bccc7c79841f4509a86d0c085cd91c2127bb4964d247593a099f65f6485"
+  },
+  "result": {
+    "started_at_utc": "2026-12-14T20:26:19.127283Z",
+    "finished_at_utc": "2026-12-14T20:26:30.225414Z",
+    "wall_seconds": 11.098,
+    "go_exit_code": 0,
+    "named_test_run_events": 1,
+    "named_test_pass_events": 1,
+    "named_test_fail_events": 0,
+    "package_exit": 0,
+    "package_test_elapsed_seconds": 0.177,
+    "seconds_to_package_start_from_json_start_event": 10.007,
+    "stderr_bytes": 0,
+    "stdout_jsonl_sha256": "cbc965001066248dbfb4966cb017233dfe0ddad7ae2c0536b4ef734d84504ae6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4f8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized_test_events": [
+      {"time": "2026-12-14T20:26:29.310384Z", "action": "run", "test": "TestEntityIdentifierIsSourceScoped", "package": "isp_management_abstraction/internal/domain"},
+      {"time": "2026-12-14T20:26:29.310533Z", "action": "pass", "test": "TestEntityIdentifierIsSourceScoped", "elapsed_seconds": 0, "package": "isp_management_abstraction/internal/domain"},
+      {"time": "2026-12-14T20:26:29.310656Z", "action": "package_pass", "elapsed_seconds": 0.177, "package": "isp_management_abstraction/internal/domain"}
+    ]
+  },
+  "prior_wrapper_attempt": {
+    "disposition": "NOT_RUN_FOR_SELECTED_TEST",
+    "cause": "Initial reviewed wrapper format used unsupported macOS ps keyword sid; the wrapper terminated and reaped its new process group before any test JSON was emitted.",
+    "test_json_bytes": 0,
+    "gomodcache_kib_after_attempt": 0,
+    "gocache_kib_after_attempt": 0,
+    "followup_process_readback": "A narrow process-table filter found no go, compile, or link processes."
+  },
+  "resource_preflight": {
+    "host": "macOS 15.7.4 arm64, 8 GiB RAM, 8 CPUs",
+    "before": {
+      "disk_free_kib": 11311452,
+      "memory_pressure_free_percent": 45,
+      "gomodcache_kib": 0,
+      "gocache_kib": 0
+    },
+    "during": {
+      "samples": 11,
+      "sampling_interval_seconds": 1,
+      "disk_free_min_bytes": 11421036544,
+      "memory_pressure_free_min_percent": 41,
+      "task_cache_allocated_max_bytes": 78417920,
+      "task_cache_allocated_max_mib": 74.77,
+      "process_group_rss_max_kib": 151392,
+      "process_group_cpu_percent_max_ps_sample": 97.2,
+      "process_group_cpu_measurement_note": "ps %cpu sample, not a per-interval utilization integral.",
+      "child_user_cpu_seconds_including_monitor_helpers": 10.38378,
+      "child_system_cpu_seconds_including_monitor_helpers": 2.014488,
+      "child_maxrss_platform_units_including_monitor_helpers": 275955712,
+      "sanitized_samples": [
+        {"timestamp_utc":"2026-12-14T20:26:19.159474Z","disk_free_bytes":11579547648,"memory_pressure_free_percent":46,"task_cache_allocated_bytes":0,"processes":["go"],"process_group_rss_kib":12080,"process_group_ps_cpu_percent":0.0},
+        {"timestamp_utc":"2026-12-14T20:26:20.172273Z","disk_free_bytes":11577782272,"memory_pressure_free_percent":45,"task_cache_allocated_bytes":1511424,"processes":["go","compile"],"process_group_rss_kib":81152,"process_group_ps_cpu_percent":5.7},
+        {"timestamp_utc":"2026-12-14T20:26:21.174748Z","disk_free_bytes":11569008640,"memory_pressure_free_percent":44,"task_cache_allocated_bytes":5914624,"processes":["go","compile"],"process_group_rss_kib":151392,"process_group_ps_cpu_percent":97.2},
+        {"timestamp_utc":"2026-12-14T20:26:22.177711Z","disk_free_bytes":11553689600,"memory_pressure_free_percent":44,"task_cache_allocated_bytes":5914624,"processes":["go","asm"],"process_group_rss_kib":26432,"process_group_ps_cpu_percent":0.0},
+        {"timestamp_utc":"2026-12-14T20:26:23.186815Z","disk_free_bytes":11522048000,"memory_pressure_free_percent":42,"task_cache_allocated_bytes":29204480,"processes":["go","compile"],"process_group_rss_kib":97088,"process_group_ps_cpu_percent":8.6},
+        {"timestamp_utc":"2026-12-14T20:26:24.188354Z","disk_free_bytes":11497283584,"memory_pressure_free_percent":42,"task_cache_allocated_bytes":41631744,"processes":["go","compile"],"process_group_rss_kib":44976,"process_group_ps_cpu_percent":4.7},
+        {"timestamp_utc":"2026-12-14T20:26:25.193442Z","disk_free_bytes":11480162304,"memory_pressure_free_percent":41,"task_cache_allocated_bytes":50253824,"processes":["go","compile"],"process_group_rss_kib":44736,"process_group_ps_cpu_percent":10.0},
+        {"timestamp_utc":"2026-12-14T20:26:26.195400Z","disk_free_bytes":11458101248,"memory_pressure_free_percent":42,"task_cache_allocated_bytes":61313024,"processes":["go","compile"],"process_group_rss_kib":25744,"process_group_ps_cpu_percent":6.2},
+        {"timestamp_utc":"2026-12-14T20:26:27.196614Z","disk_free_bytes":11437178880,"memory_pressure_free_percent":42,"task_cache_allocated_bytes":71839744,"processes":["go","compile"],"process_group_rss_kib":50512,"process_group_ps_cpu_percent":12.3},
+        {"timestamp_utc":"2026-12-14T20:26:28.214441Z","disk_free_bytes":11422240768,"memory_pressure_free_percent":43,"task_cache_allocated_bytes":77787136,"processes":["go","vet"],"process_group_rss_kib":26528,"process_group_ps_cpu_percent":2.8},
+        {"timestamp_utc":"2026-12-14T20:26:29.212512Z","disk_free_bytes":11421036544,"memory_pressure_free_percent":42,"task_cache_allocated_bytes":78417920,"processes":["go","domain.test"],"process_group_rss_kib":25136,"process_group_ps_cpu_percent":8.9}
+      ]
+    },
+    "after": {
+      "disk_free_kib": 11221664,
+      "memory_pressure_free_percent": 42,
+      "task_directory_allocated_kib": 421444,
+      "gomodcache_kib": 0,
+      "gocache_kib": 76584
+    },
+    "swap": "NOT_READABLE: sysctl vm.swapusage was denied; no swap value is claimed."
+  },
+  "thresholds": {
+    "start_disk_min_kib": 8388608,
+    "stop_disk_kib": 5242880,
+    "start_memory_pressure_free_percent_min": 35,
+    "stop_memory_pressure_free_percent": 30,
+    "task_cache_max_kib": 524288,
+    "observed_stop_condition": false
+  },
+  "cleanup": {
+    "status": "PASS_EMPTY",
+    "task_owned_process_group_created_with_start_new_session": true,
+    "group_empty_after_exit": true,
+    "remaining_task_processes": 0,
+    "signals_required": [],
+    "wrapper_sigterm_received": false
+  },
+  "scope": {
+    "go_modules_downloaded": false,
+    "other_tests_executed": false,
+    "product_source_modified": false,
+    "docker_started": false,
+    "subscriber_b1_b2_b3_resumed": false,
+    "gate_c2_started": false
+  },
+  "independent_review": {
+    "wrapper_review": "PASS before execution; reviewer approved source binding, deadline, offline policy, resource controls, exact test event checking, and task-owned process cleanup.",
+    "result_review": "PASS",
+    "review_findings_closed": [
+      "Normalized sanitized Go event timestamps to UTC and verified against raw JSONL.",
+      "Verified runner/toolchain/log hashes, test counts, exit status, timing, threshold arithmetic, process cleanup, C2 boundary, and final report/plan/inventory hashes.",
+      "Confirmed module cache remained 0 KiB and post-run build cache was 76,584 KiB, within the 512 MiB limit."
+    ]
+  },
+  "published_document_sha256": {
+    "engineering_report": "e67a4d102480588d1daa4a6679fda9d4f0e99b66fa4b8a7ed204767f5090829e",
+    "verification_plan": "1ad66f8054683aad72a9348a3c37480ea752adecabf32e6c23e5d8f4eee5cfa1",
+    "test_inventory": "903d356c47c9b46e4ae15acf8f18edd40125767a34158c7c726195a9ec8006e8"
+  },
+  "limitations": [
+    "Swap readback is unavailable under host permissions.",
+    "The package-start timestamp gives an approximate compile/startup interval; compilation was not separately instrumented.",
+    "This single domain identity test does not qualify broader identity, ownership, authorization, media grants, ODM recovery, subscriber behavior, pilot readiness, or product qualification."
+  ],
+  "gate_c2": {
+    "status": "NOT_AUTHORIZED",
+    "proposed_next_batch": {
+      "package": "./internal/camera/ownership",
+      "tests": [
+        "TestNewClaimSecretIsHighEntropyEncodedAndHashOnly",
+        "TestClaimSecretParsersRejectWrongLengthAndEncoding"
+      ],
+      "command": "go test -p=1 -count=1 -timeout=90s -run '^(TestNewClaimSecretIsHighEntropyEncodedAndHashOnly|TestClaimSecretParsersRejectWrongLengthAndEncoding)$' ./internal/camera/ownership",
+      "reason": "Two individually classified U0 in-process ownership proof tests; package code imports standard-library crypto plus internal identity/domain packages; PostgreSQL integration tests are in a separate package and remain excluded.",
+      "prerequisites": "Before any Gate C2 approval, inspect the imported package initialization and dependency closure; require the Go 1.27.5 pinned toolchain, offline GOPROXY=off/GOSUMDB=off, the existing reviewed process-group wrapper, and a fresh resource preflight.",
+      "limits": "Same 8 GiB/35% start, 5 GiB/30% stop, 512 MiB cache, GOMAXPROCS=2, -p=1, 90-second test timeout and 120-second wall deadline. Current measured cache footprint is 74.77 MiB; expected additional build cache is small but remains bounded by 512 MiB.",
+      "owner_decision_required": true
+    }
+  }
+}
