@@ -68,6 +68,18 @@ Keep the runtime isolated and temporary: unique Compose project and database vol
 
 This is a small-to-medium scoped lab recovery: primarily Compose wiring, private runtime-input generation, HTTPS/WebRTC browser access and documentation. No core product behavior change is indicated by the static inspection. If compatibility checks reveal a product defect, split it into a separately authorized implementation task.
 
+## Open obligations, runtime inputs and resource limits
+
+| Obligation | Baseline status | Phase A disposition |
+|---|---|---|
+| OBL-005 — subscriber acceptance/reliability | `OPEN_CONTINUITY` | Historical subscriber evidence is traced above, but does not qualify the current tree or close the obligation. |
+| G3-BLOCK-001 — blocked subscriber Python acceptance/verifier suites | `OPEN_POST_MIGRATION` | The runner import boundary is identified; both suites remain unexecuted and their assertions remain untouched. Resolve separately with a camera-only harness decision. |
+| RUNTIME-INPUTS-001 — secure runtime configuration and simulator media | `OPEN_BEFORE_RUNTIME_QUALIFICATION` | Generated credentials, certificates, device claim proofs and synthetic media provenance remain prerequisites for runtime qualification. No local secrets or media were used or copied. |
+
+The secure acceptance Compose currently expects external, task-local inputs: Authentik/client and database credentials, BFF encryption key, MediaMTX callback/API/publisher credentials, synthetic subscriber passwords, device credentials/claim outputs, certificate material, and media/config mappings. These are placeholders or generated files, not committed runtime values. Historical SIM-01 instructions point to `sim_videos/IMG_1304.MOV`, but that source is not tracked and its provenance is unknown; use generated synthetic frames or the mock-SDK synthetic source in an authorized run. Never substitute customer footage or copy that historical path as a fixture.
+
+Static limits in the current two-agent overlay are 1 CPU and 512 MiB per agent, plus 32 MiB `/tmp`; Authentik workers are reduced to one process/thread. The historical four-viewer report records an 8-CPU/3.826-GiB Docker VM and roughly 563–757 MiB browser samples, which is not a measurement of this MacBook or of the proposed manual topology. No host/Docker resource preflight was performed. Phase B must check actual available memory, CPU and disk before any image build/start, start resources sequentially, monitor Chrome and containers, and stop if capacity is insufficient.
+
 ### Proposed commands and acceptance oracle (not run)
 
 Proposed future interface only; these commands do not exist yet:
