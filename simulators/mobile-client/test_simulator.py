@@ -152,6 +152,66 @@ def test_dashboard_has_four_independent_client_panels_and_controls(origin):
         browser.close()
 
 
+def test_authenticated_claim_form_uses_existing_csrf_route_and_clears_proof(origin):
+    """The manual-only UI submits the secure claim API without exposing proof in a URL."""
+    with sync_playwright() as p:
+        browser = chromium(p)
+        page = browser.new_page()
+        camera_id = "TM-CAM-9001"
+        claim_requests = []
+        owned = False
+
+        def api_route(route):
+            nonlocal owned
+            request = route.request
+            path = request.url.split("?", 1)[0]
+            if path.endswith("/api/v1/auth/session"):
+                route.fulfill(status=200, content_type="application/json", body=json.dumps({"subject": "subpilot-05", "csrf_token": "synthetic-csrf-token"}))
+            elif path.endswith("/api/v1/demo-subscribers/subpilot-05/cameras"):
+                items = [{"camera": {"camera_id": camera_id, "display_name": "Synthetic ODM camera"}}] if owned else []
+                route.fulfill(status=200, content_type="application/json", body=json.dumps({"items": items}))
+            elif path.endswith(f"/api/v1/cameras/{camera_id}/claim"):
+                claim_requests.append({"csrf": request.headers.get("x-csrf-token"), "body": request.post_data_json,
+                                      "url_has_proof": "one-time-synthetic-proof" in request.url})
+                if request.post_data_json == {"claim_secret": "one-time-synthetic-proof"}:
+                    owned = True
+                    route.fulfill(status=201, content_type="application/json", body=json.dumps({"camera_id": camera_id, "ownership": "CLAIMED"}))
+                else:
+                    route.fulfill(status=403, content_type="application/json", body=json.dumps({"error": {"message": "denied"}}))
+            elif path.endswith("/api/v1/auth/logout"):
+                route.fulfill(status=200, content_type="application/json", body=json.dumps({"status": "signed_out"}))
+            elif path.endswith(f"/api/v1/cameras/{camera_id}/capabilities"):
+                route.fulfill(status=200, content_type="application/json", body=json.dumps({"items": []}))
+            elif path.endswith(f"/api/v1/demo-subscribers/subpilot-05/cameras/{camera_id}/runtime"):
+                route.fulfill(status=200, content_type="application/json", body=json.dumps({"state": "online"}))
+            else:
+                route.fulfill(status=404, content_type="application/json", body=json.dumps({"error": {"message": "not found"}}))
+
+        page.route("**/api/**", api_route)
+        page.goto(origin + "?subscriber1=subpilot-05", wait_until="load")
+        panel = page.locator(".client").nth(0)
+        claim_form = panel.locator(".claim-panel")
+        claim_form.wait_for(state="visible")
+        assert page.locator(".client").nth(1).locator(".claim-panel").is_hidden()
+        claim_form.get_by_label("Camera ID to claim").fill(camera_id)
+        claim_form.get_by_label("One-time camera claim proof").fill("one-time-synthetic-proof")
+        claim_form.get_by_role("button", name="Claim camera").click()
+        panel.locator(f'[data-camera] option[value="{camera_id}"]').wait_for(state="attached", timeout=5000)
+        assert len(claim_requests) == 1
+        assert claim_requests[0]["csrf"] == "synthetic-csrf-token"
+        assert claim_requests[0]["body"] == {"claim_secret": "one-time-synthetic-proof"}
+        assert claim_requests[0]["url_has_proof"] is False
+        assert claim_form.get_by_label("One-time camera claim proof").input_value() == ""
+        claim_form.get_by_label("One-time camera claim proof").fill("synthetic-denied-proof")
+        claim_form.get_by_role("button", name="Claim camera").click()
+        page.get_by_text("Claim was denied for this signed-in subscriber.").wait_for(timeout=5000)
+        assert claim_form.get_by_label("One-time camera claim proof").input_value() == ""
+        claim_form.get_by_label("One-time camera claim proof").fill("synthetic-logout-proof")
+        panel.get_by_role("button", name="Sign out").click()
+        assert claim_form.get_by_label("One-time camera claim proof").input_value() == ""
+        browser.close()
+
+
 def test_assignment_errors_are_client_specific_and_no_camera_stop_is_sent(origin):
     with sync_playwright() as p:
         browser = chromium(p)
@@ -3786,6 +3846,7 @@ def run_all():
     cases = [
         ("Browser contract: ODM assignment validation", test_odm_browser_assignment_contract),
         ("Browser functional: dashboard rendering", test_dashboard_has_four_independent_client_panels_and_controls),
+        ("Browser functional: authenticated synthetic camera claim", test_authenticated_claim_form_uses_existing_csrf_route_and_clears_proof),
         ("Browser functional: client-specific API error isolation", test_assignment_errors_are_client_specific_and_no_camera_stop_is_sent),
         ("Browser functional: 401 stops viewer while network failure preserves session", test_protected_api_401_stops_viewer_but_network_failure_keeps_session),
         ("Browser functional: Authentik session lifecycle", test_auth_ui_login_logout_stale_session_and_second_login),

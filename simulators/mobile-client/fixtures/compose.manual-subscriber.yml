@@ -1,0 +1,188 @@
+# Manual Chrome subscriber overlay. Start only the fixed allowlist with the
+# task helper; profiles mark inherited demo publishers and automated runners out
+# of the default active graph.
+x-subscriber-lab-labels: &subscriber-lab-labels
+  com.nexsutra.task: NEX-CAM-SUBSCRIBER-RECOVERY-001
+  com.nexsutra.run-id: ${SIM01_RUN_ID:?unique task run required}
+
+services:
+  acceptance-go-tests:
+    profiles: [automated]
+  acceptance-browser:
+    profiles: [automated]
+    environment:
+      SIM01_VIRTUAL_CAMERA_LAB_URL: ""
+  virtual-camera:
+    profiles: [contained]
+  virtual-camera-lab:
+    profiles: [contained]
+  camera-device-agent:
+    profiles: [contained]
+
+  camera-platform:
+    labels: *subscriber-lab-labels
+    environment:
+      VIRTUAL_CAMERA_LAB_URL: ""
+      VIRTUAL_CAMERA_LAB_TOKEN: ""
+      VIRTUAL_CAMERA_CATALOG_JSON: ${ODM_EMU_CAMERA_CATALOG_JSON:?manual ODM camera catalog required}
+      CAMERA_AUTH_PRINCIPALS_JSON: ${SUBPILOT_OIDC_MAPPINGS_JSON:?manual secure principal map required}
+      MEDIA_SESSION_MAPPINGS_JSON: ${SUBPILOT_MEDIA_SESSION_MAPPINGS_JSON:?manual media map required}
+      CAMERA_AUTH_PUBLIC_ORIGIN: ${SIM01_UI_ORIGIN:?manual browser origin required}
+      CAMERA_OIDC_ISSUER: ${SIM01_AUTHENTIK_ISSUER:?manual OIDC issuer required}
+      CAMERA_OIDC_REDIRECT_URI: ${SIM01_OIDC_REDIRECT_URI:?manual callback URI required}
+      CAMERA_OIDC_CLIENT_ID: ${SUBPILOT_OIDC_CLIENT_ID:?manual OIDC client required}
+      CAMERA_OIDC_CLIENT_SECRET: ${SUBPILOT_OIDC_CLIENT_SECRET:?manual OIDC secret required}
+      CAMERA_BFF_SESSION_ENCRYPTION_KEY: ${SUBPILOT_BFF_SESSION_KEY:?manual BFF key required}
+      CAMERA_DEVICE_ADMIN_TOKEN: ${SUBPILOT_DEVICE_ADMIN_TOKEN:?manual device admin token required}
+      CAMERA_DEVICE_ADMIN_ALLOWED_CIDRS: ${SIM01_ACCEPTANCE_PROVISIONER_IP:?manual provisioner address required}/32
+      CAMERA_DEVICE_TLS_HOST_DIR: ${SIM01_ACCEPTANCE_RUNTIME_DIR:?runtime directory required}/device-tls
+      CAMERA_DEVICE_TLS_CERT_FILE: /run/camera-tls/device.crt
+      CAMERA_DEVICE_TLS_KEY_FILE: /run/camera-tls/device.key
+      CAMERA_DEVICE_ALLOW_INSECURE: "false"
+      CORS_ALLOWED_ORIGINS: ${SIM01_UI_ORIGIN:?manual browser origin required}
+      MEDIAMTX_WEBRTC_BASE_URL: ${SIM01_MEDIAMTX_ORIGIN:?manual MediaMTX browser origin required}
+    ports: !override []
+
+  mediamtx:
+    labels: *subscriber-lab-labels
+    environment:
+      MEDIAMTX_AUTH_CALLBACK_SECRET: ${SUBPILOT_MEDIAMTX_CALLBACK_SECRET:?manual callback secret required}
+      MEDIAMTX_API_USERNAME: ${SIM01_MEDIAMTX_OBSERVER_USERNAME:?manual observer required}
+      MEDIAMTX_API_PASSWORD: ${SIM01_MEDIAMTX_OBSERVER_PASSWORD:?manual observer password required}
+      MEDIAMTX_PUBLISHER_USERNAME: ${SUBPILOT_MEDIAMTX_PUBLISHER_USERNAME:?manual publisher required}
+      MEDIAMTX_PUBLISHER_PASSWORD: ${SUBPILOT_MEDIAMTX_PUBLISHER_PASSWORD:?manual publisher password required}
+    ports: !override
+      - "127.0.0.1:18189:18189/udp"
+      - "127.0.0.1:18189:18189/tcp"
+
+  authentik-gateway:
+    labels: *subscriber-lab-labels
+    ports: !override
+      - "127.0.0.1:18444:18444"
+
+  authentik-server:
+    labels: *subscriber-lab-labels
+    environment:
+      AUTHENTIK_WEB__BASE_URL: https://authentik.test:18444
+      SUBPILOT_OIDC_REDIRECT_URI: https://subscriber.test:18443/auth/callback
+      SUBPILOT_DASHBOARD_ORIGIN: https://subscriber.test:18443
+  authentik-worker:
+    labels: *subscriber-lab-labels
+    environment:
+      AUTHENTIK_WEB__BASE_URL: https://authentik.test:18444
+      SUBPILOT_OIDC_REDIRECT_URI: https://subscriber.test:18443/auth/callback
+      SUBPILOT_DASHBOARD_ORIGIN: https://subscriber.test:18443
+
+  subscriber-edge:
+    labels: *subscriber-lab-labels
+    ports: !override
+      - "127.0.0.1:18443:443"
+
+  mediamtx-edge:
+    labels: *subscriber-lab-labels
+    ports: !override
+      - "127.0.0.1:18445:443"
+
+  acceptance-provisioner:
+    labels: *subscriber-lab-labels
+    environment:
+      SIM01_ODM_ACCEPTANCE_MODE: "1"
+      SIM01_MANUAL_SUBSCRIBER_LAB: "1"
+      SIM01_AUTHENTIK_ISSUER: ${SIM01_AUTHENTIK_ISSUER:?OIDC issuer required}
+      SIM01_AUTHENTIK_GATEWAY_PORT: ${SIM01_AUTHENTIK_GATEWAY_PORT:?internal Authentik gateway port required}
+      SIM01_ACCEPTANCE_PROJECT: ${SIM01_ACCEPTANCE_PROJECT:?unique project required}
+      SIM01_ACCEPTANCE_PROVISIONER_IP: ${SIM01_ACCEPTANCE_PROVISIONER_IP:?provisioner address required}
+      SIM01_ACCEPTANCE_OUTPUT_FILE: /runtime/claim-secrets.json
+      SIM01_DEVICE_CREDENTIALS_FILE: /device-credentials/device-credentials.json
+      SIM01_ODM_CLAIM_SECRETS_FILE: /runtime/odm-claim-secrets.json
+      ODM_AGENT_A_ENV_FILE: /device-credentials/odm-agent-a.env
+      ODM_AGENT_B_ENV_FILE: /device-credentials/odm-agent-b.env
+      SUBPILOT_USER_5_PASSWORD: ${SUBPILOT_USER_5_PASSWORD:?synthetic user A password required}
+      SUBPILOT_USER_6_PASSWORD: ${SUBPILOT_USER_6_PASSWORD:?synthetic user B password required}
+      ODM_CAMERA_AUTH_TOKEN_A: ${ODM_CAMERA_AUTH_TOKEN_A:?camera A signaling token required}
+      ODM_CAMERA_AUTH_TOKEN_B: ${ODM_CAMERA_AUTH_TOKEN_B:?camera B signaling token required}
+      CAMERA_CONTROL_SERVICE_URL: https://camera-webrtc-server:8095
+      CAMERA_CONTROL_TOKEN: ${CAMERA_CONTROL_TOKEN:?internal signaling token required}
+      SIM01_MEDIAMTX_API: http://mediamtx:9997
+      SIM01_MEDIAMTX_OBSERVER_USERNAME: ${SIM01_MEDIAMTX_OBSERVER_USERNAME:?observer required}
+      SIM01_MEDIAMTX_OBSERVER_PASSWORD: ${SIM01_MEDIAMTX_OBSERVER_PASSWORD:?observer password required}
+      ODM_CAMERA_MEDIA_PATHS: "TM-CAM-9001=odm-camera-a,TM-CAM-9002=odm-camera-b"
+      SUBPILOT_OIDC_CLIENT_ID: ${SUBPILOT_OIDC_CLIENT_ID:?OIDC client required}
+      SUBPILOT_OIDC_CLIENT_SECRET: ${SUBPILOT_OIDC_CLIENT_SECRET:?OIDC client secret required}
+      SUBPILOT_OIDC_REDIRECT_URI: ${SIM01_OIDC_REDIRECT_URI:?OIDC redirect URI required}
+      SUBPILOT_USER_1_PASSWORD: ${SUBPILOT_USER_1_PASSWORD:?synthetic user password required}
+      SUBPILOT_USER_2_PASSWORD: ${SUBPILOT_USER_2_PASSWORD:?synthetic user password required}
+      SUBPILOT_USER_3_PASSWORD: ${SUBPILOT_USER_3_PASSWORD:?synthetic user password required}
+      SUBPILOT_USER_4_PASSWORD: ${SUBPILOT_USER_4_PASSWORD:?synthetic user password required}
+    volumes: !override
+      - ${SUBPILOT_REPO_ROOT:?repository root required}/simulators/mobile-client/fixtures/acceptance/provision.py:/scripts/provision.py:ro
+      - ${SIM01_ACCEPTANCE_EVIDENCE_DIR:?private evidence directory required}:/runtime
+      - ${SIM01_ACCEPTANCE_CREDENTIALS_DIR:?private credential directory required}:/device-credentials
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR:?runtime directory required}/authentik-ca.pem:/run/acceptance-ca.pem:ro
+
+  camera-webrtc-server:
+    labels: *subscriber-lab-labels
+    environment:
+      CAMERA_WEBRTC_TLS_CERT_FILE: /run/camera-webrtc-tls/camera-webrtc.crt
+      CAMERA_WEBRTC_TLS_KEY_FILE: /run/camera-webrtc-tls/camera-webrtc.key
+      CAMERA_WEBRTC_TLS_SERVER_NAME: camera-webrtc-server
+      SSL_CERT_FILE: /run/acceptance-ca.pem
+    volumes:
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR:?runtime directory required}/camera-webrtc-tls:/run/camera-webrtc-tls:ro
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR:?runtime directory required}/authentik-ca.pem:/run/acceptance-ca.pem:ro
+
+  odm-agent-a:
+    labels: *subscriber-lab-labels
+    build:
+      target: acceptance
+    env_file: !override
+      - ${SIM01_ACCEPTANCE_CREDENTIALS_DIR:?private credentials directory required}/odm-agent-a.env
+    environment:
+      SSL_CERT_FILE: /run/acceptance-ca.pem
+    volumes:
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR:?runtime directory required}/authentik-ca.pem:/run/acceptance-ca.pem:ro
+  odm-agent-b:
+    labels: *subscriber-lab-labels
+    build:
+      target: acceptance
+    env_file: !override
+      - ${SIM01_ACCEPTANCE_CREDENTIALS_DIR:?private credentials directory required}/odm-agent-b.env
+    environment:
+      SSL_CERT_FILE: /run/acceptance-ca.pem
+    volumes:
+      - ${SIM01_ACCEPTANCE_RUNTIME_DIR:?runtime directory required}/authentik-ca.pem:/run/acceptance-ca.pem:ro
+
+  subscriber-dashboard:
+    labels: *subscriber-lab-labels
+  authentik-postgres:
+    labels: *subscriber-lab-labels
+  authentik-redis:
+    labels: *subscriber-lab-labels
+  camera-postgres:
+    labels: *subscriber-lab-labels
+
+networks:
+  default:
+    labels: *subscriber-lab-labels
+  camera-media:
+    labels: *subscriber-lab-labels
+  camera-control:
+    labels: *subscriber-lab-labels
+  camera-persistence:
+    labels: *subscriber-lab-labels
+  authentik-store:
+    labels: *subscriber-lab-labels
+  camera-simulator:
+    labels: *subscriber-lab-labels
+  control:
+    labels: *subscriber-lab-labels
+  media:
+    labels: *subscriber-lab-labels
+
+volumes:
+  camera-postgres-data:
+    labels: *subscriber-lab-labels
+  authentik-postgres-data:
+    labels: *subscriber-lab-labels
+  authentik-redis-data:
+    labels: *subscriber-lab-labels

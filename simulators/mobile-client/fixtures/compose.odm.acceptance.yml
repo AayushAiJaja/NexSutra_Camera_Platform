@@ -73,7 +73,7 @@ services:
 
   odm-agent-a:
     build:
-      context: ${SUBPILOT_REPO_ROOT:?repository root required}/isp_management_abstraction
+      context: ${SUBPILOT_REPO_ROOT:?repository root required}
       dockerfile: Dockerfile.camera-device-agent
     restart: "no"
     init: true
@@ -112,7 +112,7 @@ services:
 
   odm-agent-b:
     build:
-      context: ${SUBPILOT_REPO_ROOT:?repository root required}/isp_management_abstraction
+      context: ${SUBPILOT_REPO_ROOT:?repository root required}
       dockerfile: Dockerfile.camera-device-agent
     restart: "no"
     init: true

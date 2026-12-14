@@ -4,7 +4,8 @@
   const apiInput = document.getElementById('apiBase');
   const savedApiBase = localStorage.getItem('sim01.apiBase');
   const migratedApiBase = savedApiBase === 'http://localhost:8080' ? '' : savedApiBase;
-  apiInput.value = (params.get('apiBase') || migratedApiBase || 'http://localhost:18082').replace(/\/$/, '');
+  const defaultApiBase = location.protocol === 'https:' ? location.origin : 'http://localhost:18082';
+  apiInput.value = (params.get('apiBase') || migratedApiBase || defaultApiBase).replace(/\/$/, '');
   const clientsRoot = document.getElementById('clients');
   const clients = [];
   let authSession = null;
@@ -41,6 +42,13 @@
     const authButton = element('button', 'subscriber-auth-button', 'Sign in with Authentik'); authButton.type = 'button';
     const authLink = element('a', 'subscriber-auth-link', 'Open Authentik login'); authLink.target = '_blank'; authLink.rel = 'noopener noreferrer'; authLink.hidden = true;
     authPanel.append(authStatus, authButton, authLink);
+    const claimPanel = element('form', 'claim-panel'); claimPanel.hidden = true;
+    const claimTitle = element('strong', '', 'Claim a synthetic camera');
+    const claimCamera = element('input'); claimCamera.type = 'text'; claimCamera.autocomplete = 'off'; claimCamera.spellcheck = false; claimCamera.placeholder = 'Camera ID, e.g. TM-CAM-9001'; claimCamera.setAttribute('aria-label', 'Camera ID to claim');
+    const claimProof = element('input'); claimProof.type = 'password'; claimProof.autocomplete = 'off'; claimProof.placeholder = 'One-time claim proof'; claimProof.setAttribute('aria-label', 'One-time camera claim proof');
+    const claimButton = element('button', '', 'Claim camera'); claimButton.type = 'submit';
+    const claimStatus = element('span', 'claim-status', 'Use only the synthetic claim proof supplied for this lab.'); claimStatus.setAttribute('role', 'status');
+    claimPanel.append(claimTitle, claimCamera, claimProof, claimButton, claimStatus);
     const name = element('div', 'cam-name', 'Camera details unavailable'); name.dataset.cameraName = ''; name.hidden = true;
     const video = element('div', 'video-box'); video.dataset.video = '';
     video.append(element('span', 'video-placeholder', 'Select an assigned camera and start playback'));
@@ -54,8 +62,8 @@
     const metrics = element('div', 'client-metrics'); metrics.hidden = true;
     metrics.innerHTML = '<span>Playback <b data-duration>—</b></span><span>Player <b data-player-state>closed</b></span><span>Video frames <b>test harness only</b></span><span>WebRTC stats <b>not exposed</b></span><span>Audio track <b data-audio>unknown</b></span><span>Bitrate / loss <b>test harness only</b></span>';
     const caps = element('div', 'capability-row'); caps.hidden = true; caps.setAttribute('aria-live', 'polite');
-    phone.append(head, authPanel, ids, name, video, controls, status, metrics, caps); card.append(phone); clientsRoot.append(card);
-    const state = { index, card, sub, camera, cameraLabel: camLabel, name, video, controls, metrics, caps, badge, status, authStatus, authButton, authLink, play, stop, reconnect, mute, assignments: [], session: null, sessionCameraId: '', playerFrame: null, playerLoaded: false, playerReady: null, playerStopped: null, playerStopPromise: null, renewalTimer: null, renewalGeneration: 0, renewalAck: null, leaseDurationMs: 0, startedAt: 0, timer: null, runtimeTimer: null, muted: false };
+    phone.append(head, authPanel, ids, claimPanel, name, video, controls, status, metrics, caps); card.append(phone); clientsRoot.append(card);
+    const state = { index, card, sub, camera, cameraLabel: camLabel, name, video, controls, metrics, caps, badge, status, authStatus, authButton, authLink, claimPanel, claimCamera, claimProof, claimButton, claimStatus, play, stop, reconnect, mute, assignments: [], session: null, sessionCameraId: '', playerFrame: null, playerLoaded: false, playerReady: null, playerStopped: null, playerStopPromise: null, renewalTimer: null, renewalGeneration: 0, renewalAck: null, leaseDurationMs: 0, startedAt: 0, timer: null, runtimeTimer: null, muted: false };
     clients.push(state);
     sub.addEventListener('change', () => { save(); loadAssignments(state); });
     camera.addEventListener('change', () => chooseCamera(state));
@@ -64,6 +72,7 @@
     reconnect.addEventListener('click', async () => { const selection = state.camera.value; await stopPlayer(state, 'Reconnecting this viewer…'); state.camera.value = selection; await start(state); });
     mute.addEventListener('click', () => toggleMute(state));
     authButton.addEventListener('click', () => authSession?.subject === state.sub.value.trim() ? signOut(state) : beginSignIn(state));
+    claimPanel.addEventListener('submit', event => { event.preventDefault(); claim(state); });
     return state;
   }
   letters.forEach((_, i) => makeClient(i));
@@ -158,7 +167,37 @@
     try { await c.playerStopPromise; } finally { c.playerStopPromise = null; }
   }
   function setAuthenticatedView(c, visible) {
-    for (const node of [c.cameraLabel, c.name, c.video, c.controls, c.status, c.metrics, c.caps]) node.hidden = !visible;
+    for (const node of [c.cameraLabel, c.claimPanel, c.name, c.video, c.controls, c.status, c.metrics, c.caps]) node.hidden = !visible;
+    if (!visible) c.claimProof.value = '';
+  }
+  async function claim(c) {
+    const cameraId = c.claimCamera.value.trim();
+    const proof = c.claimProof.value;
+    if (!authSession || authSession.subject !== c.sub.value.trim()) {
+      c.claimStatus.textContent = 'Sign in as the subscriber who will own this camera.';
+      return;
+    }
+    if (!/^TM-CAM-[0-9]{4}$/.test(cameraId) || !proof) {
+      c.claimStatus.textContent = 'Enter a valid synthetic camera ID and its one-time claim proof.';
+      return;
+    }
+    c.claimButton.disabled = true;
+    c.claimStatus.textContent = 'Submitting claim to the authenticated camera service…';
+    try {
+      await api(`/api/v1/cameras/${encodeURIComponent(cameraId)}/claim`, {
+        method: 'POST', body: JSON.stringify({ claim_secret: proof }),
+      });
+      c.claimProof.value = '';
+      c.claimStatus.textContent = 'Camera claimed. Refreshing this subscriber’s authorized camera list.';
+      await loadAssignments(c);
+    } catch (error) {
+      c.claimProof.value = '';
+      c.claimStatus.textContent = error.status === 401 || error.status === 403
+        ? 'Claim was denied for this signed-in subscriber.'
+        : 'Claim could not be completed. Check the camera ID and one-time proof.';
+    } finally {
+      c.claimButton.disabled = false;
+    }
   }
   async function refreshAuth() {
     try {

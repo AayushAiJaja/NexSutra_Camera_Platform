@@ -170,7 +170,10 @@ def provision_oidc():
     if min(map(len, (token, client_id, client_secret, redirect_uri))) < 20:
         raise RuntimeError("isolated Authentik provisioning configuration is incomplete")
     context = ssl.create_default_context(cafile="/run/acceptance-ca.pem")
-    api = "https://authentik.test/api/v3"
+    gateway_port = os.environ.get("SIM01_AUTHENTIK_GATEWAY_PORT", "443")
+    if not gateway_port.isdigit() or not 1 <= int(gateway_port) <= 65535:
+        raise RuntimeError("isolated Authentik gateway port is invalid")
+    api = f"https://authentik.test:{gateway_port}/api/v3"
     # Read the objects first and refuse to send the client secret until every
     # referenced flow and managed OpenID mapping has been verified.
     query = urllib.parse.urlencode({"managed": "goauthentik.io/providers/oauth2/scope-openid"})
@@ -427,13 +430,17 @@ def main():
             raise RuntimeError(f"internal signaling status query failed ({type(exc).__name__})") from None
     if sys.argv[1:] == ["--wait-authentik"]:
         context = ssl.create_default_context(cafile="/run/acceptance-ca.pem")
-        url = "https://authentik.test/application/o/subpilot-acceptance/.well-known/openid-configuration"
+        gateway_port = os.environ.get("SIM01_AUTHENTIK_GATEWAY_PORT", "443")
+        if not gateway_port.isdigit() or not 1 <= int(gateway_port) <= 65535:
+            raise RuntimeError("isolated Authentik gateway port is invalid")
+        url = f"https://authentik.test:{gateway_port}/application/o/subpilot-acceptance/.well-known/openid-configuration"
+        expected_issuer = os.environ.get("SIM01_AUTHENTIK_ISSUER", "https://authentik.test/application/o/subpilot-acceptance/")
         deadline = time.monotonic() + 300
         while time.monotonic() < deadline:
             try:
                 with urllib.request.urlopen(url, context=context, timeout=5) as response:
                     document = json.loads(response.read(512 * 1024))
-                if response.status == 200 and document.get("issuer") == "https://authentik.test/application/o/subpilot-acceptance/":
+                if response.status == 200 and document.get("issuer") == expected_issuer:
                     print("Authentik OIDC discovery ready over internal HTTPS")
                     return
             except Exception:
@@ -456,27 +463,35 @@ def main():
         route.close()
     context = ssl.create_default_context(cafile="/run/acceptance-ca.pem")
     base = "https://camera-platform-control:8097/device/admin/v1/devices"
-    claims = {}
-    device_credentials = {}
-    for camera_id, device_id, tenant_id in CAMERAS:
-        headers_id = f"subpilot-provision-{camera_id.lower()}"
-        credential = post(context, f"{base}/{device_id}/credentials", token, headers_id,
-                          {"camera_id": camera_id, "allowed_commands": ["ping"]})
-        if credential.get("camera_id") != camera_id or not credential.get("credential"):
-            raise RuntimeError("device credential issuance response was invalid")
-        device_credentials[camera_id] = credential["credential"]
-        claim = post(context, f"{base}/{device_id}/claim-secret", token,
-                     f"subpilot-claim-{camera_id.lower()}", {"tenant_id": tenant_id})
-        secret = claim.get("claim_secret", "")
-        if claim.get("camera_id") != camera_id or len(secret) < 40:
-            raise RuntimeError("camera claim proof response was invalid")
-        claims[camera_id] = secret
-    write_private_json(output, claims)
-    write_private_json(device_credentials_output, device_credentials)
-    if os.environ.get("SIM01_ODM_ACCEPTANCE_MODE", "").strip() == "1":
+    manual_lab = os.environ.get("SIM01_MANUAL_SUBSCRIBER_LAB", "").strip() == "1"
+    if manual_lab:
+        # This profile creates only its two approved mock-SDK camera identities.
         provision_odm_agents(context, base, token)
+    else:
+        claims = {}
+        device_credentials = {}
+        for camera_id, device_id, tenant_id in CAMERAS:
+            headers_id = f"subpilot-provision-{camera_id.lower()}"
+            credential = post(context, f"{base}/{device_id}/credentials", token, headers_id,
+                              {"camera_id": camera_id, "allowed_commands": ["ping"]})
+            if credential.get("camera_id") != camera_id or not credential.get("credential"):
+                raise RuntimeError("device credential issuance response was invalid")
+            device_credentials[camera_id] = credential["credential"]
+            claim = post(context, f"{base}/{device_id}/claim-secret", token,
+                         f"subpilot-claim-{camera_id.lower()}", {"tenant_id": tenant_id})
+            secret = claim.get("claim_secret", "")
+            if claim.get("camera_id") != camera_id or len(secret) < 40:
+                raise RuntimeError("camera claim proof response was invalid")
+            claims[camera_id] = secret
+        write_private_json(output, claims)
+        write_private_json(device_credentials_output, device_credentials)
+        if os.environ.get("SIM01_ODM_ACCEPTANCE_MODE", "").strip() == "1":
+            provision_odm_agents(context, base, token)
     auth_context = ssl.create_default_context(cafile="/run/acceptance-ca.pem")
-    revoke_bootstrap_token("https://authentik.test/api/v3", os.environ.get("AUTHENTIK_BOOTSTRAP_TOKEN", ""), auth_context)
+    gateway_port = os.environ.get("SIM01_AUTHENTIK_GATEWAY_PORT", "443")
+    if not gateway_port.isdigit() or not 1 <= int(gateway_port) <= 65535:
+        raise RuntimeError("isolated Authentik gateway port is invalid")
+    revoke_bootstrap_token(f"https://authentik.test:{gateway_port}/api/v3", os.environ.get("AUTHENTIK_BOOTSTRAP_TOKEN", ""), auth_context)
     print("Synthetic SIM-01 and ODM device enrollment and claim proofs provisioned.")
 
 
