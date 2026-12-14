@@ -12,4 +12,4 @@ Pinned artifact: `mwader/static-ffmpeg@sha256:f5d100184884eb3e82b0eb14bb5ebf98da
 
 The two newly recovered leads were checked against NVD and the linked FFmpeg upstream tracking references. The artifact and invocation are unchanged. The findings are scoped call-site assessments only; Trivy does not identify this static FFmpeg binary as a package and no binary-wide vulnerability-free claim is made.
 
-**D02 disposition remains BLOCKED.** The predecessor report and review findings mention additional decoder/protocol advisories but did not record their identifiers, source URLs, or affected features. The inventory above includes all lead identifiers recoverable from the retained work context, not a claim that the undocumented historical set is exhausted. No finding was suppressed or waived.
+**Superseded by run-011.** This run-010 record accurately describes the information available at that time. The owner later bounded the assessment to five identified leads plus one authoritative inventory check. Run-011 contains that final check and two additional concrete version-matching advisories it surfaced. No finding was suppressed or waived.
