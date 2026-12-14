@@ -1,6 +1,6 @@
 # NEX-CAM-SUBSCRIBER-RECOVERY-001 — Phase A discovery
 
-**Disposition: Phase A discovery and reviews complete; documentation-only publication pending. Phase B is not authorized or started.** The current repository contains the subscriber UI and most platform-side identity/media components, but does not contain a runnable, end-to-end secure manual browser lab. The smallest coherent recovery is to connect the existing UI and secure Authentik/BFF fixture to the accepted two-agent ODM-emulator path, then expose only the required TLS/media endpoints on loopback. Do not revive the historical VirtualCamera RTSP-publishing route: its publisher was contained under NEX-CAM-RTSP-CONTAINMENT-001.
+**Disposition: Phase A discovery and reviews complete; published as draft PR #11. Phase B is not authorized or started.** The current repository contains the subscriber UI and most platform-side identity/media components, but does not contain a runnable, end-to-end secure manual browser lab. The smallest coherent recovery is to connect the existing UI and secure Authentik/BFF fixture to the accepted two-agent ODM-emulator path, then expose only the required TLS/media endpoints on loopback. Do not revive the historical VirtualCamera RTSP-publishing route: its publisher was contained under NEX-CAM-RTSP-CONTAINMENT-001.
 
 This report records read-only inspection. No files were restored from the historical repository, no product configuration was changed, and no containers, image builds, runtime tests or Python suites were run.
 
