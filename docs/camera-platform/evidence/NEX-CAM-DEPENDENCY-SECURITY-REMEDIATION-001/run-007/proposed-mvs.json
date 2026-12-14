@@ -1,0 +1,421 @@
+[
+  {
+    "Dir": "/Users/rbasnet/NexSutra_Camera_Solution/NexSutra_Camera_Platform",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/proposed/go.mod",
+    "GoVersion": "1.26.0",
+    "Main": true,
+    "Path": "isp_management_abstraction"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/coder/websocket@v1.8.15",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/coder/websocket/@v/v1.8.15.mod",
+    "GoModSum": "h1:NX3SzP+inril6yawo5CQXx8+fk145lPDC6pumgx0mVg=",
+    "GoVersion": "1.23",
+    "Path": "github.com/coder/websocket",
+    "Sum": "h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=",
+    "Time": "2026-06-15T03:25:28Z",
+    "Version": "v1.8.15"
+  },
+  {
+    "Indirect": true,
+    "Path": "github.com/davecgh/go-spew",
+    "Time": "2018-02-21T23:26:28Z",
+    "Version": "v1.1.1"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/google/uuid@v1.6.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/google/uuid/@v/v1.6.0.mod",
+    "GoModSum": "h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=",
+    "Indirect": true,
+    "Path": "github.com/google/uuid",
+    "Sum": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+    "Time": "2024-01-23T18:54:04Z",
+    "Version": "v1.6.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/jackc/pgpassfile@v1.0.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/jackc/pgpassfile/@v/v1.0.0.mod",
+    "GoModSum": "h1:CEx0iS5ambNFdcRtxPj5JhEz+xB6uRky5eyVu/W2HEg=",
+    "GoVersion": "1.12",
+    "Indirect": true,
+    "Path": "github.com/jackc/pgpassfile",
+    "Sum": "h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=",
+    "Time": "2019-03-30T16:09:02Z",
+    "Version": "v1.0.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/jackc/pgservicefile/@v/v0.0.0-20240606120523-5a60cdf6a761.mod",
+    "GoModSum": "h1:5TJZWKEWniPve33vlWYSoGYefn3gLQRzjfDlhSJ9ZKM=",
+    "GoVersion": "1.14",
+    "Indirect": true,
+    "Path": "github.com/jackc/pgservicefile",
+    "Sum": "h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=",
+    "Time": "2024-06-06T12:05:23Z",
+    "Version": "v0.0.0-20240606120523-5a60cdf6a761"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/jackc/pgx/v5@v5.11.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/jackc/pgx/v5/@v/v5.11.0.mod",
+    "GoModSum": "h1:mal1tBGAFfLHvZzaYh77YS/eC6IX9OWbRV1QIIM0Jn4=",
+    "GoVersion": "1.25.0",
+    "Path": "github.com/jackc/pgx/v5",
+    "Sum": "h1:IzBBtyK9AHqf98cctWFifYSci2hgQR/cd56wB4p+ogg=",
+    "Time": "2026-09-07T23:39:32Z",
+    "Version": "v5.11.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/jackc/puddle/v2@v2.2.2",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/jackc/puddle/v2/@v/v2.2.2.mod",
+    "GoModSum": "h1:vriiEXHvEE654aYKXXjOvZM39qJ0q+azkZFrfEOc3H4=",
+    "GoVersion": "1.19",
+    "Indirect": true,
+    "Path": "github.com/jackc/puddle/v2",
+    "Sum": "h1:PR8nw+E/1w0GLuRFSmiioY6UooMp6KJv0/61nB7icHo=",
+    "Time": "2024-09-10T11:12:31Z",
+    "Version": "v2.2.2"
+  },
+  {
+    "Indirect": true,
+    "Path": "github.com/kr/pretty",
+    "Time": "2020-11-24T22:22:38Z",
+    "Version": "v0.3.0"
+  },
+  {
+    "Indirect": true,
+    "Path": "github.com/onsi/ginkgo",
+    "Time": "2021-10-11T17:27:58Z",
+    "Version": "v1.16.5"
+  },
+  {
+    "Indirect": true,
+    "Path": "github.com/onsi/gomega",
+    "Time": "2021-11-07T19:22:36Z",
+    "Version": "v1.17.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/datachannel@v1.6.3",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/datachannel/@v/v1.6.3.mod",
+    "GoModSum": "h1:oRmkXVVXxkUbqa8MatgdNHW29kvtQY3HUdjJQsfv2GE=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/datachannel",
+    "Sum": "h1:HZAYLpunVI0xi057ZiANl558d0uSpomcWw4UEPz3qXs=",
+    "Time": "2026-09-15T11:27:04Z",
+    "Version": "v1.6.3"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/dtls/v3@v3.1.15",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/dtls/v3/@v/v3.1.15.mod",
+    "GoModSum": "h1:iKFQNYrjsN2TiA2YKKMqB9MOZaFpjFULBI/A4sW0eyc=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/dtls/v3",
+    "Sum": "h1:okWk5LNwU21DfhvG8z4wm45knHVSPEdkihwp6BxfQcc=",
+    "Time": "2026-10-20T03:08:38Z",
+    "Version": "v3.1.15"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/ice/v4@v4.4.7",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/ice/v4/@v/v4.4.7.mod",
+    "GoModSum": "h1:zCRRg4Mkpdbx9B+75fd4z2APvIXeIraeUOB7IMPt8mU=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/ice/v4",
+    "Sum": "h1:JiI6VId3XnIztxKE8RjTC0SeXrp7ppkAO0jGez3/sIE=",
+    "Time": "2026-10-07T13:02:02Z",
+    "Version": "v4.4.7"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/interceptor@v0.1.49",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/interceptor/@v/v0.1.49.mod",
+    "GoModSum": "h1:MZ6PJkja/TCo350HAnBrs/rUIyad9mWjpcvytrf3ViQ=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/interceptor",
+    "Sum": "h1:iyBsNHRoLNNXZiJA/DdGvJgdyfS8YWDCzxIAlVjt5nY=",
+    "Time": "2026-09-15T21:54:25Z",
+    "Version": "v0.1.49"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/logging@v0.2.4",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/logging/@v/v0.2.4.mod",
+    "GoModSum": "h1:DffhXTKYdNZU+KtJ5pyQDjvOAh/GsNSyv1lbkFbe3so=",
+    "GoVersion": "1.20",
+    "Indirect": true,
+    "Path": "github.com/pion/logging",
+    "Sum": "h1:tTew+7cmQ+Mc1pTBLKH2puKsOvhm32dROumOZ655zB8=",
+    "Time": "2025-06-22T20:07:28Z",
+    "Version": "v0.2.4"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/mdns/v2@v2.2.2",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/mdns/v2/@v/v2.2.2.mod",
+    "GoModSum": "h1:ZX5f0AAH1D6TOjdjvcBORZZHaZuG0t9+br78lHEwiJ4=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/mdns/v2",
+    "Sum": "h1:qq9Kj3PnjF0mfSwd8Icu0CXy5aoYdQKnNUIsGPeUpgk=",
+    "Time": "2026-10-01T03:33:59Z",
+    "Version": "v2.2.2"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/randutil@v0.1.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/randutil/@v/v0.1.0.mod",
+    "GoModSum": "h1:XcJrSMMbbMRhASFVOlj/5hQial/Y8oH/HVo7TBZq+j8=",
+    "GoVersion": "1.14",
+    "Indirect": true,
+    "Path": "github.com/pion/randutil",
+    "Sum": "h1:CFG1UdESneORglEsnimhUjf33Rwjubwj6xfiOXBa3mA=",
+    "Time": "2020-07-13T14:37:39Z",
+    "Version": "v0.1.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/rtcp@v1.2.19",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/rtcp/@v/v1.2.19.mod",
+    "GoModSum": "h1:vX7Es6skWYm4oVvOSC5+4WHLYUTZHcbGNmk5wjzMGH4=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/rtcp",
+    "Sum": "h1:T79lR2Tfd/7zj+41nsUrftrUEee+Z03NQr9GSPSQ/WU=",
+    "Time": "2026-10-01T16:58:10Z",
+    "Version": "v1.2.19"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/rtp@v1.10.5",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/rtp/@v/v1.10.5.mod",
+    "GoModSum": "h1:Au8fc6cEByy8RLTwKTQTEeQqDB/SJDxwL4mZuxYA5Pk=",
+    "GoVersion": "1.24.0",
+    "Path": "github.com/pion/rtp",
+    "Sum": "h1:ip0HhO/wYZqQ4bKS+R99KnZh/GRCmIT0jDXikub7vlE=",
+    "Time": "2026-07-22T14:09:45Z",
+    "Version": "v1.10.5"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/sctp@v1.12.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/sctp/@v/v1.12.0.mod",
+    "GoModSum": "h1:6k1zrpkrxSwbisitn/AlzDQaa15DR49MFsrMochG/yc=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/sctp",
+    "Sum": "h1:AzUdVkVBNyGY1W4crWO1/aOWzMaW3zsVHGrNuAfFQiI=",
+    "Time": "2026-09-30T02:54:57Z",
+    "Version": "v1.12.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/sdp/v3@v3.0.20",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/sdp/v3/@v/v3.0.20.mod",
+    "GoModSum": "h1:slIMXDK5OKj0nhISwjfeN18AzTBCt2LYZq9uPw0cU5Q=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/sdp/v3",
+    "Sum": "h1:TS6DViqcmp+49f0+mjw9anbr9xY3vJtsZewxAvlMCRQ=",
+    "Time": "2026-09-15T20:57:46Z",
+    "Version": "v3.0.20"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/srtp/v3@v3.1.3",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/srtp/v3/@v/v3.1.3.mod",
+    "GoModSum": "h1:v3uQtrCz9LH3aahau0jtzRDsWGwKkh4a0BiBwzzxhtQ=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/srtp/v3",
+    "Sum": "h1:O3sfbfWfq/OyEaXRbX02Z0SNQRijS9nDdc/DEb8jxlU=",
+    "Time": "2026-10-02T00:19:07Z",
+    "Version": "v3.1.3"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/stun/v4@v4.0.1",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/stun/v4/@v/v4.0.1.mod",
+    "GoModSum": "h1:byktbPA8U7HjJ2H8w3moP7nzq0Q+kYNulvMLPaubQL4=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/stun/v4",
+    "Sum": "h1:S2ggK4hsUJJKoZfpL90uIqIRTj6xJ0NOIEkXgcpQif0=",
+    "Time": "2026-09-15T10:05:46Z",
+    "Version": "v4.0.1"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/transport/v5@v5.1.1",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/transport/v5/@v/v5.1.1.mod",
+    "GoModSum": "h1:Qxw6fCEjFWQkRDZOhS4Vf+neJBcihauvA3uyEa1J1F0=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/transport/v5",
+    "Sum": "h1:Sauq8YJqRopgRfIgnpfKpdpKG14g0N4jWlRgpWsEfN8=",
+    "Time": "2026-09-23T14:55:53Z",
+    "Version": "v5.1.1"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/turn/v5@v5.1.2",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/turn/v5/@v/v5.1.2.mod",
+    "GoModSum": "h1:57Oadc8fHnac15VFyCd6nEaBTVZBxQe2POUMD4lsHRA=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "github.com/pion/turn/v5",
+    "Sum": "h1:acEOO+D5txJ52vKfcilmSMItfP23Q9K6pJ1LM5P2VV0=",
+    "Time": "2026-09-15T10:22:25Z",
+    "Version": "v5.1.2"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/pion/webrtc/v4@v4.2.23",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pion/webrtc/v4/@v/v4.2.23.mod",
+    "GoModSum": "h1:vzf5RQ0uMBuXAYTK2pabZUtnZyj2t3TF88eL4xzQZvI=",
+    "GoVersion": "1.24.0",
+    "Path": "github.com/pion/webrtc/v4",
+    "Sum": "h1:AlVixhTtQmxrheSv6lAH0w2sH5qjM7OTos5Lt811nk0=",
+    "Time": "2026-10-07T13:14:05Z",
+    "Version": "v4.2.23"
+  },
+  {
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/pmezard/go-difflib/@v/v1.0.0.mod",
+    "GoModSum": "h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=",
+    "Indirect": true,
+    "Path": "github.com/pmezard/go-difflib",
+    "Time": "2016-01-10T10:55:54Z",
+    "Version": "v1.0.0"
+  },
+  {
+    "Indirect": true,
+    "Path": "github.com/sclevine/agouti",
+    "Time": "2018-03-04T02:55:30Z",
+    "Version": "v3.0.0+incompatible"
+  },
+  {
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/stretchr/objx/@v/v0.1.0.mod",
+    "GoModSum": "h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=",
+    "Indirect": true,
+    "Path": "github.com/stretchr/objx",
+    "Time": "2018-01-06T01:13:53Z",
+    "Version": "v0.1.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/stretchr/testify@v1.12.1",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/stretchr/testify/@v/v1.12.1.mod",
+    "GoModSum": "h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=",
+    "GoVersion": "1.17",
+    "Indirect": true,
+    "Path": "github.com/stretchr/testify",
+    "Sum": "h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=",
+    "Time": "2026-08-17T08:24:05Z",
+    "Version": "v1.12.1"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/github.com/wlynxg/anet@v0.0.5",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/github.com/wlynxg/anet/@v/v0.0.5.mod",
+    "GoModSum": "h1:eay5PRQr7fIVAMbTbchTnO9gG65Hg/uYGdc7mguHxoA=",
+    "GoVersion": "1.20",
+    "Indirect": true,
+    "Path": "github.com/wlynxg/anet",
+    "Sum": "h1:J3VJGi1gvo0JwZ/P1/Yc/8p63SoW98B5dHkYDmpgvvU=",
+    "Time": "2024-10-04T14:22:25Z",
+    "Version": "v0.0.5"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/go.yaml.in/yaml/v3@v3.0.5",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/go.yaml.in/yaml/v3/@v/v3.0.5.mod",
+    "GoModSum": "h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=",
+    "GoVersion": "1.16",
+    "Indirect": true,
+    "Path": "go.yaml.in/yaml/v3",
+    "Sum": "h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=",
+    "Time": "2026-07-26T14:51:55Z",
+    "Version": "v3.0.5"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/golang.org/x/crypto@v0.60.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/golang.org/x/crypto/@v/v0.60.0.mod",
+    "GoModSum": "h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=",
+    "GoVersion": "1.26.0",
+    "Indirect": true,
+    "Path": "golang.org/x/crypto",
+    "Sum": "h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=",
+    "Time": "2026-12-04T22:11:39Z",
+    "Version": "v0.60.0"
+  },
+  {
+    "Indirect": true,
+    "Path": "golang.org/x/mod",
+    "Time": "2026-10-09T20:24:17Z",
+    "Version": "v0.42.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/golang.org/x/net@v0.64.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/golang.org/x/net/@v/v0.64.0.mod",
+    "GoModSum": "h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=",
+    "GoVersion": "1.26.0",
+    "Indirect": true,
+    "Path": "golang.org/x/net",
+    "Sum": "h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=",
+    "Time": "2026-12-08T21:49:24Z",
+    "Version": "v0.64.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/golang.org/x/sync@v0.25.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/golang.org/x/sync/@v/v0.25.0.mod",
+    "GoModSum": "h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=",
+    "GoVersion": "1.26.0",
+    "Indirect": true,
+    "Path": "golang.org/x/sync",
+    "Sum": "h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=",
+    "Time": "2026-10-15T16:17:03Z",
+    "Version": "v0.25.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/golang.org/x/sys@v0.50.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/golang.org/x/sys/@v/v0.50.0.mod",
+    "GoModSum": "h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=",
+    "GoVersion": "1.26.0",
+    "Indirect": true,
+    "Path": "golang.org/x/sys",
+    "Sum": "h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=",
+    "Time": "2026-11-06T19:57:40Z",
+    "Version": "v0.50.0"
+  },
+  {
+    "Indirect": true,
+    "Path": "golang.org/x/term",
+    "Time": "2026-11-09T16:29:12Z",
+    "Version": "v0.48.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/golang.org/x/text@v0.44.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/golang.org/x/text/@v/v0.44.0.mod",
+    "GoModSum": "h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=",
+    "GoVersion": "1.26.0",
+    "Indirect": true,
+    "Path": "golang.org/x/text",
+    "Sum": "h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=",
+    "Time": "2026-11-09T16:29:39Z",
+    "Version": "v0.44.0"
+  },
+  {
+    "Dir": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/golang.org/x/time@v0.14.0",
+    "GoMod": "/private/tmp/nex-cam-remediation-001/gopath/pkg/mod/cache/download/golang.org/x/time/@v/v0.14.0.mod",
+    "GoModSum": "h1:eL/Oa2bBBK0TkX57Fyni+NgnyQQN4LitPmob2Hjnqw4=",
+    "GoVersion": "1.24.0",
+    "Indirect": true,
+    "Path": "golang.org/x/time",
+    "Sum": "h1:MRx4UaLrDotUKUdCIqzPC48t1Y9hANFKIRpNx+Te8PI=",
+    "Time": "2025-09-16T23:29:52Z",
+    "Version": "v0.14.0"
+  },
+  {
+    "Indirect": true,
+    "Path": "golang.org/x/tools",
+    "Time": "2026-10-10T19:29:17Z",
+    "Version": "v0.52.0"
+  },
+  {
+    "Indirect": true,
+    "Path": "gopkg.in/check.v1",
+    "Time": "2020-11-30T13:44:42Z",
+    "Version": "v1.0.0-20201130134442-10cb98267c6c"
+  },
+  {
+    "Indirect": true,
+    "Path": "gopkg.in/yaml.v3",
+    "Time": "2022-05-27T08:35:30Z",
+    "Version": "v3.0.1"
+  }
+]

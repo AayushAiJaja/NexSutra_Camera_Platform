@@ -1,0 +1,232 @@
+{
+  "task": "NEX-CAM-DEPENDENCY-SECURITY-REMEDIATION-001",
+  "authorization_commit": "d1cf7a3c37671f69b6681f0be3222a055ddebd72",
+  "plan_baseline": "4312caca8b2720afbbce2d4204f53dc5c1b9b7da",
+  "application_go_source_changed": false,
+  "dependency_and_image_build_inputs_changed": true,
+  "platform": "linux/arm64",
+  "toolchain": {
+    "go": "1.27.5",
+    "builder_tag": "golang:1.27.5-alpine",
+    "registry_index_digest": "sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1",
+    "arm64_manifest_digest": "sha256:65d3a95d796975da5652187b1a07f045db323be4f36a9549d40b7a6ae36f51dc",
+    "docker_buildx_imagetools_verified": true,
+    "local_image_config_id_recorded_separately": true
+  },
+  "distroless_production_base": {
+    "tag": "gcr.io/distroless/static-debian13:nonroot",
+    "registry_index_digest": "sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5",
+    "arm64_manifest_digest": "sha256:1bc76f0b74a48a40fc9856f2d412d6dded9c796c5bd36d7a3f4381f24b5f6bd3",
+    "platform": "linux/arm64/v8",
+    "buildx_manifest_inspection_required": true,
+    "trivy_candidate_base_scan_exit_code": 0,
+    "trivy_candidate_base_findings": 0,
+    "agent_and_ffmpeg_compatibility": "must pass rebuilt image/runtime gates"
+  },
+  "source_gate": {
+    "module": "isp_management_abstraction",
+    "final_go_mod_and_go_sum_review": "required",
+    "govulncheck_invocations": [
+      {
+        "mode": "source-symbol",
+        "format": "json stream",
+        "packages": [
+          "./..."
+        ],
+        "oracle": "parse all Finding and OSV entries; exit code 0 in JSON mode indicates successful analysis, not absence of findings"
+      },
+      {
+        "mode": "source-symbol-with-tests",
+        "format": "json stream",
+        "invocation": "govulncheck -test -json ./...",
+        "packages": [
+          "./..."
+        ],
+        "oracle": "test files are analyzed; parse all Finding and OSV entries; exit code 0 in JSON mode indicates successful analysis, not absence of findings"
+      },
+      {
+        "mode": "binary",
+        "format": "json stream",
+        "packages": "each output binary below",
+        "oracle": "parse all Finding and OSV entries; exit code 0 in JSON mode indicates successful analysis, not absence of findings"
+      }
+    ],
+    "regression": "serial go test -p 1 -parallel 1 -count=1 ./... plus affected Python test modules",
+    "no_findings_waiver_for_unreachable_symbols": true
+  },
+  "images": [
+    {
+      "dockerfile": "Dockerfile.camera-device-agent",
+      "target": "production",
+      "compose_service": "camera-device-agent",
+      "binary": "/camera-device-agent",
+      "runtime_base": "gcr.io/distroless/static-debian13:nonroot@sha256:1bc76f0b74a48a40fc9856f2d412d6dded9c796c5bd36d7a3f4381f24b5f6bd3 (candidate; compatibility gate required)",
+      "ffmpeg": false,
+      "role": "production/default runtime",
+      "binary_govulncheck": "required",
+      "trivy": "all severities including UNKNOWN and unfixed; exact image identity and exit code required",
+      "runtime_or_regression": "Compose startup/health and default image FFmpeg-boundary mutation"
+    },
+    {
+      "dockerfile": "Dockerfile.camera-device-agent",
+      "target": "default",
+      "compose_service": "camera-device-agent",
+      "binary": "/camera-device-agent",
+      "runtime_base": "same ARM64 child manifest as production target",
+      "ffmpeg": false,
+      "role": "default build target; must remain production-equivalent",
+      "binary_govulncheck": "required; verify binary hash equals production binary",
+      "trivy": "scan exact default target image; record config and image IDs",
+      "runtime_or_regression": "image-boundary tests prove FFmpeg absent"
+    },
+    {
+      "dockerfile": "Dockerfile.camera-device-agent",
+      "target": "acceptance",
+      "compose_services": [
+        "camera-agent-a",
+        "camera-agent-b"
+      ],
+      "binary": "/camera-device-agent",
+      "runtime_base": "same ARM64 child manifest as production target",
+      "ffmpeg": "pinned mwader/static-ffmpeg 9.0.2; internal synthetic acceptance only",
+      "role": "acceptance-only camera agent image",
+      "binary_govulncheck": "required",
+      "trivy": "all severities including UNKNOWN and unfixed; exact acceptance image identity and exit code required",
+      "runtime_or_regression": "image-boundary tests and full two-camera Phase B runtime acceptance"
+    },
+    {
+      "dockerfile": "Dockerfile.camera-platform",
+      "target": "default",
+      "compose_services": [
+        "camera-platform"
+      ],
+      "binary": "/camera-platform",
+      "runtime_base": "gcr.io/distroless/static-debian13:nonroot@sha256:1bc76f0b74a48a40fc9856f2d412d6dded9c796c5bd36d7a3f4381f24b5f6bd3 (candidate; compatibility gate required)",
+      "ffmpeg": false,
+      "role": "production platform API",
+      "binary_govulncheck": "required",
+      "trivy": "all severities including UNKNOWN and unfixed; exact image identity and exit code required",
+      "runtime_or_regression": "affected Go regression and acceptance topology startup/health"
+    },
+    {
+      "dockerfile": "Dockerfile.camera-webrtc-server",
+      "target": "default",
+      "compose_services": [
+        "camera-webrtc-server"
+      ],
+      "binary": "/camera-webrtc-server",
+      "runtime_base": "gcr.io/distroless/static-debian13:nonroot@sha256:1bc76f0b74a48a40fc9856f2d412d6dded9c796c5bd36d7a3f4381f24b5f6bd3 (candidate; compatibility gate required)",
+      "ffmpeg": false,
+      "role": "production WebRTC/signaling server",
+      "binary_govulncheck": "required",
+      "trivy": "all severities including UNKNOWN and unfixed; exact image identity and exit code required",
+      "runtime_or_regression": "affected Go regression and acceptance topology startup/health"
+    },
+    {
+      "dockerfile": "Dockerfile.camera-talkback-lab",
+      "target": "default",
+      "compose_services": [],
+      "binary": "/camera-talkback-lab",
+      "runtime_base": "gcr.io/distroless/static-debian13:nonroot@sha256:1bc76f0b74a48a40fc9856f2d412d6dded9c796c5bd36d7a3f4381f24b5f6bd3 (candidate; compatibility gate required)",
+      "ffmpeg": false,
+      "role": "lab runtime",
+      "binary_govulncheck": "required",
+      "trivy": "all severities including UNKNOWN and unfixed; exact image identity and exit code required",
+      "runtime_or_regression": "talkback tests"
+    },
+    {
+      "dockerfile": "Dockerfile.camera-talkback-lab",
+      "target": "test",
+      "compose_services": [],
+      "binary": null,
+      "runtime_base": "golang:1.27.5-alpine@sha256:65d3a95d796975da5652187b1a07f045db323be4f36a9549d40b7a6ae36f51dc",
+      "ffmpeg": false,
+      "role": "Go test image",
+      "binary_govulncheck": "source-symbol scan with relevant test configuration",
+      "trivy": "all severities including UNKNOWN and unfixed; exact image identity and exit code required",
+      "runtime_or_regression": "talkback test suite"
+    },
+    {
+      "dockerfile": "Dockerfile.virtual-camera",
+      "target": "default",
+      "compose_services": [
+        "virtual-camera"
+      ],
+      "binary": "/virtual-camera-agent",
+      "runtime_base": "alpine:3.22 plus distribution FFmpeg package",
+      "ffmpeg": "distribution package; not the pinned static FFmpeg artifact",
+      "role": "synthetic device runtime",
+      "binary_govulncheck": "required",
+      "trivy": "all severities including UNKNOWN and unfixed; exact image identity and exit code required",
+      "runtime_or_regression": "affected Go tests and Compose startup/health"
+    },
+    {
+      "dockerfile": "Dockerfile.virtual-camera-lab",
+      "target": "default",
+      "compose_services": [
+        "virtual-camera-lab"
+      ],
+      "binary": "/virtual-camera-lab",
+      "runtime_base": "alpine:3.22 plus distribution FFmpeg package",
+      "ffmpeg": "distribution package; not the pinned static FFmpeg artifact",
+      "role": "virtual lab runtime",
+      "binary_govulncheck": "required",
+      "trivy": "all severities including UNKNOWN and unfixed; exact image identity and exit code required",
+      "runtime_or_regression": "virtual-lab Go, Python and image-boundary mutation tests"
+    }
+  ],
+  "excluded": [
+    {
+      "target": "virtual-devices/dlink-relay/Dockerfile",
+      "reason": "Separate build context/module, not in root go.mod graph; no root dependency relationship demonstrated."
+    },
+    {
+      "target": "Dockerfile.camera-h264-test",
+      "reason": "Python/Playwright browser test image with no root Go module build; it is unchanged by Go dependency remediation. Its existing Python acceptance tests are still run against the rebuilt services."
+    },
+    {
+      "target": "virtual-devices/camera-001/Dockerfile",
+      "reason": "Standalone synthetic-device Alpine image with no root Go module build or shared Go binary; it is unchanged by this dependency remediation."
+    }
+  ],
+  "runtime_acceptance": {
+    "compose": "docker-compose.odm-emu-acceptance.yml",
+    "cameras": [
+      "odm-camera-a",
+      "odm-camera-b"
+    ],
+    "requirements": [
+      "authenticated independent camera and WSS sessions",
+      "semantic start_stream completion",
+      "independent MediaMTX publishers and advancing RTP counters",
+      "at least 10 decoded H.264 frames per camera at configured dimensions",
+      "denial and revocation",
+      "stop/restart, reconnect, continuity and cleanup"
+    ]
+  },
+  "execution_results": {
+    "all_listed_root_module_targets_built_linux_arm64": true,
+    "source_and_test_govulncheck_findings": 0,
+    "six_distinct_binary_govulncheck_findings": 0,
+    "go_regression": "PASS; see run-008/go-test-all-linux-arm64-internal-net.log",
+    "python_camera_regression": "PASS; 15 tests after serial-build harness correction",
+    "talkback_test_image": "PASS",
+    "go_distroless_target_trivy_findings": 0,
+    "virtual_device_alpine_findings_per_image": {
+      "HIGH": 7,
+      "MEDIUM": 11,
+      "LOW": 10,
+      "unfixed": 0
+    },
+    "phase_b_runtime": "PASS; see run-009/phase-b-runtime-final/full-acceptance.json",
+    "publication": "BLOCKED pending owner direction on remaining Alpine image findings",
+    "camera_agent_explicit_production_target": {
+      "image_id": "sha256:156fe3b315b083c72ba87fab5e31c7694ebd1a7cb65caefaad4f34921419caec",
+      "binary_sha256": "b57088f9fe7a82a31a0d8d5cbdf83ce95faf5921df066ad247f938504731eba6",
+      "trivy_findings": 0,
+      "trivy_exit_code": 0,
+      "binary_govulncheck_findings": 0
+    }
+  },
+  "status": "IMPLEMENTATION AND RUNTIME REQUALIFICATION COMPLETED. All in-scope targets were rebuilt and scanned without vulnerability suppression. Go source/test and binary scans, regressions, and two-camera Phase B runtime passed. Final acceptance and publication remain blocked by 28 findings in each Alpine virtual-device image. The explicit production stage was separately built, scanned and verified byte-identical to the default and acceptance agent binary."
+}

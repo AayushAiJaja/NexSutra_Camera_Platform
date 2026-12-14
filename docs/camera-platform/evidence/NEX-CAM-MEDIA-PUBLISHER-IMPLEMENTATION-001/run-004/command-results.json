@@ -1,0 +1,174 @@
+[
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "get_status",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-get_status-320981564763262",
+    "response_request_id": "b2b-odm-camera-a-get_status-320981564763262",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STOPPED",
+      "streaming": false
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "get_capabilities",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-get_capabilities-320981572683887",
+    "response_request_id": "b2b-odm-camera-a-get_capabilities-320981572683887",
+    "result": "PASS",
+    "result_state": {}
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "start_stream",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-start_stream-320981579681387",
+    "response_request_id": "b2b-odm-camera-a-start_stream-320981579681387",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STREAMING",
+      "streaming": true
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-b",
+    "command": "get_status",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-b-get_status-320981716348095",
+    "response_request_id": "b2b-odm-camera-b-get_status-320981716348095",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STOPPED",
+      "streaming": false
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-b",
+    "command": "get_capabilities",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-b-get_capabilities-320981723197845",
+    "response_request_id": "b2b-odm-camera-b-get_capabilities-320981723197845",
+    "result": "PASS",
+    "result_state": {}
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-b",
+    "command": "start_stream",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-b-start_stream-320981730623012",
+    "response_request_id": "b2b-odm-camera-b-start_stream-320981730623012",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STREAMING",
+      "streaming": true
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "stop_stream",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-stop_stream-321010042827983",
+    "response_request_id": "b2b-odm-camera-a-stop_stream-321010042827983",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STOPPED",
+      "streaming": false
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "start_stream",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-start_stream-321010434722484",
+    "response_request_id": "b2b-odm-camera-a-start_stream-321010434722484",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STREAMING",
+      "streaming": true
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "get_status",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-get_status-321028740802533",
+    "response_request_id": "b2b-odm-camera-a-get_status-321028740802533",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STOPPED",
+      "streaming": false
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "start_stream",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-start_stream-321028783598408",
+    "response_request_id": "b2b-odm-camera-a-start_stream-321028783598408",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STREAMING",
+      "streaming": true
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "stop_stream",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-stop_stream-321033333479369",
+    "response_request_id": "b2b-odm-camera-a-stop_stream-321033333479369",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STOPPED",
+      "streaming": false
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-b",
+    "command": "stop_stream",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-b-stop_stream-321033363733535",
+    "response_request_id": "b2b-odm-camera-b-stop_stream-321033363733535",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STOPPED",
+      "streaming": false
+    }
+  }
+]

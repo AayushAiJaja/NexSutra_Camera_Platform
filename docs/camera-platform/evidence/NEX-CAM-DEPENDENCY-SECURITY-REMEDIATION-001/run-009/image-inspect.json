@@ -1,0 +1,864 @@
+[
+    {
+        "Id": "sha256:156fe3b315b083c72ba87fab5e31c7694ebd1a7cb65caefaad4f34921419caec",
+        "RepoTags": [
+            "nex-cam-remediation-001:agent-production"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:156fe3b315b083c72ba87fab5e31c7694ebd1a7cb65caefaad4f34921419caec"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:48:24.729902008Z",
+        "Config": {
+            "User": "65532",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-device-agent"
+            ],
+            "WorkingDir": "/home/nonroot"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 5401597,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:b9f9a947432ca4512eaeefcaf5e397cb4a92a341c6e2bb2f2b71c03962dbc980"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T20:39:01.498598678Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:156fe3b315b083c72ba87fab5e31c7694ebd1a7cb65caefaad4f34921419caec",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "z8r9yjis73g9x8g05nqudwtp9",
+                    "CreatedAt": "2026-12-13T20:39:01.534087219Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:2f45fae5afcdf93fb7610eca9d1c218d8b0a4f3218cca3581d19c95c04f516c0",
+        "RepoTags": [
+            "nex-cam-remediation-001:agent-default"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:2f45fae5afcdf93fb7610eca9d1c218d8b0a4f3218cca3581d19c95c04f516c0"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:48:24.729902008Z",
+        "Config": {
+            "User": "65532",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-device-agent"
+            ],
+            "WorkingDir": "/home/nonroot"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 5401597,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:b9f9a947432ca4512eaeefcaf5e397cb4a92a341c6e2bb2f2b71c03962dbc980"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T19:49:04.572126804Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:2f45fae5afcdf93fb7610eca9d1c218d8b0a4f3218cca3581d19c95c04f516c0",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "4cc2syjwtb5hdh63ytg6hoeh4",
+                    "CreatedAt": "2026-12-13T19:49:04.593795888Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:1d51e254a9ac6a0c8d40039c0328e88b91e064d545f53942d7993087a4eb3fb7",
+        "RepoTags": [
+            "nex-cam-remediation-001:agent-acceptance"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:1d51e254a9ac6a0c8d40039c0328e88b91e064d545f53942d7993087a4eb3fb7"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:48:25.892763467Z",
+        "Config": {
+            "User": "65532",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-device-agent"
+            ],
+            "WorkingDir": "/home/nonroot"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 62541476,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:b9f9a947432ca4512eaeefcaf5e397cb4a92a341c6e2bb2f2b71c03962dbc980",
+                "sha256:9b540c6ca482f602a539a82baa63b80c17421f3f6eb477b54b1ebf6014f5f7d5",
+                "sha256:88bd8555bdff12be9fbe159d15d1fc099c88b5dfccf72c883a00ccddb5671979",
+                "sha256:310682aa087e0cbe9a7cd8ad18789c906f672e5239449201a1b6573f5d549363"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T19:48:28.75492276Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:1d51e254a9ac6a0c8d40039c0328e88b91e064d545f53942d7993087a4eb3fb7",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "q27skomaxvljdpowbotgpj0ce",
+                    "CreatedAt": "2026-12-13T19:48:29.370174385Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:36f0a5244fcbe9d3612abf3482b1c5d96de53ce21ccc97804e12177f10748614",
+        "RepoTags": [
+            "nex-cam-remediation-001:camera-platform"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:36f0a5244fcbe9d3612abf3482b1c5d96de53ce21ccc97804e12177f10748614"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:49:35.185608971Z",
+        "Config": {
+            "User": "65532",
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-platform"
+            ],
+            "WorkingDir": "/home/nonroot"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 5311420,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:70752260568eb6ae5c17f5390e7f280637e12b66816acbb118a75d312b3299da",
+                "sha256:2e7b0948e96b4c182a0d22902b1047019207cece42db80e81df1dba1c4442fb7"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T19:49:36.215292972Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:36f0a5244fcbe9d3612abf3482b1c5d96de53ce21ccc97804e12177f10748614",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "6f1nlyjop3df6gn1x7dvn7ctk",
+                    "CreatedAt": "2026-12-13T19:49:36.363589305Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:a78f5efeb7e2e76f2ec2eec6b5d7c3d2e7ae04214b6a69f7c293e14a9c79e974",
+        "RepoTags": [
+            "nex-cam-remediation-001:camera-webrtc"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:a78f5efeb7e2e76f2ec2eec6b5d7c3d2e7ae04214b6a69f7c293e14a9c79e974"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:49:57.495543426Z",
+        "Config": {
+            "User": "65532",
+            "ExposedPorts": {
+                "8095/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-webrtc-server"
+            ],
+            "WorkingDir": "/home/nonroot"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 5439835,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:27c98cfe1487919b13b9193dfef2ada6801544d5dbaa6e10c0198d680728e75f"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T19:49:58.091131718Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:a78f5efeb7e2e76f2ec2eec6b5d7c3d2e7ae04214b6a69f7c293e14a9c79e974",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "fmizryzdx8z99kbk8a4ei554v",
+                    "CreatedAt": "2026-12-13T19:49:58.164659051Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:e77e8705adcf201566ec8632c7ae6451076552fcaea625b316d1b02f885b1d2e",
+        "RepoTags": [
+            "nex-cam-remediation-001:camera-talkback"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:e77e8705adcf201566ec8632c7ae6451076552fcaea625b316d1b02f885b1d2e"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:50:14.401568587Z",
+        "Config": {
+            "User": "65532",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-talkback-lab"
+            ],
+            "WorkingDir": "/home/nonroot"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 5170642,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:867f4d51cb4a4b5c1bd809731e26c4ea0866494342c36036273f1b3c72004aed"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T19:50:14.880939628Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:e77e8705adcf201566ec8632c7ae6451076552fcaea625b316d1b02f885b1d2e",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "qbrqlxk2wu6zzu0lri5x6oxyx",
+                    "CreatedAt": "2026-12-13T19:50:14.966701212Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:ccbd2121ac7fca23a15fc0f261436082129b7928f3cb5ffb65c66e8d1c7a1d3c",
+        "RepoTags": [
+            "nex-cam-remediation-001:talkback-test"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:ccbd2121ac7fca23a15fc0f261436082129b7928f3cb5ffb65c66e8d1c7a1d3c"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:48:10.239903918Z",
+        "Config": {
+            "Env": [
+                "PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "GOLANG_VERSION=1.27.5",
+                "GOTOOLCHAIN=local",
+                "GOPATH=/go"
+            ],
+            "Cmd": [
+                "go",
+                "test",
+                "-count=1",
+                "./internal/camera/talkback"
+            ],
+            "WorkingDir": "/src",
+            "ArgsEscaped": true
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 118422909,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871",
+                "sha256:12b5dec328886414a106a2ccf2a71b2127d50e9f793d8b32ef41e5aaa80d1936",
+                "sha256:266e8e1791ee8e878d77af86b87c104c6efb9de2c006d8008bdfaaaafebf2b80",
+                "sha256:327b9f0c3f5c6a0183bf385592a505ad64a8ce8128deac137d9356cec198f840",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:8a18822915056726bbc5868ca58020642d7598d03e18fc799295590af52a5017",
+                "sha256:ebc36d4712fc94480945de9a84c5cc1e0cf221814e885a3449e7477fef3f92ae",
+                "sha256:eedb2bf919d3d53b2d9aeaa1aad981aea38ec67f42f3623c9551b8646449e669",
+                "sha256:b963f210a55eb30eb3bcf84b6eb9de7a31370ebc22f4adf38d7ca4577e6e1178"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T19:50:22.912511424Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:ccbd2121ac7fca23a15fc0f261436082129b7928f3cb5ffb65c66e8d1c7a1d3c",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "o9qfgjjue436c5rk262d46wbe",
+                    "CreatedAt": "2026-12-13T19:50:24.085054633Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:e5aedf238e02b40d4fa132be07f2472c54f2f42bf67c48a3ce88f58088d9b5f8",
+        "RepoTags": [
+            "nex-cam-remediation-001:virtual-camera"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:e5aedf238e02b40d4fa132be07f2472c54f2f42bf67c48a3ce88f58088d9b5f8"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:58:00.604552552Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Entrypoint": [
+                "/virtual-camera-agent"
+            ],
+            "WorkingDir": "/"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 55340833,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:d0af45c05d06b9fef7731c3ddeeb7141f22477266bb3895a68d3492af49d191b",
+                "sha256:f51c23bd9c04c4ca3738fe0ceef7cac5b0f5c34efeb5c7a23d5fd6aa338072ae",
+                "sha256:1ef7cc93e46f07418d651e01377ff6d7bf2d511fc2064c59fa7756e3d18af6e6"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T19:58:03.39636147Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:e5aedf238e02b40d4fa132be07f2472c54f2f42bf67c48a3ce88f58088d9b5f8",
+            "size": 855
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "ebo07g0u5zvarxl3w75zm1zey",
+                    "CreatedAt": "2026-12-13T19:58:04.663697054Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:2ec0b6b877483c91b8b0d972aa7295216dc64aac06d6d222302cf069f5fa2292",
+        "RepoTags": [
+            "nex-cam-remediation-001:virtual-camera-lab"
+        ],
+        "RepoDigests": [
+            "nex-cam-remediation-001@sha256:2ec0b6b877483c91b8b0d972aa7295216dc64aac06d6d222302cf069f5fa2292"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:58:21.281158923Z",
+        "Config": {
+            "ExposedPorts": {
+                "8096/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Entrypoint": [
+                "/virtual-camera-lab"
+            ],
+            "WorkingDir": "/"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 53819706,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:d0af45c05d06b9fef7731c3ddeeb7141f22477266bb3895a68d3492af49d191b",
+                "sha256:8630636f32edba884c20939ac984187f52f369fdfbb04d8e412d6d4ff8911fe4",
+                "sha256:f5bbbf52ab19be41ccb7f326f78c25daa0f2a62a964fba27c36aec8c117e7b14"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T19:58:24.026967299Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:2ec0b6b877483c91b8b0d972aa7295216dc64aac06d6d222302cf069f5fa2292",
+            "size": 855
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "ndmonhqqfltb6x858px66k41y",
+                    "CreatedAt": "2026-12-13T19:58:24.709454925Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:22fa3d65de213cdcfb8514b2cf6358007f8b90aef6b3b58252431623f6932a77",
+        "RepoTags": [
+            "camodmc71191afec32-camera-agent-a:latest"
+        ],
+        "RepoDigests": [
+            "camodmc71191afec32-camera-agent-a@sha256:22fa3d65de213cdcfb8514b2cf6358007f8b90aef6b3b58252431623f6932a77"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:48:25.892763467Z",
+        "Config": {
+            "User": "65532",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-device-agent"
+            ],
+            "WorkingDir": "/home/nonroot",
+            "Labels": {
+                "com.docker.compose.project": "camodmc71191afec32",
+                "com.docker.compose.service": "camera-agent-a",
+                "com.docker.compose.version": "5.3.1"
+            }
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 62541620,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:b9f9a947432ca4512eaeefcaf5e397cb4a92a341c6e2bb2f2b71c03962dbc980",
+                "sha256:9b540c6ca482f602a539a82baa63b80c17421f3f6eb477b54b1ebf6014f5f7d5",
+                "sha256:88bd8555bdff12be9fbe159d15d1fc099c88b5dfccf72c883a00ccddb5671979",
+                "sha256:310682aa087e0cbe9a7cd8ad18789c906f672e5239449201a1b6573f5d549363"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T20:12:24.050851424Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:22fa3d65de213cdcfb8514b2cf6358007f8b90aef6b3b58252431623f6932a77",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "91ehyvawkzjwcgmt0ynf52vk7",
+                    "CreatedAt": "2026-12-13T20:12:24.078949966Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:a0053a400eecab1a756cb2a7eb3f59fe7a68fef671eb942c31c47a989da70c8e",
+        "RepoTags": [
+            "camodmc71191afec32-camera-agent-b:latest"
+        ],
+        "RepoDigests": [
+            "camodmc71191afec32-camera-agent-b@sha256:a0053a400eecab1a756cb2a7eb3f59fe7a68fef671eb942c31c47a989da70c8e"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:48:25.892763467Z",
+        "Config": {
+            "User": "65532",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-device-agent"
+            ],
+            "WorkingDir": "/home/nonroot",
+            "Labels": {
+                "com.docker.compose.project": "camodmc71191afec32",
+                "com.docker.compose.service": "camera-agent-b",
+                "com.docker.compose.version": "5.3.1"
+            }
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 62541620,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:b9f9a947432ca4512eaeefcaf5e397cb4a92a341c6e2bb2f2b71c03962dbc980",
+                "sha256:9b540c6ca482f602a539a82baa63b80c17421f3f6eb477b54b1ebf6014f5f7d5",
+                "sha256:88bd8555bdff12be9fbe159d15d1fc099c88b5dfccf72c883a00ccddb5671979",
+                "sha256:310682aa087e0cbe9a7cd8ad18789c906f672e5239449201a1b6573f5d549363"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T20:12:25.051566675Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:a0053a400eecab1a756cb2a7eb3f59fe7a68fef671eb942c31c47a989da70c8e",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "l4hlxapsnziuytkoqqa2pm29n",
+                    "CreatedAt": "2026-12-13T20:12:25.088625966Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:9b9b012f39f48511843a4a35dc878ab7f2bb6b574c4fb1455da6d042187e96a5",
+        "RepoTags": [
+            "camodmc71191afec32-camera-platform:latest"
+        ],
+        "RepoDigests": [
+            "camodmc71191afec32-camera-platform@sha256:9b9b012f39f48511843a4a35dc878ab7f2bb6b574c4fb1455da6d042187e96a5"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:49:35.185608971Z",
+        "Config": {
+            "User": "65532",
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-platform"
+            ],
+            "WorkingDir": "/home/nonroot",
+            "Labels": {
+                "com.docker.compose.project": "camodmc71191afec32",
+                "com.docker.compose.service": "camera-platform",
+                "com.docker.compose.version": "5.3.1"
+            }
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 5311565,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:70752260568eb6ae5c17f5390e7f280637e12b66816acbb118a75d312b3299da",
+                "sha256:2e7b0948e96b4c182a0d22902b1047019207cece42db80e81df1dba1c4442fb7"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T20:11:58.106861384Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:9b9b012f39f48511843a4a35dc878ab7f2bb6b574c4fb1455da6d042187e96a5",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "jknqi4gsfiy3ww7n179khns99",
+                    "CreatedAt": "2026-12-13T20:11:58.162265635Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:7a9c8393471787ae110b05d48670673f0aca56467fe37f857a5dfcab468c83eb",
+        "RepoTags": [
+            "camodmc71191afec32-camera-webrtc-server:latest"
+        ],
+        "RepoDigests": [
+            "camodmc71191afec32-camera-webrtc-server@sha256:7a9c8393471787ae110b05d48670673f0aca56467fe37f857a5dfcab468c83eb"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:49:57.495543426Z",
+        "Config": {
+            "User": "65532",
+            "ExposedPorts": {
+                "8095/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/camera-webrtc-server"
+            ],
+            "WorkingDir": "/home/nonroot",
+            "Labels": {
+                "com.docker.compose.project": "camodmc71191afec32",
+                "com.docker.compose.service": "camera-webrtc-server",
+                "com.docker.compose.version": "5.3.1"
+            }
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 5439985,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f9f7f169c90e2326a763092d913d29f2d983777345874be17a0f86703085ecd7",
+                "sha256:621c35e751a51a9a9dc3e80aa0b7fe8be2a93402ea6ccd307d30852cd7776cda",
+                "sha256:b64fe4bb89ff075efc03878811052cbaf4f9dd891aed968e9ed6993fedf1f4a7",
+                "sha256:b5764396d8d3f88c6c91b8e97022f147ec721afcf85710d96775922e0df881af",
+                "sha256:275a30dd8ce958b21daa9ad962c6fbc09f98306ee2f486b65c9075dc257b1412",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:f0e42608573850bddc6e1dcabb8a6ea34676a336964b3dbf006a4451f448be9f",
+                "sha256:0762a1f6557d1e88a761ab05aa7f65a10dc0e559913ea13befb873d907e1a396",
+                "sha256:27c98cfe1487919b13b9193dfef2ada6801544d5dbaa6e10c0198d680728e75f"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T20:12:11.375936418Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:7a9c8393471787ae110b05d48670673f0aca56467fe37f857a5dfcab468c83eb",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "8sr6ukso310wh6834hjps0sa9",
+                    "CreatedAt": "2026-12-13T20:12:11.40041196Z"
+                }
+            ]
+        }
+    },
+    {
+        "Id": "sha256:a362ad6aca8e0bc821144711e48bfa6a2a40c3b8ef2c0723670f146076121c48",
+        "RepoTags": [
+            "camodmc71191afec32-browser-test:latest"
+        ],
+        "RepoDigests": [
+            "camodmc71191afec32-browser-test@sha256:a362ad6aca8e0bc821144711e48bfa6a2a40c3b8ef2c0723670f146076121c48"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-12T06:01:48.752976215Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "LC_ALL=C.UTF-8",
+                "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright"
+            ],
+            "Cmd": [
+                "sleep",
+                "infinity"
+            ],
+            "WorkingDir": "/opt/camera-h264-test",
+            "Labels": {
+                "com.docker.compose.project": "camodmc71191afec32",
+                "com.docker.compose.service": "browser-test",
+                "com.docker.compose.version": "5.3.1",
+                "org.opencontainers.image.version": "24.04"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 1241759418,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:538812a4b9bd45adaac2b5e5b967daa6999aa44eb110aa32ae7c69702b906475",
+                "sha256:8b8e2857112c13dbacaed086fb35346c791b5be2937351e9ad386a584def5f81",
+                "sha256:fb17ab0f86a3b1ac46b4baa03132c288ee3f4b49a4eea72e9cdba9d7df69f3ce",
+                "sha256:2c15f91db3437d1bf276ba6866ed23aa872ed3a21f00fe440d1fcf7dcfd8ac75",
+                "sha256:b072cee1361272c4a913173540e18e4845d32a229d3143bedc6557886839e834",
+                "sha256:3e4597cdcaf4550f64137a9322b8b6f0bba36e71a6fcb5f8d34e84880444edb8",
+                "sha256:7c2006bc4a001b1b8f87230ff1a2d54129146055bc54fa3e4378253efe9e7649"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T20:12:25.907231383Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:a362ad6aca8e0bc821144711e48bfa6a2a40c3b8ef2c0723670f146076121c48",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "zehih0noznelamr0jenx7so5e",
+                    "CreatedAt": "2026-12-13T20:12:25.910379717Z"
+                }
+            ]
+        }
+    }
+]

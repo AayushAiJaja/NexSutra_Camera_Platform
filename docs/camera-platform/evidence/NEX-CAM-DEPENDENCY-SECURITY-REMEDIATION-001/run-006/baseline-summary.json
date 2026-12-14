@@ -1,0 +1,68 @@
+{
+  "task": "NEX-CAM-DEPENDENCY-SECURITY-REMEDIATION-001",
+  "instruction_commit": "871479d911d5dac291cd4c780322857a7617224e",
+  "authorization_merge_commit": "f92e4428ee083d02e3e06cd754bc0cd3cfa113d3",
+  "preservation_checkpoint": "03a4c5d497d55336f7807769df08d2347b4a179b",
+  "execution_branch": "codex/nex-cam-media-publisher-implementation-001",
+  "neaf": {
+    "tag": "v0.1.0-operational.2",
+    "commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+    "checkout_status": "clean detached read-only checkout"
+  },
+  "initial_trivy": {
+    "version": "0.77.0",
+    "recheck_exit_code": 1,
+    "database_updated_at_utc": "2026-12-13T01:11:50.409527627Z",
+    "database_downloaded_at_utc": "2026-12-13T06:47:42.472177Z",
+    "database_next_update_utc": "2026-12-14T01:11:50.409527146Z",
+    "findings": 66,
+    "severity": {"CRITICAL": 2, "HIGH": 23, "MEDIUM": 27, "LOW": 1, "UNKNOWN": 13},
+    "fixed": 66,
+    "unfixed": 0,
+    "go_advisories_cross_checked_against_vuln_go_dev": 62,
+    "go_advisory_alias_matches": 62,
+    "fixed_version_mismatches": 0,
+    "debian_advisories_cross_checked_against_debian_security_tracker": 4
+  },
+  "initial_govulncheck": {
+    "version": "v1.11.0",
+    "go_version": "go1.27.5",
+    "mode": "source",
+    "level": "symbol",
+    "database": "https://vuln.go.dev",
+    "database_last_modified_utc": "2026-12-11T21:51:05Z",
+    "exit_code": 0,
+    "reachable_finding_events": 83,
+    "unique_go_advisory_ids": 44,
+    "findings_by_vulnerable_module": {
+      "github.com/pion/dtls/v3": 37,
+      "golang.org/x/net": 20,
+      "golang.org/x/crypto": 17,
+      "golang.org/x/sys": 1,
+      "golang.org/x/text": 8
+    },
+    "interpretation": "Findings are retained for remediation and assessment; reachability is not a waiver. The exit code indicates the source analysis completed."
+  },
+  "image_identity": {
+    "run004_docker_daemon_image_id": "sha256:2b407cbd58e4031c36e229517f489bfccc809c231b904183ace8635edcf822a9",
+    "run005_trivy_config_blob_digest": "sha256:61e6b9023a7353e7881dbab7be3b4b6b46dcbd1f0147c8958af000d26eb38389",
+    "original_run005_archive_sha256": "23000a8425714d0d2170e6ae569b8af53d4ae6526dcfa4860863ef1e7f70116b",
+    "current_tag_reexport_sha256": "23000a8425714d0d2170e6ae569b8af53d4ae6526dcfa4860863ef1e7f70116b",
+    "run005_archive_matches_current_tag_reexport": true,
+    "run005_config_matches_current_tag_reexport": true,
+    "run004_config_matches_run005": false,
+    "same_rootfs_layer_diffids": true,
+    "same_config_timestamp_and_runtime_configuration": true,
+    "same_rootfs_and_runtime_configuration": true,
+    "historical_binding": "UNBOUND: matching archive hash, rootfs DiffIDs, and displayed runtime configuration do not explain differing config digests. Treat run005 as content/rootfs-equivalent only, not exact image identity-bound evidence for run004."
+  },
+  "candidate_base_preflight": {
+    "debian12_distroless_digest": "sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab",
+    "debian12_trivy_findings": 4,
+    "debian12_findings_all_unknown": true,
+    "debian13_distroless_digest": "sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5",
+    "debian13_trivy_exit_code": 0,
+    "debian13_trivy_findings": 0
+  },
+  "phase_a_gate": "ASSESSMENT COMPLETE. Owner Option B is integrated. Track A bounded Go dependency/toolchain remediation received independent architecture/security and verification approval after matrix corrections; targeted edits are now underway. Track B exact-artifact FFmpeg applicability remains preliminary and needs independent review, including the additional advisories surfaced in research. Final qualification remains blocked until both tracks and all original acceptance gates close. Historical run004/run005 exact image binding is UNBOUND."
+}

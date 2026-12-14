@@ -1,0 +1,55 @@
+{
+  "status": "BLOCKED_MATERIAL_FINDINGS",
+  "scanner": "Trivy 0.77.0",
+  "target": {
+    "reference": "nex-cam-agent:phase-b-acceptance",
+    "input": "acceptance-image.tar",
+    "input_sha256": "23000a8425714d0d2170e6ae569b8af53d4ae6526dcfa4860863ef1e7f70116b",
+    "reported_image_config_id": "sha256:61e6b9023a7353e7881dbab7be3b4b6b46dcbd1f0147c8958af000d26eb38389",
+    "platform": "linux/arm64",
+    "detected_os": "debian 12.15",
+    "scan_size_bytes": 136039424
+  },
+  "database": {
+    "retrieved_from": "mirror.gcr.io/aquasec/trivy-db:2",
+    "updated_at_utc": "2026-12-13T01:11:50.409527627Z",
+    "next_update_utc": "2026-12-14T01:11:50.409527146Z",
+    "downloaded_at_utc": "2026-12-13T06:47:42.472177Z",
+    "metadata_sha256": "2479a093fee973d8d9d2a9880a1639eeda902843494dddb361b1da9006000cc2",
+    "fresh_at_scan": true
+  },
+  "scan_configuration": {
+    "scanners": ["vuln"],
+    "package_types": ["os", "library"],
+    "severities": ["UNKNOWN", "LOW", "MEDIUM", "HIGH", "CRITICAL"],
+    "include_unfixed": true,
+    "suppression_file": "none",
+    "database_update_during_scan": false,
+    "configured_findings_exit_code": 1,
+    "captured_process_exit_status": "not preserved by launching shell"
+  },
+  "findings": {
+    "total": 66,
+    "by_severity": {"CRITICAL": 2, "HIGH": 23, "MEDIUM": 27, "LOW": 1, "UNKNOWN": 13},
+    "fixed": 66,
+    "unfixed": 0,
+    "by_package_type": {"debian": 4, "gobinary": 62},
+    "components": {
+      "github.com/pion/dtls/v3@v3.1.10": 6,
+      "golang.org/x/crypto@v0.48.0": 17,
+      "golang.org/x/net@v0.50.0": 18,
+      "golang.org/x/sys@v0.41.0": 1,
+      "stdlib@v1.25.14": 20,
+      "debian:ca-certificates@20250419~deb12u1": 1,
+      "debian:tzdata@2026b-0+deb12u1": 3
+    }
+  },
+  "gate": "STOP: Critical and High findings are material unresolved findings under the unchanged security criteria. All reported findings have fixed-version metadata, but remediation changes the scanned image and requires the authorized regression and runtime gates to be reconsidered. No finding was suppressed or waived.",
+  "identity_caveat": "Docker daemon became unavailable during independent image identity readback. Trivy records config ID sha256:61e6b9023a7353e7881dbab7be3b4b6b46dcbd1f0147c8958af000d26eb38389, while pre-scan run-004 records local image ID sha256:2b407cbd58e4031c36e229517f489bfccc809c231b904183ace8635edcf822a9. Resolve this discrepancy before claiming the scanned archive is the exact previously qualified final image.",
+  "artifacts": {
+    "result_json": "trivy-results.json",
+    "scanner_log": "trivy-scan.log",
+    "result_json_sha256": "f0413c81bb0eb717d91a13b89317c78a5964c3bd8ff38208d24bbb8e20a1fe39",
+    "scanner_log_sha256": "cd4354cf6b4395dd11031d1185249bd945fe3c13472d2756f4fe761fdc00e013"
+  }
+}

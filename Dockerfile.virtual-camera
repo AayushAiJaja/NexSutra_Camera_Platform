@@ -1,4 +1,4 @@
-FROM golang:1.25-alpine AS build
+FROM --platform=linux/arm64 golang:1.27.5-alpine@sha256:65d3a95d796975da5652187b1a07f045db323be4f36a9549d40b7a6ae36f51dc AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -6,6 +6,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/virtual-camera-agent ./cmd/virtual-camera-agent
 
 FROM alpine:3.22
-RUN apk add --no-cache ca-certificates ffmpeg
+RUN apk add --no-cache ca-certificates ffmpeg \
+    && apk upgrade --no-cache busybox libcrypto3 libssl3 zlib
 COPY --from=build /out/virtual-camera-agent /virtual-camera-agent
 ENTRYPOINT ["/virtual-camera-agent"]

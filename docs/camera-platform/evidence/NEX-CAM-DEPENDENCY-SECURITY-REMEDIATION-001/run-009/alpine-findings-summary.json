@@ -1,0 +1,207 @@
+{
+  "distinct_cve_count": 14,
+  "findings": {
+    "CVE-2026-107493": {
+      "libcrypto3": {
+        "fixed": "3.5.9-r2",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex"
+      },
+      "libssl3": {
+        "fixed": "3.5.9-r2",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex"
+      }
+    },
+    "CVE-2026-107494": {
+      "libcrypto3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "HIGH",
+        "title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing"
+      },
+      "libssl3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "HIGH",
+        "title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing"
+      }
+    },
+    "CVE-2026-107496": {
+      "libcrypto3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: openssl: Denial of Service via crafted EC certificate in CMS encryption"
+      },
+      "libssl3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: openssl: Denial of Service via crafted EC certificate in CMS encryption"
+      }
+    },
+    "CVE-2026-120666": {
+      "libcrypto3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: openssl: Message forgery via improper processing of additional authenticated data in AES-SIV"
+      },
+      "libssl3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: openssl: Message forgery via improper processing of additional authenticated data in AES-SIV"
+      }
+    },
+    "CVE-2026-121482": {
+      "libcrypto3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: openssl: Denial of Service via crafted CMS or PKCS#7 SignedData message"
+      },
+      "libssl3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: openssl: Denial of Service via crafted CMS or PKCS#7 SignedData message"
+      }
+    },
+    "CVE-2026-124709": {
+      "libcrypto3": {
+        "fixed": "3.5.9-r2",
+        "installed": "3.5.9-r0",
+        "severity": "HIGH",
+        "title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling"
+      },
+      "libssl3": {
+        "fixed": "3.5.9-r2",
+        "installed": "3.5.9-r0",
+        "severity": "HIGH",
+        "title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling"
+      }
+    },
+    "CVE-2026-140044": {
+      "busybox": {
+        "fixed": "1.37.0-r21",
+        "installed": "1.37.0-r20",
+        "severity": "HIGH",
+        "title": "busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root"
+      },
+      "busybox-binsh": {
+        "fixed": "1.37.0-r21",
+        "installed": "1.37.0-r20",
+        "severity": "HIGH",
+        "title": "busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root"
+      },
+      "ssl_client": {
+        "fixed": "1.37.0-r21",
+        "installed": "1.37.0-r20",
+        "severity": "HIGH",
+        "title": "busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root"
+      }
+    },
+    "CVE-2026-4738": {
+      "zlib": {
+        "fixed": "1.4-r0",
+        "installed": "1.3.2-r1",
+        "severity": "MEDIUM",
+        "title": "Improper Restriction of Operations within the Bounds of a Memory Buffe ..."
+      }
+    },
+    "CVE-2026-84785": {
+      "libcrypto3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: OpenSSL: Denial of Service via unbounded out-of-order QUIC stream fragment buffering"
+      },
+      "libssl3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: OpenSSL: Denial of Service via unbounded out-of-order QUIC stream fragment buffering"
+      }
+    },
+    "CVE-2026-84786": {
+      "libcrypto3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: OpenSSL: Denial of Service via NULL pointer dereference during DANE TLSA record processing"
+      },
+      "libssl3": {
+        "fixed": "3.5.10-r0",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: OpenSSL: Denial of Service via NULL pointer dereference during DANE TLSA record processing"
+      }
+    },
+    "CVE-2026-88822": {
+      "libcrypto3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: openssl: Information disclosure via uninitialized memory in QUIC peer detection"
+      },
+      "libssl3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: openssl: Information disclosure via uninitialized memory in QUIC peer detection"
+      }
+    },
+    "CVE-2026-88823": {
+      "libcrypto3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: OpenSSL: Message authentication bypass via zero-length AAD update"
+      },
+      "libssl3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "LOW",
+        "title": "openssl: OpenSSL: Message authentication bypass via zero-length AAD update"
+      }
+    },
+    "CVE-2026-95691": {
+      "libcrypto3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: openssl: Denial of Service via overlapping QUIC CRYPTO frame processing"
+      },
+      "libssl3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: openssl: Denial of Service via overlapping QUIC CRYPTO frame processing"
+      }
+    },
+    "CVE-2026-95692": {
+      "libcrypto3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: OpenSSL: Denial of Service via out-of-bounds read in AES-GCM-SIV"
+      },
+      "libssl3": {
+        "fixed": "3.5.9-r1",
+        "installed": "3.5.9-r0",
+        "severity": "MEDIUM",
+        "title": "openssl: OpenSSL: Denial of Service via out-of-bounds read in AES-GCM-SIV"
+      }
+    }
+  },
+  "images": [
+    "sha256:e5aedf238e02b40d4fa132be07f2472c54f2f42bf67c48a3ce88f58088d9b5f8",
+    "sha256:2ec0b6b877483c91b8b0d972aa7295216dc64aac06d6d222302cf069f5fa2292"
+  ],
+  "package_record_count": 28,
+  "unfixed_count": 0
+}

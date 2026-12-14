@@ -1,0 +1,36 @@
+{
+  "approved_use": "internal synthetic acceptance image only; no external distribution",
+  "artifact": {
+    "reference": "mwader/static-ffmpeg@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822",
+    "upstream_tag": "9.0.2-1",
+    "upstream_repository": "https://github.com/wader/static-ffmpeg",
+    "upstream_tag_commit": "a6e07cb2da57b29dc45a4b932dd6a5c07740efc9",
+    "manifest_digest": "sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822",
+    "linux_arm64_manifest_digest": "sha256:a4207247c686fbe1753039214d04df2dc5be2ecd9aa233a122912aa31984d67c",
+    "manifest_platforms": ["linux/amd64", "linux/arm64"],
+    "ffmpeg_version": "9.0.2",
+    "ffmpeg_source_archive_sha256": "ee80a25a5621df84498cef46917be87eab3b4f01951e85c2c7cbe5c94914ee70",
+    "ffmpeg_binary_sha256_arm64": "fd63f670fb1ad8a9ce069bbdf01ffcba5de9b3a33531c220df139b3c1a8f7b0a",
+    "ffprobe_binary_sha256_arm64_test_tool": "ecd5b709f4e311a7ef9a759f803d4b2dc21fe57e4cca3d1d4a034ecbe4c4cb13",
+    "libx264_source_commit": "b35605ace3ddf7c1a5d67a2eb553f034aef41d55",
+    "enabled_configuration": ["--enable-gpl", "--enable-version3", "--enable-libx264", "--disable-shared", "--enable-static"],
+    "license": "GNU GPL version 3 or later (verified by ffmpeg -L); acceptance remains internal only",
+    "notices_and_component_versions": "Copied from the pinned artifact into /usr/share/licenses/ffmpeg and retained in image; versions.json identifies FFmpeg and bundled libraries",
+    "source_obligations": "Owner authorized internal synthetic use and prohibited external image distribution. Preserve notices and exact source/build identities. Reassess corresponding-source and notice obligations before any conveyance or broader use.",
+    "architecture_compatibility": "Artifact manifest contains linux/arm64 and linux/amd64. Final acceptance/default images built and executed as linux/arm64 on Apple Silicon. Static FFmpeg command execution succeeded as uid 65532 with no network, read-only root filesystem, all capabilities dropped and no-new-privileges.",
+    "encoder_verification": "ffmpeg -hide_banner -encoders reported libx264 and libx264rgb.",
+    "provenance_sources": [
+      "https://github.com/wader/static-ffmpeg/tree/a6e07cb2da57b29dc45a4b932dd6a5c07740efc9",
+      "https://github.com/wader/static-ffmpeg/blob/a6e07cb2da57b29dc45a4b932dd6a5c07740efc9/Dockerfile",
+      "https://github.com/FFmpeg/FFmpeg/tree/n9.0.2",
+      "https://www.gnu.org/licenses/gpl-3.0.html"
+    ]
+  },
+  "scan": {
+    "tool": "Trivy 0.77.0 authorized by a8206584108f283ab645371f1a1500810d3ba827",
+    "result": "NOT RUN",
+    "reason": "Owner authorization is verified and the official pinned scanner distribution is signature-verified. Database freshness and image scan are pending.",
+    "findings": null,
+    "interpretation": "The prior Docker Scout attempt produced no result and is superseded by the owner-approved Trivy method. No CVE result is available yet; do not treat this state as a clean scan."
+  }
+}

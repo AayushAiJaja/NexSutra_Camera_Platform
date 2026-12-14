@@ -1,0 +1,3 @@
+camera-agent-b-1  | 2026/12/13 20:12:38 INFO unified camera agent starting camera_id=odm-camera-b device_id=odm-device-b
+camera-agent-a-1  | 2026/12/13 20:12:38 INFO unified camera agent starting camera_id=odm-camera-a device_id=odm-device-a
+camera-agent-a-1  | camera session ended: session interrupted

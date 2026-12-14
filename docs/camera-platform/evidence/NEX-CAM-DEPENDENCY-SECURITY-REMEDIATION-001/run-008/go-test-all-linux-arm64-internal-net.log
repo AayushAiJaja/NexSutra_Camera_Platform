@@ -1,0 +1,29 @@
+ok  	isp_management_abstraction/cmd/camera-device-agent	0.003s
+ok  	isp_management_abstraction/cmd/camera-platform	0.017s
+?   	isp_management_abstraction/cmd/camera-talkback-lab	[no test files]
+?   	isp_management_abstraction/cmd/camera-webrtc-server	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-agent	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-lab	[no test files]
+?   	isp_management_abstraction/internal/adapters	[no test files]
+ok  	isp_management_abstraction/internal/camera/adapters/onvif	0.010s
+ok  	isp_management_abstraction/internal/camera/adapters/virtualcameralab	0.264s
+ok  	isp_management_abstraction/internal/camera/api	0.004s
+ok  	isp_management_abstraction/internal/camera/catalog	0.002s
+ok  	isp_management_abstraction/internal/camera/connectivity	1.570s
+ok  	isp_management_abstraction/internal/camera/connectivity/postgresstore	0.003s
+ok  	isp_management_abstraction/internal/camera/deviceagent	0.002s
+ok  	isp_management_abstraction/internal/camera/ffmpegcmd	0.003s
+ok  	isp_management_abstraction/internal/camera/identity	0.067s
+ok  	isp_management_abstraction/internal/camera/identity/postgresstore	0.003s
+ok  	isp_management_abstraction/internal/camera/media	0.440s
+ok  	isp_management_abstraction/internal/camera/mediaio	0.002s
+ok  	isp_management_abstraction/internal/camera/ownership	0.001s
+ok  	isp_management_abstraction/internal/camera/ownership/postgresstore	0.003s
+ok  	isp_management_abstraction/internal/camera/signaling	9.475s
+ok  	isp_management_abstraction/internal/camera/talkback	0.009s
+ok  	isp_management_abstraction/internal/camera/virtual-lab	4.399s
+ok  	isp_management_abstraction/internal/camera/virtualcamera	0.002s
+ok  	isp_management_abstraction/internal/config	0.003s
+ok  	isp_management_abstraction/internal/domain	0.002s
+?   	isp_management_abstraction/internal/repository	[no test files]
+?   	isp_management_abstraction/internal/repository/postgres	[no test files]

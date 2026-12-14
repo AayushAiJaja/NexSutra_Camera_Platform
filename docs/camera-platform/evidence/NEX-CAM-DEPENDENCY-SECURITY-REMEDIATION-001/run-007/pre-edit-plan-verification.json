@@ -1,0 +1,131 @@
+{
+  "authorization_commit": "d1cf7a3c37671f69b6681f0be3222a055ddebd72",
+  "plan_source_commit": "4312caca8b2720afbbce2d4204f53dc5c1b9b7da",
+  "product_source_changes_made": false,
+  "builder": {
+    "tag": "golang:1.27.5-alpine",
+    "index_digest": "sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1",
+    "platform_manifest_digest": "sha256:65d3a95d796975da5652187b1a07f045db323be4f36a9549d40b7a6ae36f51dc",
+    "platform": "linux/arm64/v8",
+    "local_image_id_is_a_separate_identifier": true,
+    "registry_manifest_inspection": "golang-builder-manifest.txt"
+  },
+  "distroless_base": {
+    "tag": "gcr.io/distroless/static-debian13:nonroot",
+    "index_digest": "sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5",
+    "platform_manifest_digest": "sha256:1bc76f0b74a48a40fc9856f2d412d6dded9c796c5bd36d7a3f4381f24b5f6bd3",
+    "platform": "linux/arm64/v8",
+    "candidate_base_scan": {
+      "trivy_exit_code": 0,
+      "findings": 0
+    },
+    "application_image_compatibility": "still requires final build and runtime verification"
+  },
+  "go_module_plan": {
+    "module": "isp_management_abstraction",
+    "baseline_go_directive": "1.25.0",
+    "proposed_go_directive": "1.26.0",
+    "builder_toolchain": "go1.27.5",
+    "baseline_module_count": 44,
+    "proposed_selected_graph_file": "proposed-mvs.json",
+    "proposed_module_graph_file": "proposed-module-graph.txt",
+    "proposed_go_mod": "proposed-go.mod",
+    "proposed_go_sum": "proposed-go.sum",
+    "verified_download_metadata": "proposed-module-metadata.json",
+    "versions": [
+      {
+        "module": "github.com/pion/dtls/v3",
+        "from": "v3.1.10",
+        "to": "v3.1.15",
+        "sum": "h1:okWk5LNwU21DfhvG8z4wm45knHVSPEdkihwp6BxfQcc=",
+        "go_mod_sum": "h1:iKFQNYrjsN2TiA2YKKMqB9MOZaFpjFULBI/A4sW0eyc=",
+        "upstream_tag_commit": "1293c7e8fe0dfeba4272dbde31d0f86fbee92910",
+        "go_floor": "1.24.0"
+      },
+      {
+        "module": "golang.org/x/crypto",
+        "from": "v0.48.0",
+        "to": "v0.60.0",
+        "sum": "h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=",
+        "go_mod_sum": "h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=",
+        "upstream_tag_commit": "988db5b9fb6ef97414c924ef49936378bcf0ca9c",
+        "go_floor": "1.26.0"
+      },
+      {
+        "module": "golang.org/x/net",
+        "from": "v0.50.0",
+        "to": "v0.64.0",
+        "sum": "h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=",
+        "go_mod_sum": "h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=",
+        "upstream_tag_commit": "65c284c7f939c05cc59a39ffb1ce2d420c74c273",
+        "go_floor": "1.26.0"
+      },
+      {
+        "module": "golang.org/x/sys",
+        "from": "v0.41.0",
+        "to": "v0.50.0",
+        "sum": "h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=",
+        "go_mod_sum": "h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=",
+        "upstream_tag_commit": "00227f1d192842e243cba7763c1f9a1fcb1c4344",
+        "go_floor": "1.26.0"
+      },
+      {
+        "module": "golang.org/x/text",
+        "from": "v0.34.0",
+        "to": "v0.44.0",
+        "sum": "h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=",
+        "go_mod_sum": "h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=",
+        "upstream_tag_commit": "6070ac32abcdd1670599eeb3ee4d513c8184a513",
+        "go_floor": "1.26.0"
+      },
+      {
+        "module": "golang.org/x/term",
+        "from": "v0.40.0",
+        "to": "v0.48.0",
+        "sum": "h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=",
+        "go_mod_sum": "h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=",
+        "upstream_tag_commit": "91b12352ff53e31b89c322da2261ab29e7af83f1",
+        "go_floor": "1.26.0",
+        "note": "MVS selects through x/crypto and x/net; not a new root go.mod requirement in the scratch tidy result."
+      },
+      {
+        "module": "golang.org/x/sync",
+        "from": "v0.19.0",
+        "to": "v0.25.0",
+        "sum": "h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=",
+        "go_mod_sum": "h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=",
+        "go_floor": "1.26.0",
+        "note": "Transitive requirement selected by the upgraded module graph; this is the only additional root go.mod version change in the scratch tidy diff."
+      }
+    ],
+    "additional_transitive_graph_modules": {
+      "golang.org/x/mod": {
+        "version": "v0.42.0",
+        "go_floor": "1.26.0",
+        "sum": "h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=",
+        "go_mod_sum": "h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=",
+        "upstream_tag_commit": "b5136e5ba156da612a1efc6e49b55988a134a5e0"
+      },
+      "golang.org/x/tools": {
+        "version": "v0.52.0",
+        "go_floor": "1.26.0",
+        "sum": "h1:ryxg4U63oaUYk7uOLTF37n43f4qgtGvqV4Ioit1BaEs=",
+        "go_mod_sum": "h1:ItcP5UNaVGG+Yc4eIYmaFLNJ4soEopkx5Y2d4lcEurs=",
+        "upstream_tag_commit": "16517d951552611e7bd358c48ee1051fd0e57b0c"
+      },
+      "basis": "Required by golang.org/x/text v0.44.0 graph; selected in MVS, not added as root requirements by scratch tidy. Their Go floors are compatible with Go 1.27.5."
+    },
+    "scratch_tidy_root_requirement_diff": "Only intended targeted modules plus x/sync v0.25.0; no unrelated root requirements changed."
+  },
+  "govulncheck_oracle": {
+    "version": "v1.11.0",
+    "source_invocation": "govulncheck -json ./...",
+    "json_exit_semantics": "exit 0 means successful JSON analysis regardless of findings; parse Finding/OSV events and fail the security gate on unresolved material findings",
+    "test_source_invocation": "govulncheck -test -json ./...",
+    "test_json_exit_semantics": "test files are included; parse Finding/OSV events and fail the security gate on unresolved material findings; JSON mode still exits 0 on findings",
+    "text_exit_semantics": "exit 3 when vulnerabilities are found",
+    "binary_invocation": "govulncheck -mode=binary -json <exact-built-binary>",
+    "official_documentation": "https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck#section-documentation"
+  },
+  "phase_b_runtime_gate": "Run only after rebuilt acceptance image and Track B non-applicability review; full two-camera acceptance and denial/revocation/restart/reconnect/cleanup required."
+}

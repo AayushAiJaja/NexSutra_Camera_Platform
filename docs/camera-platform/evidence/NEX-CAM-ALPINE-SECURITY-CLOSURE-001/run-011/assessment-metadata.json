@@ -1,0 +1,30 @@
+{
+  "task": "NEX-CAM-ALPINE-SECURITY-CLOSURE-001",
+  "authorization_commit": "68e291ed003ae3cedd626808c84a946ed439b022",
+  "authorization_merge_commit": "5d9eb7b7977fc7249115f163325aea0ff00abdb3",
+  "execution_branch": "codex/nex-cam-media-publisher-implementation-001",
+  "parent_reported_head": "501ac733b04a2c28ea9cd4ed1835e99c3c790e48",
+  "pinned_neaf_commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+  "owner": "Rupesh Basnet",
+  "risk_tier": "HIGH",
+  "authorization_expiry_utc": "2026-12-14T22:00:00Z",
+  "owner_decisions": ["D04", "D05"],
+  "inventory_check_utc": "2026-12-14T09:48:54Z",
+  "inventory_source": "https://ffmpeg.org/security.html",
+  "inventory_snapshot_sha256": "7655392e1e628a033f2f99440aad4fb96628d2f304813f6ad12103e88e3db07e",
+  "artifact": "mwader/static-ffmpeg@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822",
+  "ffmpeg_version": "9.0.2",
+  "arm64_binary_sha256": "fd63f670fb1ad8a9ce069bbdf01ffcba5de9b3a33531c220df139b3c1a8f7b0a",
+  "identified_leads_assessed": 7,
+  "ffmpeg_9_0_section_unique_cve_ids": 8,
+  "phase_b_runtime_repeated": false,
+  "reason_runtime_reuse_valid": "No product source, FFmpeg artifact, acceptance image, invocation, Compose topology, or Phase B image identity changed; only security assessment and documentation changed.",
+  "disposition": "D02_COMPLETE_WITH_BOUNDED_SCOPE; overall BLOCKED_NOT_QUALIFIED pending final independent verification and owner acceptance",
+  "limitations": [
+    "The FFmpeg security page is community-maintained and not exhaustive.",
+    "No binary-wide vulnerability-free claim is made.",
+    "The official page does not itself prove every listed fix is present in the pinned artifact.",
+    "Static FFmpeg coverage is not provided by Trivy in the existing image scans.",
+    "Broader media-input, protocol, command, or image use invalidates this call-site assessment."
+  ]
+}
