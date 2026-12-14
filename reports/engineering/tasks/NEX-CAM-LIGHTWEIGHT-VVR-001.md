@@ -1,0 +1,76 @@
+# NEX-CAM-LIGHTWEIGHT-VVR-001 — baseline verification report
+
+**Disposition: PARTIAL / NOT QUALIFIED.** The required inventory and verification plan are complete. Four inspected Python unit suites passed (32 tests total). One additional Python suite is blocked before discovery by a missing historical runner path. Of 283 declared Go test functions, 282 are blocked because required Go 1.26.0 is unavailable; one MediaMTX integration test is separately excluded because this task starts no services. All 283 remain unrun. No product behavior or dependencies changed, no Docker services were started, and subscriber runtime acceptance remains suspended.
+
+## Authorization and baselines
+
+- Accountable owner: Rupesh Basnet; LOW risk; authorization expires `2026-12-15T22:00:00Z`.
+- Instruction branch/commit: `docs/nex-cam-lightweight-vvr-001` / `ddf374f0f327ee75b46bc4b5285f65a6b5a9a2c7`.
+- Execution branch/base: `codex/nex-cam-lightweight-vvr-001`, created at the exact instruction commit.
+- Product baseline: `v0.1.0-engineering.1` / `099d0828f252b6aba60d37204c8ba69734218da8`.
+- NEAF: `v0.1.0-operational.2` / `fe35da4d1180d7b1fb17bf0cec0f1dc025c41854`.
+- Working source tree for tests remained the pinned product baseline; changes in this branch are verification documents only.
+
+## Verification plan and inventory
+
+The structured L0–L5 plan is [LIGHTWEIGHT-VERIFICATION-PLAN.md](../../../docs/camera-platform/verification/LIGHTWEIGHT-VERIFICATION-PLAN.md). The machine-readable inventory is [lightweight-test-inventory.json](../../../docs/camera-platform/verification/lightweight-test-inventory.json). Inventory was generated from `git ls-tree` at the pinned main baseline, not from the modified working tree: **48 Go test files with 283 declared `Test*` functions**, and **17 Python test files with 284 test-named function definitions**. No Go test file declares a build tag.
+
+The priority package inventory contains 57 credential/connectivity Go tests, 19 subscriber-identity tests, 7 ownership tests, 27 media/API grant tests (including five `internal/camera/api/http_test.go` cases), and 72 device-agent/signaling/recovery tests. These 182 priority test functions were not executed because Go is unavailable. The remaining 100 Go test functions in other packages and one separately excluded MediaMTX integration function are inventoried as well. The inventory records paths/packages, source-scanned build constraints and dependency markers, requirement links, execution gates and eligibility. API requirement links are path-based subject-matter candidates and still need per-test semantic validation. Filename inventory is not exhaustive coverage proof; a requirement mapping shows subject matter, not acceptance.
+
+Historical verification was inspected as context only. `CAM-OWN-05A.md` records prior ownership, claim and release checks; `CAM-MEDIA-AUTH-02E.md` defines grant/restart behavior and limitations; prior agent codec and publisher reports record synthetic verification. Those results are not counted as current execution. The associated CAM contracts remain proposed or partially verified as documented; this report does not change their status.
+
+## Environment and resource use
+
+| Observation | Result |
+|---|---|
+| Host | macOS 15.7.4, arm64, 8 CPUs, 8 GiB RAM |
+| Go | `go.mod` requires 1.26.0; `shutil.which("go")` returned `None`. No Go command or module/toolchain download was attempted. |
+| Python | Python 3.15.2; standard-library `unittest` available; `pytest` unavailable. |
+| OpenSSL | 4.1.0 (used only by the inspected temporary-certificate unit test). |
+| Docker | Initial read-only `docker ps` showed only the pre-existing `ollama` container. Docker API `info` readback was denied by local permissions. No build, compose, service startup, stop or prune was run. |
+| Before batch, 2026-12-14 20:24:57 +0200 | 9.1 GiB disk free, 36% memory-pressure free, 1,245.75 MiB swap free. |
+| During monitored test processes | Minimum observed disk free 9,818,210,304 bytes; memory-pressure free 33%; 1-minute load average 2.96–3.45 on 8 CPUs. Maximum child RSS was 52.03 MiB; maximum child CPU consumption was 0.4396 seconds user+system. |
+| After batch, 2026-12-14 20:29:23 +0200 | 9.2 GiB disk free, 36% memory-pressure free, 1,253.75 MiB swap free; 8 CPUs; load average 1.33/1.70/1.85. |
+
+Swap samples inside the sandboxed monitor were unavailable, so direct snapshots before and after the batch are reported instead of an invented per-suite value. Resource figures describe these short local Python runs; they are not a capacity guarantee. No resource stop condition was reached.
+
+## Results
+
+| Gate / area | Status | Result |
+|---|---|---|
+| L0 inventory and preflight | PASS | Exact baseline and NEAF pins verified; 48 Go / 17 Python test files inventoried; dependencies, build tags, imported selected helpers and exclusions documented. |
+| L1 Python syntax | PASS | `ast.parse` succeeded for all 17 Python test files and 6 imported helper files (23 sources total); no bytecode generated. `git diff --check` is recorded after staged review. |
+| L2 canonical identity case harness | PASS | `python3 simulators/mobile-client/test_acceptance_identity_cases.py`: exit 0, 9 tests passed. Fake client only; no product HTTP server, agents or credentials. |
+| L2 harness security helpers | PASS | `python3 simulators/mobile-client/test_harness_security.py`: exit 0, 8 tests passed. Docker/process operations were mocked; no service started. |
+| L2 acceptance-image boundary oracle | PASS | `python3 scripts/tests/test_camera_device_agent_image_targets.py`: exit 0, 2 tests passed. Static text and test-local mutation check only; no image build/scan. |
+| L2 ODM acceptance-runner unit tests | PASS | `python3 scripts/tests/test_camera_odm_emu_acceptance_runner.py`: exit 0, 13 tests passed. Mocks, temporary files and bounded OpenSSL certificate checks only; no Docker or camera agents. |
+| L2 ODM verifier unit suite | BLOCKED | `python3 simulators/mobile-client/test_odm_acceptance_verifier.py` exited 1 before discovery: imported `test_acceptance_runner.py` requires absent `isp_management_abstraction/scripts/run-subscriber-acceptance.py`. Zero tests ran. No file recovery or workaround was attempted. This is a missing historical prerequisite, not a product assertion failure. |
+| L3 device identity, subscriber identity, ownership and media grants | BLOCKED | Go is unavailable. The 57 credential/connectivity, 19 identity, 7 ownership and 27 media/API grant test functions in these priority packages were not run. Python harness passes above do not substitute for product Go tests. |
+| L4 ODM agent recovery | BLOCKED / NOT RUN | Go is unavailable; 72 device-agent/signaling tests were not run. No agent, media service, browser or FFmpeg process was started. |
+| External database/media/browser integration | NOT RUN | PostgreSQL, MediaMTX, real browser, FFmpeg and integration suites are excluded by this lightweight task and no-service rule. |
+| L5 gap analysis | COMPLETE | Missing toolchain, missing historical runner path, untested product contracts and excluded integration coverage are itemized below. |
+
+The exact per-suite exit codes, test counts, CPU/RSS and resource samples are in [test-results.json](evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json). Four suites passed 32 tests, with zero assertion failures. One suite failed during import and is classified BLOCKED with zero executed tests. Across the 284 statically identified Python test definitions, 20 in that blocked module were not executed and 232 elsewhere were not selected under the approved scope. Of 283 Go test functions, 282 are blocked by the absent toolchain and one integration function is excluded because no services may start; all 283 remain unrun.
+
+## Requirement coverage and limits
+
+- **Device credentials and identity (CAM-01-TC-002/003):** product credential expiry, rotation, revocation, replay, active-session closure and persistence tests are inventoried but not run. The nine Python identity-harness tests validate probe/case handling with fakes only.
+- **Subscriber identity and authorization (CAM-15-TC-001..003):** Go OIDC/session/origin/CSRF tests and five candidate `internal/camera/api/http_test.go` cases are inventoried but not run. The API mapping is path-based and requires per-test validation. Harness helper tests do not establish live Authentik/BFF behavior.
+- **Ownership and tenant isolation (CAM-16-TC-001..003):** claim, wrong-tenant, replay, release and durable-store tests are inventoried but not run. Historical CAM-OWN-05A results remain context only.
+- **Media grants (CAM-09-TC-001..003):** scope, expiry, renewal, revocation and cleanup tests are inventoried but not run. No MediaMTX or browser media operation occurred.
+- **ODM agent recovery (CAM-28-TC-001..003 / IF-015C):** device-agent supervisor, signaling lifecycle, cancellation and mock SDK recovery tests are inventoried but not run. The Python runner unit tests cover orchestration helpers, not an actual agent.
+- **Other tests:** additional domain/config, ONVIF, virtual-lab, talkback, historical portal, FFmpeg containment, imported verification-workspace hooks, broad subscriber runner and external integration files remain listed with explicit reasons they were not run. `internal/camera/api/mediamtx_integration_test.go` is separately excluded because it requires MediaMTX.
+
+No full coverage, end-to-end subscriber acceptance, ODM compatibility, pilot qualification, production qualification, or closure of OBL/VVR requirements is claimed. The suspended subscriber B1/B2/B3 work and PR #12 were not modified or resumed.
+
+## Blockers and recommended follow-up
+
+1. Provide an approved engineering environment with Go 1.26.0 and the required module cache already available. Under separate authorization, run targeted offline tests for connectivity/credentials, identity, ownership, media grants, device-agent and signaling recovery; only separately approve database/media integration.
+2. Resolve the stale import path in the ODM verifier test as a narrowly scoped test-maintenance task. Do not recover the broad legacy acceptance runner as part of this verification task.
+3. Keep browser/Authentik, PostgreSQL, MediaMTX, FFmpeg, physical ODM and subscriber runtime evidence as separate gates with their own approvals and resource preflight.
+
+No product or test source changes, dependency installs, Docker service changes, host trust changes, hosted CI, merge or deployment occurred.
+
+## Independent review and publication
+
+Independent verification review: **PASS**. The reviewer confirmed the baseline and inventory counts, Python result arithmetic, missing-runner blocker, Go disposition, resource evidence, and no-service/suspended B1 boundaries. The reviewer’s correction to label API requirement links as path-level candidates and to split the 282 toolchain-blocked Go functions from the one no-service integration exclusion was incorporated before final review. The review does not qualify runtime behavior. Publication is a draft PR to `main`; merge is not authorized.

@@ -1,0 +1,412 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001",
+  "owner": "Rupesh Basnet",
+  "risk": "LOW",
+  "authorization_expiry": "2026-12-15T22:00:00Z",
+  "instruction_commit": "ddf374f0f327ee75b46bc4b5285f65a6b5a9a2c7",
+  "execution_branch": "codex/nex-cam-lightweight-vvr-001",
+  "execution_source_commit": "ddf374f0f327ee75b46bc4b5285f65a6b5a9a2c7",
+  "product_tree_baseline": "099d0828f252b6aba60d37204c8ba69734218da8",
+  "neaf": {
+    "tag": "v0.1.0-operational.2",
+    "commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854"
+  },
+  "inventory": {
+    "go_test_files": 48,
+    "go_declared_test_functions": 283,
+    "python_test_files": 17,
+    "python_declared_test_cases": 284,
+    "python_ast_parsed_sources": 23,
+    "build_tagged_go_test_files": 0,
+    "priority_go_test_functions": {
+      "device_credentials_connectivity": 57,
+      "subscriber_identity": 19,
+      "ownership": 7,
+      "media_and_api_grants": 27,
+      "agent_recovery_and_signaling": 72
+    },
+    "other_go_test_functions": 100,
+    "separately_excluded_mediamtx_integration_functions": 1,
+    "requirement_mapping": "Package/path-level subject-matter candidates; API package links are pending test-level semantic validation."
+  },
+  "environment": {
+    "os": "macOS 15.7.4 arm64",
+    "host_memory_bytes": 8589934592,
+    "host_cpus": 8,
+    "python": "3.15.2",
+    "pytest": "NOT_AVAILABLE",
+    "stdlib_unittest": "AVAILABLE",
+    "go_required_by_go_mod": "1.26.0",
+    "go_executable": "NOT_AVAILABLE",
+    "go_module_policy": "No Go command run; intended policy is GOTOOLCHAIN=local and GOPROXY=off; no download attempted.",
+    "openssl": "4.1.0 23 Oct 2026",
+    "initial_docker_readback": [
+      "ollama Up 9 days"
+    ],
+    "docker_services_started_by_task": false,
+    "docker_info_readback": "NOT_AVAILABLE: Docker API permission denied. The only Docker observation was a read-only `docker ps`; no build, compose, service startup, stop, or prune was attempted."
+  },
+  "resource_snapshots": {
+    "before_batch": {
+      "timestamp_local": "2026-12-14T20:24:57+0200",
+      "disk_free_human": "9.1 GiB",
+      "memory_pressure_free_percent": 36,
+      "swap_total_mib": 7168.0,
+      "swap_used_mib": 5922.25,
+      "swap_free_mib": 1245.75,
+      "host_cpu_count": 8
+    },
+    "during_suites": {
+      "sampling_interval_seconds": 0.5,
+      "sample_count": 10,
+      "minimum_disk_free_bytes": 9818210304,
+      "minimum_memory_pressure_free_percent": 33,
+      "one_minute_load_average_min_max": [
+        2.9609375,
+        3.4453125
+      ],
+      "five_minute_load_average_min_max": [
+        2.1640625,
+        2.19140625
+      ],
+      "maximum_child_rss_mib": 52.03,
+      "maximum_child_cpu_seconds_user_plus_system": 0.4396,
+      "swap_sample_status": "Unavailable inside the sandboxed monitor subprocess; direct before/after swap snapshots are recorded."
+    },
+    "after_batch": {
+      "timestamp_local": "2026-12-14T20:29:23+0200",
+      "disk_free_human": "9.2 GiB",
+      "memory_pressure_free_percent": 36,
+      "swap_total_mib": 7168.0,
+      "swap_used_mib": 5914.25,
+      "swap_free_mib": 1253.75,
+      "host_cpu_count": 8,
+      "load_average": [
+        1.333984375,
+        1.70263671875,
+        1.85498046875
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "PY-IDENTITY-CASES",
+      "command": "python3 simulators/mobile-client/test_acceptance_identity_cases.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests_passed": 9,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "duration_seconds": 0.519,
+      "child_cpu_seconds_user": 0.0995,
+      "child_cpu_seconds_system": 0.0368,
+      "child_max_rss_mib": 32.52,
+      "minimum_disk_free_bytes": 9819439104,
+      "minimum_memory_pressure_free_percent": 33,
+      "coverage_limit": "Canonical identity probe/harness behavior with fakes; no product HTTP server, credentials, or agents started.",
+      "monitor_command": "python3 /private/tmp/lightweight_test_monitor.py /private/tmp/lvvr-identity-cases.json python3 simulators/mobile-client/test_acceptance_identity_cases.py"
+    },
+    {
+      "id": "PY-HARNESS-SECURITY",
+      "command": "python3 simulators/mobile-client/test_harness_security.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests_passed": 8,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "duration_seconds": 0.515,
+      "child_cpu_seconds_user": 0.1255,
+      "child_cpu_seconds_system": 0.0333,
+      "child_max_rss_mib": 52.03,
+      "minimum_disk_free_bytes": 9819017216,
+      "minimum_memory_pressure_free_percent": 35,
+      "coverage_limit": "Harness isolation, denial and redaction helper checks; Docker/process calls mocked, no service started.",
+      "monitor_command": "python3 /private/tmp/lightweight_test_monitor.py /private/tmp/lvvr-harness-security.json python3 simulators/mobile-client/test_harness_security.py"
+    },
+    {
+      "id": "PY-AGENT-IMAGE-BOUNDARY",
+      "command": "python3 scripts/tests/test_camera_device_agent_image_targets.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests_passed": 2,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "duration_seconds": 0.513,
+      "child_cpu_seconds_user": 0.0438,
+      "child_cpu_seconds_system": 0.0151,
+      "child_max_rss_mib": 18.81,
+      "minimum_disk_free_bytes": 9818673152,
+      "minimum_memory_pressure_free_percent": 36,
+      "coverage_limit": "Static text boundary and test-local mutation oracle only; no image build or scan.",
+      "monitor_command": "python3 /private/tmp/lightweight_test_monitor.py /private/tmp/lvvr-image-targets.json python3 scripts/tests/test_camera_device_agent_image_targets.py"
+    },
+    {
+      "id": "PY-ODM-RUNNER-UNIT",
+      "command": "python3 scripts/tests/test_camera_odm_emu_acceptance_runner.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests_passed": 13,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "duration_seconds": 0.516,
+      "child_cpu_seconds_user": 0.3661,
+      "child_cpu_seconds_system": 0.0735,
+      "child_max_rss_mib": 28.83,
+      "minimum_disk_free_bytes": 9818288128,
+      "minimum_memory_pressure_free_percent": 35,
+      "coverage_limit": "Mocked runner policies and bounded OpenSSL certificate checks in temporary directories; no Docker services or camera agents.",
+      "monitor_command": "python3 /private/tmp/lightweight_test_monitor.py /private/tmp/lvvr-odm-runner-tests.json python3 scripts/tests/test_camera_odm_emu_acceptance_runner.py"
+    },
+    {
+      "id": "PY-ODM-VERIFIER",
+      "command": "python3 simulators/mobile-client/test_odm_acceptance_verifier.py",
+      "status": "BLOCKED",
+      "exit_code": 1,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "duration_seconds": 0.515,
+      "child_cpu_seconds_user": 0.0886,
+      "child_cpu_seconds_system": 0.0226,
+      "child_max_rss_mib": 37.88,
+      "minimum_disk_free_bytes": 9818210304,
+      "minimum_memory_pressure_free_percent": 35,
+      "diagnostic": "Import failed before test discovery: test_acceptance_runner.py expected absent isp_management_abstraction/scripts/run-subscriber-acceptance.py (FileNotFoundError). No workaround or file recovery attempted.",
+      "tests_declared_in_module_not_executed": true,
+      "monitor_command": "python3 /private/tmp/lightweight_test_monitor.py /private/tmp/lvvr-odm-verifier-tests.json python3 simulators/mobile-client/test_odm_acceptance_verifier.py"
+    }
+  ],
+  "batch_totals": {
+    "python_cases_passed": 32,
+    "python_assertion_failures": 0,
+    "python_cases_not_executed_due_to_import_block": 20,
+    "python_suites_blocked_before_discovery": 1,
+    "other_declared_python_cases_not_run": 232,
+    "go_test_functions_blocked_by_missing_toolchain": 282,
+    "go_test_functions_excluded_no_services": 1
+  },
+  "security_and_scope": {
+    "real_credentials_used": false,
+    "external_endpoints_accessed": false,
+    "docker_services_started": false,
+    "host_trust_changed": false,
+    "product_behavior_modified": false,
+    "dependencies_installed": false,
+    "suspended_subscriber_acceptance_resumed": false
+  },
+  "independent_verification_review": {
+    "status": "PASS",
+    "reviewer_role": "Independent camera testing and verification reviewer",
+    "review_scope": [
+      "inventory denominator and filename method",
+      "result arithmetic and blocked/excluded classifications",
+      "requirement mapping and API path-level mapping limitation",
+      "resource measurements and units",
+      "no-service rule and suspended B1/B2/B3 boundary",
+      "qualification claim limitations"
+    ],
+    "findings_incorporated": [
+      "Added internal/camera/api/http_test.go as an unrun L3 candidate and marked mapping pending per-test validation.",
+      "Separated 282 Go tests blocked by missing toolchain from one MediaMTX integration function excluded because services cannot start; all 283 remain unrun."
+    ],
+    "runtime_qualification": "NOT ESTABLISHED",
+    "reviewer_task_name": "/root/lightweight_vvr_independent_review"
+  },
+  "limitations": [
+    "The sandboxed monitor could not collect per-suite sysctl swap readings; direct pre/post batch readings were captured and showed free swap of 1245.75 MiB before and 1253.75 MiB after.",
+    "CPU/RSS are process resource totals, not a platform benchmark or capacity qualification.",
+    "Python harness passes do not prove product identity, ownership, authorization, media grant enforcement, browser playback or ODM runtime behavior.",
+    "VVR 0.4 remains draft; inventory and this bounded local run do not establish full coverage, pilot qualification or production qualification."
+  ],
+  "resource_monitor_samples": [
+    {
+      "test_id": "PY-IDENTITY-CASES",
+      "sample_interval_seconds": 0.5,
+      "samples": [
+        {
+          "timestamp_utc": "2026-12-14T18:24:42.475150+00:00",
+          "disk_free_bytes": 9819475968,
+          "load_average": [
+            3.4453125,
+            2.18701171875,
+            2.033203125
+          ],
+          "memory_pressure_free_percent": 33,
+          "swap_used_mib": null,
+          "swap_free_mib": null,
+          "task_process_group_cpu_percent": null,
+          "task_process_group_rss_mib": null
+        },
+        {
+          "timestamp_utc": "2026-12-14T18:24:42.992635+00:00",
+          "disk_free_bytes": 9819439104,
+          "load_average": [
+            3.4453125,
+            2.18701171875,
+            2.033203125
+          ],
+          "phase": "after",
+          "memory_pressure_free_percent": 34,
+          "swap_used_mib": null,
+          "swap_free_mib": null
+        }
+      ]
+    },
+    {
+      "test_id": "PY-HARNESS-SECURITY",
+      "sample_interval_seconds": 0.5,
+      "samples": [
+        {
+          "timestamp_utc": "2026-12-14T18:24:50.602310+00:00",
+          "disk_free_bytes": 9819017216,
+          "load_average": [
+            3.2490234375,
+            2.1669921875,
+            2.02685546875
+          ],
+          "memory_pressure_free_percent": 35,
+          "swap_used_mib": null,
+          "swap_free_mib": null,
+          "task_process_group_cpu_percent": null,
+          "task_process_group_rss_mib": null
+        },
+        {
+          "timestamp_utc": "2026-12-14T18:24:51.115749+00:00",
+          "disk_free_bytes": 9819017216,
+          "load_average": [
+            3.2490234375,
+            2.1669921875,
+            2.02685546875
+          ],
+          "phase": "after",
+          "memory_pressure_free_percent": 35,
+          "swap_used_mib": null,
+          "swap_free_mib": null
+        }
+      ]
+    },
+    {
+      "test_id": "PY-AGENT-IMAGE-BOUNDARY",
+      "sample_interval_seconds": 0.5,
+      "samples": [
+        {
+          "timestamp_utc": "2026-12-14T18:24:54.243136+00:00",
+          "disk_free_bytes": 9818849280,
+          "load_average": [
+            3.14892578125,
+            2.1640625,
+            2.0263671875
+          ],
+          "memory_pressure_free_percent": 36,
+          "swap_used_mib": null,
+          "swap_free_mib": null,
+          "task_process_group_cpu_percent": null,
+          "task_process_group_rss_mib": null
+        },
+        {
+          "timestamp_utc": "2026-12-14T18:24:54.754415+00:00",
+          "disk_free_bytes": 9818673152,
+          "load_average": [
+            3.14892578125,
+            2.1640625,
+            2.0263671875
+          ],
+          "phase": "after",
+          "memory_pressure_free_percent": 36,
+          "swap_used_mib": null,
+          "swap_free_mib": null
+        }
+      ]
+    },
+    {
+      "test_id": "PY-ODM-RUNNER-UNIT",
+      "sample_interval_seconds": 0.5,
+      "samples": [
+        {
+          "timestamp_utc": "2026-12-14T18:25:02.151109+00:00",
+          "disk_free_bytes": 9818292224,
+          "load_average": [
+            3.1318359375,
+            2.19140625,
+            2.037109375
+          ],
+          "memory_pressure_free_percent": 36,
+          "swap_used_mib": null,
+          "swap_free_mib": null,
+          "task_process_group_cpu_percent": null,
+          "task_process_group_rss_mib": null
+        },
+        {
+          "timestamp_utc": "2026-12-14T18:25:02.665896+00:00",
+          "disk_free_bytes": 9818288128,
+          "load_average": [
+            3.1318359375,
+            2.19140625,
+            2.037109375
+          ],
+          "phase": "after",
+          "memory_pressure_free_percent": 35,
+          "swap_used_mib": null,
+          "swap_free_mib": null
+        }
+      ]
+    },
+    {
+      "test_id": "PY-ODM-VERIFIER",
+      "sample_interval_seconds": 0.5,
+      "samples": [
+        {
+          "timestamp_utc": "2026-12-14T18:25:06.935229+00:00",
+          "disk_free_bytes": 9818210304,
+          "load_average": [
+            3.1318359375,
+            2.19140625,
+            2.037109375
+          ],
+          "memory_pressure_free_percent": 35,
+          "swap_used_mib": null,
+          "swap_free_mib": null,
+          "task_process_group_cpu_percent": null,
+          "task_process_group_rss_mib": null
+        },
+        {
+          "timestamp_utc": "2026-12-14T18:25:07.448554+00:00",
+          "disk_free_bytes": 9818210304,
+          "load_average": [
+            2.9609375,
+            2.17138671875,
+            2.03076171875
+          ],
+          "phase": "after",
+          "memory_pressure_free_percent": 36,
+          "swap_used_mib": null,
+          "swap_free_mib": null
+        }
+      ]
+    }
+  ],
+  "execution_notes": [
+    "The first identity-suite monitor invocation completed the test process with exit 0 but hit a monitor post-processing KeyError; the suite was rerun once with the monitor corrected and the recorded result is the clean rerun.",
+    "The monitor samples memory pressure, disk, host load, and process resource usage. Its nested sysctl swap sampling returned no value in the sandbox; direct swap snapshots before/after the batch are recorded."
+  ],
+  "static_checks": {
+    "python_ast_parse": {
+      "command": "python3 -c 'import ast,pathlib,subprocess; baseline=\"099d0828f252b6aba60d37204c8ba69734218da8\"; files=subprocess.check_output([\"git\",\"ls-tree\",\"-r\",\"--name-only\",baseline],text=True).splitlines(); paths=[p for p in files if p.endswith(\".py\") and (pathlib.Path(p).name.startswith(\"test\") or pathlib.Path(p).name.endswith(\"_test.py\"))]; imported=[\"simulators/mobile-client/test_simulator.py\",\"simulators/mobile-client/fixtures/acceptance/identity_cases.py\",\"simulators/mobile-client/odm_acceptance_runtime.py\",\"simulators/mobile-client/odm_acceptance_verifier.py\",\"simulators/mobile-client/run_odm_mutations.py\",\"scripts/run-camera-odm-emu-acceptance.py\",\"scripts/camera_acceptance_commands.py\"]; all_paths=sorted(set(paths+imported)); errors=[]; [errors.append((p,\"missing\")) if not pathlib.Path(p).exists() else None for p in all_paths]; [ast.parse(pathlib.Path(p).read_text(encoding=\"utf-8\"),filename=p) for p in all_paths if pathlib.Path(p).exists()]; print(\"PASS parsed\",len(all_paths),\"Python test/helper sources; test files\",len(paths),\"errors\",errors)'",
+      "status": "PASS",
+      "exit_code": 0,
+      "sources_parsed": 23
+    },
+    "json_validation": {
+      "commands": [
+        "python3 -m json.tool docs/camera-platform/verification/lightweight-test-inventory.json",
+        "python3 -m json.tool reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json"
+      ],
+      "status": "PASS"
+    },
+    "git_diff_check": {
+      "command": "git diff --cached --check",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  }
+}

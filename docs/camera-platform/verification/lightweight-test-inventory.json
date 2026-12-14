@@ -1,0 +1,1558 @@
+{
+  "schema_version": 1,
+  "product_baseline": "099d0828f252b6aba60d37204c8ba69734218da8",
+  "inventory_method": "git ls-tree at the pinned baseline; Go files named *_test.go; Python files whose basename starts with test or ends with _test.py; build tags and obvious dependency markers are source-scanned from Go test files with git show; imported helpers remain separately inspected for selected Python tests; Python imports and dependency markers are parsed from source without importing or executing tests",
+  "counts": {
+    "go_test_files": 48,
+    "python_test_files": 17
+  },
+  "go_tests": [
+    {
+      "test_id": "GO-CMD-CAMERA-DEVICE-AGENT-MAIN",
+      "path": "cmd/camera-device-agent/main_test.go",
+      "package": "main",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 2,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-CMD-CAMERA-PLATFORM-BOUNDARY",
+      "path": "cmd/camera-platform/boundary_test.go",
+      "package": "main",
+      "requirement_links": [],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 3,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-CMD-CAMERA-PLATFORM-CONTROL_ROUTING",
+      "path": "cmd/camera-platform/control_routing_test.go",
+      "package": "main",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 1,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-CMD-CAMERA-PLATFORM-DEVICE_ADMIN_AUTH",
+      "path": "cmd/camera-platform/device_admin_auth_test.go",
+      "package": "main",
+      "requirement_links": [
+        "CAM-01-TC-002",
+        "CAM-01-TC-003"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 3,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-ADAPTERS-ONVIF-ADAPTER",
+      "path": "internal/camera/adapters/onvif/adapter_test.go",
+      "package": "onvif",
+      "requirement_links": [],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 3,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-ADAPTERS-ONVIF-CLIENT",
+      "path": "internal/camera/adapters/onvif/client_test.go",
+      "package": "onvif",
+      "requirement_links": [],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 6,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-ADAPTERS-VIRTUALCAMERALAB-ADAPTER",
+      "path": "internal/camera/adapters/virtualcameralab/adapter_test.go",
+      "package": "virtualcameralab",
+      "requirement_links": [],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 3,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-API-HTTP",
+      "path": "internal/camera/api/http_test.go",
+      "package": "cameraapi",
+      "requirement_links": [
+        "CAM-09-TC-001..003",
+        "CAM-16-TC-001..003"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Focused local API tests mapped as subject-matter candidates for subscriber authorization/media grants; Go toolchain unavailable.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 5,
+      "requirement_mapping_confidence": "CANDIDATE_PATH_BASED_PENDING_PER_TEST_VALIDATION"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-API-MEDIAMTX_INTEGRATION",
+      "path": "internal/camera/api/mediamtx_integration_test.go",
+      "package": "cameraapi",
+      "requirement_links": [
+        "CAM-09-TC-001..003",
+        "CAM-16-TC-001..003"
+      ],
+      "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_NO_SERVICES",
+      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 1,
+      "requirement_mapping_confidence": "CANDIDATE_PATH_BASED_PENDING_PER_TEST_VALIDATION"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-CATALOG-CONTROL",
+      "path": "internal/camera/catalog/control_test.go",
+      "package": "cameras",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 1,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-CATALOG-SERVICE",
+      "path": "internal/camera/catalog/service_test.go",
+      "package": "cameras",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 1,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-CREDENTIALS",
+      "path": "internal/camera/connectivity/credentials_test.go",
+      "package": "cameraconnectivity",
+      "requirement_links": [
+        "CAM-01-TC-002",
+        "CAM-01-TC-003"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 16,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-IDENTITY_DENIAL_STATE",
+      "path": "internal/camera/connectivity/identity_denial_state_test.go",
+      "package": "cameraconnectivity",
+      "requirement_links": [
+        "CAM-01-TC-002",
+        "CAM-01-TC-003"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 1,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-POSTGRESSTORE-STORE_INTEGRATION",
+      "path": "internal/camera/connectivity/postgresstore/store_integration_test.go",
+      "package": "postgresstore",
+      "requirement_links": [
+        "CAM-01-TC-002",
+        "CAM-01-TC-003"
+      ],
+      "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_NO_SERVICES",
+      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "database"
+      ],
+      "declared_test_function_count": 1,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-POSTGRESSTORE_FAULT_INTEGRATION",
+      "path": "internal/camera/connectivity/postgresstore_fault_integration_test.go",
+      "package": "cameraconnectivity_test",
+      "requirement_links": [
+        "CAM-01-TC-002",
+        "CAM-01-TC-003"
+      ],
+      "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_NO_SERVICES",
+      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "database"
+      ],
+      "declared_test_function_count": 8,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-SERVER",
+      "path": "internal/camera/connectivity/server_test.go",
+      "package": "cameraconnectivity",
+      "requirement_links": [
+        "CAM-01-TC-002",
+        "CAM-01-TC-003"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 28,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-DEVICEAGENT-SUPERVISOR",
+      "path": "internal/camera/deviceagent/supervisor_test.go",
+      "package": "deviceagent",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 2,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-FFMPEGCMD-COMMAND",
+      "path": "internal/camera/ffmpegcmd/command_test.go",
+      "package": "ffmpegcmd",
+      "requirement_links": [],
+      "dependencies": "External process invoked by test source; inspect exact test before any execution.",
+      "gate": "L4",
+      "execution_eligibility": "NOT_SELECTED",
+      "eligibility_reason": "External process boundary is outside the focused in-process allowlist.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "external_process",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 3,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-IDENTITY-CONFIG",
+      "path": "internal/camera/identity/config_test.go",
+      "package": "identity",
+      "requirement_links": [
+        "CAM-15-TC-001..003"
+      ],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 6,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-IDENTITY-HTTP",
+      "path": "internal/camera/identity/http_test.go",
+      "package": "identity",
+      "requirement_links": [
+        "CAM-15-TC-001..003"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 9,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-IDENTITY-OIDC",
+      "path": "internal/camera/identity/oidc_test.go",
+      "package": "identity",
+      "requirement_links": [
+        "CAM-15-TC-001..003"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 2,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-IDENTITY-POSTGRESSTORE-STORE_INTEGRATION",
+      "path": "internal/camera/identity/postgresstore/store_integration_test.go",
+      "package": "postgresstore",
+      "requirement_links": [
+        "CAM-15-TC-001..003"
+      ],
+      "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_NO_SERVICES",
+      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "database"
+      ],
+      "declared_test_function_count": 1,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-IDENTITY-POSTGRESSTORE-STORE",
+      "path": "internal/camera/identity/postgresstore/store_test.go",
+      "package": "postgresstore",
+      "requirement_links": [
+        "CAM-15-TC-001..003"
+      ],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "database"
+      ],
+      "declared_test_function_count": 1,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-MEDIA-SERVICE",
+      "path": "internal/camera/media/service_test.go",
+      "package": "media",
+      "requirement_links": [
+        "CAM-09-TC-001..003",
+        "CAM-16-TC-001..003"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 22,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-MEDIAIO-MEDIAIO",
+      "path": "internal/camera/mediaio/mediaio_test.go",
+      "package": "mediaio",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 1,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-OWNERSHIP-OWNERSHIP",
+      "path": "internal/camera/ownership/ownership_test.go",
+      "package": "ownership",
+      "requirement_links": [
+        "CAM-16-TC-001..003",
+        "CAM-OWN-05A"
+      ],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L3",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 2,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-OWNERSHIP-POSTGRESSTORE-STORE_INTEGRATION",
+      "path": "internal/camera/ownership/postgresstore/store_integration_test.go",
+      "package": "postgresstore",
+      "requirement_links": [
+        "CAM-16-TC-001..003",
+        "CAM-OWN-05A"
+      ],
+      "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_NO_SERVICES",
+      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "database"
+      ],
+      "declared_test_function_count": 5,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-AGENT_LIFECYCLE",
+      "path": "internal/camera/signaling/agent_lifecycle_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 4,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-MEDIA_FILE_INTEGRATION",
+      "path": "internal/camera/signaling/media_file_integration_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_NO_SERVICES",
+      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "external_process",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 5,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-MEDIA_FILE",
+      "path": "internal/camera/signaling/media_file_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 4,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-MEDIA",
+      "path": "internal/camera/signaling/media_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "External process invoked by test source; inspect exact test before any execution.",
+      "gate": "L4",
+      "execution_eligibility": "NOT_SELECTED",
+      "eligibility_reason": "External process boundary is outside the focused in-process allowlist.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "external_process"
+      ],
+      "declared_test_function_count": 7,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-MOCK_SDK",
+      "path": "internal/camera/signaling/mock_sdk_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 12,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-PROTOCOL",
+      "path": "internal/camera/signaling/protocol_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 7,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-SERVER_LIFECYCLE",
+      "path": "internal/camera/signaling/server_lifecycle_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 7,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-SESSION",
+      "path": "internal/camera/signaling/session_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 3,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-VIDEO_CODEC",
+      "path": "internal/camera/signaling/video_codec_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [],
+      "declared_test_function_count": 2,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-VIDEO_SOURCE_H264",
+      "path": "internal/camera/signaling/video_source_h264_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "External process invoked by test source; inspect exact test before any execution.",
+      "gate": "L4",
+      "execution_eligibility": "NOT_SELECTED",
+      "eligibility_reason": "External process boundary is outside the focused in-process allowlist.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "external_process",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 6,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-VIDEO_SOURCE",
+      "path": "internal/camera/signaling/video_source_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "External process invoked by test source; inspect exact test before any execution.",
+      "gate": "L4",
+      "execution_eligibility": "NOT_SELECTED",
+      "eligibility_reason": "External process boundary is outside the focused in-process allowlist.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "external_process",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 11,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-SIGNALING-WHIP",
+      "path": "internal/camera/signaling/whip_test.go",
+      "package": "cameralink",
+      "requirement_links": [
+        "CAM-28-TC-001..003",
+        "CAM-EMU-C01-R01",
+        "IF-015C"
+      ],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 2,
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-TALKBACK-CODEC",
+      "path": "internal/camera/talkback/codec_test.go",
+      "package": "cameratalkback",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 5,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-TALKBACK-SESSION",
+      "path": "internal/camera/talkback/session_test.go",
+      "package": "cameratalkback",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 3,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-TALKBACK-TRANSPORT",
+      "path": "internal/camera/talkback/transport_test.go",
+      "package": "cameratalkback",
+      "requirement_links": [],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 4,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-VIRTUAL-LAB-CONFIG",
+      "path": "internal/camera/virtual-lab/config_test.go",
+      "package": "virtualcameralab",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 5,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-VIRTUAL-LAB-HTTP",
+      "path": "internal/camera/virtual-lab/http_test.go",
+      "package": "virtualcameralab",
+      "requirement_links": [],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket",
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 3,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-VIRTUAL-LAB-MANAGER",
+      "path": "internal/camera/virtual-lab/manager_test.go",
+      "package": "virtualcameralab",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 22,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CAMERA-VIRTUALCAMERA-CATALOG",
+      "path": "internal/camera/virtualcamera/catalog_test.go",
+      "package": "virtualcamera",
+      "requirement_links": [],
+      "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "local_http_or_socket"
+      ],
+      "declared_test_function_count": 3,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-CONFIG-CONFIG",
+      "path": "internal/config/config_test.go",
+      "package": "config",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 19,
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "GO-INTERNAL-DOMAIN-DOMAIN",
+      "path": "internal/domain/domain_test.go",
+      "package": "domain",
+      "requirement_links": [],
+      "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "build_constraints": [],
+      "source_dependency_markers": [
+        "media_or_encoder"
+      ],
+      "declared_test_function_count": 12,
+      "requirement_mapping_confidence": "UNMAPPED"
+    }
+  ],
+  "python_tests": [
+    {
+      "test_id": "PY-LEGACY_SUBSCRIBER_PORTAL-TESTS-TEST_CAMERAS",
+      "path": "legacy_subscriber_portal/tests/test_cameras.py",
+      "package": "legacy_subscriber_portal.tests.test_cameras",
+      "requirement_links": [],
+      "dependencies": "Historical portal and its dependencies; out of scope.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_LEGACY_PORTAL",
+      "eligibility_reason": "Historical subscriber portal is outside this camera-only lightweight scope.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 6,
+      "executed_test_case_count": 0,
+      "imports": [
+        "camera_service",
+        "io",
+        "json",
+        "test_status",
+        "unittest",
+        "unittest.mock"
+      ],
+      "source_dependency_markers": [
+        "network_client",
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "PY-SCRIPTS-TEST-MEDIAMTX-BROWSER-INTEGRATION",
+      "path": "scripts/test-mediamtx-browser-integration.py",
+      "package": "scripts.test-mediamtx-browser-integration",
+      "requirement_links": [],
+      "dependencies": "MediaMTX/browser integration executable; external service required and excluded.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_EXTERNAL_INTEGRATION",
+      "eligibility_reason": "Browser/MediaMTX integration entry point; no external service or browser run authorized.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 0,
+      "executed_test_case_count": 0,
+      "imports": [
+        "__future__",
+        "base64",
+        "datetime",
+        "http.cookies",
+        "http.server",
+        "json",
+        "os",
+        "pathlib",
+        "shutil",
+        "socket",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "threading",
+        "time",
+        "urllib.error",
+        "urllib.parse",
+        "urllib.request",
+        "uuid"
+      ],
+      "source_dependency_markers": [
+        "network_client",
+        "browser",
+        "docker",
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "PY-SCRIPTS-TESTS-TEST_CAMERA_DEVICE_AGENT_IMAGE_TARGETS",
+      "path": "scripts/tests/test_camera_device_agent_image_targets.py",
+      "package": "scripts.tests.test_camera_device_agent_image_targets",
+      "requirement_links": [],
+      "dependencies": "Python stdlib and checked-in Dockerfile/Compose text; no image build.",
+      "gate": "L2",
+      "execution_eligibility": "EXECUTED_LOCAL_PYTHON",
+      "eligibility_reason": "Inspected standard-library unittest; local fixtures/mocks only; no container/service startup.",
+      "result": "PASS",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 2,
+      "executed_test_case_count": 2,
+      "execution_result": "exit 0; 2 unittest cases passed; source-text boundary and mutation oracle only",
+      "imports": [
+        "pathlib",
+        "unittest"
+      ],
+      "source_dependency_markers": [
+        "docker",
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "PY-SCRIPTS-TESTS-TEST_CAMERA_ODM_EMU_ACCEPTANCE_RUNNER",
+      "path": "scripts/tests/test_camera_odm_emu_acceptance_runner.py",
+      "package": "scripts.tests.test_camera_odm_emu_acceptance_runner",
+      "requirement_links": [
+        "NEX-ODM-ACCEPTANCE-SPEC-003",
+        "CAM-28-TC-001..003"
+      ],
+      "dependencies": "Python stdlib plus OpenSSL executable for short-lived certificates in TemporaryDirectory; no Docker invocation by the suite.",
+      "gate": "L2",
+      "execution_eligibility": "EXECUTED_LOCAL_PYTHON",
+      "eligibility_reason": "Inspected unittest; one bounded openssl certificate inspection uses task-owned temporary files; no Docker service startup.",
+      "result": "PASS",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 13,
+      "executed_test_case_count": 13,
+      "execution_result": "exit 0; 13 unittest cases passed; local mocks/temp files and bounded OpenSSL certificate checks",
+      "imports": [
+        "importlib.util",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile",
+        "unittest"
+      ],
+      "source_dependency_markers": [],
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_ACCEPTANCE_IDENTITY_CASES",
+      "path": "simulators/mobile-client/test_acceptance_identity_cases.py",
+      "package": "simulators.mobile-client.test_acceptance_identity_cases",
+      "requirement_links": [
+        "CAM-01-TC-002..003",
+        "NEX-ODM-ACCEPTANCE-SPEC-003"
+      ],
+      "dependencies": "Python stdlib; canonical identity helper uses urllib but this suite replaces the opener with a local fake; no network endpoint.",
+      "gate": "L2",
+      "execution_eligibility": "EXECUTED_LOCAL_PYTHON",
+      "eligibility_reason": "Inspected standard-library unittest; local fixtures/mocks only; no container/service startup.",
+      "result": "PASS",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 9,
+      "executed_test_case_count": 9,
+      "execution_result": "exit 0; 9 unittest cases passed; fake client only",
+      "imports": [
+        "identity_cases",
+        "json",
+        "pathlib",
+        "ssl",
+        "sys",
+        "unittest",
+        "unittest.mock"
+      ],
+      "source_dependency_markers": [],
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_ACCEPTANCE_RUNNER",
+      "path": "simulators/mobile-client/test_acceptance_runner.py",
+      "package": "simulators.mobile-client.test_acceptance_runner",
+      "requirement_links": [],
+      "dependencies": "Browser/subscriber or acceptance harness dependencies; excluded while subscriber runtime work remains suspended.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_SUSPENDED_SUBSCRIBER_SCOPE",
+      "eligibility_reason": "Subscriber acceptance/browser harness remains suspended; do not resume B1/B2/B3.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 141,
+      "executed_test_case_count": 0,
+      "imports": [
+        "datetime",
+        "hashlib",
+        "importlib.util",
+        "io",
+        "json",
+        "odm_acceptance_runtime",
+        "os",
+        "pathlib",
+        "ssl",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest"
+      ],
+      "source_dependency_markers": [
+        "network_client",
+        "browser",
+        "docker",
+        "database",
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_HARNESS_SECURITY",
+      "path": "simulators/mobile-client/test_harness_security.py",
+      "package": "simulators.mobile-client.test_harness_security",
+      "requirement_links": [
+        "CAM-15-TC-001..003",
+        "CAM-16-TC-001..003"
+      ],
+      "dependencies": "Python stdlib; imports test_simulator.py, which imports Playwright and ODM runtime helpers; test module installs a Playwright stub and patches process/Docker calls.",
+      "gate": "L2",
+      "execution_eligibility": "EXECUTED_LOCAL_PYTHON",
+      "eligibility_reason": "Inspected standard-library unittest; local fixtures/mocks only; no container/service startup.",
+      "result": "PASS",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 8,
+      "executed_test_case_count": 8,
+      "execution_result": "exit 0; 8 unittest cases passed; Docker/process calls mocked, no service started",
+      "imports": [
+        "io",
+        "json",
+        "os",
+        "pathlib",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_simulator",
+        "types",
+        "unittest",
+        "unittest.mock",
+        "urllib.error",
+        "urllib.request"
+      ],
+      "source_dependency_markers": [
+        "browser",
+        "docker",
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_ODM_ACCEPTANCE_VERIFIER",
+      "path": "simulators/mobile-client/test_odm_acceptance_verifier.py",
+      "package": "simulators.mobile-client.test_odm_acceptance_verifier",
+      "requirement_links": [
+        "NEX-ODM-ACCEPTANCE-SPEC-003",
+        "CAM-28-TC-001..003"
+      ],
+      "dependencies": "Python stdlib plus git subprocesses confined to temporary fixture repositories; import currently blocked by stale runner path.",
+      "gate": "L2",
+      "execution_eligibility": "BLOCKED_MISSING_HISTORICAL_RUNNER",
+      "eligibility_reason": "Import failed before unittest discovery: test_acceptance_runner.py expects absent isp_management_abstraction/scripts/run-subscriber-acceptance.py. Do not repair or restore it in this task.",
+      "result": "BLOCKED",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 20,
+      "executed_test_case_count": 0,
+      "execution_result": "exit 1 during import; 0 cases executed",
+      "imports": [
+        "importlib.util",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_acceptance_runner",
+        "unittest"
+      ],
+      "source_dependency_markers": [
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_SIMULATOR",
+      "path": "simulators/mobile-client/test_simulator.py",
+      "package": "simulators.mobile-client.test_simulator",
+      "requirement_links": [
+        "CAM-15-TC-001..003",
+        "CAM-16-TC-001..003"
+      ],
+      "dependencies": "Browser/subscriber or acceptance harness dependencies; excluded while subscriber runtime work remains suspended.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_SUSPENDED_SUBSCRIBER_SCOPE",
+      "eligibility_reason": "Subscriber acceptance/browser harness remains suspended; do not resume B1/B2/B3.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 17,
+      "executed_test_case_count": 0,
+      "imports": [
+        "datetime",
+        "hashlib",
+        "http.server",
+        "json",
+        "odm_acceptance_runtime",
+        "os",
+        "pathlib",
+        "playwright.sync_api",
+        "re",
+        "secrets",
+        "socket",
+        "ssl",
+        "stat",
+        "subprocess",
+        "sys",
+        "threading",
+        "time",
+        "traceback",
+        "unittest",
+        "urllib.error",
+        "urllib.parse",
+        "urllib.request"
+      ],
+      "source_dependency_markers": [
+        "network_client",
+        "browser",
+        "docker",
+        "media_encoder_or_rtsp",
+        "imported_hooks_or_agent_tools"
+      ],
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "PY-VERIFICATION_WORKSPACE-.CLAUDE-HOOKS-TEST_HOOKS",
+      "path": "verification_workspace/.claude/hooks/test_hooks.py",
+      "package": "verification_workspace..claude.hooks.test_hooks",
+      "requirement_links": [],
+      "dependencies": "Framework tooling imports/hooks; not executed or treated as product tests.",
+      "gate": "L0",
+      "execution_eligibility": "EXCLUDED_IMPORTED_TOOLING",
+      "eligibility_reason": "Framework hooks/skills tooling is outside product verification; not executed.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 9,
+      "executed_test_case_count": 0,
+      "imports": [
+        "json",
+        "os",
+        "pathlib",
+        "subprocess",
+        "tempfile",
+        "unittest"
+      ],
+      "source_dependency_markers": [
+        "docker",
+        "media_encoder_or_rtsp",
+        "imported_hooks_or_agent_tools"
+      ],
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "PY-VERIFICATION_WORKSPACE-.CLAUDE-SKILLS-FORMAT-CODE-TEST_INVARIANTS",
+      "path": "verification_workspace/.claude/skills/format-code/test_invariants.py",
+      "package": "verification_workspace..claude.skills.format-code.test_invariants",
+      "requirement_links": [],
+      "dependencies": "Framework tooling imports/hooks; not executed or treated as product tests.",
+      "gate": "L0",
+      "execution_eligibility": "EXCLUDED_IMPORTED_TOOLING",
+      "eligibility_reason": "Framework hooks/skills tooling is outside product verification; not executed.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 4,
+      "executed_test_case_count": 0,
+      "imports": [
+        "invariants",
+        "json",
+        "pathlib",
+        "tempfile",
+        "unittest"
+      ],
+      "source_dependency_markers": [],
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "PY-VERIFICATION_WORKSPACE-TOOLS-TEST_STATE",
+      "path": "verification_workspace/tools/test_state.py",
+      "package": "verification_workspace.tools.test_state",
+      "requirement_links": [],
+      "dependencies": "Framework tooling imports/hooks; not executed or treated as product tests.",
+      "gate": "L0",
+      "execution_eligibility": "EXCLUDED_IMPORTED_TOOLING",
+      "eligibility_reason": "Framework hooks/skills tooling is outside product verification; not executed.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 21,
+      "executed_test_case_count": 0,
+      "imports": [
+        "hashlib",
+        "json",
+        "pathlib",
+        "shutil",
+        "state",
+        "subprocess",
+        "tempfile",
+        "unittest"
+      ],
+      "source_dependency_markers": [],
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "PY-VERIFICATION_WORKSPACE-TOOLS-TEST_STATUS_SUMMARY",
+      "path": "verification_workspace/tools/test_status_summary.py",
+      "package": "verification_workspace.tools.test_status_summary",
+      "requirement_links": [],
+      "dependencies": "Framework tooling imports/hooks; not executed or treated as product tests.",
+      "gate": "L0",
+      "execution_eligibility": "EXCLUDED_IMPORTED_TOOLING",
+      "eligibility_reason": "Framework hooks/skills tooling is outside product verification; not executed.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 14,
+      "executed_test_case_count": 0,
+      "imports": [
+        "hashlib",
+        "json",
+        "pathlib",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest"
+      ],
+      "source_dependency_markers": [
+        "imported_hooks_or_agent_tools"
+      ],
+      "requirement_mapping_confidence": "UNMAPPED"
+    },
+    {
+      "test_id": "PY-VIRTUAL-CAMERA-TESTS-TEST_CONFIG",
+      "path": "virtual-camera/tests/test_config.py",
+      "package": "virtual-camera.tests.test_config",
+      "requirement_links": [
+        "CAM-07",
+        "CAM-08",
+        "CAM-26"
+      ],
+      "dependencies": "Emulator/device/media/RTSP dependencies identified by source markers; excluded from this run.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_MEDIA_OR_DEVICE_INTEGRATION",
+      "eligibility_reason": "Separate emulator/RTSP/FFmpeg or device path; not needed for prioritized local verification.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 4,
+      "executed_test_case_count": 0,
+      "imports": [
+        "unittest",
+        "virtual_camera.config"
+      ],
+      "source_dependency_markers": [
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "PY-VIRTUAL-CAMERA-TESTS-TEST_FFMPEG_ENVIRONMENT",
+      "path": "virtual-camera/tests/test_ffmpeg_environment.py",
+      "package": "virtual-camera.tests.test_ffmpeg_environment",
+      "requirement_links": [
+        "CAM-07",
+        "CAM-08",
+        "CAM-26"
+      ],
+      "dependencies": "Emulator/device/media/RTSP dependencies identified by source markers; excluded from this run.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_MEDIA_OR_DEVICE_INTEGRATION",
+      "eligibility_reason": "Separate emulator/RTSP/FFmpeg or device path; not needed for prioritized local verification.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 2,
+      "executed_test_case_count": 0,
+      "imports": [
+        "json",
+        "os",
+        "pathlib",
+        "sys",
+        "tempfile",
+        "time",
+        "unittest",
+        "unittest.mock",
+        "virtual_camera.service"
+      ],
+      "source_dependency_markers": [
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "PY-VIRTUAL-CAMERA-TESTS-TEST_ONVIF",
+      "path": "virtual-camera/tests/test_onvif.py",
+      "package": "virtual-camera.tests.test_onvif",
+      "requirement_links": [
+        "CAM-07",
+        "CAM-08",
+        "CAM-26"
+      ],
+      "dependencies": "Emulator/device/media/RTSP dependencies identified by source markers; excluded from this run.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_MEDIA_OR_DEVICE_INTEGRATION",
+      "eligibility_reason": "Separate emulator/RTSP/FFmpeg or device path; not needed for prioritized local verification.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 8,
+      "executed_test_case_count": 0,
+      "imports": [
+        "base64",
+        "datetime",
+        "hashlib",
+        "json",
+        "threading",
+        "unittest",
+        "urllib.request",
+        "virtual_camera.onvif",
+        "xml.etree.ElementTree"
+      ],
+      "source_dependency_markers": [
+        "network_client",
+        "docker",
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    },
+    {
+      "test_id": "PY-VIRTUAL-DEVICES-TESTS-TEST_RTSP_PUBLISHER_CONTAINMENT",
+      "path": "virtual-devices/tests/test_rtsp_publisher_containment.py",
+      "package": "virtual-devices.tests.test_rtsp_publisher_containment",
+      "requirement_links": [
+        "CAM-07",
+        "CAM-08",
+        "CAM-26"
+      ],
+      "dependencies": "Emulator/device/media/RTSP dependencies identified by source markers; excluded from this run.",
+      "gate": "L4",
+      "execution_eligibility": "EXCLUDED_MEDIA_OR_DEVICE_INTEGRATION",
+      "eligibility_reason": "Separate emulator/RTSP/FFmpeg or device path; not needed for prioritized local verification.",
+      "result": "NOT_RUN",
+      "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
+      "declared_test_case_count": 6,
+      "executed_test_case_count": 0,
+      "imports": [
+        "json",
+        "os",
+        "pathlib",
+        "subprocess",
+        "tempfile",
+        "time",
+        "unittest"
+      ],
+      "source_dependency_markers": [
+        "media_encoder_or_rtsp"
+      ],
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+    }
+  ],
+  "limitations": [
+    "File inventory is not proof of test completeness or contract coverage.",
+    "Requirement mapping denotes related subject matter, not full acceptance evidence.",
+    "The applied CAM functional contracts are proposed/partially verified and do not become qualified through this inventory.",
+    "No test or service was executed while generating this inventory.",
+    "Dependency markers are source-scan indicators, not a proof that a test has no indirect dependency; execution eligibility is restricted to inspected explicit suites."
+  ],
+  "environment": {
+    "host": "macOS 15.7.4 arm64",
+    "host_memory_bytes": 8589934592,
+    "host_cpu_count": 8,
+    "python": "3.15.2",
+    "pytest": "NOT_AVAILABLE",
+    "python_stdlib_unittest": "available",
+    "go": {
+      "required_by_go_mod": "1.26.0",
+      "executable": "NOT_AVAILABLE",
+      "module_resolution_policy": "GOTOOLCHAIN=local GOPROXY=off; no download"
+    },
+    "openssl": "4.1.0 23 Oct 2026",
+    "docker": {
+      "services_started_by_task": false,
+      "initial_readback": [
+        "ollama Up 9 days"
+      ],
+      "docker_info": "NOT_AVAILABLE at preflight due Docker API permission denied"
+    }
+  },
+  "historical_evidence": [
+    {
+      "path": "docs/camera-platform/design-proposals/CAM-OWN-05A.md",
+      "scope": "Historical ownership claim, wrong-tenant, concurrent-claim, persistence and MediaMTX release verification report.",
+      "use": "Context only; historical results are not recounted as current execution."
+    },
+    {
+      "path": "docs/camera-platform/design-proposals/CAM-MEDIA-AUTH-02E.md",
+      "scope": "Media grant lifecycle and restart reconciliation design; explicitly records process-local and multi-replica limitations.",
+      "use": "Requirements context only; not a current runtime result."
+    },
+    {
+      "path": "reports/engineering/tasks/NEX-CAM-AGENT-CODEC-FIX-001.md",
+      "scope": "Prior mock ODM agent codec and lifecycle tests/runtime evidence.",
+      "use": "Context only; no runtime evidence reused as this task result."
+    },
+    {
+      "path": "reports/engineering/tasks/NEX-CAM-MEDIA-PUBLISHER-IMPLEMENTATION-001.md",
+      "scope": "Prior synthetic publisher and subscriber/media qualification reports.",
+      "use": "Context only; Phase B subscriber acceptance remains suspended and is not resumed."
+    },
+    {
+      "path": "docs/camera-platform/acceptance/NEX-ODM-ACCEPTANCE-SPEC-003.md",
+      "scope": "Canonical synthetic ODM acceptance case definitions and harness contracts.",
+      "use": "Requirement mapping only; no acceptance runner or services executed."
+    }
+  ],
+  "requirement_mapping_policy": "Links are package/path-level subject-matter candidates. They are not per-test acceptance traceability; the API-package mapping is explicitly pending test-level validation."
+}
