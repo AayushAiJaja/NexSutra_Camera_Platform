@@ -19,6 +19,9 @@ import (
 )
 
 const ffmpegDiagnosticLimit = 8 * 1024
+const rtspPublisherRuntimeEnabled = false
+
+var ErrRTSPPublishingDisabled = errors.New("virtual-lab RTSP publishing is disabled pending a secure publisher")
 
 type Runtime struct {
 	CameraID    string    `json:"camera_id"`
@@ -58,6 +61,7 @@ type Manager struct {
 	ready          readinessCheck
 	startupTimeout time.Duration
 	removeTimeout  time.Duration
+	allowPublisher bool
 }
 
 func NewManager(cfg Config) (*Manager, error) {
@@ -101,6 +105,9 @@ func (m *Manager) Status(id string) (Runtime, error) {
 }
 
 func (m *Manager) Start(ctx context.Context, id string) (Runtime, error) {
+	if !m.allowPublisher {
+		return Runtime{}, ErrRTSPPublishingDisabled
+	}
 	if err := ctx.Err(); err != nil {
 		return Runtime{}, err
 	}
@@ -259,14 +266,6 @@ func (m *Manager) Start(ctx context.Context, id string) (Runtime, error) {
 	}
 
 	target := m.config.RTSPBaseURL + "/" + c.cfg.RTSPPath
-	if m.config.MediaMTXPublisherUsername != "" && m.config.MediaMTXPublisherPassword != "" {
-		targetURL, parseErr := url.Parse(target)
-		if parseErr != nil {
-			return Runtime{}, errors.New("configured MediaMTX publishing URL is invalid")
-		}
-		targetURL.User = url.UserPassword(m.config.MediaMTXPublisherUsername, m.config.MediaMTXPublisherPassword)
-		target = targetURL.String()
-	}
 	process, err := m.factory(producerCtx, c.cfg, file, target)
 	if err != nil {
 		reason := "media producer could not start"
@@ -847,6 +846,9 @@ func redactURLs(value string) string {
 }
 
 func launchFFmpeg(ctx context.Context, camera CameraConfig, file, target string) (Process, error) {
+	if !rtspPublisherRuntimeEnabled {
+		return nil, ErrRTSPPublishingDisabled
+	}
 	probe := ffmpegcmd.CommandContext(ctx, "ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "default=noprint_wrappers=1:nokey=1", file)
 	probeStderr := &boundedBuffer{limit: ffmpegDiagnosticLimit}
 	probe.Stderr = probeStderr

@@ -1,6 +1,8 @@
 # NEX-CAM-FFMPEG-ENV-ISOLATION-001 — implementation report
 
-**Disposition:** implementation and focused verification complete; independent reviews and owner acceptance remain pending. This correction does not resume or qualify Phase B.
+**Disposition:** implementation, focused verification and independent reviews are complete. The owner accepted PR #6 at commit `7966f3764b5a31e340d549825f5b85d5d87803e6` within its verified environment-isolation scope. This does not claim full sandbox or runtime qualification and does not by itself resume or qualify Phase B.
+
+**Status correction provenance:** the original opening disposition incorrectly said that independent reviews remained pending, while the review section and linked findings recorded both reviews as complete. This correction aligns the opening with those records and the owner's decision in `docs/camera-platform/tasks/NEX-CAM-RTSP-CONTAINMENT-001.md` at instruction commit `1824ee3e58012ad6ac95c7bec2ccca36ac29ee71`. PR #6 itself is not rewritten; the decision accepts its verified scope only.
 
 ## Baselines and authority
 

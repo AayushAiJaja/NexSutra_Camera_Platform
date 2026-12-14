@@ -26,7 +26,7 @@ func TestLoadConfigValidatesThreeIndependentSourcesAndPathsWithSpaces(t *testing
 	if err = os.WriteFile(path, raw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	cfg, err := LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "development", false)
+	cfg, err := LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "development", false, "", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -35,10 +35,23 @@ func TestLoadConfigValidatesThreeIndependentSourcesAndPathsWithSpaces(t *testing
 	}
 }
 
+func TestLoadConfigRejectsCredentialBearingRTSPBaseURL(t *testing.T) {
+	for _, raw := range []string{
+		"rtsp://synthetic-user:synthetic-password@mediamtx:8554",
+		"rtsp://mediamtx:8554/camera?token=synthetic-password",
+		"rtsp://mediamtx:8554/camera#synthetic-password",
+	} {
+		_, err := LoadConfig("unused-config.json", t.TempDir(), raw, "http://mediamtx:9997", "control-token", "development", false, "", "")
+		if err == nil {
+			t.Errorf("credential-bearing RTSP base URL was accepted: %q", raw)
+		}
+	}
+}
+
 func TestLoadConfigRejectsMissingAndEscapingFiles(t *testing.T) {
 	root := t.TempDir()
 	path := writeConfig(t, root, []string{"missing.mov", "ok.mov", "ok.mov"})
-	if _, err := LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "development", false); err == nil {
+	if _, err := LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "development", false, "", ""); err == nil {
 		t.Fatal("missing source file accepted")
 	}
 	if err := os.WriteFile(filepath.Join(root, "ok.mov"), []byte("video"), 0600); err != nil {
@@ -52,7 +65,7 @@ func TestLoadConfigRejectsMissingAndEscapingFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	path = writeConfig(t, root, []string{"escape.mov", "ok.mov", "ok.mov"})
-	if _, err := LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "development", false); err == nil {
+	if _, err := LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "development", false, "", ""); err == nil {
 		t.Fatal("source symlink escaping media root accepted")
 	}
 }
@@ -74,11 +87,11 @@ func TestLoadConfigRejectsDuplicateIDsPathsAndUnsafeHookMode(t *testing.T) {
 	cameras[1].ID = cameras[0].ID
 	raw, _ = json.Marshal(cameras)
 	_ = os.WriteFile(path, raw, 0600)
-	if _, err = LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "development", false); err == nil {
+	if _, err = LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "development", false, "", ""); err == nil {
 		t.Fatal("duplicate identity accepted")
 	}
 	path = writeConfig(t, root, []string{"a.mov", "b.mov", "c.mov"})
-	if _, err = LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "production", true); err == nil {
+	if _, err = LoadConfig(path, root, "rtsp://mediamtx:8554", "http://mediamtx:9997", "token", "production", true, "", ""); err == nil {
 		t.Fatal("test hooks accepted outside development")
 	}
 }
