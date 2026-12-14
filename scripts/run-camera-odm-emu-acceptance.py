@@ -122,7 +122,8 @@ def dotenv_value(value: str) -> str:
 def redact_sensitive(text: str, sensitive_values: list[str]) -> str:
     for value in sorted({item for item in sensitive_values if len(item) >= 16}, key=len, reverse=True):
         text = text.replace(value, "[REDACTED]")
-    return text
+    lines = [line.rstrip() for line in text.splitlines()]
+    return "\n".join(lines) + ("\n" if text.endswith("\n") else "")
 
 
 def agents_stopped_successfully(services: list[dict]) -> bool:
@@ -132,6 +133,19 @@ def agents_stopped_successfully(services: list[dict]) -> bool:
     return len(agents) == 2 and set(names) == expected and len(set(names)) == 2 and all(
         item.get("State", "").lower() == "exited" and item.get("ExitCode") == 0 for item in agents
     )
+
+
+def sanitized_service_inventory(raw: str) -> str:
+    """Keep only runtime state; omit project labels, host paths and bind sources."""
+    parsed = json.loads(raw) if raw.lstrip().startswith("[") else [json.loads(line) for line in raw.splitlines() if line.strip()]
+    safe = [{key: item[key] for key in ("Service", "State", "Health", "ExitCode") if key in item}
+            for item in parsed if isinstance(item, dict)]
+    return json.dumps(safe, indent=2, sort_keys=True) + "\n"
+
+
+def sanitized_agent_inventory(items: list[dict]) -> list[dict]:
+    return [{key: item[key] for key in ("Service", "State", "ExitCode") if key in item}
+            for item in items if isinstance(item, dict)]
 
 
 def compose_cmd(project: str, env_file: pathlib.Path, *args: str) -> list[str]:
@@ -296,7 +310,7 @@ def main() -> int:
         # Graceful stop must close both SDK/encoder lifetimes before project teardown.
         run(compose_cmd(project, env_path, "stop", "camera-agent-a", "camera-agent-b"), timeout=60)
         stopped = run(compose_cmd(project, env_path, "ps", "--all", "--format", "json"), capture=True, timeout=30).stdout
-        (evidence / "compose-stopped-services.json").write_text(stopped + ("\n" if not stopped.endswith("\n") else ""), encoding="utf-8")
+        (evidence / "compose-stopped-services.json").write_text(sanitized_service_inventory(stopped), encoding="utf-8")
         agent_stopped = False
         try:
             parsed = json.loads(stopped) if stopped.lstrip().startswith("[") else [json.loads(line) for line in stopped.splitlines() if line.strip()]
@@ -304,7 +318,7 @@ def main() -> int:
             agent_stopped = agents_stopped_successfully(agent_services)
         except (json.JSONDecodeError, AttributeError, TypeError):
             pass
-        (evidence / "agents-stopped.json").write_text(json.dumps({"agents_exited": agent_stopped, "agent_services": agent_services if "agent_services" in locals() else []}, indent=2) + "\n", encoding="utf-8")
+        (evidence / "agents-stopped.json").write_text(json.dumps({"agents_exited": agent_stopped, "agent_services": sanitized_agent_inventory(agent_services if "agent_services" in locals() else [])}, indent=2) + "\n", encoding="utf-8")
         logs = run(compose_cmd(project, env_path, "logs", "--no-color", "camera-agent-a", "camera-agent-b"), capture=True, check=False, timeout=30).stdout or ""
         logs = redact_sensitive(logs, sensitive_values)
         (evidence / "agent-logs.redacted.txt").write_text(logs, encoding="utf-8")
@@ -323,8 +337,24 @@ def main() -> int:
             failure_output = captured.decode("utf-8", "replace") if isinstance(captured, bytes) else captured
         if env_path and env_path.exists():
             try:
+                # Preserve task-owned agents' graceful shutdown and log evidence on failures too.
+                run(compose_cmd(project, env_path, "stop", "camera-agent-a", "camera-agent-b"),
+                    capture=True, check=False, timeout=60)
+                stopped = run(compose_cmd(project, env_path, "ps", "--all", "--format", "json"),
+                              capture=True, check=False, timeout=30).stdout or "[]"
+                (evidence / "compose-stopped-services.json").write_text(sanitized_service_inventory(stopped), encoding="utf-8")
+                try:
+                    parsed = json.loads(stopped) if stopped.lstrip().startswith("[") else [json.loads(line) for line in stopped.splitlines() if line.strip()]
+                    agent_services = [item for item in parsed if item.get("Service") in {"camera-agent-a", "camera-agent-b"}]
+                    agents_stopped = agents_stopped_successfully(agent_services)
+                except (json.JSONDecodeError, AttributeError, TypeError):
+                    agent_services, agents_stopped = [], False
+                (evidence / "agents-stopped.json").write_text(json.dumps({"agents_exited": agents_stopped, "agent_services": sanitized_agent_inventory(agent_services)}, indent=2) + "\n", encoding="utf-8")
+                agent_logs = run(compose_cmd(project, env_path, "logs", "--no-color", "camera-agent-a", "camera-agent-b"), capture=True, check=False, timeout=30).stdout or ""
+                agent_logs = redact_sensitive(agent_logs, sensitive_values)
+                (evidence / "agent-logs.redacted.txt").write_text(agent_logs, encoding="utf-8")
                 status = run(compose_cmd(project, env_path, "ps", "--format", "json"), capture=True, check=False, timeout=30)
-                (evidence / "compose-status.json").write_text(status.stdout or "[]\n", encoding="utf-8")
+                (evidence / "compose-status.json").write_text(sanitized_service_inventory(status.stdout or "[]\n"), encoding="utf-8")
                 logs = run(compose_cmd(project, env_path, "logs", "--no-color", "--tail", "100"), capture=True, check=False, timeout=30)
                 sanitized = logs.stdout or ""
                 sanitized = redact_sensitive(sanitized, sensitive_values)

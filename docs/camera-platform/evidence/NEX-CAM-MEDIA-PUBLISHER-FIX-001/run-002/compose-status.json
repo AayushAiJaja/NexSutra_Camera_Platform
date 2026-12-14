@@ -1,0 +1,44 @@
+[
+  {
+    "ExitCode": 0,
+    "Health": "healthy",
+    "Service": "browser-test",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "healthy",
+    "Service": "camera-platform",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "healthy",
+    "Service": "camera-webrtc-server",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "",
+    "Service": "mediamtx",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "",
+    "Service": "signaling-gateway-a",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "",
+    "Service": "signaling-gateway-b",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "",
+    "Service": "tls-gateway",
+    "State": "running"
+  }
+]

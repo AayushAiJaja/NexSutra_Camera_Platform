@@ -1,0 +1,41 @@
+[
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "get_status",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-get_status-296346680975247",
+    "response_request_id": "b2b-odm-camera-a-get_status-296346680975247",
+    "result": "PASS",
+    "result_state": {
+      "stream_error": "",
+      "stream_state": "STOPPED",
+      "streaming": false
+    }
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "get_capabilities",
+    "execution_state": "COMPLETED",
+    "http_status": 200,
+    "request_id": "b2b-odm-camera-a-get_capabilities-296346687068622",
+    "response_request_id": "b2b-odm-camera-a-get_capabilities-296346687068622",
+    "result": "PASS",
+    "result_state": {}
+  },
+  {
+    "accepted": true,
+    "camera_id": "odm-camera-a",
+    "command": "start_stream",
+    "error_code": "COMMAND_FAILED",
+    "error_message": "stream could not be started",
+    "execution_state": "FAILED",
+    "http_status": 200,
+    "kind": "semantic_rejection",
+    "request_id": "b2b-odm-camera-a-start_stream-296346694320039",
+    "response_request_id": "b2b-odm-camera-a-start_stream-296346694320039",
+    "result": "FAIL"
+  }
+]

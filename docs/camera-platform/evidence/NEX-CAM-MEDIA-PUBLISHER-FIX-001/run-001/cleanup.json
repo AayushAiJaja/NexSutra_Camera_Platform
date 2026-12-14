@@ -1,0 +1,9 @@
+{
+  "containers_removed": true,
+  "networks_removed": true,
+  "cleanup_check_complete": true,
+  "published_ports": false,
+  "credentials_and_certificates_removed": true,
+  "agents_stopped_before_teardown": true,
+  "agent_logs_secret_scan_clear": true
+}
