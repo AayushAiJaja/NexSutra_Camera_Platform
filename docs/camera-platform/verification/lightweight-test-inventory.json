@@ -15,13 +15,36 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 2,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestUnifiedMediaAgentPropagatesCodecConfiguration",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestProvisionForCameraRequiresOneMatchingActiveDevice",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 1,
+        "U1": 1,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-CMD-CAMERA-PLATFORM-BOUNDARY",
@@ -31,7 +54,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -40,7 +63,35 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 3,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestCameraEntrypointDoesNotImportISPAdapters",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestStartupGateAllowsOnlyMediaCallbackUntilRecoveryCompletes",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 3,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-CMD-CAMERA-PLATFORM-CONTROL_ROUTING",
@@ -50,13 +101,31 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 1,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestBuildCameraControlRouterSelectsConfiguredSources",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 1,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-CMD-CAMERA-PLATFORM-DEVICE_ADMIN_AUTH",
@@ -69,7 +138,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -77,7 +146,35 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 3,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestDeviceCredentialAdminAuthorizer",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDeviceCredentialAdminAuthorizerRejectsUntrustedNetwork",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDeviceCredentialAdminAuthorizerRequiresStrongConfiguredToken",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 3,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-ADAPTERS-ONVIF-ADAPTER",
@@ -87,7 +184,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -96,7 +193,35 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 3,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestAdapterStableCanonicalCameraAndVendorNeutralProfiles",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAdapterSupportsConfiguredCanonicalCameraID",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAdapterRejectsDuplicateConfiguredSourceIdentity",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 3,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-ADAPTERS-ONVIF-CLIENT",
@@ -106,7 +231,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -114,7 +239,50 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 6,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestReadOnlyONVIFOperationsNormalizeDeviceAndProfiles",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestONVIFServiceEndpointMustStayOnConfiguredOrigin",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestONVIFClientDoesNotFollowRedirects",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestONVIFMapsAuthTimeoutMalformedAndSOAPFaults",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSafeFaultCodeIncludesOnlyBoundedCodeValues",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestONVIFDigestIsNotPlainPassword",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 6,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-ADAPTERS-VIRTUALCAMERALAB-ADAPTER",
@@ -124,7 +292,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -132,7 +300,35 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 3,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestAdapterNormalizesStableIndependentCameraInventory",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAdapterRejectsMalformedAndUnknownCameraData",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAdapterRequestTimeoutIsBounded",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 3,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-API-HTTP",
@@ -145,7 +341,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L3",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Focused local API tests mapped as subject-matter candidates for subscriber authorization/media grants; Go toolchain unavailable.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -154,7 +350,45 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 5,
-      "requirement_mapping_confidence": "CANDIDATE_PATH_BASED_PENDING_PER_TEST_VALIDATION"
+      "requirement_mapping_confidence": "CANDIDATE_PATH_BASED_PENDING_PER_TEST_VALIDATION",
+      "test_cases": [
+        {
+          "name": "TestCameraPlatformCanonicalRoutesAndDemoIsolation",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAuthenticatedSubscriberClaimsOwnsAndReleasesCamera",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestClaimUsesVerifiedBFFPrincipalAndRejectsUnauthenticatedRequest",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestConfiguredPolicyRejectsCrossTenantCameraGrants",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandAuthorizationAndCorrelationBoundary",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 5,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-API-MEDIAMTX_INTEGRATION",
@@ -166,8 +400,8 @@
       ],
       "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_NO_SERVICES",
-      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "execution_eligibility": "EXCLUDED_SERVICE_INTEGRATION",
+      "eligibility_reason": "Each test case is classified individually; this suite requires a service and remains excluded.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -176,7 +410,25 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 1,
-      "requirement_mapping_confidence": "CANDIDATE_PATH_BASED_PENDING_PER_TEST_VALIDATION"
+      "requirement_mapping_confidence": "CANDIDATE_PATH_BASED_PENDING_PER_TEST_VALIDATION",
+      "test_cases": [
+        {
+          "name": "TestMediaMTXExternalAuthAndRevocation",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 1,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-CATALOG-CONTROL",
@@ -186,13 +438,31 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 1,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestControlRouterUsesConfiguredCameraIDsAndFallback",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 1,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-CATALOG-SERVICE",
@@ -202,13 +472,31 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 1,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestCompositeProviderPreservesAvailableCameraWhenOneSourceFails",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 1,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-CREDENTIALS",
@@ -221,7 +509,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L3",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -229,7 +517,100 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 16,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestCredentialIssueRotationAndRestartPersistence",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCredentialRevocationClosesActiveSessionAndRejectsReconnect",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDeviceAgentReturnsTerminalCredentialErrorOnActiveRevocation",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestRevokedCredentialCanOnlyRecoverThroughExplicitRotation",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestExpiredCredentialAndUnavailableStoreFailClosed",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestActiveSessionExpiresAtCredentialDeadline",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandFailsClosedWhenPersistentCredentialStoreUnavailable",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestEnrollmentFailsClosedWhenCredentialStoreUnavailable",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandCancellationDuringPersistentCredentialLookupPreservesSession",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandDeadlineDuringPersistentCredentialLookupPreservesSession",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCredentialAdminRequiresExplicitAuthorizationAndReason",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCredentialAdminRejectsBrowserOriginAndSecurePlainHTTP",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestClaimSecretAdminEndpointRequiresOperatorAndReturnsSecretOnce",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestEnrollmentTicketCannotRaceCredentialRevocation",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestNewServerWithCredentialStoreFailsClosedOnListError",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestPersistentRegistryAndFakeStoreEnforceCredentialHashUniqueness",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 16,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-IDENTITY_DENIAL_STATE",
@@ -242,7 +623,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L3",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -250,7 +631,25 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 1,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestUnknownEnrollmentAndUnauthenticatedAdministrationLeaveNoTransientOrDurableState",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 1,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-POSTGRESSTORE-STORE_INTEGRATION",
@@ -262,8 +661,8 @@
       ],
       "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_NO_SERVICES",
-      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "execution_eligibility": "EXCLUDED_SERVICE_INTEGRATION",
+      "eligibility_reason": "Each test case is classified individually; this suite requires a service and remains excluded.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -271,7 +670,25 @@
         "database"
       ],
       "declared_test_function_count": 1,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestPostgresCredentialLifecyclePersistsAtomicAudit",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 1,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-POSTGRESSTORE_FAULT_INTEGRATION",
@@ -283,8 +700,8 @@
       ],
       "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_NO_SERVICES",
-      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "execution_eligibility": "EXCLUDED_SERVICE_INTEGRATION",
+      "eligibility_reason": "Each test case is classified individually; this suite requires a service and remains excluded.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -293,7 +710,60 @@
         "database"
       ],
       "declared_test_function_count": 8,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestODM3ID02ID03ID05ID07PostgresEnrollmentDenialsHaveNoSideEffects",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestODM3ID08PostgresUnauthorizedAdminCannotMutateAnyIdentity",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestODM3ID09PostgresExpiredCredentialCannotEnrollOrKeepSession",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestODM3ID11ID12ID13ID14PostgresRotationWinsBarrierHeldReconnect",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestODM3TCID15PostgresEnrollmentStoreErrorFailsClosedWithPeer",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestODM3TCID16PostgresCommandStoreErrorDoesNotDispatchOrInvalidate",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestODM3TCID17PostgresCommandLookupCallerCancellation",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestODM3TCID18PostgresCommandLookupDeadline",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 8,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-CONNECTIVITY-SERVER",
@@ -306,7 +776,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L3",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -314,7 +784,160 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 28,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestEnrollmentAndAuthenticatedCommandCorrelation",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestEnrollmentRejectsUnknownExpiredRevokedAndWrongCredentials",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestThreeDevicesRemainIndependentAndDuplicateConnectionRejected",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestHeartbeatTimeoutDisconnectsAndCommandAuthorization",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandTimeoutAndDisconnectFailPendingWork",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandWritePreservesCallerCancellation",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandCanceledBeforeSessionLookupReturnsCallerCancellation",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandDeadlineBoundsLifecycleLockWait",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandCallerDeadlineWhileAwaitingAckAndResult",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandContextErrorPreservesFirstTerminationCause",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandCancellationWhileWaitingForWriteGate",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandTerminalOutcomeIsStableDuringBlockedWrite",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandStagesDuplicateAckAndEarlyResultUntilWriteSuccess",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandWriteFailureAndInternalDeadlineAreClassifiedAndCleaned",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandSimultaneousCancellationAndDisconnectCompletesExactlyOnce",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandTerminalOrderingAfterDispatch",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandCancellationOrDisconnectWinsOverFailedBlockedWrite",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestStagedResponsesAreDiscardedWhenWriteFails",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDeviceReplacementBeforeWriteClaimDoesNotDispatchOnOldGeneration",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestOldSessionCleanupCannotRemoveReplacementOrRedirectPendingCommand",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestConcurrentCommandsRemainCorrelatedOnSameDevice",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandsOnDifferentDevicesProgressIndependently",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestOversizedOrMalformedWebSocketMessageClosesSession",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestProvisioningAndEnvelopeValidation",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDeviceAgentConnectsSendsHeartbeatAndReconnects",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLabOperatorRoutesRequireDevelopmentToken",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestTransportRequiresTLSOutsideDevelopmentAndAgentVerifiesCertificates",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAgentRejectsCanonicalCameraMappingMismatch",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 28,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-DEVICEAGENT-SUPERVISOR",
@@ -328,13 +951,36 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 2,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestSupervisorStopsSiblingAfterCredentialRevocation",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSupervisorStopsAllClientsOnParentCancellation",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 2,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-FFMPEGCMD-COMMAND",
@@ -343,8 +989,8 @@
       "requirement_links": [],
       "dependencies": "External process invoked by test source; inspect exact test before any execution.",
       "gate": "L4",
-      "execution_eligibility": "NOT_SELECTED",
-      "eligibility_reason": "External process boundary is outside the focused in-process allowlist.",
+      "execution_eligibility": "CONDITIONAL_EXTERNAL_EXECUTABLE_REVIEW",
+      "eligibility_reason": "Individual tests classified C1; inspect exact child executable and media behavior before any future Go run. Toolchain is also unavailable.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -353,7 +999,35 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 3,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestCommandEnvironmentIsEmptyForRealChild",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestCommandContextKeepsResolvedExecutableAndNonNilEmptyEnvironment",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestProcessEnvironmentHelper",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 3,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-IDENTITY-CONFIG",
@@ -365,13 +1039,56 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L3",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 6,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestSecureConfigRequiresExplicitCompleteTrustMapping",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSessionEncryptionKeyMustBeBase64Encoded32Bytes",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSecurePrincipalMappingDoesNotRequireCameraAssignments",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDevelopmentProfileDoesNotInferSecureProfile",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSecureConfigAllowsHTTPOnlyForLoopbackURLs",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestProductionCannotSelectDevelopmentProfile",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 6,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-IDENTITY-HTTP",
@@ -383,7 +1100,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L3",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -391,7 +1108,65 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 9,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestSecureLoginSessionAndLocalLogout",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestVerifiedSessionProtectsAPIAndLogoutRevokesAccess",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestExpiredServerSessionAndUnconfiguredDevelopmentFixtureAreRejected",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoopbackHTTPLoginKeepsSecureCookiesAndExactOrigin",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSecureLoginRejectsOriginStateMappingReplayAndCSRF",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestOIDCCallbackExchangesCodeServerSideAndUsesBoundReturnURI",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSessionStoreUncertaintyFailsClosed",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLogoutRejectsWrongOriginAndCSRF",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLogoutFailuresDoNotReportSuccess",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 9,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-IDENTITY-OIDC",
@@ -403,7 +1178,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L3",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -411,7 +1186,30 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 2,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestAuthorizationURLPreservesOIDCParametersWithoutForcingReauthentication",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestIDTokenSignatureAndClaimsAreValidated",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 2,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-IDENTITY-POSTGRESSTORE-STORE_INTEGRATION",
@@ -422,8 +1220,8 @@
       ],
       "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_NO_SERVICES",
-      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "execution_eligibility": "EXCLUDED_SERVICE_INTEGRATION",
+      "eligibility_reason": "Each test case is classified individually; this suite requires a service and remains excluded.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -431,7 +1229,25 @@
         "database"
       ],
       "declared_test_function_count": 1,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestPersistentSessionSurvivesStoreReplacementAndExpires",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 1,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-IDENTITY-POSTGRESSTORE-STORE",
@@ -442,8 +1258,8 @@
       ],
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L3",
-      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "execution_eligibility": "EXCLUDED_SERVICE_INTEGRATION",
+      "eligibility_reason": "Each test case is classified individually; this suite requires a service and remains excluded.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -451,7 +1267,25 @@
         "database"
       ],
       "declared_test_function_count": 1,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestProtectedSessionFieldsAreAuthenticatedCiphertext",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 1,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-MEDIA-SERVICE",
@@ -464,7 +1298,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L3",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -473,7 +1307,130 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 22,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestDemoCameraListReadsOnlyExplicitlyAssignedCameras",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCreateRequiresConfiguredDemoAssignmentAndValidProfile",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCreateAuthorizedDoesNotRequireDemoSubscriberAssignment",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestProtectedPathsReturnsUniqueConfiguredPaths",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestPlaybackGrantValidatesScopeExpiryAndRevocation",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSessionBoundRenewalRotatesCredentialWithoutCreatingAnotherReader",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSessionBoundRenewalRejectsExpiredGrantWithoutResurrection",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestEarlyGrantExpiryCallbackReschedulesTimer",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestRevokePrincipalAndCameraTerminatesOnlyMatchingViewerSessions",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestFailedKickLeavesRevokedGrantAndRetryableSessionID",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestGrantExpiryTerminatesActiveWebRTCSession",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestConcurrentViewerCredentialsRemainIsolated",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestHTTPWebRTCSessionKickerUsesAuthenticatedV3KickEndpoint",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestHTTPWebRTCSessionKickerTreatsNotFoundAsAlreadyTerminated",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestReconcileProtectedWebRTCSessionsEnumeratesAndSelectivelyKicks",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestReconcileProtectedWebRTCSessionsFailsClosedOnInvalidList",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestReconcileRequiresSessionsToDisappearAfterKick",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMissingMediaMappingIsExplicit",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestProfileScopedMappingDoesNotAuthorizeOtherProfiles",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestUnknownCameraIsNotFound",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestNewServiceRejectsSharedMediaPathAcrossCameras",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSessionExpiresAndIsRemoved",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 22,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-MEDIAIO-MEDIAIO",
@@ -483,13 +1440,31 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 1,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestAccessUnitReleaseRunsCallbackExactlyOnceConcurrently",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 1,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-OWNERSHIP-OWNERSHIP",
@@ -502,13 +1477,36 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L3",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 2,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestNewClaimSecretIsHighEntropyEncodedAndHashOnly",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestClaimSecretParsersRejectWrongLengthAndEncoding",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 2,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-OWNERSHIP-POSTGRESSTORE-STORE_INTEGRATION",
@@ -520,8 +1518,8 @@
       ],
       "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_NO_SERVICES",
-      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "execution_eligibility": "EXCLUDED_SERVICE_INTEGRATION",
+      "eligibility_reason": "Each test case is classified individually; this suite requires a service and remains excluded.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -529,7 +1527,45 @@
         "database"
       ],
       "declared_test_function_count": 5,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestOwnershipClaimLifecyclePersistsAndRevokesAtomically",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestConcurrentSubscribersCannotBothClaimCamera",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestProvisionRequiresUnrevokedUnexpiredDeviceCredential",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestClaimRequiresDeviceCredentialStillActive",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestOwnershipPersistsAcrossFreshPostgresPool",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 5,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-AGENT_LIFECYCLE",
@@ -543,7 +1579,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -551,7 +1587,40 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 4,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestLocalAndSignalingCommandsShareOneMediaOwner",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestRootCancellationStopsActiveSessionMedia",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSignalingReconnectRestartsEncodedVideoSource",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLocalStatusAndCommandsWithoutSession",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 4,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-MEDIA_FILE_INTEGRATION",
@@ -564,8 +1633,8 @@
       ],
       "dependencies": "Integration fixture/service indicated by filename; external DB, MediaMTX, or media input must be individually verified.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_NO_SERVICES",
-      "eligibility_reason": "This baseline task starts no services and does not qualify integration tests.",
+      "execution_eligibility": "EXCLUDED_SERVICE_INTEGRATION",
+      "eligibility_reason": "Each test case is classified individually; this suite requires a service and remains excluded.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -574,7 +1643,45 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 5,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestFileMediaVideoOnlyProducesSilentPCMU",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestFileMediaLoopTimestampResetKeepsVideoAndAudio",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestFileMediaRejectsCorruptAndNoVideoWithoutStartingProducer",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestFileMediaReapsProcessWhenFirstFrameFails",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        },
+        {
+          "name": "TestFileProducerProcessHelper",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 5,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-MEDIA_FILE",
@@ -587,14 +1694,47 @@
       ],
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
-      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "execution_eligibility": "CONDITIONAL_EXTERNAL_EXECUTABLE_REVIEW",
+      "eligibility_reason": "Individual tests classified C1; inspect exact child executable and media behavior before any future Go run. Toolchain is also unavailable.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 4,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestValidateMediaFileConfinesReadableRegularFiles",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestNewAgentMediaSourceConfiguration",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestH264IsExplicitSyntheticOnlyOptIn",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestOptimizedAssetDetection",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 3,
+        "U2": 0,
+        "C1": 1,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-MEDIA",
@@ -607,8 +1747,8 @@
       ],
       "dependencies": "External process invoked by test source; inspect exact test before any execution.",
       "gate": "L4",
-      "execution_eligibility": "NOT_SELECTED",
-      "eligibility_reason": "External process boundary is outside the focused in-process allowlist.",
+      "execution_eligibility": "CONDITIONAL_EXTERNAL_EXECUTABLE_REVIEW",
+      "eligibility_reason": "Individual tests classified C1; inspect exact child executable and media behavior before any future Go run. Toolchain is also unavailable.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -616,7 +1756,55 @@
         "external_process"
       ],
       "declared_test_function_count": 7,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestMediaControllerRepeatedStartStop",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestMediaControllerConcurrentStartStop",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestMediaControllerSerializesConcurrentStartAndStop",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestMediaControllerUnexpectedProcessExitAndRecovery",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestMediaControllerStartupFailure",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestMediaControllerReportsSanitizedFileConfigurationError",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestMediaProcessHelper",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 7,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-MOCK_SDK",
@@ -630,7 +1818,7 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -638,7 +1826,80 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 12,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestMockSDKProfilesSeparateHardwareSDKAndAgentCapabilities",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKDeviceAndEncoderLifetimesAreIndependent",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKShutdownSerializesWithEncoderStartup",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKProfilesDeliverH264ThroughAgentPipeline",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKMissingInitialH264KeyframeRecoversAtPeriodicIDR",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKInitializationFailureIsFatalAndExplicit",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKAgentOwnsOneDeviceLifetimeAcrossRunAndCancellation",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKEncoderStartupStallHonorsCancellation",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKReadCancellationClosesEncoderPromptly",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKBufferOwnershipAndExactlyOnceRelease",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKFaultsPreserveKeyframeGateAndTimestampDiscontinuity",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMockSDKAgentConfigKeepsVP8DefaultAndH264DevelopmentOnly",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 12,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-PROTOCOL",
@@ -652,13 +1913,61 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 7,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestMessageValidationRejectsUnknownCommandAndVersion",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMessageValidationRequiresTypedStatusPayload",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCommandResponseRequiresCommandSpecificPayload",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestWaitResponseTimesOut",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestNewAgentRejectsUnsafeSignalingURL",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestNewAgentRequiresSecureSignalingOutsideDevelopment",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestNewAgentRequiresIdentityAndSignalingConfiguration",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 7,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-SERVER_LIFECYCLE",
@@ -672,7 +1981,7 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -680,7 +1989,55 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 7,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestStopDuringPublisherCreationClosesLatePublisher",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDisconnectDuringPublisherCreationClosesLatePublisher",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDisconnectCancelsSessionAndFailsPendingCommands",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestPublisherFailureBackoffAndRetry",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestRepeatedPublisherStartStopAndExactlyOnceCleanup",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestPublisherCompletionAfterSessionReplacementCannotInstall",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestConcurrentEnsureAndStopAreSafe",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 7,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-SESSION",
@@ -694,7 +2051,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -703,7 +2060,35 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 3,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestNewServerRejectsSharedMediaPathAcrossCameras",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestWebRTCDataChannelCommandRoundTripAndAuth",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestWebRTCSessionReconnectsTwentyTimesWithoutGoroutineGrowth",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 3,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-VIDEO_CODEC",
@@ -717,13 +2102,36 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
       "source_dependency_markers": [],
       "declared_test_function_count": 2,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestServerVideoCodecIsOptInAndRejectsMismatchedRTPTracks",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestH264PionTrackEmitsRFC6184RTPAnd90KHzTimestamps",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 2,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-VIDEO_SOURCE_H264",
@@ -736,8 +2144,8 @@
       ],
       "dependencies": "External process invoked by test source; inspect exact test before any execution.",
       "gate": "L4",
-      "execution_eligibility": "NOT_SELECTED",
-      "eligibility_reason": "External process boundary is outside the focused in-process allowlist.",
+      "execution_eligibility": "CONDITIONAL_EXTERNAL_EXECUTABLE_REVIEW",
+      "eligibility_reason": "Individual tests classified C1; inspect exact child executable and media behavior before any future Go run. Toolchain is also unavailable.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -746,7 +2154,50 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 6,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestSyntheticH264SourceFailsClosedForMissingOrInvalidExecutable",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestSyntheticH264SourceReadContextCancellationUnblocksRead",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestAnnexBReaderPreservesNALUnitsAcrossStartCodeSizes",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSyntheticH264SourceEmitsAccessUnitsAndRecoversAtIDR",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestSyntheticH264SourceUsesExactRationalTimebaseAt29FPS",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        },
+        {
+          "name": "TestSyntheticH264SourceCloseUnblocksReadAndReapsProcess",
+          "tier": "C1",
+          "current_disposition": "NOT_ELIGIBLE_UNTIL_EXTERNAL_EXECUTABLE_AND_MEDIA_SIDE_EFFECTS_ARE_INSPECTED; Go toolchain also absent"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 1,
+        "U2": 0,
+        "C1": 5,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-VIDEO_SOURCE",
@@ -759,8 +2210,8 @@
       ],
       "dependencies": "External process invoked by test source; inspect exact test before any execution.",
       "gate": "L4",
-      "execution_eligibility": "NOT_SELECTED",
-      "eligibility_reason": "External process boundary is outside the focused in-process allowlist.",
+      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "NOT_RUN",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -769,7 +2220,75 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 11,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestEncodedVideoSourceOpenReadCloseLifecycle",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestEncodedVideoReadCancellationClosesSource",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestEncodedVideoOpenHonorsCancellationAndClosesPartialSource",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAccessUnitReturnedWithErrorIsReleased",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAccessUnitBufferReleasedExactlyOnceOnWriteFailure",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestTimestampConversionAndDiscontinuityHandling",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDiscontinuityDropsDeltaFramesUntilKeyframe",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestIVFParserPreservesTimestampAndVP8KeyframeMetadata",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestIVFSourceMarksTimestampResetAsDiscontinuity",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSyntheticVP8SourceProducesEncodedAccessUnits",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSourceControllerRestartAndOpenFailureCleanup",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 11,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-SIGNALING-WHIP",
@@ -783,7 +2302,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -792,7 +2311,30 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 2,
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "test_cases": [
+        {
+          "name": "TestWHIPNegotiationCancellationClosesPendingRequest",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestWHIPNegotiationAlreadyCanceled",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 2,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-TALKBACK-CODEC",
@@ -802,7 +2344,7 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -810,7 +2352,45 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 5,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestEncodeDecodeToneProducesMeasurablePCM",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestPCMUDecodesSilence",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMemorySpeakerWindowRMSTracksTalkAndSilence",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestRTPSequenceValidation",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestConfigRejectsUnsafePathsAndURLs",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 5,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-TALKBACK-SESSION",
@@ -819,8 +2399,8 @@
       "requirement_links": [],
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
-      "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "execution_eligibility": "EXCLUDED_SERVICE_INTEGRATION",
+      "eligibility_reason": "Each test case is classified individually; this suite requires a service and remains excluded.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -828,7 +2408,35 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 3,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestCoordinatorRejectsDuplicateCameraOwner",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestReceiveBoundsCaptureDuration",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMediaMTXTalkbackEndToEnd",
+          "tier": "I1",
+          "current_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 2,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 1,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-TALKBACK-TRANSPORT",
@@ -838,7 +2446,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -847,7 +2455,40 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 4,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestDeleteResourceStatusHandling",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestFailedNegotiationReportsSessionCleanupError",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMalformedSDPResponseStillDeletesWHIPResource",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDeleteResourceReportsNetworkFailure",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 4,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-VIRTUAL-LAB-CONFIG",
@@ -857,7 +2498,7 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -865,7 +2506,45 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 5,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestLoadConfigValidatesThreeIndependentSourcesAndPathsWithSpaces",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadConfigRejectsCredentialBearingRTSPBaseURL",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadConfigRejectsMissingAndEscapingFiles",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadConfigRejectsDuplicateIDsPathsAndUnsafeHookMode",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSafeIDsRejectSeparators",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 5,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-VIRTUAL-LAB-HTTP",
@@ -875,7 +2554,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -884,7 +2563,35 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 3,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestServerControlAuthAndLabHooksAreOptIn",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAuthenticatedAPICannotBypassRTSPPublisherContainment",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestServerCommandLifecycleAndIndependentStatus",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 3,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-VIRTUAL-LAB-MANAGER",
@@ -894,7 +2601,7 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -902,7 +2609,130 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 22,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestIndependentCameraStreamsAndFailureIsolation",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestRTSPPublisherIsDisabledBeforeReadinessOrProcessCreation",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestFFmpegFactoryIsDisabledBeforeLaunchingChildren",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestConcurrentRepeatedStartStopIsIdempotent",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestFFmpegArgumentsRouteEachCameraAndMapOnlyMediaTracks",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMediaStreamTypesIdentifiesVideoAndOptionalAudio",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestReadinessFailureAndOfflineRejectStart",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestStopDuringStartupCancelsFactoryAndLeavesNoStartingState",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestPublisherExitBeforeReadyIncludesExitStatusAndRuntimeFailure",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestPublisherExitAndStartupCancellationBothReadyPrefersExitDiagnostic",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestConcurrentStopAndPublisherExitPreservesIntentionalCancellation",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestPublisherAliveUntilReadinessDeadlineIsReportedAndCleaned",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestPublisherReadyWithinExistingDeadline",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestFailedStartupCanBeExplicitlyRestarted",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCallerTimeoutCleansPublisherBeforeReturningAndAllowsRestart",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCallerCancellationAtReadinessCleansPublisher",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestRepeatedStopRestartLifecycle",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestConcurrentStartsCreateOnePublisher",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCleanupFailureIsReportedAndBlocksDuplicateStart",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestBoundedDiagnosticCaptureAndSanitization",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestUnexpectedPublisherExitClearsStreamingRuntime",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestStaleReadyPathCannotBeAdopted",
+          "tier": "U1",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 22,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CAMERA-VIRTUALCAMERA-CATALOG",
@@ -912,7 +2742,7 @@
       "dependencies": "In-process HTTP/WebSocket test server or loopback fixture; no Docker service intended.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -920,7 +2750,35 @@
         "local_http_or_socket"
       ],
       "declared_test_function_count": 3,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestCatalogEntriesExposeIndependentCameraProfiles",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCatalogEntriesAreVisibleThroughCanonicalCameraAPI",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestNewCatalogEntriesRejectsMalformedAndDuplicateEntries",
+          "tier": "U2",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 3,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-CONFIG-CONFIG",
@@ -930,7 +2788,7 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -938,7 +2796,115 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 19,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestLoadDefaults",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadForCameraIgnoresISPConfiguration",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoopbackHTTPAuthRequiresLoopbackListener",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSecureMediaGrantLifetimeDoesNotOutliveBFFIdleSession",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDevelopmentFixtureMediaCredentialsRejectedOutsideDevelopment",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCameraLabConfigIsOptionalButExplicitWhenEnabled",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadCameraCatalogConfig",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestParseVirtualCameraCatalogRejectsMalformedAndDuplicateEntries",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestConfiguredCameraCatalogRequiresExistingControlClient",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadForISPDoesNotRequireCameraConfiguration",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadForRejectsUnknownMode",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadCORSOrigins",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadRejectsInvalidLogLevel",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadGenieACSConfigurationAndValidation",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadONVIFConfiguredCamerasResolveCredentialsFromEnvironment",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadRejectsInvalidONVIFConfiguration",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadMediaSessionConfiguration",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadVirtualOLTConfiguration",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestLoadVirtualBNGConfiguration",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 19,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "GO-INTERNAL-DOMAIN-DOMAIN",
@@ -948,7 +2914,7 @@
       "dependencies": "In-process unit test; module dependencies require preinstalled Go toolchain and cache.",
       "gate": "L2",
       "execution_eligibility": "BLOCKED_NO_GO_TOOLCHAIN",
-      "eligibility_reason": "Targeted Go suite; Go toolchain unavailable and installation/toolchain download prohibited.",
+      "eligibility_reason": "Tests are individually classified U0/U1/U2; execution is blocked because no Go toolchain is installed and Gate B has not been approved.",
       "result": "BLOCKED",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "build_constraints": [],
@@ -956,7 +2922,80 @@
         "media_or_encoder"
       ],
       "declared_test_function_count": 12,
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "test_cases": [
+        {
+          "name": "TestEntityIdentifierIsSourceScoped",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestRelationshipAuthorityAndValidityAreExplicit",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestRelationshipStatesRemainDistinctIncludingPartial",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestMetricDistinguishesZeroFromMissing",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestAvailabilityAndHealthAreSeparateDimensions",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSubscriberSessionSupportsPPPoEAndIPoE",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestSubscriberSessionCanRemainUncorrelatedAndFreshnessIsTemporal",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDHCPLeaseIsTemporal",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestIPAddressSupportsIPv4AndIPv6",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestDiagnosticSeverityConfidenceAndFiveDomains",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestProposedActionCatalogAndDistinctExecutionVerification",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        },
+        {
+          "name": "TestCapabilityIsNotAuthorization",
+          "tier": "U0",
+          "current_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE; otherwise eligible for a separately authorized offline gate"
+        }
+      ],
+      "package_initialization_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+      "individual_eligibility_summary": {
+        "U0": 12,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     }
   ],
   "python_tests": [
@@ -985,7 +3024,49 @@
         "network_client",
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "individual_test_cases": [
+        {
+          "name": "test_explicit_mapping",
+          "line": 10,
+          "tier": "U0"
+        },
+        {
+          "name": "test_stream_ready_and_offline",
+          "line": 16,
+          "tier": "U2"
+        },
+        {
+          "name": "test_gateway_failure_is_not_camera_offline",
+          "line": 29,
+          "tier": "U2"
+        },
+        {
+          "name": "test_api_does_not_call_acs",
+          "line": 35,
+          "tier": "U0"
+        },
+        {
+          "name": "test_management_survives_missing_registry",
+          "line": 44,
+          "tier": "U0"
+        },
+        {
+          "name": "test_dlink_camera_is_added_without_replacing_existing_fixtures",
+          "line": 48,
+          "tier": "U2"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 3,
+        "U1": 0,
+        "U2": 3,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "PY-SCRIPTS-TEST-MEDIAMTX-BROWSER-INTEGRATION",
@@ -1027,7 +3108,18 @@
         "docker",
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "individual_test_cases": [],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "PY-SCRIPTS-TESTS-TEST_CAMERA_DEVICE_AGENT_IMAGE_TARGETS",
@@ -1051,7 +3143,29 @@
         "docker",
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "individual_test_cases": [
+        {
+          "name": "test_ffmpeg_is_only_copied_into_acceptance_target",
+          "line": 30,
+          "tier": "U0"
+        },
+        {
+          "name": "test_mutation_detects_ffmpeg_added_to_implicit_default_target",
+          "line": 36,
+          "tier": "U0"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 2,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "PY-SCRIPTS-TESTS-TEST_CAMERA_ODM_EMU_ACCEPTANCE_RUNNER",
@@ -1080,7 +3194,84 @@
         "unittest"
       ],
       "source_dependency_markers": [],
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "individual_test_cases": [
+        {
+          "name": "test_command_semantic_failure_over_http_200_is_rejected",
+          "line": 22,
+          "tier": "U0"
+        },
+        {
+          "name": "test_command_semantic_success_requires_matching_correlation",
+          "line": 30,
+          "tier": "U0"
+        },
+        {
+          "name": "test_targeted_success_bit_mutation_is_detected",
+          "line": 39,
+          "tier": "U0"
+        },
+        {
+          "name": "test_publisher_timeout_keeps_start_command_correlation",
+          "line": 47,
+          "tier": "U0"
+        },
+        {
+          "name": "test_subprocess_timeout_is_passed_to_child_process",
+          "line": 52,
+          "tier": "C1"
+        },
+        {
+          "name": "test_runtime_images_are_built_one_service_at_a_time_before_start",
+          "line": 59,
+          "tier": "U1"
+        },
+        {
+          "name": "test_generated_environment_rejects_line_injection",
+          "line": 72,
+          "tier": "U0"
+        },
+        {
+          "name": "test_standalone_enrollment_and_session_credentials_are_redacted",
+          "line": 77,
+          "tier": "U0"
+        },
+        {
+          "name": "test_agent_shutdown_requires_successful_exit_status",
+          "line": 87,
+          "tier": "U0"
+        },
+        {
+          "name": "test_service_inventory_omits_host_paths_and_project_labels",
+          "line": 99,
+          "tier": "U0"
+        },
+        {
+          "name": "test_tls_services_get_distinct_leaves_with_scoped_sans",
+          "line": 104,
+          "tier": "C1"
+        },
+        {
+          "name": "test_certificate_mount_policy_keeps_ca_signing_key_on_host",
+          "line": 127,
+          "tier": "U0"
+        },
+        {
+          "name": "test_isolation_policy_rejects_published_ports_and_external_networks",
+          "line": 151,
+          "tier": "U0"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 10,
+        "U1": 1,
+        "U2": 0,
+        "C1": 2,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_ACCEPTANCE_IDENTITY_CASES",
@@ -1109,7 +3300,64 @@
         "unittest.mock"
       ],
       "source_dependency_markers": [],
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "individual_test_cases": [
+        {
+          "name": "test_client_requires_trusted_isolated_https_endpoint",
+          "line": 69,
+          "tier": "U0"
+        },
+        {
+          "name": "test_client_rejects_unverified_or_hostname_unchecked_tls_contexts",
+          "line": 75,
+          "tier": "U0"
+        },
+        {
+          "name": "test_request_uses_bearer_only_for_admin_and_never_returns_secret_fields",
+          "line": 86,
+          "tier": "U0"
+        },
+        {
+          "name": "test_canonical_cases_are_unique_and_missing_inventory_fails_closed",
+          "line": 99,
+          "tier": "U0"
+        },
+        {
+          "name": "test_absent_state_observation_is_blocked_not_passed",
+          "line": 122,
+          "tier": "U0"
+        },
+        {
+          "name": "test_empty_or_malformed_state_inventory_is_blocked_not_passed",
+          "line": 135,
+          "tier": "U0"
+        },
+        {
+          "name": "test_denial_requires_global_inventory_and_request_window_event_observer",
+          "line": 153,
+          "tier": "U0"
+        },
+        {
+          "name": "test_unknown_and_admin_denials_detect_transient_external_identity_side_effects",
+          "line": 189,
+          "tier": "U0"
+        },
+        {
+          "name": "test_missing_global_observer_never_passes_unknown_or_admin_denial",
+          "line": 230,
+          "tier": "U0"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 9,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_ACCEPTANCE_RUNNER",
@@ -1146,7 +3394,724 @@
         "database",
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "individual_test_cases": [
+        {
+          "name": "test_browser_command_probe_binds_identity_csrf_origin_and_remaining_timeout",
+          "line": 160,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_host_specification_manifest_pins_the_reviewed_addendum",
+          "line": 189,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_browser_compose_passes_all_host_pinned_slice_metadata",
+          "line": 198,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_only_readiness_probe_uses_api_request_context",
+          "line": 205,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_odm_browser_mounts_slice_runtime_helper_read_only",
+          "line": 215,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_agent_restart_wait_requires_host_observed_authenticated_state",
+          "line": 220,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_agent_restart_wait_fails_closed_for_wrong_identity_or_timeout",
+          "line": 247,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_agent_restart_readiness_rejects_late_observation",
+          "line": 261,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_agent_restart_readiness_requires_replacement_generation_and_new_signaling_heartbeat",
+          "line": 281,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_device_command_readiness_uses_authorized_read_only_command",
+          "line": 305,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_device_command_readiness_rejects_authorization_and_identity_errors",
+          "line": 327,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_device_command_readiness_times_out_only_on_transient_unavailable",
+          "line": 345,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_h3_host_media_observation_comes_from_task_owned_inventory",
+          "line": 368,
+          "tier": "U1"
+        },
+        {
+          "name": "test_agent_signaling_host_observation_shares_one_remaining_deadline",
+          "line": 412,
+          "tier": "U1"
+        },
+        {
+          "name": "test_agent_restore_failure_records_sanitized_operation_stage",
+          "line": 472,
+          "tier": "U1"
+        },
+        {
+          "name": "test_agent_restore_uses_full_container_ids_for_replacement_identity",
+          "line": 510,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_host_run_aggregation_rejects_incomplete_or_dirty_evidence",
+          "line": 643,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_identity_lifecycle_requires_exact_host_bound_case_inventory_and_side_effect_accounting",
+          "line": 679,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_identity_probe_results_are_registered_and_bound_by_the_host_runner",
+          "line": 779,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_identity_probe_temporary_ids_are_host_derivable_and_case_bound",
+          "line": 798,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_identity_case_verifier_rejects_malformed_required_boolean_and_order_evidence",
+          "line": 816,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_malformed_identity_observation_fails_through_final_aggregate_evaluator",
+          "line": 840,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_runner_fails_closed_when_any_mandatory_gate_is_unverified",
+          "line": 900,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_odm_smoke_is_separate_and_never_promotes_deferred_gates",
+          "line": 906,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_odm_modes_reject_skip_unit_before_environment_setup",
+          "line": 923,
+          "tier": "U1"
+        },
+        {
+          "name": "test_runtime_snapshot_skips_exited_container_for_docker_stats",
+          "line": 929,
+          "tier": "U1"
+        },
+        {
+          "name": "test_runtime_snapshot_marks_empty_stats_output_partial",
+          "line": 964,
+          "tier": "U1"
+        },
+        {
+          "name": "test_kill_and_reap_bounds_post_kill_wait",
+          "line": 987,
+          "tier": "U1"
+        },
+        {
+          "name": "test_browser_failure_diagnostics_survive_child_reap_timeout",
+          "line": 997,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_result_exit_zero_with_structured_fail_never_passes_criteria",
+          "line": 1022,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_result_cleanup_failure_never_passes_criteria",
+          "line": 1038,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_result_missing_file_is_blocked_and_cannot_pass",
+          "line": 1054,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_result_duplicate_or_missing_required_case_is_blocked",
+          "line": 1067,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_result_unexpected_failed_case_prevents_aggregate_pass",
+          "line": 1086,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_result_valid_semantics_are_required_before_pass",
+          "line": 1101,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_production_evaluator_rejects_broken_media_and_security_observations",
+          "line": 1116,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_result_rejects_process_failure_and_wrong_source",
+          "line": 1147,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_result_binds_task_and_specifications_to_host_expectations",
+          "line": 1170,
+          "tier": "U1"
+        },
+        {
+          "name": "test_h3_003_host_target_and_independent_media_inventory_are_enforced",
+          "line": 1202,
+          "tier": "U1"
+        },
+        {
+          "name": "test_invalid_enrollment_may_fail_closed_before_signaling",
+          "line": 1237,
+          "tier": "U1"
+        },
+        {
+          "name": "test_invalid_enrollment_rejects_authenticated_signaling_state",
+          "line": 1255,
+          "tier": "U1"
+        },
+        {
+          "name": "test_foreign_whep_grant_denial_is_bound_to_opposite_identity_and_camera",
+          "line": 1272,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_browser_result_rejects_duplicate_subscriber_identity",
+          "line": 1293,
+          "tier": "U1"
+        },
+        {
+          "name": "test_device_credentials_are_mounted_only_into_the_provisioner",
+          "line": 1307,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_browser_api_request_context_includes_the_task_ca",
+          "line": 1323,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_odm_compose_layer_is_opt_in_and_agents_are_control_network_only",
+          "line": 1331,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_mode_adds_only_two_camera_identity_mappings_and_private_agent_env",
+          "line": 1353,
+          "tier": "U1"
+        },
+        {
+          "name": "test_suspend_aware_deadline_counts_wall_time_when_monotonic_pauses",
+          "line": 1391,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_suspend_aware_deadline_uses_monotonic_time_during_normal_runtime",
+          "line": 1397,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_bounded_process_captures_output",
+          "line": 1403,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_authentik_discovery_is_ready_before_camera_platform_start",
+          "line": 1410,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_single_subscriber_mode_selects_only_the_single_subscriber_browser_case",
+          "line": 1420,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_four_subscriber_mode_selects_only_playback_recovery_and_restart_cases",
+          "line": 1425,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_playback_restart_mode_selects_only_focused_single_subscriber_case",
+          "line": 1436,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_four_feed_mode_selects_only_concurrent_startup_and_renewal_gate",
+          "line": 1441,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_four_camera_fixture_generates_distinct_visible_media_markers",
+          "line": 1448,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_frame_observation_is_not_blocked_by_unresponsive_webrtc_stats",
+          "line": 1456,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_browser_process_and_page_crashes_are_reported_and_fail_acceptance",
+          "line": 1465,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_api_request_diagnostics_capture_pending_route_and_response_time",
+          "line": 1473,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_compose_override_minimum_version_is_checked_before_preflight",
+          "line": 1480,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_readiness_requires_exact_configured_issuer",
+          "line": 1491,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_authentik_timeout_diagnostic_identifies_path_without_query",
+          "line": 1496,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_get_error_detail_is_bounded_and_redacts_secrets",
+          "line": 1504,
+          "tier": "U1"
+        },
+        {
+          "name": "test_oidc_challenge_wait_does_not_block_callback_navigation",
+          "line": 1519,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_oidc_unsupported_challenge_waits_for_pending_callback",
+          "line": 1527,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_all_disposable_compose_networks_must_block_egress",
+          "line": 1535,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_gate_a_rejects_foreign_container_attached_to_project_network",
+          "line": 1542,
+          "tier": "U1"
+        },
+        {
+          "name": "test_gate_a_accepts_only_own_containers_attached_to_project_network",
+          "line": 1549,
+          "tier": "U1"
+        },
+        {
+          "name": "test_gate_a_resolves_display_name_then_verifies_exact_network_attachment",
+          "line": 1555,
+          "tier": "U1"
+        },
+        {
+          "name": "test_gate_a_verifies_docker_desktop_ep_key_against_network_endpoint_id",
+          "line": 1562,
+          "tier": "U1"
+        },
+        {
+          "name": "test_gate_a_rejects_stale_network_endpoint_attachment",
+          "line": 1569,
+          "tier": "U1"
+        },
+        {
+          "name": "test_gate_a_rejects_network_id_mismatch",
+          "line": 1577,
+          "tier": "U1"
+        },
+        {
+          "name": "test_gate_a_rejects_ep_key_with_wrong_endpoint_id",
+          "line": 1585,
+          "tier": "U1"
+        },
+        {
+          "name": "test_gate_a_rejects_name_reuse_with_a_different_container_id",
+          "line": 1592,
+          "tier": "U1"
+        },
+        {
+          "name": "test_gate_a_rejects_abbreviated_endpoint_ids",
+          "line": 1599,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_bootstrap_token_is_deleted_and_old_key_rejected",
+          "line": 1605,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_bootstrap_token_revocation_fails_if_old_key_still_works",
+          "line": 1615,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_bootstrap_token_revocation_fails_closed_on_unverified_error",
+          "line": 1620,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_bootstrap_token_must_be_confirmed_before_delete",
+          "line": 1626,
+          "tier": "U1"
+        },
+        {
+          "name": "test_failed_login_marks_only_login_failed_and_later_criteria_blocked",
+          "line": 1632,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_uninstrumented_case_failure_does_not_fail_unreached_criteria",
+          "line": 1645,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_gate_a_positive_isolation_violations_are_failures",
+          "line": 1653,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_blocked_case_preserves_proven_pass_and_fail_criteria",
+          "line": 1658,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_explicit_criterion_failure_preserves_prior_pass_and_blocks_downstream",
+          "line": 1663,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_callback_303_waits_for_registered_bff_origin",
+          "line": 1671,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_subscriber_camera_list_checks_canonical_camera_id_field",
+          "line": 1681,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_live_acceptance_emits_criterion_level_evidence",
+          "line": 1687,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_unaffected_viewer_pass_is_emitted_only_after_all_recovery_peers",
+          "line": 1700,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_playwright_locators_are_not_compared_by_python_object_identity",
+          "line": 1708,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_platform_restart_readiness_failure_is_explicit",
+          "line": 1713,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_browser_case_failure_uses_acceptance_criterion_key",
+          "line": 1719,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_private_runtime_is_removed_after_failure_when_teardown_succeeds",
+          "line": 1729,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_private_runtime_removal_failure_is_reportable",
+          "line": 1734,
+          "tier": "U1"
+        },
+        {
+          "name": "test_media_failure_diagnostics_are_bounded_and_redacted",
+          "line": 1740,
+          "tier": "U1"
+        },
+        {
+          "name": "test_media_diagnostics_redact_ice_and_show_edge_upstream_status",
+          "line": 1751,
+          "tier": "U1"
+        },
+        {
+          "name": "test_media_log_credential_scan_includes_every_diagnostic_service",
+          "line": 1769,
+          "tier": "U1"
+        },
+        {
+          "name": "test_odm_media_log_scan_includes_agent_credentials_and_agent_services",
+          "line": 1775,
+          "tier": "U1"
+        },
+        {
+          "name": "test_whep_error_body_omits_details_when_secret_registry_is_unavailable",
+          "line": 1797,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_media_failure_diagnostics_are_capped",
+          "line": 1805,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_failure_diagnostics_are_timestamped_bounded_and_redacted",
+          "line": 1814,
+          "tier": "U1"
+        },
+        {
+          "name": "test_provisioner_writes_secret_evidence_as_private_atomic_json",
+          "line": 1827,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_credentials_are_set_only_after_tls_verified_references",
+          "line": 1835,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_readiness_timeout_fails_without_retrying_writes",
+          "line": 1881,
+          "tier": "U1"
+        },
+        {
+          "name": "test_media_configuration_keeps_http_authorization_and_scopes_origins",
+          "line": 1902,
+          "tier": "U1"
+        },
+        {
+          "name": "test_fixture_environment_and_claim_output_are_private_and_separate",
+          "line": 1915,
+          "tier": "U1"
+        },
+        {
+          "name": "test_compose_environment_drops_ambient_fixture_overrides",
+          "line": 1937,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_resolved_bind_mounts_must_stay_in_worktree_or_private_runtime",
+          "line": 1951,
+          "tier": "U1"
+        },
+        {
+          "name": "test_missing_bind_mount_source_fails_preflight",
+          "line": 1966,
+          "tier": "U1"
+        },
+        {
+          "name": "test_remote_docker_endpoints_are_rejected",
+          "line": 1975,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_provisioner_mount_is_limited_to_claim_output_and_public_ca",
+          "line": 1982,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_authentik_blueprint_and_worker_never_receive_test_passwords_or_client_secret",
+          "line": 1992,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_claim_provisioner_targets_camera_control_alias_for_ip_allowlist",
+          "line": 2007,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_provisioner_waits_on_read_only_tls_control_route",
+          "line": 2016,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_subscriber_https_edge_exposes_test_health_routes_to_camera_platform",
+          "line": 2020,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_oidc_login_waits_for_origin_without_waiting_for_full_load_event",
+          "line": 2033,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_result_source_provenance_records_dirty_inputs_and_hash",
+          "line": 2039,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_runtime_shared_resource_pass_is_after_egress_probe",
+          "line": 2046,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_oidc_fixture_provisioning_precedes_bff_discovery_readiness",
+          "line": 2051,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_redis_runtime_volume_is_project_named",
+          "line": 2057,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_mediamtx_health_probe_does_not_require_anonymous_access",
+          "line": 2063,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_teardown_verification_rejects_leftover_project_resources",
+          "line": 2069,
+          "tier": "U1"
+        },
+        {
+          "name": "test_egress_verification_probes_every_internal_project_network",
+          "line": 2074,
+          "tier": "U1"
+        },
+        {
+          "name": "test_egress_verification_probes_all_shared_service_addresses_and_ports",
+          "line": 2089,
+          "tier": "U1"
+        },
+        {
+          "name": "test_egress_verification_fails_closed_when_probe_can_connect",
+          "line": 2117,
+          "tier": "U1"
+        },
+        {
+          "name": "test_egress_verification_distinguishes_probe_failure_from_allowed_egress",
+          "line": 2125,
+          "tier": "U1"
+        },
+        {
+          "name": "test_go_failure_diagnostics_redact_generated_passwords",
+          "line": 2133,
+          "tier": "U1"
+        },
+        {
+          "name": "test_failure_diagnostics_redact_bff_key_claim_secret_cookie_and_media_grant",
+          "line": 2149,
+          "tier": "U1"
+        },
+        {
+          "name": "test_playback_restart_diagnostics_are_retained_and_redacted",
+          "line": 2171,
+          "tier": "U1"
+        },
+        {
+          "name": "test_browser_runtime_crash_diagnostics_are_retained",
+          "line": 2189,
+          "tier": "U1"
+        },
+        {
+          "name": "test_malformed_private_secret_evidence_fails_closed",
+          "line": 2202,
+          "tier": "U1"
+        },
+        {
+          "name": "test_provisioner_failure_diagnostics_keep_safe_reason_and_redact_user_password",
+          "line": 2214,
+          "tier": "U1"
+        },
+        {
+          "name": "test_authentik_log_scan_reports_credential_names_without_values",
+          "line": 2226,
+          "tier": "U1"
+        },
+        {
+          "name": "test_https_edge_log_check_rejects_oidc_query_strings",
+          "line": 2240,
+          "tier": "U1"
+        },
+        {
+          "name": "test_media_log_scan_catches_dynamic_device_credentials_and_browser_values",
+          "line": 2249,
+          "tier": "U1"
+        },
+        {
+          "name": "test_ownership_postgres_tests_receive_private_database_and_migrations",
+          "line": 2267,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_odm_browser_receives_independently_generated_run_identity",
+          "line": 2273,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_media_inventory_rejects_duplicate_configured_path_identity",
+          "line": 2278,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_media_inventory_rejects_duplicate_api_path_records",
+          "line": 2282,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_media_inventory_rejects_malformed_expected_path_record",
+          "line": 2290,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_media_inventory_rejects_missing_null_and_string_readiness",
+          "line": 2294,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_media_inventory_does_not_hide_unready_publisher",
+          "line": 2305,
+          "tier": "UNKNOWN"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 70,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 71
+      }
     },
     {
       "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_HARNESS_SECURITY",
@@ -1185,7 +4150,59 @@
         "docker",
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "individual_test_cases": [
+        {
+          "name": "test_project_name_must_be_unique_disposable_value",
+          "line": 36,
+          "tier": "U0"
+        },
+        {
+          "name": "test_missing_or_invalid_observer_credentials_fail_explicitly",
+          "line": 48,
+          "tier": "U0"
+        },
+        {
+          "name": "test_observer_service_failure_is_distinct_from_auth_failure",
+          "line": 69,
+          "tier": "U0"
+        },
+        {
+          "name": "test_whep_diagnostics_capture_error_body_and_redact_sdp_credentials",
+          "line": 76,
+          "tier": "U1"
+        },
+        {
+          "name": "test_claim_secret_file_must_be_private_and_outside_repository",
+          "line": 120,
+          "tier": "U1"
+        },
+        {
+          "name": "test_compose_overlay_never_falls_back_to_shared_sim01",
+          "line": 133,
+          "tier": "U0"
+        },
+        {
+          "name": "test_fault_injection_rejects_foreign_container_before_exec",
+          "line": 139,
+          "tier": "C1"
+        },
+        {
+          "name": "test_fault_injection_executes_only_verified_container_id",
+          "line": 156,
+          "tier": "C1"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 4,
+        "U1": 2,
+        "U2": 0,
+        "C1": 2,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_ODM_ACCEPTANCE_VERIFIER",
@@ -1218,7 +4235,119 @@
       "source_dependency_markers": [
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "individual_test_cases": [
+        {
+          "name": "test_complete_source_bound_browser_result_passes",
+          "line": 44,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_zero_exit_with_structured_fail_is_rejected",
+          "line": 53,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_zero_exit_with_cleanup_fail_is_rejected",
+          "line": 62,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_missing_and_duplicate_cases_are_rejected",
+          "line": 71,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_unknown_status_wrong_sha_and_absent_cleanup_fail_closed",
+          "line": 88,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_missing_malformed_or_wrong_type_evidence_raises",
+          "line": 107,
+          "tier": "U1"
+        },
+        {
+          "name": "test_aggregate_never_defaults_missing_result_to_pass",
+          "line": 119,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_artifact_manifest_requires_existing_matching_digest_and_safe_path",
+          "line": 130,
+          "tier": "U1"
+        },
+        {
+          "name": "test_traceability_requires_executable_ids_for_each_requirement",
+          "line": 153,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_published_traceability_matrix_covers_both_specification_requirement_sets",
+          "line": 164,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_secret_canary_scan_returns_labels_never_values",
+          "line": 187,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_h3_002_malformed_duration_reaches_final_verdict_without_exception",
+          "line": 227,
+          "tier": "U1"
+        },
+        {
+          "name": "test_h3_001_timeline_and_h3_003_identity_negatives_reach_final_verdict",
+          "line": 270,
+          "tier": "U1"
+        },
+        {
+          "name": "test_all_eighteen_negative_fixtures_reach_final_acceptance_decision",
+          "line": 320,
+          "tier": "U1"
+        },
+        {
+          "name": "test_task_and_specification_binding_reaches_final_acceptance_decision",
+          "line": 411,
+          "tier": "U1"
+        },
+        {
+          "name": "test_all_positive_evidence_passes_the_same_acceptance_decision_chain",
+          "line": 461,
+          "tier": "U1"
+        },
+        {
+          "name": "test_missing_direct_media_inventory_blocks_final_acceptance",
+          "line": 505,
+          "tier": "U1"
+        },
+        {
+          "name": "test_incomplete_direct_media_inventory_blocks_final_acceptance",
+          "line": 521,
+          "tier": "U1"
+        },
+        {
+          "name": "test_only_intended_assertion_failure_counts_as_killed",
+          "line": 548,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_mutation_runner_uses_disposable_git_archive_and_restores_copy",
+          "line": 556,
+          "tier": "U1"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 10,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 10
+      }
     },
     {
       "test_id": "PY-SIMULATORS-MOBILE-CLIENT-TEST_SIMULATOR",
@@ -1267,7 +4396,104 @@
         "media_encoder_or_rtsp",
         "imported_hooks_or_agent_tools"
       ],
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "individual_test_cases": [
+        {
+          "name": "test_dashboard_has_four_independent_client_panels_and_controls",
+          "line": 138,
+          "tier": "I2"
+        },
+        {
+          "name": "test_assignment_errors_are_client_specific_and_no_camera_stop_is_sent",
+          "line": 155,
+          "tier": "I2"
+        },
+        {
+          "name": "test_protected_api_401_stops_viewer_but_network_failure_keeps_session",
+          "line": 175,
+          "tier": "I2"
+        },
+        {
+          "name": "test_auth_ui_login_logout_stale_session_and_second_login",
+          "line": 248,
+          "tier": "I2"
+        },
+        {
+          "name": "test_auth_ui_logout_pending_and_unknown_failure_states",
+          "line": 385,
+          "tier": "I2"
+        },
+        {
+          "name": "test_second_client_can_start_login_while_first_client_is_signed_in",
+          "line": 423,
+          "tier": "I2"
+        },
+        {
+          "name": "test_odm_browser_assignment_contract",
+          "line": 522,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_mediamtx_observer_authorization_fail_closed",
+          "line": 958,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_oidc_identity_and_owned_camera",
+          "line": 1583,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_odm_two_agent_secure_acceptance",
+          "line": 1731,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_single_subscriber_media_lifecycle",
+          "line": 2263,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_single_subscriber_playback_restart_cycles",
+          "line": 2429,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_four_camera_playback_independent_stop_restart_cycles_and_audio",
+          "line": 2506,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_shared_camera_viewers_are_independent",
+          "line": 2803,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_failure_isolation_and_recovery",
+          "line": 2972,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_persistent_bff_session_after_platform_restart",
+          "line": 3087,
+          "tier": "I2"
+        },
+        {
+          "name": "test_live_camemu_four_if015c_cameras_and_oidc_subscribers",
+          "line": 3481,
+          "tier": "I2"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 17,
+        "H1": 0,
+        "UNKNOWN": 0
+      }
     },
     {
       "test_id": "PY-VERIFICATION_WORKSPACE-.CLAUDE-HOOKS-TEST_HOOKS",
@@ -1295,7 +4521,64 @@
         "media_encoder_or_rtsp",
         "imported_hooks_or_agent_tools"
       ],
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "individual_test_cases": [
+        {
+          "name": "test_stash",
+          "line": 29,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_git",
+          "line": 35,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_mediamtx_and_evidence",
+          "line": 46,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_rollup_needs_clean_tree",
+          "line": 53,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_paths",
+          "line": 70,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_summary_block",
+          "line": 82,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_personal_details",
+          "line": 88,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_gofmt_and_python",
+          "line": 108,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_prints_summary",
+          "line": 136,
+          "tier": "UNKNOWN"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 9
+      }
     },
     {
       "test_id": "PY-VERIFICATION_WORKSPACE-.CLAUDE-SKILLS-FORMAT-CODE-TEST_INVARIANTS",
@@ -1318,7 +4601,39 @@
         "unittest"
       ],
       "source_dependency_markers": [],
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "individual_test_cases": [
+        {
+          "name": "test_literals_and_comments",
+          "line": 31,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_formatting_and_renames_pass",
+          "line": 39,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_changes_are_caught",
+          "line": 44,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_check_lists",
+          "line": 49,
+          "tier": "UNKNOWN"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 4
+      }
     },
     {
       "test_id": "PY-VERIFICATION_WORKSPACE-TOOLS-TEST_STATE",
@@ -1344,7 +4659,124 @@
         "unittest"
       ],
       "source_dependency_markers": [],
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "individual_test_cases": [
+        {
+          "name": "test_tree",
+          "line": 74,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_count_mismatch_refused",
+          "line": 89,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_rebuild_keeps_progress_and_refuses_losing_it",
+          "line": 95,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_spec_change_is_a_problem",
+          "line": 102,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_start_rules",
+          "line": 109,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_complete_with_all_evidence",
+          "line": 124,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_complete_refusals",
+          "line": 131,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_split_needs_own_id_import_may_use_alias",
+          "line": 158,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_expandable_leaf_takes_sub_ids",
+          "line": 168,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_parents_promote_and_reopen",
+          "line": 176,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_tampering_shows",
+          "line": 194,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_ready_order_and_pair",
+          "line": 204,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_rows",
+          "line": 214,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_cli_saves_and_refuses",
+          "line": 225,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_level0_gates_level2",
+          "line": 261,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_order_table_decides",
+          "line": 273,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_without_table_cam16_first",
+          "line": 280,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_component_waves",
+          "line": 284,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_order_table_must_cover_every_task",
+          "line": 308,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_chain_in_order",
+          "line": 329,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_work_only_on_the_step_branch",
+          "line": 350,
+          "tier": "UNKNOWN"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 21
+      }
     },
     {
       "test_id": "PY-VERIFICATION_WORKSPACE-TOOLS-TEST_STATUS_SUMMARY",
@@ -1371,7 +4803,89 @@
       "source_dependency_markers": [
         "imported_hooks_or_agent_tools"
       ],
-      "requirement_mapping_confidence": "UNMAPPED"
+      "requirement_mapping_confidence": "UNMAPPED",
+      "individual_test_cases": [
+        {
+          "name": "test_pass_needs_judged_coverage",
+          "line": 121,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_judgement_cannot_raise_a_failure",
+          "line": 136,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_stale_or_edited_results_are_not_shown",
+          "line": 141,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_results_in_the_state_file_are_refused",
+          "line": 170,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_plan_and_state_must_agree",
+          "line": 175,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_changed_criteria_and_new_log_lines_are_shown",
+          "line": 184,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_cases_cannot_be_dropped",
+          "line": 207,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_new_approval_is_flagged",
+          "line": 215,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_state_text_cannot_forge_output",
+          "line": 221,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_malformed_input_is_no_summary_and_removes_old_results",
+          "line": 228,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_edited_block_is_flagged",
+          "line": 243,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_out_of_date_state",
+          "line": 250,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_write_replaces_only_the_block",
+          "line": 255,
+          "tier": "UNKNOWN"
+        },
+        {
+          "name": "test_workspace_and_agent_changes_are_not_code_changes",
+          "line": 266,
+          "tier": "UNKNOWN"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 14
+      }
     },
     {
       "test_id": "PY-VIRTUAL-CAMERA-TESTS-TEST_CONFIG",
@@ -1384,9 +4898,9 @@
       ],
       "dependencies": "Emulator/device/media/RTSP dependencies identified by source markers; excluded from this run.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_MEDIA_OR_DEVICE_INTEGRATION",
-      "eligibility_reason": "Separate emulator/RTSP/FFmpeg or device path; not needed for prioritized local verification.",
-      "result": "NOT_RUN",
+      "execution_eligibility": "EXECUTED_GATE_A",
+      "eligibility_reason": "Inspected individual test cases; only local synthetic helpers and/or a test-owned loopback listener were used.",
+      "result": "PASS",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "declared_test_case_count": 4,
       "executed_test_case_count": 0,
@@ -1397,7 +4911,47 @@
       "source_dependency_markers": [
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "individual_test_cases": [
+        {
+          "name": "test_camera_defaults_and_public_identity",
+          "line": 14,
+          "tier": "U0"
+        },
+        {
+          "name": "test_requires_camera_selection_and_rejects_credentials_in_rtsp_url",
+          "line": 22,
+          "tier": "U0"
+        },
+        {
+          "name": "test_origin_and_dimensions_are_validated",
+          "line": 32,
+          "tier": "U0"
+        },
+        {
+          "name": "test_dotenv_loader_does_not_override_existing_environment_or_execute",
+          "line": 42,
+          "tier": "U0"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 4,
+        "U1": 0,
+        "U2": 0,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      },
+      "continuation_gate_a_result": {
+        "id": "PY-VIRTUAL-CAMERA-CONFIG",
+        "status": "PASS",
+        "test_cases_passed": 4,
+        "exit_code": 0,
+        "command": "PYTHONPATH=virtual-camera PYTHONDONTWRITEBYTECODE=1 python3 virtual-camera/tests/test_config.py",
+        "scope_note": "Pure configuration parsing/validation and non-executing dotenv behavior."
+      }
     },
     {
       "test_id": "PY-VIRTUAL-CAMERA-TESTS-TEST_FFMPEG_ENVIRONMENT",
@@ -1410,9 +4964,9 @@
       ],
       "dependencies": "Emulator/device/media/RTSP dependencies identified by source markers; excluded from this run.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_MEDIA_OR_DEVICE_INTEGRATION",
-      "eligibility_reason": "Separate emulator/RTSP/FFmpeg or device path; not needed for prioritized local verification.",
-      "result": "NOT_RUN",
+      "execution_eligibility": "EXECUTED_GATE_A",
+      "eligibility_reason": "Inspected individual test cases; only local synthetic helpers and/or a test-owned loopback listener were used.",
+      "result": "PASS",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "declared_test_case_count": 2,
       "executed_test_case_count": 0,
@@ -1430,7 +4984,37 @@
       "source_dependency_markers": [
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "individual_test_cases": [
+        {
+          "name": "test_capture_worker_child_receives_isolated_environment_and_stops",
+          "line": 39,
+          "tier": "C1"
+        },
+        {
+          "name": "test_rtsp_probe_child_receives_isolated_environment",
+          "line": 60,
+          "tier": "C1"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 2,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      },
+      "continuation_gate_a_result": {
+        "id": "PY-VIRTUAL-CAMERA-FFMPEG-ENV",
+        "status": "PASS",
+        "test_cases_passed": 2,
+        "exit_code": 0,
+        "command": "PYTHONPATH=virtual-camera PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s virtual-camera/tests -p test_ffmpeg_environment.py -v",
+        "scope_note": "Two test-owned Python child helpers; verifies isolated environment and worker cleanup; no real FFmpeg."
+      }
     },
     {
       "test_id": "PY-VIRTUAL-CAMERA-TESTS-TEST_ONVIF",
@@ -1443,9 +5027,9 @@
       ],
       "dependencies": "Emulator/device/media/RTSP dependencies identified by source markers; excluded from this run.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_MEDIA_OR_DEVICE_INTEGRATION",
-      "eligibility_reason": "Separate emulator/RTSP/FFmpeg or device path; not needed for prioritized local verification.",
-      "result": "NOT_RUN",
+      "execution_eligibility": "EXECUTED_GATE_A",
+      "eligibility_reason": "Inspected individual test cases; only local synthetic helpers and/or a test-owned loopback listener were used.",
+      "result": "PASS",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "declared_test_case_count": 8,
       "executed_test_case_count": 0,
@@ -1465,7 +5049,82 @@
         "docker",
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "individual_test_cases": [
+        {
+          "name": "test_device_information",
+          "line": 54,
+          "tier": "U0"
+        },
+        {
+          "name": "test_capabilities_advertise_only_real_device_and_media_services",
+          "line": 64,
+          "tier": "U2"
+        },
+        {
+          "name": "test_profiles_report_configured_h264_dimensions_and_rate",
+          "line": 77,
+          "tier": "U0"
+        },
+        {
+          "name": "test_password_digest_auth_rejects_missing_invalid_stale_and_replayed_tokens",
+          "line": 89,
+          "tier": "U0"
+        },
+        {
+          "name": "test_password_digest_accepts_go_rfc3339nano_timestamp",
+          "line": 101,
+          "tier": "U0"
+        },
+        {
+          "name": "test_unsupported_operation_returns_soap_fault_without_execution",
+          "line": 108,
+          "tier": "U0"
+        },
+        {
+          "name": "test_service_origin_and_path_must_match",
+          "line": 113,
+          "tier": "U0"
+        },
+        {
+          "name": "test_http_server_serves_soap_and_separate_status",
+          "line": 117,
+          "tier": "U2"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 6,
+        "U1": 0,
+        "U2": 2,
+        "C1": 0,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      },
+      "continuation_gate_a_result": {
+        "id": "PY-VIRTUAL-CAMERA-ONVIF",
+        "status": "PASS",
+        "test_cases_passed": 8,
+        "test_cases_failed": 0,
+        "command": "Split execution; see attempts. No single full-suite exit-0 command is claimed.",
+        "attempts": [
+          {
+            "command": "PYTHONPATH=virtual-camera PYTHONDONTWRITEBYTECODE=1 python3 virtual-camera/tests/test_onvif.py",
+            "exit_code": 1,
+            "passed_before_environment_error": 7,
+            "failed_assertions": 0,
+            "note": "One test-owned 127.0.0.1 bind was denied by sandbox."
+          },
+          {
+            "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=virtual-camera python3 -m unittest virtual-camera.tests.test_onvif.ONVIFProtocolTests.test_http_server_serves_soap_and_separate_status",
+            "exit_code": 0,
+            "passed": 1,
+            "note": "Same isolated loopback test passed outside sandbox; server cleaned up."
+          }
+        ],
+        "execution_mode": "split invocations; first sandbox-denied loopback bind was recovered with one targeted isolated pass"
+      }
     },
     {
       "test_id": "PY-VIRTUAL-DEVICES-TESTS-TEST_RTSP_PUBLISHER_CONTAINMENT",
@@ -1478,9 +5137,9 @@
       ],
       "dependencies": "Emulator/device/media/RTSP dependencies identified by source markers; excluded from this run.",
       "gate": "L4",
-      "execution_eligibility": "EXCLUDED_MEDIA_OR_DEVICE_INTEGRATION",
-      "eligibility_reason": "Separate emulator/RTSP/FFmpeg or device path; not needed for prioritized local verification.",
-      "result": "NOT_RUN",
+      "execution_eligibility": "EXECUTED_GATE_A",
+      "eligibility_reason": "Inspected individual test cases; only local synthetic helpers and/or a test-owned loopback listener were used.",
+      "result": "PASS",
       "evidence_reference": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json",
       "declared_test_case_count": 6,
       "executed_test_case_count": 0,
@@ -1496,7 +5155,57 @@
       "source_dependency_markers": [
         "media_encoder_or_rtsp"
       ],
-      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY"
+      "requirement_mapping_confidence": "PACKAGE_LEVEL_SUBJECT_MATTER_ONLY",
+      "individual_test_cases": [
+        {
+          "name": "test_healthcheck_entrypoint_is_executable",
+          "line": 64,
+          "tier": "C1"
+        },
+        {
+          "name": "test_publisher_rejects_credential_url_before_ffmpeg",
+          "line": 67,
+          "tier": "C1"
+        },
+        {
+          "name": "test_healthcheck_rejects_credential_url_before_ffprobe",
+          "line": 79,
+          "tier": "C1"
+        },
+        {
+          "name": "test_mac_publisher_rejects_credential_url_before_logging_or_ffmpeg",
+          "line": 91,
+          "tier": "C1"
+        },
+        {
+          "name": "test_mac_device_listing_does_not_pass_rtsp_credentials_to_ffmpeg",
+          "line": 112,
+          "tier": "C1"
+        },
+        {
+          "name": "test_credential_free_publisher_and_probe_keep_existing_behavior",
+          "line": 129,
+          "tier": "C1"
+        }
+      ],
+      "individual_tier_counts": {
+        "U0": 0,
+        "U1": 0,
+        "U2": 0,
+        "C1": 6,
+        "I1": 0,
+        "I2": 0,
+        "H1": 0,
+        "UNKNOWN": 0
+      },
+      "continuation_gate_a_result": {
+        "id": "PY-RTSP-PUBLISHER-CONTAINMENT",
+        "status": "PASS",
+        "test_cases_passed": 6,
+        "exit_code": 0,
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 virtual-devices/tests/test_rtsp_publisher_containment.py",
+        "scope_note": "Synthetic PATH tools only; shell publisher/healthcheck rejection and sanitized args/env; no real FFmpeg, RTSP service, network or credentials."
+      }
     }
   ],
   "limitations": [
@@ -1554,5 +5263,26 @@
       "use": "Requirement mapping only; no acceptance runner or services executed."
     }
   ],
-  "requirement_mapping_policy": "Links are package/path-level subject-matter candidates. They are not per-test acceptance traceability; the API-package mapping is explicitly pending test-level validation."
+  "requirement_mapping_policy": "Links are package/path-level subject-matter candidates. They are not per-test acceptance traceability; the API-package mapping is explicitly pending test-level validation.",
+  "eligibility_taxonomy": {
+    "U0": "Pure deterministic logic; no external process, network or service.",
+    "U1": "Mocks and/or task-local temporary files only.",
+    "U2": "Inspected test-owned loopback listener/client only.",
+    "C1": "External executable/process; requires command and child behavior inspection. Synthetic test-owned child tools are distinguished in case notes.",
+    "I1": "Service integration (database or media service).",
+    "I2": "Full subscriber/browser or multi-service integration.",
+    "H1": "Physical hardware.",
+    "UNKNOWN": "Insufficiently determined; ineligible."
+  },
+  "continuation_gate_a": {
+    "instruction_commit": "b235d612bd3e613959eb121cfd92e9e6eb79402d",
+    "source_commit_before_documentation": "b235d612bd3e613959eb121cfd92e9e6eb79402d",
+    "authorization_expiry": "2026-12-15T22:00:00Z",
+    "go_toolchain_disposition": "Gate B required; no toolchain downloaded or installed.",
+    "package_init_review": "No func init() or TestMain was found by repository-wide source scan; imported package initialization is not runtime-verified.",
+    "resource_sample": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/continuation-gate-a.json",
+    "python_new_passes": 20,
+    "previous_results_are_preserved": "Original baseline test-results.json retained without modification; continuation results are append-only in a new evidence file.",
+    "classification_method": "Individual test functions are enumerated. Tiering uses test name plus conservative shared test-file fixture/dependency markers; shared helpers inherit the higher-risk tier. No imported package init behavior is claimed as runtime verified."
+  }
 }

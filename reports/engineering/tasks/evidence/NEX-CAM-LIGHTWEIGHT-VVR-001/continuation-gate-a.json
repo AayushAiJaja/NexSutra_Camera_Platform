@@ -1,0 +1,213 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001 continuation Gate A",
+  "instruction_commit": "b235d612bd3e613959eb121cfd92e9e6eb79402d",
+  "execution_branch": "codex/nex-cam-lightweight-vvr-001",
+  "source_baseline": "099d0828f252b6aba60d37204c8ba69734218da8",
+  "documentation_source_commit": "b235d612bd3e613959eb121cfd92e9e6eb79402d",
+  "neaf": {
+    "tag": "v0.1.0-operational.2",
+    "commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+    "skills_applied": [
+      "specification",
+      "git-isolation",
+      "linux",
+      "secure engineering",
+      "software verification",
+      "reliability-recovery"
+    ],
+    "skills_checkout": "Pinned read-only NEAF checkout; no framework files modified."
+  },
+  "authorization": {
+    "risk": "LOW",
+    "expiry": "2026-12-15T22:00:00Z"
+  },
+  "go_toolchain_preflight": {
+    "go_mod_minimum": "1.26.0",
+    "previously_qualified_builder": "go1.27.5 linux/arm64 Docker build toolchain; prior host distribution provenance also identifies darwin/arm64",
+    "candidate": {
+      "version": "go1.27.5",
+      "os": "darwin",
+      "architecture": "arm64",
+      "filename": "go1.27.5.darwin-arm64.tar.gz",
+      "size_bytes": 68324942,
+      "sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
+      "official_source": "https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz",
+      "checksum_source": "https://go.dev/dl/?mode=json",
+      "release_notes": "https://go.dev/doc/devel/release#go1.27.5",
+      "release_date": "2026-12-08",
+      "security_maintenance": "Official release notes list security fixes in encoding/json, encoding/json/v2, mime, mime/multipart and net/http."
+    },
+    "go_executable": "ABSENT",
+    "module_cache_completeness": "NOT_VERIFIED; no Go executable available",
+    "download_or_install_attempted": false,
+    "gate_b": "NOT AUTHORIZED; stop before download/install",
+    "module_cache_size_kib": 98488,
+    "module_cache_size_bytes": 100851712,
+    "build_cache_size_kib": 177100,
+    "build_cache_size_bytes": 181350400,
+    "cache_size_method": "du -sk at preflight; sizes are allocated filesystem blocks, not proof that required module versions are cached."
+  },
+  "go_individual_test_classification": {
+    "total": 283,
+    "U0": 73,
+    "U1": 51,
+    "U2": 120,
+    "C1": 16,
+    "I1": 23,
+    "I2": 0,
+    "H1": 0,
+    "UNKNOWN": 0,
+    "future_local_U0_U2": 244,
+    "current_U0_U2_disposition": "BLOCKED_TOOLCHAIN_UNAVAILABLE",
+    "C1_disposition": "NOT ELIGIBLE UNTIL EXACT CHILD BEHAVIOR REVIEW",
+    "I1_disposition": "EXCLUDED_NO_SERVICE_STARTUP_AUTHORIZED",
+    "correction": "Previous aggregate 282-toolchain/1-integration split was incorrect; 22 PostgreSQL integration cases were not separated.",
+    "method": "Individual function names are retained; conservative U0/U1/U2/C1/I1 tier assignment uses test function names plus shared test-file fixtures/markers. If file-scoped fixture behavior is shared, the higher-risk tier is retained. Package-level Go init/TestMain scan recorded separately. This is static triage, not runtime proof."
+  },
+  "package_initialization_scan": {
+    "go_init_functions": 0,
+    "go_testmain_functions": 0,
+    "result": "No func init() or TestMain found by repository-wide source scan; imported package initialization not runtime-verified."
+  },
+  "new_python_results": [
+    {
+      "id": "PY-VIRTUAL-CAMERA-CONFIG",
+      "command": "PYTHONPATH=virtual-camera PYTHONDONTWRITEBYTECODE=1 python3 virtual-camera/tests/test_config.py",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "tier": "U0",
+      "note": "Initial direct invocation without PYTHONPATH failed import; corrected invocation passed.",
+      "attempts": [
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 python3 virtual-camera/tests/test_config.py",
+          "exit_code": 1,
+          "result": "Invocation blocked before discovery: virtual_camera package parent absent from sys.path."
+        },
+        {
+          "command": "PYTHONPATH=virtual-camera PYTHONDONTWRITEBYTECODE=1 python3 virtual-camera/tests/test_config.py",
+          "exit_code": 0,
+          "passed": 4,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "id": "PY-VIRTUAL-CAMERA-FFMPEG-ENV",
+      "command": "PYTHONPATH=virtual-camera PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s virtual-camera/tests -p test_ffmpeg_environment.py -v",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "tier": "C1 synthetic child",
+      "note": "Two test-owned Python helper subprocesses; environment isolation and stop/reap behavior; no real FFmpeg. Direct script invocation did not run discovery.",
+      "attempts": [
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 python3 virtual-camera/tests/test_ffmpeg_environment.py",
+          "exit_code": 0,
+          "tests_executed": 0,
+          "result": "File has no unittest.main entrypoint; this did not execute cases."
+        },
+        {
+          "command": "PYTHONPATH=virtual-camera PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s virtual-camera/tests -p test_ffmpeg_environment.py -v",
+          "exit_code": 0,
+          "passed": 2,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "id": "PY-VIRTUAL-CAMERA-ONVIF",
+      "command": "Split execution; see attempts.",
+      "exit_code": 0,
+      "passed": 8,
+      "failed": 0,
+      "tier": "U2 loopback",
+      "note": "Aggregate 8/8 pass across 7 in-process tests in initial run and one test-owned 127.0.0.1 case rerun outside sandbox. The initial command ended with an environment permission error, not an assertion failure.",
+      "attempts": [
+        {
+          "command": "PYTHONPATH=virtual-camera PYTHONDONTWRITEBYTECODE=1 python3 virtual-camera/tests/test_onvif.py",
+          "exit_code": 1,
+          "passed_before_environment_error": 7,
+          "failed_assertions": 0,
+          "blocked_case": "test_http_server_serves_soap_and_separate_status failed to bind test-owned ephemeral 127.0.0.1 listener under sandbox policy."
+        },
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=virtual-camera python3 -m unittest virtual-camera.tests.test_onvif.ONVIFProtocolTests.test_http_server_serves_soap_and_separate_status",
+          "exit_code": 0,
+          "passed": 1,
+          "sandbox": "outside sandbox under approved escalation; test only used ephemeral 127.0.0.1 listener and closed it."
+        }
+      ]
+    },
+    {
+      "id": "PY-RTSP-PUBLISHER-CONTAINMENT",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 virtual-devices/tests/test_rtsp_publisher_containment.py",
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "tier": "C1 synthetic child",
+      "note": "Temporary fake ffmpeg/ffprobe/curl/uname executables; no real media, external service, or network."
+    }
+  ],
+  "new_python_total": {
+    "passed": 20,
+    "failed": 0,
+    "not_run": 0,
+    "timeout_seconds_per_command": 30,
+    "serial": true
+  },
+  "historical_verifier_dependency": {
+    "status": "BLOCKED_BEFORE_DISCOVERY",
+    "declared_cases": 20,
+    "reason": "test_acceptance_runner.py eagerly loads missing isp_management_abstraction/scripts/run-subscriber-acceptance.py",
+    "dependency_kind": "Both reusable expected-result fixtures/constants and behavior APIs (apply_odm_browser_result, compute_acceptance_status); not fixture-only.",
+    "proposed_followup": "Separate pure fixtures and evidence evaluation contract from runtime runner in separately authorized test-maintenance work; do not restore broad legacy subscriber runner."
+  },
+  "resource_snapshot": {
+    "timestamp_utc": "2026-12-14T19:22:25Z",
+    "host": "macOS 15.7.4 arm64",
+    "host_memory_bytes": 8589934592,
+    "cpus": 8,
+    "disk_free_kib": 9632392,
+    "disk_free_approx_gib": 9.2,
+    "memory_pressure_free_percent": 40,
+    "swap_readback": "DENIED_BY_HOST_PERMISSION",
+    "process_enumeration": "DENIED_BY_HOST_PERMISSION",
+    "docker_ps": "DENIED_BY_DOCKER_API_PERMISSION",
+    "preexisting_docker_workload": "Previously observed ollama only; current readback denied; task started no Docker service."
+  },
+  "security_and_scope": {
+    "external_network_used": false,
+    "real_ffmpeg_used": false,
+    "docker_started": false,
+    "subscriber_runtime_resumed": false,
+    "product_or_test_source_modified": false,
+    "toolchain_downloaded_or_installed": false,
+    "neaf_modified": false
+  },
+  "disposition": "GATE_A_COMPLETE; GATE_B OWNER APPROVAL REQUIRED; NOT QUALIFIED",
+  "independent_verification_review": {
+    "status": "PASS_AFTER_CORRECTIONS",
+    "reviewer_role": "Independent camera testing and verification reviewer",
+    "review_scope": [
+      "per-test Go classification totals and previous aggregate correction",
+      "Python command/result arithmetic and scope",
+      "historical verifier dependency characterization",
+      "Go toolchain artifact version/size/checksum provenance",
+      "resource readings and Gate B boundary/expiry"
+    ],
+    "findings_incorporated": [
+      "Preserved separate ONVIF sandbox-denied attempt and successful isolated test rerun with actual exit statuses.",
+      "Changed cache sizes to du -sk measured values and explicitly stated that cache completeness is unverified.",
+      "Documented that Go per-test tiers conservatively use function names plus shared test-file fixtures/markers and are static triage, not call-graph proof."
+    ],
+    "runtime_qualification": "NOT ESTABLISHED"
+  },
+  "repository_verification": {
+    "remote": "https://github.com/rupesh007/NexSutra_Camera_Platform.git",
+    "execution_branch": "codex/nex-cam-lightweight-vvr-001",
+    "instruction_commit": "b235d612bd3e613959eb121cfd92e9e6eb79402d",
+    "pre_edit_branch_state": "clean at accepted PR #13 head c287aa6d672a5e5f978b96b134c5b1bada3be282",
+    "fast_forward": "verified instruction commit is a direct continuation and branch was fast-forwarded; no reset/rebase/cherry-pick"
+  }
+}

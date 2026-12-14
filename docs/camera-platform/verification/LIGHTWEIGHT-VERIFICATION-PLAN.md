@@ -4,7 +4,8 @@
 **Owner / risk / expiry:** Rupesh Basnet / LOW / `2026-12-15T22:00:00Z`
 
 **Execution branch:** `codex/nex-cam-lightweight-vvr-001`
-**Instruction commit:** `ddf374f0f327ee75b46bc4b5285f65a6b5a9a2c7`
+**Initial instruction commit:** `ddf374f0f327ee75b46bc4b5285f65a6b5a9a2c7`
+**Continuation instruction commit:** `b235d612bd3e613959eb121cfd92e9e6eb79402d`
 
 **Product baseline:** tag `v0.1.0-engineering.1`, commit `099d0828f252b6aba60d37204c8ba69734218da8`
 
@@ -38,6 +39,34 @@ The CAM functional contracts and several design proposals are explicitly propose
 3. Inspect each candidate test and imported helper for external services/processes, network, database, Docker, media tools, hooks, and side effects before allowing execution.
 4. Record toolchain availability/versions, `go.mod` requirements, Python test framework availability, cached-module policy, Docker status, disk, host memory pressure and swap.
 5. Classify every discovered test by dependency, gate, requirement mapping, eligibility and evidence reference. Do not execute imported hooks/agent configuration.
+
+### Continuation Gate A — refined inventory and additional Python checks
+
+This append-only continuation adds per-test resource classes U0/U1/U2/C1/I1/I2/H1/UNKNOWN. UNKNOWN is ineligible. The detailed per-function inventory is in `lightweight-test-inventory.json`; the original run evidence remains unchanged in `reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/test-results.json`.
+
+The Go inventory now separates 244 U0–U2 local tests (blocked by the absent host toolchain), 16 C1 external-process tests (not eligible until their exact child behavior is reviewed), and 23 I1 service integration tests (excluded because no services may start). The earlier aggregate description of 282 toolchain-blocked and one service-excluded Go test was inaccurate: it failed to separate 22 PostgreSQL integration cases. No Go test has run. The scan found no Go `init()` or `TestMain`; imported package initialization remains unverified without compilation.
+
+Additional explicitly selected Python checks passed: virtual camera config (4), FFmpeg child-environment isolation (2), ONVIF protocol/authentication and one test-owned loopback case (8), and RTSP publisher/healthcheck containment using synthetic child tools (6). No real FFmpeg, external endpoint, Docker service, or subscriber acceptance runtime was used. Exact commands, outcomes, invocation corrections and host snapshots are in [continuation-gate-a.json](../../../reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/continuation-gate-a.json).
+
+The verifier suite remains blocked because it imports the historical subscriber runner both for reusable expected-result fixtures and for runner behavior (`apply_odm_browser_result`, `compute_acceptance_status`, and related constants). Moving fixtures alone would not unblock its behavioral tests. A future test-only decoupling should separate pure evidence fixtures and evaluator contracts from the missing runtime runner; do not restore the broad legacy runner or modify tests under this task.
+
+### Gate B — owner decision required before toolchain preparation
+
+The previously qualified and currently official security-maintained candidate is Go 1.27.5 for darwin/arm64. The official archive is 68,324,942 bytes with SHA-256 `fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0`; official release metadata is at `https://go.dev/dl/?mode=json`, and the security release notes are at `https://go.dev/doc/devel/release#go1.27.5`. This is the builder used by the accepted dependency-remediation evidence. `go.mod` declares Go 1.26.0 as the module minimum; it does not identify the previous qualified toolchain.
+
+Proposed bounded preparation, subject to explicit owner approval:
+
+| Control | Proposal |
+|---|---|
+| Risk / expiry | LOW, only within the existing `2026-12-15T22:00:00Z` expiry; no extension. |
+| Artifact | `go1.27.5.darwin-arm64.tar.gz` from `https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz` (redirect to the official Go distribution host); verify the exact SHA-256 above against the official JSON and release page before extraction. No installer or system path. |
+| Isolated paths | Task-owned `/private/tmp/nex-cam-lightweight-vvr-001/{download,toolchain,gomod,gocache}`. Set `GOROOT`, `GOMODCACHE`, and `GOCACHE` explicitly; `GOTOOLCHAIN=local`. Remove only this task-owned directory at cleanup. |
+| Module resolution | First verify the existing cache against exact `go.mod`/`go.sum`. Prefer offline `GOPROXY=off`. If incomplete, stop rather than fetch modules until the owner explicitly approves the exact module-proxy/checksum endpoints and cache bound. No `go.mod`/`go.sum` edits. |
+| Disk | Archive is about 65.2 MiB. Proposed maximum task-owned footprint 4 GiB; require at least 8 GiB free before preparation and stop if free disk falls below 5 GiB. Current free disk is 9.2 GiB. |
+| Memory / CPU | Require at least 35% memory-pressure free, at least 1 GiB free swap, and no competing task workload; run serially with `GOMAXPROCS=2`, later `go test -p 1`. Stop if free pressure drops below 30% or swap below 1 GiB. Current memory-pressure free was 40%; swap readback and process enumeration were denied by host permissions, so those gates are presently unverified. |
+| Execution boundary | Gate B would only verify/extract the toolchain and inspect module-cache completeness. Go tests belong to a later explicitly authorized Gate C. No Docker or subscriber runtime work. |
+
+Do not begin Gate B until the owner accepts the exact artifact, network/cache scope, resource thresholds, risk, and unchanged expiry. If capacity gates cannot be measured or satisfied, defer Go execution to the approved remote engineering environment.
 
 ### L1 — syntax and static checks
 
