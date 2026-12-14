@@ -241,8 +241,11 @@ def choose_control_subnet() -> tuple[str, str]:
                         used.append(ipaddress.ip_network(config["Subnet"], strict=False))
         except (json.JSONDecodeError, ValueError, TypeError):
             fail("could not establish non-overlapping Docker network ranges")
+    # Docker's default bridge allocator can reserve a broader 172.16/12 pool
+    # after this preflight, even when current inspect output shows no overlap.
+    # Use a checked, less-common RFC1918 /24 outside that default pool.
     for third in range(240, 255):
-        network = ipaddress.ip_network(f"172.30.{third}.0/24")
+        network = ipaddress.ip_network(f"10.253.{third}.0/24")
         if all(not network.overlaps(other) for other in used):
             return str(network), str(network.network_address + 10)
     fail("no unused isolated Docker control subnet is available")

@@ -59,6 +59,15 @@ class ResolvedConfigTests(unittest.TestCase):
         self.assertNotIn("synthetic-sentinel-password-123", safe)
         self.assertIn("[redacted]", safe)
 
+    def test_control_subnet_avoids_docker_default_172_pool(self):
+        existing = [{"IPAM": {"Config": [{"Subnet": "172.30.0.0/16"}]}}]
+        results = [subprocess.CompletedProcess([], 0, stdout="existing-network\n"),
+                   subprocess.CompletedProcess([], 0, stdout=json.dumps(existing))]
+        with mock.patch.object(lab, "run", side_effect=results):
+            subnet, provisioner_ip = lab.choose_control_subnet()
+        self.assertEqual("10.253.240.0/24", subnet)
+        self.assertEqual("10.253.240.10", provisioner_ip)
+
     def test_accepts_exact_loopback_allowlist_and_internal_network(self):
         summary = self.validate(compose_config())
         self.assertEqual("PASS", summary["result"])
