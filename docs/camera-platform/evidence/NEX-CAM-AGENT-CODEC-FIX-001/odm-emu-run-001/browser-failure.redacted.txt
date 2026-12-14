@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 379, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 148, in main
+    wait_until(f"{camera} active MediaMTX publisher session", lambda path=spec["path"]: publisher_present(path), timeout=20)
+  File "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", line 29, in wait_until
+    raise TimeoutError(f"timed out waiting for {label}; last error={last_error or 'not ready'}")
+TimeoutError: timed out waiting for odm-camera-a active MediaMTX publisher session; last error=not ready

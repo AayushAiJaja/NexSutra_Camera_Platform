@@ -1,0 +1,14 @@
+Implementation candidate: 180f4450274d439d65e46cbaaa78ac34071acec1
+Go toolchain: golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+
+gofmt -w cmd/camera-device-agent/main.go cmd/camera-device-agent/main_test.go
+PASS (containerized Go 1.25 gofmt; network disabled)
+
+go test -count=1 -p 1 ./cmd/camera-device-agent ./internal/camera/signaling
+ok  isp_management_abstraction/cmd/camera-device-agent  0.004s
+ok  isp_management_abstraction/internal/camera/signaling  2.808s
+
+go vet -p 1 ./cmd/camera-device-agent ./internal/camera/signaling
+PASS (no diagnostics)
+
+The focused checks ran in one disposable container limited to 2 CPUs and 3 GiB RAM. Module and build caches were stored in a task-specific temporary host directory and removed after the checks. The runtime Compose build also compiled the implementation candidate’s three Go binaries successfully.

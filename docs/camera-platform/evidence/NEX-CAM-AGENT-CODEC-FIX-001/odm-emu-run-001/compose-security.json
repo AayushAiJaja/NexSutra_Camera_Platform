@@ -1,0 +1,8 @@
+{
+  "all_networks_internal": true,
+  "ca_signing_key_mounted": false,
+  "distinct_tls_leaf_keys": 4,
+  "docker_socket_mounted": false,
+  "independent_camera_wss_endpoints": true,
+  "published_host_ports": false
+}
