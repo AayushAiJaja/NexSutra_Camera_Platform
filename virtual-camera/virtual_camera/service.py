@@ -66,7 +66,8 @@ class CaptureWorker:
             try:
                 with self.log_path.open("ab") as capture_log:
                     process = subprocess.Popen(self.command(), stdin=subprocess.DEVNULL,
-                                               stdout=subprocess.DEVNULL, stderr=capture_log)
+                                               stdout=subprocess.DEVNULL, stderr=capture_log,
+                                               env={})
             except OSError as error:
                 with self._lock:
                     self._state = "START_FAILED"
@@ -96,7 +97,8 @@ def probe_rtsp(url, timeout=6):
                "-of", "json"]
     try:
         result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                stderr=subprocess.DEVNULL, timeout=timeout, check=False, text=True)
+                                stderr=subprocess.DEVNULL, timeout=timeout, check=False, text=True,
+                                env={})
     except subprocess.TimeoutExpired:
         return {"state": "UNAVAILABLE", "reason": "probe timed out"}
     if result.returncode != 0:
