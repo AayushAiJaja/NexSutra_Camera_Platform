@@ -49,6 +49,21 @@ def fail(message: str) -> "NoReturn":
     raise RuntimeError(message)
 
 
+def redact_compose_text(text: str, env_path: pathlib.Path) -> str:
+    try:
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            key, _, encoded = line.partition("=")
+            try:
+                value = json.loads(encoded)
+            except json.JSONDecodeError:
+                value = encoded
+            if isinstance(value, str) and len(value) >= 8:
+                text = text.replace(value, "[redacted]")
+    except OSError:
+        pass
+    return text
+
+
 def run(command: list[str], *, capture: bool = False, timeout: int = 60,
         cwd: pathlib.Path | None = None) -> subprocess.CompletedProcess:
     try:
@@ -65,17 +80,7 @@ def run(command: list[str], *, capture: bool = False, timeout: int = 60,
                 sanitized = exc.stdout
                 if "--env-file" in command:
                     env_path = pathlib.Path(command[command.index("--env-file") + 1])
-                    try:
-                        for line in env_path.read_text(encoding="utf-8").splitlines():
-                            key, _, encoded = line.partition("=")
-                            try:
-                                value = json.loads(encoded)
-                            except json.JSONDecodeError:
-                                value = encoded
-                            if isinstance(value, str) and len(value) >= 8:
-                                sanitized = sanitized.replace(value, "[redacted]")
-                    except OSError:
-                        pass
+                    sanitized = redact_compose_text(sanitized, env_path)
                 useful = [line.strip() for line in sanitized.splitlines()
                           if any(word in line.lower() for word in ("error", "invalid", "unsupported", "must", "failed", "cannot", "could not"))]
                 lines = useful or [line.strip() for line in sanitized.splitlines() if line.strip()]
@@ -562,7 +567,8 @@ def up(path: pathlib.Path) -> int:
     try:
         for service in ("camera-platform", "camera-webrtc-server", "odm-agent-a", "odm-agent-b"):
             run(compose_command(manifest, "build", "--pull=false", service), timeout=20 * 60)
-        run(compose_command(manifest, "up", "-d", "--no-build", "--wait", "--wait-timeout", "240", *INFRASTRUCTURE), timeout=8 * 60)
+        run(compose_command(manifest, "up", "-d", "--no-build", "--wait", "--wait-timeout", "240", *INFRASTRUCTURE),
+            capture=True, timeout=8 * 60)
         run(compose_command(manifest, "run", "--rm", "--no-deps", "acceptance-provisioner"), timeout=6 * 60)
         run(compose_command(manifest, "up", "-d", "--no-build", "--wait", "--wait-timeout", "120", "odm-agent-a", "odm-agent-b"), timeout=4 * 60)
         source_claims = runtime / "evidence" / "odm-claim-secrets.json"
@@ -579,6 +585,17 @@ def up(path: pathlib.Path) -> int:
         manifest["last_state"] = "up"
         write_private(runtime / "manifest.json", json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     except Exception:
+        try:
+            diagnostic = run(compose_command(manifest, "logs", "--tail", "80", "--no-color",
+                                             "camera-platform", "authentik-server", "authentik-worker", "authentik-gateway"),
+                              capture=True, timeout=60).stdout
+            diagnostic = redact_compose_text(diagnostic, pathlib.Path(manifest["env_file"]))
+            relevant = [line for line in diagnostic.splitlines()
+                        if any(word in line.lower() for word in ("error", "failed", "fatal", "exception", "traceback", "refused"))]
+            if relevant:
+                write_private(runtime / "evidence" / "startup-diagnostic.redacted.log", "\n".join(relevant[-100:]) + "\n")
+        except Exception:
+            pass
         resources = project_resources(manifest["project"])
         verify_project_resource_ownership(manifest["project"], resources)
         if any(resources.values()):

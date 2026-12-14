@@ -52,6 +52,13 @@ class ResolvedConfigTests(unittest.TestCase):
         with mock.patch.object(lab, "run", side_effect=clean):
             self.assertEqual("a" * 40, lab.require_clean_source("a" * 40))
 
+    def test_compose_failure_redaction_removes_synthetic_secret(self):
+        env = pathlib.Path(self.temp.name) / "compose.env"
+        env.write_text('SUBPILOT_TEST_PASSWORD="synthetic-sentinel-password-123"\n', encoding="utf-8")
+        safe = lab.redact_compose_text("startup failed for synthetic-sentinel-password-123", env)
+        self.assertNotIn("synthetic-sentinel-password-123", safe)
+        self.assertIn("[redacted]", safe)
+
     def test_accepts_exact_loopback_allowlist_and_internal_network(self):
         summary = self.validate(compose_config())
         self.assertEqual("PASS", summary["result"])
