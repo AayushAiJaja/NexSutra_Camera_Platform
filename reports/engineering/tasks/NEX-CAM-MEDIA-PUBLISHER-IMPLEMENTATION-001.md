@@ -4,7 +4,7 @@
 **Execution branch:** `codex/nex-cam-media-publisher-implementation-001`
 **Integrated instruction baseline:** `aba792888f4b25ddc9ba9e7ff61906cf130e6d60`
 **Accepted containment ancestor:** `013e597f935d94e568b47d0e3c93382399c6e6a3`
-**Status:** implementation and synthetic runtime acceptance complete; Trivy scan executed; publication blocked by material vulnerability findings and image identity discrepancy
+**Current status (2026-12-14): BLOCKED / NOT QUALIFIED.** The run-005 and run-004 discrepancies described in this historical report were reconciled in the dependency-remediation work. The exact Phase B candidate passed two-camera runtime acceptance; production/default and Phase B images scanned with zero Trivy findings after Go remediation. The Alpine virtual-device image findings were subsequently remediated and the exact rebuilt images have zero Trivy findings. The remaining closure blocker is an incomplete FFmpeg advisory-lead inventory; see the linked dependency-remediation and Alpine closure reports. D03 authorizes a blocked stacked draft PR marked DO NOT MERGE. This does not claim pilot, production, physical-camera, release, OIDC/BFF, canonical A05/A06 or VVR qualification.
 
 ## Summary
 
@@ -71,3 +71,9 @@ Verification review confirmed the integrated two-agent/browser evidence and like
 4. Owner acceptance remains pending. Implementation and synthetic acceptance do not establish pilot, production, physical-camera, release, OIDC/BFF, canonical A05/A06, or VVR qualification.
 
 The separate Go RTSP publisher remains independent and untouched. Accepted PR #8 containment remains integrated in ancestry; Phase B did not restore or bypass the disabled virtual-lab publishing path.
+
+## Superseding final security status — 2026-12-14
+
+The original scan and identity statements above record the pre-remediation state. Run-009 and run-010 supersede those statuses while preserving the original evidence. Go module/toolchain remediation and govulncheck source/test/binary scans passed; production/default and Phase B Go/Distroless image scans are zero findings. The exact Phase B two-camera acceptance passed with independent authenticated sessions/publishers and decoded H.264 playback, and the denial, revocation, restart, reconnect and cleanup tests passed. Alpine simulator image findings were closed on new exact image IDs with targeted BusyBox/OpenSSL/zlib upgrades and fresh zero-finding Trivy scans. These simulator images are absent from the Phase B Compose topology; their changes do not invalidate the recorded Phase B runtime image identities.
+
+The pinned static FFmpeg artifact still contains vulnerable features. Five named advisories have scoped call-site assessments (three in run-007; two in run-010). The previous review also mentioned additional decoder/protocol leads without preserving identifiers. The expected historical lead set cannot be reconstructed from committed evidence, so FFmpeg D02 remains BLOCKED and no binary-wide clean claim or residual-risk waiver is made. Architecture/security review passed the targeted Alpine remediation and D01 disposition; verification passed exact Alpine scan bindings and Phase B evidence reuse while confirming the D02 gap. See [final review findings](../../../docs/camera-platform/evidence/NEX-CAM-ALPINE-SECURITY-CLOSURE-001/run-010/final-review-findings.md), [dependency remediation status](NEX-CAM-DEPENDENCY-SECURITY-REMEDIATION-001.md) and [Alpine closure report](NEX-CAM-ALPINE-SECURITY-CLOSURE-001.md).

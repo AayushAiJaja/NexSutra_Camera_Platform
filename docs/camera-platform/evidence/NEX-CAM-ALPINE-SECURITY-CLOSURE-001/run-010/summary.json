@@ -1,0 +1,96 @@
+{
+  "task": "NEX-CAM-ALPINE-SECURITY-CLOSURE-001",
+  "authorization_commit": "3e4de5a3c880502f5038f8f7cca52a6f325a09d9",
+  "authorization_merge_commit": "6000ccc3c5fb329d4c7bf032d2e38ff49e0e12f4",
+  "parent_candidate_commit": "4312caca8b2720afbbce2d4204f53dc5c1b9b7da",
+  "source_head_at_image_build": "6000ccc3c5fb329d4c7bf032d2e38ff49e0e12f4",
+  "dockerfile_sha256": {
+    "Dockerfile.virtual-camera": "4a8ef99a42101729ccf9831f1a82ebe1517d53463b550ca15dc0cff9b80a86d7",
+    "Dockerfile.virtual-camera-lab": "8411ab6d33cb4e14b1274e653b181450c27aaf336feab155b1065be1c78cfda6"
+  },
+  "platform": "linux/arm64",
+  "disk_preflight_gib_free_before_build": 13,
+  "disk_gib_free_after_build_and_scan": 9.4,
+  "docker_desktop_memory_bytes": 4108632064,
+  "docker_desktop_cpus": 8,
+  "builds": [
+    {
+      "target": "virtual-camera",
+      "dockerfile": "Dockerfile.virtual-camera",
+      "exit_code": 0,
+      "image_id": "sha256:a0700573dd48ac8fa4f3e64fa3f129c7c03633617cfb0f57f57f599b49f48fe1",
+      "go_binary_sha256": "ff64174cade1e3c9f25fdb98ad3dadd7a5b8ce28995a7a66cfb49bedb60c7578",
+      "installed_packages": {
+        "busybox": "1.37.0-r21",
+        "busybox-binsh": "1.37.0-r21",
+        "ssl_client": "1.37.0-r21",
+        "libcrypto3": "3.5.10-r0",
+        "libssl3": "3.5.10-r0",
+        "zlib": "1.4-r0"
+      }
+    },
+    {
+      "target": "virtual-camera-lab",
+      "dockerfile": "Dockerfile.virtual-camera-lab",
+      "exit_code": 0,
+      "image_id": "sha256:75e1838c5a3dff80e4ba233e281978585beaae97f97135941e6b593702f928b0",
+      "go_binary_sha256": "64d5e5342ea2d097f4128464920da3044328b6c630ae7cb897aa1a5840cd252f",
+      "installed_packages": {
+        "busybox": "1.37.0-r21",
+        "busybox-binsh": "1.37.0-r21",
+        "ssl_client": "1.37.0-r21",
+        "libcrypto3": "3.5.10-r0",
+        "libssl3": "3.5.10-r0",
+        "zlib": "1.4-r0"
+      }
+    }
+  ],
+  "trivy": {
+    "version": "0.77.0",
+    "binary_sha256": "eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2",
+    "database_updated_at": "2026-12-14T01:16:37.704744553Z",
+    "database_next_update": "2026-12-15T01:16:37.704744312Z",
+    "scanners": ["vuln"],
+    "severities": ["UNKNOWN", "LOW", "MEDIUM", "HIGH", "CRITICAL"],
+    "ignore_unfixed": false,
+    "ignore_file": false,
+    "results": [
+      {
+        "target": "virtual-camera",
+        "metadata_image_id": "sha256:a0700573dd48ac8fa4f3e64fa3f129c7c03633617cfb0f57f57f599b49f48fe1",
+        "exit_code": 0,
+        "findings": 0
+      },
+      {
+        "target": "virtual-camera-lab",
+        "metadata_image_id": "sha256:75e1838c5a3dff80e4ba233e281978585beaae97f97135941e6b593702f928b0",
+        "exit_code": 0,
+        "findings": 0
+      }
+    ]
+  },
+  "functional_check": {
+    "description": "bounded offline synthetic lavfi testsrc2 to libx264 H.264 encode using the Alpine-distributed FFmpeg",
+    "exit_code": 0,
+    "container_controls": ["network none", "read-only rootfs", "all capabilities dropped", "no-new-privileges", "256 MiB memory", "1 CPU", "64 process limit"]
+  },
+  "phase_b_topology": {
+    "alpine_virtual_device_images_present": false,
+    "evidence": "docker-compose.odm-emu-acceptance.yml",
+    "existing_runtime_evidence_reused": "../NEX-CAM-DEPENDENCY-SECURITY-REMEDIATION-001/run-009/phase-b-runtime-final/full-acceptance.json",
+    "reason_reuse_valid": "Phase B Compose, Go source, camera-agent/platform/WebRTC Dockerfiles, and all exact Phase B image IDs are unchanged; only the two out-of-topology Alpine simulator Dockerfiles and their image IDs changed."
+  },
+  "ffmpeg": {
+    "pinned_artifact": "mwader/static-ffmpeg@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822",
+    "acceptance_image_id": "sha256:1d51e254a9ac6a0c8d40039c0328e88b91e064d545f53942d7993087a4eb3fb7",
+    "binary_sha256": "fd63f670fb1ad8a9ce069bbdf01ffcba5de9b3a33531c220df139b3c1a8f7b0a",
+    "new_decoder_inventory_exit_code": 0,
+    "feature_evidence": {
+      "flashsv_decoder": "present in ffmpeg-decoders.txt",
+      "rtsp_demuxer": "present in run-007/ffmpeg-demuxers.txt",
+      "rtsp_protocol": "present in run-007/ffmpeg-protocols.txt"
+    },
+    "previously_unrecorded_leads": ["CVE-2026-125175", "CVE-2026-107696"],
+    "remaining_inventory_gap": "The prior review/report described additional decoder and protocol advisory leads without preserving identifiers. The two retrievable leads are assessed, but D02 cannot be claimed complete until the missing lead inventory is recovered or the owner scopes the expected set."
+  }
+}

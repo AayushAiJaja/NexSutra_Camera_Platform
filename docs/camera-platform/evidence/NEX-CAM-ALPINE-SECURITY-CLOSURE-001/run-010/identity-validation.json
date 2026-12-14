@@ -1,0 +1,15 @@
+{
+  "trivy_image_id_matches_image_inspect_and_summary": "PASS for both images",
+  "all_severity_findings": {
+    "virtual-camera": 0,
+    "virtual-camera-lab": 0
+  },
+  "trivy_actual_exit_codes": {
+    "virtual-camera": 0,
+    "virtual-camera-lab": 0
+  },
+  "ffmpeg_runtime_binary_matches_approved_artifact": "PASS",
+  "virtual_device_go_binary_hashes_match_run009_govulncheck": "PASS",
+  "phase_b_runtime_evidence_identity": "unchanged; existing exact Phase B images and Compose remain the candidate",
+  "qualification": "BLOCKED because the historical FFmpeg decoder/protocol lead list is incomplete"
+}

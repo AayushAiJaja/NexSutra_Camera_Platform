@@ -6,6 +6,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/virtual-camera-agent ./cmd/virtual-camera-agent
 
 FROM alpine:3.22
-RUN apk add --no-cache ca-certificates ffmpeg
+RUN apk add --no-cache ca-certificates ffmpeg \
+    && apk upgrade --no-cache busybox libcrypto3 libssl3 zlib
 COPY --from=build /out/virtual-camera-agent /virtual-camera-agent
 ENTRYPOINT ["/virtual-camera-agent"]
