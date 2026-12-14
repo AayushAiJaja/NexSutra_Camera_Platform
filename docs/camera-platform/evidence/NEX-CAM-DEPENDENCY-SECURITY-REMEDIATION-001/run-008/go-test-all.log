@@ -1,0 +1,197 @@
+ok  	isp_management_abstraction/cmd/camera-device-agent	0.188s
+--- FAIL: TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI (0.00s)
+    boundary_test.go:39: listen tcp 127.0.0.1:0: bind: operation not permitted
+FAIL
+FAIL	isp_management_abstraction/cmd/camera-platform	0.232s
+?   	isp_management_abstraction/cmd/camera-talkback-lab	[no test files]
+?   	isp_management_abstraction/cmd/camera-webrtc-server	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-agent	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-lab	[no test files]
+?   	isp_management_abstraction/internal/adapters	[no test files]
+--- FAIL: TestAdapterStableCanonicalCameraAndVendorNeutralProfiles (0.00s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered, repanicked]
+
+goroutine 22 [running]:
+testing.tRunner.func1.2({0x1007e3518, 0x7e052a890580})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2128 +0x2c8
+panic({0x1007e3518?, 0x7e052a890580?})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x100837c58, 0x7e052a890540})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:267 +0x28
+isp_management_abstraction/internal/camera/adapters/onvif.TestAdapterStableCanonicalCameraAndVendorNeutralProfiles(0x7e052a8f0488)
+	/Users/rbasnet/NexSutra_Camera_Solution/NexSutra_Camera_Platform/internal/camera/adapters/onvif/adapter_test.go:17 +0x98
+testing.tRunner(0x7e052a8f0488, 0x10083c0f0)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2260 +0x3b8
+FAIL	isp_management_abstraction/internal/camera/adapters/onvif	0.224s
+--- FAIL: TestAdapterNormalizesStableIndependentCameraInventory (0.00s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered, repanicked]
+
+goroutine 36 [running]:
+testing.tRunner.func1.2({0x104cf2418, 0xc4a9bb9a560})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2128 +0x2c8
+panic({0x104cf2418?, 0xc4a9bb9a560?})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x104d44cd0, 0x104d490f8})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:267 +0x28
+isp_management_abstraction/internal/camera/adapters/virtualcameralab.TestAdapterNormalizesStableIndependentCameraInventory(0xc4a9bbd6488)
+	/Users/rbasnet/NexSutra_Camera_Solution/NexSutra_Camera_Platform/internal/camera/adapters/virtualcameralab/adapter_test.go:15 +0x40
+testing.tRunner(0xc4a9bbd6488, 0x104d49050)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2260 +0x3b8
+FAIL	isp_management_abstraction/internal/camera/adapters/virtualcameralab	0.215s
+ok  	isp_management_abstraction/internal/camera/api	0.258s
+ok  	isp_management_abstraction/internal/camera/catalog	0.163s
+--- FAIL: TestCredentialIssueRotationAndRestartPersistence (0.00s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered, repanicked]
+
+goroutine 36 [running]:
+testing.tRunner.func1.2({0x104f10af8, 0x6e4dc561a750})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2128 +0x2c8
+panic({0x104f10af8?, 0x6e4dc561a750?})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x104f9fdc0, 0x6e4dc5644180})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:267 +0x28
+isp_management_abstraction/internal/camera/connectivity.durableTestServer(0x6e4dc5674488, {0x104fa74e0, 0x6e4dc560cd80}, {0x104f9fd60, 0x104e585f0})
+	/Users/rbasnet/NexSutra_Camera_Solution/NexSutra_Camera_Platform/internal/camera/connectivity/credentials_test.go:190 +0xcc
+isp_management_abstraction/internal/camera/connectivity.TestCredentialIssueRotationAndRestartPersistence(0x6e4dc5674488)
+	/Users/rbasnet/NexSutra_Camera_Solution/NexSutra_Camera_Platform/internal/camera/connectivity/credentials_test.go:234 +0x98
+testing.tRunner(0x6e4dc5674488, 0x104fa9428)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2260 +0x3b8
+FAIL	isp_management_abstraction/internal/camera/connectivity	0.254s
+ok  	isp_management_abstraction/internal/camera/connectivity/postgresstore	0.230s
+ok  	isp_management_abstraction/internal/camera/deviceagent	0.148s
+ok  	isp_management_abstraction/internal/camera/ffmpegcmd	0.149s
+2026/12/13 21:29:29 WARN camera OIDC callback rejected reason=state_mismatch
+2026/12/13 21:29:29 WARN camera OIDC callback rejected reason=flow_missing_or_replayed
+2026/12/13 21:29:29 WARN camera OIDC callback rejected reason=principal_mapping_not_found
+2026/12/13 21:29:29 WARN camera OIDC callback rejected reason=provider_error_or_invalid_response
+--- FAIL: TestIDTokenSignatureAndClaimsAreValidated (0.04s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered, repanicked]
+
+goroutine 57 [running]:
+testing.tRunner.func1.2({0x100cf2eb8, 0x5c850750c030})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2128 +0x2c8
+panic({0x100cf2eb8?, 0x5c850750c030?})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x100d48f28, 0x5c85074a1ef0})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:267 +0x28
+isp_management_abstraction/internal/camera/identity.TestIDTokenSignatureAndClaimsAreValidated(0x5c85074698c8)
+	/Users/rbasnet/NexSutra_Camera_Solution/NexSutra_Camera_Platform/internal/camera/identity/oidc_test.go:58 +0xcc
+testing.tRunner(0x5c85074698c8, 0x100d4d698)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2260 +0x3b8
+FAIL	isp_management_abstraction/internal/camera/identity	0.304s
+ok  	isp_management_abstraction/internal/camera/identity/postgresstore	0.222s
+--- FAIL: TestHTTPWebRTCSessionKickerUsesAuthenticatedV3KickEndpoint (0.00s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered, repanicked]
+
+goroutine 5722 [running]:
+testing.tRunner.func1.2({0x100aba088, 0x3fa268a7a900})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2128 +0x2c8
+panic({0x100aba088?, 0x3fa268a7a900?})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x100b10390, 0x3fa268a7a8c0})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:267 +0x28
+isp_management_abstraction/internal/camera/media.TestHTTPWebRTCSessionKickerUsesAuthenticatedV3KickEndpoint(0x3fa268afa908)
+	/Users/rbasnet/NexSutra_Camera_Solution/NexSutra_Camera_Platform/internal/camera/media/service_test.go:460 +0x7c
+testing.tRunner(0x3fa268afa908, 0x100b14a18)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2260 +0x3b8
+FAIL	isp_management_abstraction/internal/camera/media	0.251s
+ok  	isp_management_abstraction/internal/camera/mediaio	0.162s
+ok  	isp_management_abstraction/internal/camera/ownership	0.170s
+ok  	isp_management_abstraction/internal/camera/ownership/postgresstore	0.233s
+--- FAIL: TestRootCancellationStopsActiveSessionMedia (0.00s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered, repanicked]
+
+goroutine 11 [running]:
+testing.tRunner.func1.2({0x102b4b620, 0x2d3d32a2b610})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2128 +0x2c8
+panic({0x102b4b620?, 0x2d3d32a2b610?})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x102be08d0, 0x2d3d32b9c600})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:267 +0x28
+isp_management_abstraction/internal/camera/signaling.TestRootCancellationStopsActiveSessionMedia(0x2d3d32ba78c8)
+	/Users/rbasnet/NexSutra_Camera_Solution/NexSutra_Camera_Platform/internal/camera/signaling/agent_lifecycle_test.go:67 +0x1e4
+testing.tRunner(0x2d3d32ba78c8, 0x102be9608)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2260 +0x3b8
+FAIL	isp_management_abstraction/internal/camera/signaling	0.257s
+--- FAIL: TestDeleteResourceStatusHandling (0.00s)
+    --- FAIL: TestDeleteResourceStatusHandling/no_content (0.00s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered, repanicked]
+
+goroutine 14 [running]:
+testing.tRunner.func1.2({0x105849ea8, 0x2e9529a04c70})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2128 +0x2c8
+panic({0x105849ea8?, 0x2e9529a04c70?})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x1058d23f8, 0x2e9529b9b440})
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/net/http/httptest/server.go:267 +0x28
+isp_management_abstraction/internal/camera/talkback.TestDeleteResourceStatusHandling.func1(0x2e9529bda6c8)
+	/Users/rbasnet/NexSutra_Camera_Solution/NexSutra_Camera_Platform/internal/camera/talkback/transport_test.go:27 +0xa8
+testing.tRunner(0x2e9529bda6c8, 0x2e9529b9b3e0)
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 13
+	/private/tmp/nex-cam-remediation-001/toolchain/go/src/testing/testing.go:2260 +0x3b8
+FAIL	isp_management_abstraction/internal/camera/talkback	0.241s
+--- FAIL: TestLoadConfigValidatesThreeIndependentSourcesAndPathsWithSpaces (0.00s)
+    config_test.go:31: camera TM-CAM-0005 video file resolves outside the configured media directory
+FAIL
+FAIL	isp_management_abstraction/internal/camera/virtual-lab	4.602s
+ok  	isp_management_abstraction/internal/camera/virtualcamera	0.190s
+ok  	isp_management_abstraction/internal/config	0.190s
+ok  	isp_management_abstraction/internal/domain	0.169s
+?   	isp_management_abstraction/internal/repository	[no test files]
+?   	isp_management_abstraction/internal/repository/postgres	[no test files]
+FAIL

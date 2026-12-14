@@ -149,7 +149,14 @@ def sanitized_agent_inventory(items: list[dict]) -> list[dict]:
 
 
 def compose_cmd(project: str, env_file: pathlib.Path, *args: str) -> list[str]:
-    return ["docker", "compose", "-p", project, "-f", str(COMPOSE), "--env-file", str(env_file), *args]
+    # Keep BuildKit and Compose work serial on the resource-limited engineering host.
+    return ["docker", "compose", "--parallel", "1", "-p", project, "-f", str(COMPOSE), "--env-file", str(env_file), *args]
+
+
+def build_runtime_images(project: str, env_file: pathlib.Path) -> None:
+    for service in ("camera-platform", "camera-webrtc-server", "camera-agent-a", "camera-agent-b", "browser-test"):
+        run(compose_cmd(project, env_file, "build", service), timeout=20 * 60)
+    run(compose_cmd(project, env_file, "up", "-d", "--no-build", "--wait", "--wait-timeout", "300"), timeout=20 * 60)
 
 
 def run(command: list[str], *, capture=False, check=True, timeout=60):
@@ -284,7 +291,9 @@ def main() -> int:
         rendered_config = run(compose_cmd(project, env_path, "config", "--format", "json"), capture=True, timeout=60)
         security_summary = validate_certificate_mounts(rendered_config.stdout)
         (evidence / "compose-security.json").write_text(json.dumps(security_summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        run(compose_cmd(project, env_path, "up", "-d", "--build", "--wait", "--wait-timeout", "300"), timeout=20 * 60)
+        # Compose's multi-service Bake graph can compile all Go services at once.
+        # Build each declared service separately, then start only the already-built images.
+        build_runtime_images(project, env_path)
         browser_command = compose_cmd(project, env_path, "exec", "-T", "browser-test", "python3", "/opt/camera-h264-test/run-camera-odm-emu-browser-acceptance.py", "--evidence-dir", "/evidence")
         browser_process = subprocess.Popen(browser_command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         wss_request = evidence / "wss-interrupt.request"

@@ -1,0 +1,98 @@
+[
+  {
+    "Dir": "/Users/rbasnet/go/pkg/mod/golang.org/x/crypto@v0.60.0",
+    "GoMod": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/crypto/@v/v0.60.0.mod",
+    "GoModSum": "h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=",
+    "Info": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/crypto/@v/v0.60.0.info",
+    "Origin": {
+      "Hash": "988db5b9fb6ef97414c924ef49936378bcf0ca9c",
+      "Ref": "refs/tags/v0.60.0",
+      "URL": "https://go.googlesource.com/crypto",
+      "VCS": "git"
+    },
+    "Path": "golang.org/x/crypto",
+    "Sum": "h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=",
+    "Version": "v0.60.0",
+    "Zip": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/crypto/@v/v0.60.0.zip"
+  },
+  {
+    "Dir": "/Users/rbasnet/go/pkg/mod/golang.org/x/net@v0.64.0",
+    "GoMod": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/net/@v/v0.64.0.mod",
+    "GoModSum": "h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=",
+    "Info": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/net/@v/v0.64.0.info",
+    "Origin": {
+      "Hash": "65c284c7f939c05cc59a39ffb1ce2d420c74c273",
+      "Ref": "refs/tags/v0.64.0",
+      "URL": "https://go.googlesource.com/net",
+      "VCS": "git"
+    },
+    "Path": "golang.org/x/net",
+    "Sum": "h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=",
+    "Version": "v0.64.0",
+    "Zip": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/net/@v/v0.64.0.zip"
+  },
+  {
+    "Dir": "/Users/rbasnet/go/pkg/mod/golang.org/x/sys@v0.50.0",
+    "GoMod": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/sys/@v/v0.50.0.mod",
+    "GoModSum": "h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=",
+    "Info": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/sys/@v/v0.50.0.info",
+    "Origin": {
+      "Hash": "00227f1d192842e243cba7763c1f9a1fcb1c4344",
+      "Ref": "refs/tags/v0.50.0",
+      "URL": "https://go.googlesource.com/sys",
+      "VCS": "git"
+    },
+    "Path": "golang.org/x/sys",
+    "Sum": "h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=",
+    "Version": "v0.50.0",
+    "Zip": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/sys/@v/v0.50.0.zip"
+  },
+  {
+    "Dir": "/Users/rbasnet/go/pkg/mod/golang.org/x/text@v0.44.0",
+    "GoMod": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/text/@v/v0.44.0.mod",
+    "GoModSum": "h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=",
+    "Info": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/text/@v/v0.44.0.info",
+    "Origin": {
+      "Hash": "6070ac32abcdd1670599eeb3ee4d513c8184a513",
+      "Ref": "refs/tags/v0.44.0",
+      "URL": "https://go.googlesource.com/text",
+      "VCS": "git"
+    },
+    "Path": "golang.org/x/text",
+    "Sum": "h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=",
+    "Version": "v0.44.0",
+    "Zip": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/text/@v/v0.44.0.zip"
+  },
+  {
+    "Dir": "/Users/rbasnet/go/pkg/mod/golang.org/x/term@v0.48.0",
+    "GoMod": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/term/@v/v0.48.0.mod",
+    "GoModSum": "h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=",
+    "Info": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/term/@v/v0.48.0.info",
+    "Origin": {
+      "Hash": "91b12352ff53e31b89c322da2261ab29e7af83f1",
+      "Ref": "refs/tags/v0.48.0",
+      "URL": "https://go.googlesource.com/term",
+      "VCS": "git"
+    },
+    "Path": "golang.org/x/term",
+    "Sum": "h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=",
+    "Version": "v0.48.0",
+    "Zip": "/Users/rbasnet/go/pkg/mod/cache/download/golang.org/x/term/@v/v0.48.0.zip"
+  },
+  {
+    "Dir": "/Users/rbasnet/go/pkg/mod/github.com/pion/dtls/v3@v3.1.15",
+    "GoMod": "/Users/rbasnet/go/pkg/mod/cache/download/github.com/pion/dtls/v3/@v/v3.1.15.mod",
+    "GoModSum": "h1:iKFQNYrjsN2TiA2YKKMqB9MOZaFpjFULBI/A4sW0eyc=",
+    "Info": "/Users/rbasnet/go/pkg/mod/cache/download/github.com/pion/dtls/v3/@v/v3.1.15.info",
+    "Origin": {
+      "Hash": "1293c7e8fe0dfeba4272dbde31d0f86fbee92910",
+      "Ref": "refs/tags/v3.1.15",
+      "URL": "https://github.com/pion/dtls",
+      "VCS": "git"
+    },
+    "Path": "github.com/pion/dtls/v3",
+    "Sum": "h1:okWk5LNwU21DfhvG8z4wm45knHVSPEdkihwp6BxfQcc=",
+    "Version": "v3.1.15",
+    "Zip": "/Users/rbasnet/go/pkg/mod/cache/download/github.com/pion/dtls/v3/@v/v3.1.15.zip"
+  }
+]

@@ -1,0 +1,540 @@
+{
+  "algorithm": "SHA256 over sorted relative paths and per-file SHA256 digests",
+  "file_count": 133,
+  "files": [
+    {
+      "path": "Dockerfile.camera-device-agent",
+      "sha256": "b6fba64c58ce9c70dff19c40ee7c66ae48f5aeeb06245cc118746f71b74983b6"
+    },
+    {
+      "path": "Dockerfile.camera-h264-test",
+      "sha256": "82f411069df3ea26c2f6b00a36abdf90703420ef15b08003aedfd2aba1266c77"
+    },
+    {
+      "path": "Dockerfile.camera-platform",
+      "sha256": "9e9b3bb228a7ec3fef124cef5667b84a42565706baca393765263d615c7a05db"
+    },
+    {
+      "path": "Dockerfile.camera-talkback-lab",
+      "sha256": "e286f423d2a2c43ee57ca935588342cc8b8aff7d16c7e21f9574986ad9fcba60"
+    },
+    {
+      "path": "Dockerfile.camera-webrtc-server",
+      "sha256": "377d25601bc184ea4fe0fcede9aa79754aa8ee8c8a30c942e7c2c66209b7b14d"
+    },
+    {
+      "path": "Dockerfile.virtual-camera",
+      "sha256": "fb3e06b42c21f3d59dccb1e6a3c2ac16e64b5f7aefad0ec70c48071fc5593ee8"
+    },
+    {
+      "path": "Dockerfile.virtual-camera-lab",
+      "sha256": "406ba7f0212881ba152693adb2b29d05a243d7e37a76d89855ecfd178e4ede49"
+    },
+    {
+      "path": "cmd/camera-device-agent/main.go",
+      "sha256": "1a4d4558d72aefc39981ebf6d0aa70cdb93c89788702b7c77fc4ad977bd8db27"
+    },
+    {
+      "path": "cmd/camera-device-agent/main_test.go",
+      "sha256": "e4200228dd94aaeb017950e18d3b106296ba27a1c45bbab115fa3c539f8e7a29"
+    },
+    {
+      "path": "cmd/camera-platform/boundary_test.go",
+      "sha256": "dd8c970e2f7a23e97bea80bd3f962f03ed59a9ed5272f01117750a67df177433"
+    },
+    {
+      "path": "cmd/camera-platform/control_routing.go",
+      "sha256": "704ed5c18b623bae93aff7d1c135328dc86aa426f67187a40ad1c1767fd02507"
+    },
+    {
+      "path": "cmd/camera-platform/control_routing_test.go",
+      "sha256": "1f74a6c31c2697bbdeab0406e31d66e8868edb6623028b75fe506e6d0287eeb8"
+    },
+    {
+      "path": "cmd/camera-platform/device_admin_auth.go",
+      "sha256": "d92cce05cd29f40345238a70e92fa689d8e46f25ffefa1561d5bb46162e50daf"
+    },
+    {
+      "path": "cmd/camera-platform/device_admin_auth_test.go",
+      "sha256": "d5dac1e7dd0800f5b76bc7724993139c9dcba2f5335786a48e383dae04906069"
+    },
+    {
+      "path": "cmd/camera-platform/main.go",
+      "sha256": "2baab9c6b9b8628ae8c17ee3a298cec763288faf59a2e730d024a0d2d8633430"
+    },
+    {
+      "path": "cmd/camera-talkback-lab/main.go",
+      "sha256": "c4ce0cd9c4525823d6265ace5adb9680ae72e261126a9c14b56deafdf7df117c"
+    },
+    {
+      "path": "cmd/camera-webrtc-server/main.go",
+      "sha256": "3cf98530c8f6d202f46591b063623f1046d156695e9c3ccc7e4cbae45009459f"
+    },
+    {
+      "path": "cmd/virtual-camera-agent/main.go",
+      "sha256": "c01396448a95584af726e1d9f916a2e41531bca7dc16bfab7b42a61373b42342"
+    },
+    {
+      "path": "cmd/virtual-camera-lab/main.go",
+      "sha256": "cb733bfd1231a79600cebb6822801a6cf9a5ef22501da34fa1dcd6e7f0e80bc8"
+    },
+    {
+      "path": "docker-compose.odm-emu-acceptance.yml",
+      "sha256": "e4f6cbfe5d3503db0f31568b1b34371645dd7dbf1eba42c4aea8a460d8678bfb"
+    },
+    {
+      "path": "go.mod",
+      "sha256": "83f4c1fb8e841d18bd474238ea1d783b7121da9e3ac6147b560250f1366675bb"
+    },
+    {
+      "path": "go.sum",
+      "sha256": "2c970eb4548a56eef812e80983221523a0105371d27cc88d9262fa50cf8489ed"
+    },
+    {
+      "path": "internal/adapters/adapter.go",
+      "sha256": "36b528f9c1716b344b9f95c6b6abe69aa0181079ca12abd798e851767c776d41"
+    },
+    {
+      "path": "internal/adapters/errors.go",
+      "sha256": "f07c2001524340979bee2e7997f192299db54dc3cec5f4b7f5d218b578feb00a"
+    },
+    {
+      "path": "internal/adapters/registry.go",
+      "sha256": "282a5f9ccf447ba1e41c735e9c6b5d15bca8e0acaee20ff454f6c0a132dbdb33"
+    },
+    {
+      "path": "internal/camera/adapters/onvif/adapter.go",
+      "sha256": "25b67b1ea9e776013ac59ee8abc51e0e2a2aab5c335a687a51cc874e0b0e2ec5"
+    },
+    {
+      "path": "internal/camera/adapters/onvif/adapter_test.go",
+      "sha256": "181d3c1f5658e959b670090aa95276f48f931c1bb9a3903f0f82e5c8f2933b82"
+    },
+    {
+      "path": "internal/camera/adapters/onvif/client.go",
+      "sha256": "166c7ce14f247e301940a0dcecc17c74b5fd392164f214894d9868f8158c1ad1"
+    },
+    {
+      "path": "internal/camera/adapters/onvif/client_test.go",
+      "sha256": "bb5684640b0647e58b256b7409533f0d0c4f2f160e5ea6ca54521fe212576ef5"
+    },
+    {
+      "path": "internal/camera/adapters/virtualcameralab/adapter.go",
+      "sha256": "68665bbc0df1ab8e8f55edbf455c298fbaab8319573e0adbf945bd6dcd0d4c39"
+    },
+    {
+      "path": "internal/camera/adapters/virtualcameralab/adapter_test.go",
+      "sha256": "d67e969ca1a4f306838379c10718ca50f6c6f127803916471281c17a9b69793b"
+    },
+    {
+      "path": "internal/camera/api/http.go",
+      "sha256": "7b612139170bc7a4517eb47904e3788f209c4835a98dbe4653798ff72a23b06f"
+    },
+    {
+      "path": "internal/camera/api/http_test.go",
+      "sha256": "4609b29daea8d63ef4c48ca8eeb10861a81533bf82ef5ce09cd3687268fd3854"
+    },
+    {
+      "path": "internal/camera/api/mediamtx_integration_test.go",
+      "sha256": "ce83016a3473787b42109bf71c45abb2d83988a96a481ab35f2b6ecd7012d733"
+    },
+    {
+      "path": "internal/camera/catalog/control.go",
+      "sha256": "74bc93e9c9dea1edcb735dc070830de0bdd4d1241fc4698ee1478738cc62a3fe"
+    },
+    {
+      "path": "internal/camera/catalog/control_test.go",
+      "sha256": "c413027a50f31cf915f71a67b1f540d12aa326dd97a0e1cb3018cd2d11183a77"
+    },
+    {
+      "path": "internal/camera/catalog/service.go",
+      "sha256": "9a41ea74481ada92c434025e22b3b41ef8d09eeb5031589da769c90298e90db5"
+    },
+    {
+      "path": "internal/camera/catalog/service_test.go",
+      "sha256": "793f4caea9b7090230140661d6d6ac052ae4e926003e3fa7b30a4069eae171b2"
+    },
+    {
+      "path": "internal/camera/connectivity/agent.go",
+      "sha256": "0ff0f77e1922a6c9f792c1627bbbc0602bc18056de363630fa2fd5346abd0d42"
+    },
+    {
+      "path": "internal/camera/connectivity/credentials.go",
+      "sha256": "aacabc01c1c0b33c897f006a75c334e9e027a855480760f5adda5cce52b24d8a"
+    },
+    {
+      "path": "internal/camera/connectivity/credentials_test.go",
+      "sha256": "fbe1ecee940355d3aa5198ac66916dbea48abc2b3b465a4ecede15531c578a84"
+    },
+    {
+      "path": "internal/camera/connectivity/identity_denial_state_test.go",
+      "sha256": "c3d656c9397d851b3f848d9b36c81c794a9396b59b1737cbde616fedfd5bbf7d"
+    },
+    {
+      "path": "internal/camera/connectivity/lab_http.go",
+      "sha256": "b16ebd60944928e096aed8fcdd5974d03b929e8d6b0ac197fa67f0020adc4194"
+    },
+    {
+      "path": "internal/camera/connectivity/labclient.go",
+      "sha256": "2d0c7005ac49fbebeeb2435375d8414db11422851cd6b2ceb68a23b92087e529"
+    },
+    {
+      "path": "internal/camera/connectivity/postgresstore/store.go",
+      "sha256": "9ddafa7dfbba997c1679421494f3040fb1ddc3978e8cf8c34b2232fabc9f1df9"
+    },
+    {
+      "path": "internal/camera/connectivity/postgresstore/store_integration_test.go",
+      "sha256": "56f363a91afc4436df2849cbc4cccd9fd3e1506b19320483da53e42535e44866"
+    },
+    {
+      "path": "internal/camera/connectivity/postgresstore_fault_integration_test.go",
+      "sha256": "77265bd961435c2483dcd6b4a9d9e4cc8c8d51bc42b4b8927c4f352dc6898772"
+    },
+    {
+      "path": "internal/camera/connectivity/protocol.go",
+      "sha256": "19dbe359f71155ac3dc0a52f94bba5a21fae342a4b0dd09c16e3baf4cf0bd2c0"
+    },
+    {
+      "path": "internal/camera/connectivity/server.go",
+      "sha256": "2027f0140e668fb9566a9d2584f392951dde39b9b01669cb1e53548ef7aeef22"
+    },
+    {
+      "path": "internal/camera/connectivity/server_test.go",
+      "sha256": "f0f0ddb8bc3f286e39fffe52daca7bb9a05c4b6069f00f2516570178cf76d479"
+    },
+    {
+      "path": "internal/camera/deviceagent/supervisor.go",
+      "sha256": "b4516172e3f53621b921f665366fb4e01e065945c09382438da98afd3c453653"
+    },
+    {
+      "path": "internal/camera/deviceagent/supervisor_test.go",
+      "sha256": "e41db8d34356ba52896c9e2756fe8e30a1be1e2eb8fd523e86b66fe20607426c"
+    },
+    {
+      "path": "internal/camera/ffmpegcmd/command.go",
+      "sha256": "034ed3431f8de4f32a07b517aeb326ee9441ab7c952cdc70f0a7b6f358aeabdf"
+    },
+    {
+      "path": "internal/camera/ffmpegcmd/command_test.go",
+      "sha256": "e9c4295f562e63bac7612bc9577b1766e9e194300b7dc85871bd98017e83825f"
+    },
+    {
+      "path": "internal/camera/identity/config.go",
+      "sha256": "c288b47e7d1db1bc11296b9ea8959570155498da9e764475b9f67d555fbb70ee"
+    },
+    {
+      "path": "internal/camera/identity/config_test.go",
+      "sha256": "173b551eecfb7b2aeaa942a644a6a7c29ac3578373642a5a1421f51ddbc6457f"
+    },
+    {
+      "path": "internal/camera/identity/http.go",
+      "sha256": "b1fdd0de301420a4458eea95bf3e91ab326369ceec05db335b4c2662d5d4d881"
+    },
+    {
+      "path": "internal/camera/identity/http_test.go",
+      "sha256": "9d10d71f6b1c4e19d07aa29694955822f1bab2e678e48cfad705c837b8c33dc4"
+    },
+    {
+      "path": "internal/camera/identity/oidc.go",
+      "sha256": "aa9b0cca61ea67ee386ef1844956d9a0cc243c610064bcd799d49754c60dd02c"
+    },
+    {
+      "path": "internal/camera/identity/oidc_test.go",
+      "sha256": "698a72f75571558407f1ec47f95e3ddb7388ec8cb68cebefe3d28802cb0ba42c"
+    },
+    {
+      "path": "internal/camera/identity/postgresstore/store.go",
+      "sha256": "d1cb2368d7f29fdf9f5184e84e66ef5b4ed4c9670fef4fea1de47a661bbc7ab7"
+    },
+    {
+      "path": "internal/camera/identity/postgresstore/store_integration_test.go",
+      "sha256": "3b86c6308eeabc0365649ab0443ba1994368e9a614625d68d651a2aa6df0e269"
+    },
+    {
+      "path": "internal/camera/identity/postgresstore/store_test.go",
+      "sha256": "296b6bc10705b18156a509cd6e62030a59f1535a8c7ec4001004bab6081e122e"
+    },
+    {
+      "path": "internal/camera/media/service.go",
+      "sha256": "7a493d4a080c39894f8f51dbb69180ffd778a8d7ce875041d1e6d0d14d6fda27"
+    },
+    {
+      "path": "internal/camera/media/service_test.go",
+      "sha256": "0515be03c4a68cdd611ccdd3d444d0ca2fa052a6ebce9d9f2415b2bbe0863b2d"
+    },
+    {
+      "path": "internal/camera/mediaio/mediaio.go",
+      "sha256": "883e41b375ee29c8ead17fbf60a7605133eb456489ef472c07d3a18b6fe73c07"
+    },
+    {
+      "path": "internal/camera/mediaio/mediaio_test.go",
+      "sha256": "8c49b7ea0988648dcc0547a8eba7981d3d1a0719291bb13d142dd44de7d27a46"
+    },
+    {
+      "path": "internal/camera/ownership/ownership.go",
+      "sha256": "df1e7979b443ed7602d7e042ffdac540948f885ed7238ab5b4c9b362f0e4446c"
+    },
+    {
+      "path": "internal/camera/ownership/ownership_test.go",
+      "sha256": "fee378f5f350b2ce9a3dc7c855303c66e0d184e5c9dd4ff8b5c7942a4e7c14e6"
+    },
+    {
+      "path": "internal/camera/ownership/postgresstore/store.go",
+      "sha256": "b1047544a80f7b43ffb6cc585f3c8823829813c111d8b11a1af220f77ad98faf"
+    },
+    {
+      "path": "internal/camera/ownership/postgresstore/store_integration_test.go",
+      "sha256": "506063f54bd20a6d541aab0f7237176fbdd080dac575bc490c9e4dc9ea5d9d88"
+    },
+    {
+      "path": "internal/camera/signaling/agent.go",
+      "sha256": "1b2ed6ee9a4f53e5183bd6364690ebefab5b1de5af3709bd7013cc5de8339a80"
+    },
+    {
+      "path": "internal/camera/signaling/agent_lifecycle_test.go",
+      "sha256": "ae5cfb6cc1818ec13c2ac5ffcb64f0b1bfa17e73d0750be5e524941154965620"
+    },
+    {
+      "path": "internal/camera/signaling/api_client.go",
+      "sha256": "b3ab3c6f7cabbe78a1b11f4648d28fcd18213719a2b57653b6a8c9f411b37d24"
+    },
+    {
+      "path": "internal/camera/signaling/client.go",
+      "sha256": "f4b86bcc6f4141c7a3bd1e17ae18df1e50bea525a65a6d1b21f309a68e61e299"
+    },
+    {
+      "path": "internal/camera/signaling/media.go",
+      "sha256": "68a4cb9c10c60eda736104d91785047982c415ec83e46dc57232539eb165d738"
+    },
+    {
+      "path": "internal/camera/signaling/media_file.go",
+      "sha256": "31fdbef155dd434392e195b48f37bafeec61bed8897cc197225167066805ff7e"
+    },
+    {
+      "path": "internal/camera/signaling/media_file_integration_test.go",
+      "sha256": "9cbd54039dca567ee4472223d14ae154937f3108b11a9bd6c8d948b8142f36d6"
+    },
+    {
+      "path": "internal/camera/signaling/media_file_test.go",
+      "sha256": "9a16298a4257ff899d5256b92416eea65c14be09cb77922918be0430bd2e6ac6"
+    },
+    {
+      "path": "internal/camera/signaling/media_test.go",
+      "sha256": "3321cf64ba291d7e7d99d20769aa9e39daa59646b63b1e4123cc82f1cb53f3b0"
+    },
+    {
+      "path": "internal/camera/signaling/mock_sdk.go",
+      "sha256": "39e147be30ebb4be1856b38b9d8b90f2a72acedd25b34d9a96b5aae95d8a322a"
+    },
+    {
+      "path": "internal/camera/signaling/mock_sdk_test.go",
+      "sha256": "aa767839ccc2e6158583bcc870558215d563af73076607503f2af05f6222dd3d"
+    },
+    {
+      "path": "internal/camera/signaling/protocol.go",
+      "sha256": "c4e18c210308809cbe4c08d719cbecf909da976b1d536089dc6a47fb0746b3b8"
+    },
+    {
+      "path": "internal/camera/signaling/protocol_test.go",
+      "sha256": "cffc915fcc031d42a967e1042ad9f1dc21fddfa517dd343d1d6561734aa1c8bc"
+    },
+    {
+      "path": "internal/camera/signaling/server.go",
+      "sha256": "515eb89ee2cf70f3f95487e4522a64b791356e945980671134b4da46bffe7107"
+    },
+    {
+      "path": "internal/camera/signaling/server_lifecycle_test.go",
+      "sha256": "a021e73fa82cb96eed4c84d96a0cc3e9ca70b9c4e75e8de2e2480eedfb77f54c"
+    },
+    {
+      "path": "internal/camera/signaling/session_test.go",
+      "sha256": "1db648fa924c5dac7533dddaf3be13d9c79978d19d793d5d6c412f4ce9abb347"
+    },
+    {
+      "path": "internal/camera/signaling/video_codec_test.go",
+      "sha256": "21524bf633485492331fb43c5972ad6d53d4e694c0855eafabd0ae8bb6282384"
+    },
+    {
+      "path": "internal/camera/signaling/video_source.go",
+      "sha256": "ad9b4fbc2aa53ba9bef8f6faa80e371b7a22ad1beb83c4dd76da67fa1d30eaea"
+    },
+    {
+      "path": "internal/camera/signaling/video_source_h264.go",
+      "sha256": "c89777d002bc225dcd7cb23675bfea9a543a58d5b537b9621e644384738f8328"
+    },
+    {
+      "path": "internal/camera/signaling/video_source_h264_test.go",
+      "sha256": "386a4f7146fbfc434fb1fb9ccc0d3f7b2a2543b01d0fe8aa27e4ea0a41d9d128"
+    },
+    {
+      "path": "internal/camera/signaling/video_source_test.go",
+      "sha256": "f6e906aaa0c65079c90c7e45394a941214cf69385e3d661611d4f19aad419406"
+    },
+    {
+      "path": "internal/camera/signaling/whip.go",
+      "sha256": "60e0ff1d108e798a0c733beffaa427d6a81787c01a85f19910c9730bc9ec34d9"
+    },
+    {
+      "path": "internal/camera/signaling/whip_test.go",
+      "sha256": "414dfca2fae0e049111ddcd4a1f5f10d1c4301a22d81f42af3575891f2f400cb"
+    },
+    {
+      "path": "internal/camera/talkback/codec.go",
+      "sha256": "ab424e7b4d5dd5e61ffc740423283c894786d6a4a73db779a396d891b5b14c34"
+    },
+    {
+      "path": "internal/camera/talkback/codec_test.go",
+      "sha256": "46a419fa9b104d03e6c76f657568583330831046129e271a3635436e54293b60"
+    },
+    {
+      "path": "internal/camera/talkback/metrics.go",
+      "sha256": "78b543f83b0945b43e2514654fd99b279a18444dc5ea91d088451163f07d0c8d"
+    },
+    {
+      "path": "internal/camera/talkback/session.go",
+      "sha256": "27a1bc9d45721519740aadf7fdee4f697c42301a79bab1d54c22d1bbda09729c"
+    },
+    {
+      "path": "internal/camera/talkback/session_test.go",
+      "sha256": "bd806143fbaa71a4caab25306e57aa5e06025b700e21a120f172e91704c4f2b5"
+    },
+    {
+      "path": "internal/camera/talkback/speaker.go",
+      "sha256": "bff6588ae014e4744ee26952e18be1bc9b16b19023cd73d9cdd6ecd774daf777"
+    },
+    {
+      "path": "internal/camera/talkback/transport.go",
+      "sha256": "86f3c283c8d71a4de029a536737a38d6c6d5b804801804ba2a1926ba28268e5b"
+    },
+    {
+      "path": "internal/camera/talkback/transport_test.go",
+      "sha256": "5e0f0a81d33925496e6cf1997ae62cb871242466c077eab67142af5595f3f79c"
+    },
+    {
+      "path": "internal/camera/virtual-lab/config.go",
+      "sha256": "a7ec7abfa501cf8ec1f692ab501ed3b9893610e1f22846df29bd4b7a67cd2472"
+    },
+    {
+      "path": "internal/camera/virtual-lab/config_test.go",
+      "sha256": "d7d6dbc4f73322b0c728fe600f592923c84d1ff7320d64a455a13560446e0fea"
+    },
+    {
+      "path": "internal/camera/virtual-lab/http.go",
+      "sha256": "ce52abf80c3984eda1fc728a1e807211dc332121072bb849109b6deaec8de2f8"
+    },
+    {
+      "path": "internal/camera/virtual-lab/http_test.go",
+      "sha256": "c09d02852da6be8c245b491fd915114d977aa57ba0224381d04cbcc34d84c260"
+    },
+    {
+      "path": "internal/camera/virtual-lab/manager.go",
+      "sha256": "a3ac7cfef0f551d04d193f86954250869c30a7c8129eb03a294c4ebba906957b"
+    },
+    {
+      "path": "internal/camera/virtual-lab/manager_test.go",
+      "sha256": "9ac551f166256e15f063ed163c06ab9d93bbe4eba31b5a3b4a035892d31f1883"
+    },
+    {
+      "path": "internal/camera/virtualcamera/catalog.go",
+      "sha256": "9c8c62b391ba917c804fec16fab67018ad3a89ae054f52b201c197ad8cddf45f"
+    },
+    {
+      "path": "internal/camera/virtualcamera/catalog_test.go",
+      "sha256": "7f148b57413e0b736f2376bb68535f59d28e5c7a8f50aae3158617cd55e2a318"
+    },
+    {
+      "path": "internal/config/config.go",
+      "sha256": "9e5a56e6923c5c674a46060f84737af87aea0417e0b900497fa374b2d7174ac4"
+    },
+    {
+      "path": "internal/config/config_test.go",
+      "sha256": "0fd674d668883bee620cdc88296aba7176b8743d0e8ff14494bdd23355269d49"
+    },
+    {
+      "path": "internal/domain/aaa_dhcp.go",
+      "sha256": "fc9ef81ae3cd9d607f9310447837091e8a2f46bf9e690896391e8c4b8d218dbc"
+    },
+    {
+      "path": "internal/domain/capability.go",
+      "sha256": "133339e90695ea691d8ccf4071da60c2b9c492675d4d4ed5498ed4b72fe43fae"
+    },
+    {
+      "path": "internal/domain/diagnostics.go",
+      "sha256": "138944d7ffe58657bcf58b0103aff320f59a26e553d5037f298b098170e24b50"
+    },
+    {
+      "path": "internal/domain/domain_test.go",
+      "sha256": "1f68504425e3dd88a38012fe14b1016acf6140e591af7b893eefa8b8411d7154"
+    },
+    {
+      "path": "internal/domain/entities.go",
+      "sha256": "b5cdf332303e18d405bf7009e300f564c5b952109b43834fdb26450c04a55b1a"
+    },
+    {
+      "path": "internal/domain/errors.go",
+      "sha256": "3cf02f169929ded283f266f8679018dd9a26d52a76a9a01401faaf3b3748325d"
+    },
+    {
+      "path": "internal/domain/identifiers.go",
+      "sha256": "4b40cb43df4591c3c7bda469a21b6e3f3c4debec8b71133b7d57be48d6342660"
+    },
+    {
+      "path": "internal/domain/relationship.go",
+      "sha256": "d8054b65f9de59869e7c34616df6faa084342cca5157e1aa1077ee9923f549db"
+    },
+    {
+      "path": "internal/domain/remediation.go",
+      "sha256": "b712adf8fdfae2c989601481c6c5b719614d8402e7fbdd66dd08f6b2dfb84246"
+    },
+    {
+      "path": "internal/domain/source.go",
+      "sha256": "054b26c22a796925a0bac2dad327c882ee4a8f67481b9e1424177937acdb9190"
+    },
+    {
+      "path": "internal/domain/telemetry.go",
+      "sha256": "62ee39423bad2c2da4cfd4347a1861be0cdcd9a801c9727bce39fac0f0f8ca0b"
+    },
+    {
+      "path": "internal/repository/interfaces.go",
+      "sha256": "bf4856fba8b0d6c4f9e5ab6da96eafcbc30a91c84038757179fb2fc3d916d4d8"
+    },
+    {
+      "path": "internal/repository/postgres/migrate.go",
+      "sha256": "f950eb108b45bdf4af355e9bdbe14b4389ef6681afa5445352a1526a8cea2e41"
+    },
+    {
+      "path": "internal/repository/postgres/postgres.go",
+      "sha256": "b7e17c071c3feede1f88fca8e712c234f92483ccb6269b4de2c81b5e44df1045"
+    },
+    {
+      "path": "internal/repository/postgres/telemetry.go",
+      "sha256": "dd8f3e7a064861c95fbe0b86a1abd390ab3129f4936d1c5890c9edafc3b35c4d"
+    },
+    {
+      "path": "scripts/camera_acceptance_commands.py",
+      "sha256": "71a663977c0cc26dd2519b0617618d0f6788d9390429f582aa2f165289564dfa"
+    },
+    {
+      "path": "scripts/run-camera-h264-browser-acceptance.py",
+      "sha256": "b6238492db1910927df1039f72c262b287d07e415e6cf3e186d6cdce8b1bf548"
+    },
+    {
+      "path": "scripts/run-camera-odm-emu-acceptance.py",
+      "sha256": "9aa404c683e7de8e068d17feb6c7bf1376b3c0bbcc0d0269355fc9da91b72c77"
+    },
+    {
+      "path": "scripts/run-camera-odm-emu-browser-acceptance.py",
+      "sha256": "405dd4764f419fde14e14930d77790be12da09efcba9aabc0d223dd60f18a933"
+    },
+    {
+      "path": "scripts/tests/test_camera_device_agent_image_targets.py",
+      "sha256": "11c2582a20833efed4fa53b20797ebdb62767b940bfd5015810c69e2604322ec"
+    },
+    {
+      "path": "scripts/tests/test_camera_odm_emu_acceptance_runner.py",
+      "sha256": "2b2eb88e23ae179f693401c15a39daa970c77a066305a63721183b8029522672"
+    }
+  ],
+  "source_commit_parent": "4312caca8b2720afbbce2d4204f53dc5c1b9b7da",
+  "source_worktree_input_sha256": "4a27bce66a407e21a3087bfdb2f95c643f6132418bad099be44aa36c96916c94"
+}

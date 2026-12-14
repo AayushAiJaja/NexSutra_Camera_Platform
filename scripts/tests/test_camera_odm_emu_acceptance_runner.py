@@ -56,6 +56,19 @@ class AcceptanceRunnerTests(unittest.TestCase):
         self.assertIs(result, mock.sentinel.result)
         self.assertEqual(child.call_args.kwargs["timeout"], 7)
 
+    def test_runtime_images_are_built_one_service_at_a_time_before_start(self):
+        env_file = pathlib.Path("/tmp/acceptance.env")
+        with mock.patch.object(runner, "run") as execute:
+            runner.build_runtime_images("project", env_file)
+
+        commands = [call.args[0] for call in execute.call_args_list]
+        self.assertEqual(["build", "camera-platform"], commands[0][-2:])
+        self.assertEqual(["build", "camera-webrtc-server"], commands[1][-2:])
+        self.assertEqual(["build", "camera-agent-a"], commands[2][-2:])
+        self.assertEqual(["build", "camera-agent-b"], commands[3][-2:])
+        self.assertEqual(["build", "browser-test"], commands[4][-2:])
+        self.assertEqual(["up", "-d", "--no-build", "--wait", "--wait-timeout", "300"], commands[5][-6:])
+
     def test_generated_environment_rejects_line_injection(self):
         for value in ("a\nb", "a\rb", "a'b"):
             with self.subTest(value=value), self.assertRaises(ValueError):

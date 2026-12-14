@@ -1,0 +1,86 @@
+ok  	isp_management_abstraction/cmd/camera-device-agent	0.216s
+--- FAIL: TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI (3.00s)
+    boundary_test.go:108: serveCamera did not stop after context cancellation
+FAIL
+FAIL	isp_management_abstraction/cmd/camera-platform	3.237s
+?   	isp_management_abstraction/cmd/camera-talkback-lab	[no test files]
+?   	isp_management_abstraction/cmd/camera-webrtc-server	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-agent	[no test files]
+?   	isp_management_abstraction/cmd/virtual-camera-lab	[no test files]
+?   	isp_management_abstraction/internal/adapters	[no test files]
+ok  	isp_management_abstraction/internal/camera/adapters/onvif	0.226s
+ok  	isp_management_abstraction/internal/camera/adapters/virtualcameralab	0.466s
+ok  	isp_management_abstraction/internal/camera/api	0.277s
+ok  	isp_management_abstraction/internal/camera/catalog	0.154s
+ok  	isp_management_abstraction/internal/camera/connectivity	1.752s
+ok  	isp_management_abstraction/internal/camera/connectivity/postgresstore	0.228s
+ok  	isp_management_abstraction/internal/camera/deviceagent	0.149s
+ok  	isp_management_abstraction/internal/camera/ffmpegcmd	0.155s
+ok  	isp_management_abstraction/internal/camera/identity	0.289s
+ok  	isp_management_abstraction/internal/camera/identity/postgresstore	0.230s
+ok  	isp_management_abstraction/internal/camera/media	0.649s
+ok  	isp_management_abstraction/internal/camera/mediaio	0.169s
+ok  	isp_management_abstraction/internal/camera/ownership	0.164s
+ok  	isp_management_abstraction/internal/camera/ownership/postgresstore	0.227s
+2026/12/13 21:30:54 INFO camera video codec negotiated camera_id=camera codec=video/VP8 payload_type=96 clock_rate=90000 fmtp=""
+camera session ended: session interrupted
+2026/12/13 21:30:54 INFO camera video codec negotiated camera_id=camera codec=video/VP8 payload_type=96 clock_rate=90000 fmtp=""
+--- FAIL: TestFileMediaVideoOnlyProducesSilentPCMU (0.00s)
+    media_file_integration_test.go:35: create deterministic media fixture: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error: 
+--- FAIL: TestFileMediaLoopTimestampResetKeepsVideoAndAudio (0.00s)
+    media_file_integration_test.go:126: create deterministic media fixture: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error: 
+--- FAIL: TestFileMediaRejectsCorruptAndNoVideoWithoutStartingProducer (0.00s)
+    media_file_integration_test.go:193: create deterministic media fixture: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error: 
+--- FAIL: TestFileMediaReapsProcessWhenFirstFrameFails (0.00s)
+    media_file_integration_test.go:243: create deterministic media fixture: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error: 
+--- FAIL: TestValidateMediaFileConfinesReadableRegularFiles (0.00s)
+    media_file_test.go:17: valid file: got "/private/var/folders/55/zt2nl8bx259048ys5rbfrcz40000gn/T/TestValidateMediaFileConfinesReadableRegularFiles747438544/001/video with spaces.mov", err <nil>
+--- FAIL: TestMockSDKProfilesDeliverH264ThroughAgentPipeline (0.00s)
+    --- FAIL: TestMockSDKProfilesDeliverH264ThroughAgentPipeline/generic-linux (0.00s)
+        mock_sdk_test.go:245: open agent video source: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error
+    --- FAIL: TestMockSDKProfilesDeliverH264ThroughAgentPipeline/leekgovision-lkg-ipgc4653-reference (0.00s)
+        mock_sdk_test.go:245: open agent video source: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error
+--- FAIL: TestMockSDKMissingInitialH264KeyframeRecoversAtPeriodicIDR (0.00s)
+    mock_sdk_test.go:309: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+camera session ended: session interrupted
+--- FAIL: TestSyntheticH264SourceEmitsAccessUnitsAndRecoversAtIDR (0.00s)
+    video_source_h264_test.go:123: open H.264 source: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error
+--- FAIL: TestSyntheticH264SourceUsesExactRationalTimebaseAt29FPS (0.00s)
+    video_source_h264_test.go:173: open H.264 source: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error
+--- FAIL: TestSyntheticH264SourceCloseUnblocksReadAndReapsProcess (0.00s)
+    video_source_h264_test.go:227: open H.264 source: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error
+--- FAIL: TestSyntheticVP8SourceProducesEncodedAccessUnits (0.00s)
+    video_source_test.go:325: open source: fork/exec /private/tmp/nex-cam-remediation-001/ffmpeg-bin/ffmpeg: exec format error
+FAIL
+FAIL	isp_management_abstraction/internal/camera/signaling	5.094s
+ok  	isp_management_abstraction/internal/camera/talkback	0.255s
+--- FAIL: TestLoadConfigValidatesThreeIndependentSourcesAndPathsWithSpaces (0.00s)
+    config_test.go:31: camera TM-CAM-0005 video file resolves outside the configured media directory
+FAIL
+FAIL	isp_management_abstraction/internal/camera/virtual-lab	4.577s
+ok  	isp_management_abstraction/internal/camera/virtualcamera	0.204s
+ok  	isp_management_abstraction/internal/config	0.172s
+ok  	isp_management_abstraction/internal/domain	0.141s
+?   	isp_management_abstraction/internal/repository	[no test files]
+?   	isp_management_abstraction/internal/repository/postgres	[no test files]
+FAIL

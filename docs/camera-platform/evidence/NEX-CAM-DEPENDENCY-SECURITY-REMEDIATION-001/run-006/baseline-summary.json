@@ -48,7 +48,9 @@
     "run005_trivy_config_blob_digest": "sha256:61e6b9023a7353e7881dbab7be3b4b6b46dcbd1f0147c8958af000d26eb38389",
     "original_run005_archive_sha256": "23000a8425714d0d2170e6ae569b8af53d4ae6526dcfa4860863ef1e7f70116b",
     "current_tag_reexport_sha256": "23000a8425714d0d2170e6ae569b8af53d4ae6526dcfa4860863ef1e7f70116b",
-    "same_config_blob": true,
+    "run005_archive_matches_current_tag_reexport": true,
+    "run005_config_matches_current_tag_reexport": true,
+    "run004_config_matches_run005": false,
     "same_rootfs_layer_diffids": true,
     "same_config_timestamp_and_runtime_configuration": true,
     "same_rootfs_and_runtime_configuration": true,
@@ -62,5 +64,5 @@
     "debian13_trivy_exit_code": 0,
     "debian13_trivy_findings": 0
   },
-  "phase_a_gate": "ASSESSMENT COMPLETE; Phase B BLOCKED pending owner FFmpeg scope direction. Static FFmpeg 9.0.2 is not identified in Trivy package results; external advisories remain unresolved. Historical run004/run005 exact image binding is UNBOUND; target-by-target build/binary/image gate matrix remains incomplete."
+  "phase_a_gate": "ASSESSMENT COMPLETE. Owner Option B is integrated. Track A bounded Go dependency/toolchain remediation received independent architecture/security and verification approval after matrix corrections; targeted edits are now underway. Track B exact-artifact FFmpeg applicability remains preliminary and needs independent review, including the additional advisories surfaced in research. Final qualification remains blocked until both tracks and all original acceptance gates close. Historical run004/run005 exact image binding is UNBOUND."
 }

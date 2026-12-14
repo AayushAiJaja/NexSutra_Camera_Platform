@@ -1,0 +1,96 @@
+{
+  "task": "NEX-CAM-DEPENDENCY-SECURITY-REMEDIATION-001",
+  "owner_decision": "Option B; targeted applicability assessment; no residual-risk waiver; Go remediation proceeds independently",
+  "authorization_commit": "d1cf7a3c37671f69b6681f0be3222a055ddebd72",
+  "artifact": {
+    "reference": "mwader/static-ffmpeg@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822",
+    "arm64_child_manifest": "sha256:a4207247c686fbe1753039214d04df2dc5be2ecd9aa233a122912aa31984d67c",
+    "upstream_repository_commit": "a6e07cb2da57b29dc45a4b932dd6a5c07740efc9",
+    "ffmpeg_version": "9.0.2",
+    "ffmpeg_binary_sha256": "fd63f670fb1ad8a9ce069bbdf01ffcba5de9b3a33531c220df139b3c1a8f7b0a",
+    "ffmpeg_source_archive_sha256": "ee80a25a5621df84498cef46917be87eab3b4f01951e85c2c7cbe5c94914ee70",
+    "architecture": "linux/arm64",
+    "license": "GPL-3.0-or-later; internal synthetic acceptance only; no external distribution",
+    "configuration_evidence": "ffmpeg-buildconf.txt",
+    "protocol_evidence": "ffmpeg-protocols.txt",
+    "demuxer_evidence": "ffmpeg-demuxers.txt",
+    "commands_exit_codes": {
+      "buildconf": 0,
+      "protocols": 0,
+      "demuxers": 0
+    },
+    "observed_compiled_features": {
+      "libssh": true,
+      "sftp_input_protocol": true,
+      "sftp_output_protocol": true,
+      "mov_mp4_demuxer": true,
+      "libx264_encoder": true,
+      "static_gpl": true
+    },
+    "evidence_sha256": {
+      "buildconf": "88a107861b2389bfcd9d6f97352e05c61ddf2487e97cea663d0368d09249d155",
+      "protocols": "e0984b33425d828092d7f0de2570d75279c93a51c36e0149bcb614f63073551d",
+      "demuxers": "8cb7e59fc7de6330082444d6606ddb813bbe08b1f6d3d2e9e4bb64e1ff16bcaa"
+    }
+  },
+  "runtime_call_site": {
+    "compose": "docker-compose.odm-emu-acceptance.yml",
+    "services": ["camera-agent-a", "camera-agent-b"],
+    "target": "Dockerfile.camera-device-agent:acceptance",
+    "configured_source": "VIRTUAL_CAMERA_MEDIA_SOURCE=mock-sdk",
+    "configured_codec": "CAMERA_VIDEO_CODEC=h264",
+    "configured_profiles": ["generic-linux", "leekgovision-lkg-ipgc4653-reference"],
+    "configured_input": "generated testsrc2 lavfi source at configured dimensions/FPS",
+    "configured_output": "raw H.264 bytes to stdout pipe; no FFmpeg network output",
+    "child_process": {
+      "launch": "direct exec.CommandContext through ffmpegcmd.New; no shell",
+      "environment": "explicitly empty; validated by NEX-CAM-FFMPEG-ENV-ISOLATION-001",
+      "arguments": "constant option list and derived bounded integers; input format fixed to lavfi; input URL/file is not configurable through the camera command",
+      "resource_lifetime": "context cancellation and source close terminate process; regression coverage retained"
+    },
+    "container_controls": {
+      "uid": 65532,
+      "capabilities_dropped": true,
+      "no_new_privileges": true,
+      "compose_networks_internal": true,
+      "ffmpeg_shares_agent_network_namespace": true,
+      "network_isolation_claim": "No claim that runtime FFmpeg has a separate network namespace. The fixed command does not invoke network protocols."
+    },
+    "production_boundary": "The default/production camera-device-agent image is built from the production stage and does not contain FFmpeg. Only the internal acceptance target copies the pinned binary."
+  },
+  "findings": [
+    {
+      "id": "CVE-2026-107675",
+      "authoritative_record": "https://nvd.nist.gov/vuln/detail/CVE-2026-107675",
+      "upstream_patch_reference": "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/2b822b7fb6ed195546bc9fd9bdb794e98222bdce",
+      "upstream_change": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24384",
+      "affected_feature": "SFTP protocol through libssh lacks remote host-key verification; network peer can impersonate SFTP server and expose credentials or media",
+      "feature_compiled": true,
+      "trigger_in_authorized_path": false,
+      "basis": "Input is fixed lavfi testsrc2; no URI, SFTP scheme, host, or credentials reach FFmpeg; output is pipe:1."
+    },
+    {
+      "id": "CVE-2026-107676",
+      "authoritative_record": "https://nvd.nist.gov/vuln/detail/CVE-2026-107676",
+      "upstream_patch_reference": "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/2c2f6e96e31795ae95a8f8323a493ffbc493111f",
+      "upstream_change": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24590",
+      "affected_feature": "HDR10+ dynamic metadata serialization can copy up to three uninitialized bytes when tone_mapping_flag is zero",
+      "feature_compiled": true,
+      "trigger_in_authorized_path": false,
+      "basis": "Generated SDR testsrc2 frames provide no attacker-supplied HDR10+ side data; raw H.264 output carries no HDR metadata input from a file/stream."
+    },
+    {
+      "id": "CVE-2026-107678",
+      "authoritative_record": "https://nvd.nist.gov/vuln/detail/CVE-2026-107678",
+      "upstream_change": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24593",
+      "fixed_version": null,
+      "affected_feature": "MOV/MP4 PSSH demux creates recursive encryption-info freeing vulnerable to crafted box count stack exhaustion and CPU use",
+      "feature_compiled": true,
+      "trigger_in_authorized_path": false,
+      "basis": "No media file or MP4 input is opened; input demuxer is explicitly lavfi and output muxer is raw H.264 pipe. No fixed upstream release was verified."
+    }
+  ],
+  "scanner_limitation": "Trivy omitted the static FFmpeg binary and did not inventory any of the above. That omission is not a clean result.",
+  "scope_boundary": "This evaluates only the three owner-identified advisories against the exact authorized synthetic invocation. It does not assert the FFmpeg binary has no other vulnerabilities. Additional advisories surfaced in research but have not been independently assessed; they are an unresolved convergence limitation.",
+  "assessment_status": "SCOPED PASS for the three owner-identified advisories against the fixed Phase B invocation, confirmed by independent architecture/security review. The static binary remains feature-vulnerable and no binary-wide clean claim is made. Additional surfaced advisories remain unassessed and outside this three-advisory conclusion."
+}

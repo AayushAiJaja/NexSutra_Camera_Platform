@@ -1,0 +1,242 @@
+{
+  "authorization_commit": "d1cf7a3c37671f69b6681f0be3222a055ddebd72",
+  "dependency_versions": {
+    "github.com/pion/dtls/v3": "v3.1.15",
+    "go_directive": "1.26.0",
+    "golang.org/x/crypto": "v0.60.0",
+    "golang.org/x/net": "v0.64.0",
+    "golang.org/x/sync": "v0.25.0",
+    "golang.org/x/sys": "v0.50.0",
+    "golang.org/x/text": "v0.44.0"
+  },
+  "govulncheck": {
+    "binary_scans": [
+      {
+        "binary": "camera-device-agent",
+        "exit_code": 0,
+        "findings": 0,
+        "images": [
+          "agent-production",
+          "agent-default",
+          "agent-acceptance",
+          "runtime-agent-a",
+          "runtime-agent-b"
+        ],
+        "sha256": "b57088f9fe7a82a31a0d8d5cbdf83ce95faf5921df066ad247f938504731eba6"
+      },
+      {
+        "binary": "camera-platform",
+        "exit_code": 0,
+        "findings": 0,
+        "images": [
+          "camera-platform",
+          "runtime-platform"
+        ],
+        "sha256": "f541c99ce8518d6bf5a655d7a48f8540865f84e9d8287d67209954643e47556d"
+      },
+      {
+        "binary": "camera-webrtc-server",
+        "exit_code": 0,
+        "findings": 0,
+        "images": [
+          "camera-webrtc",
+          "runtime-webrtc"
+        ],
+        "sha256": "255d59ee8f1b5223a66dbb8e6e963716ebc655b700cfc5415d8e8933bd157a57"
+      },
+      {
+        "binary": "camera-talkback-lab",
+        "exit_code": 0,
+        "findings": 0,
+        "images": [
+          "camera-talkback"
+        ],
+        "sha256": "9f9a7ac9e3045c973afa937e6a49e036182ec3bfb83376ec51c163a4498772e2"
+      },
+      {
+        "binary": "virtual-camera-agent",
+        "exit_code": 0,
+        "findings": 0,
+        "images": [
+          "virtual-camera"
+        ],
+        "sha256": "ff64174cade1e3c9f25fdb98ad3dadd7a5b8ce28995a7a66cfb49bedb60c7578"
+      },
+      {
+        "binary": "virtual-camera-lab",
+        "exit_code": 0,
+        "findings": 0,
+        "images": [
+          "virtual-camera-lab"
+        ],
+        "sha256": "64d5e5342ea2d097f4128464920da3044328b6c630ae7cb897aa1a5840cd252f"
+      }
+    ],
+    "database": "https://vuln.go.dev",
+    "database_updated": "2026-12-11T21:51:05Z",
+    "json_exit_semantics": "exit 0 indicates successful JSON analysis whether or not findings exist; Finding events are the result oracle",
+    "source_and_tests": {
+      "source_exit_code": 0,
+      "source_findings": 0,
+      "source_json": "../run-008/govulncheck-final-source.json",
+      "source_test_exit_code": 0,
+      "source_test_findings": 0,
+      "source_test_json": "../run-008/govulncheck-final-test.json"
+    },
+    "version": "v1.11.0"
+  },
+  "integrated_baseline_commit": "4312caca8b2720afbbce2d4204f53dc5c1b9b7da",
+  "phase_b_runtime": {
+    "agent_a_decoded_h264_frames": 128,
+    "agent_a_resolution": "320x240",
+    "agent_b_decoded_h264_frames": 67,
+    "agent_b_resolution": "480x270",
+    "all_agents_share_scanned_binary_sha256": "b57088f9fe7a82a31a0d8d5cbdf83ce95faf5921df066ad247f938504731eba6",
+    "both_rtp_counters_advanced": true,
+    "denial_revocation_restart_reconnect_cleanup": "PASS",
+    "evidence": "phase-b-runtime-final/full-acceptance.json",
+    "ffmpeg_artifact": "mwader/static-ffmpeg@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822",
+    "ffmpeg_runtime_binary_sha256": "fd63f670fb1ad8a9ce069bbdf01ffcba5de9b3a33531c220df139b3c1a8f7b0a",
+    "result": "PASS"
+  },
+  "platform": "linux/arm64",
+  "product_branch": "codex/nex-cam-media-publisher-implementation-001",
+  "product_source_parent": "f92e4428ee083d02e3e06cd754bc0cd3cfa113d3",
+  "qualification": {
+    "alpine_virtual_device_image_gate": "BLOCKED: each final virtual-device image has 7 High, 11 Medium and 10 Low findings with fixed versions; no suppression; no-cache rebuild retained same vulnerable package versions",
+    "ffmpeg_scope": "Three owner-identified advisories assessed not applicable to the fixed Phase B invocation; static binary remains feature-vulnerable and no binary-wide clean claim is made",
+    "go_remediation": "PASS for source, test configuration and six distinct Go binaries",
+    "phase_b_runtime": "PASS on exact Compose acceptance candidate",
+    "publication": "BLOCKED pending owner direction on Alpine findings and completion of final evidence review"
+  },
+  "source_inputs": {
+    "file_count": 133,
+    "manifest": "source-input-manifest.json",
+    "parent_commit": "4312caca8b2720afbbce2d4204f53dc5c1b9b7da",
+    "worktree_input_sha256": "4a27bce66a407e21a3087bfdb2f95c643f6132418bad099be44aa36c96916c94"
+  },
+  "talkback_container_test": {
+    "exit_code": 0,
+    "exit_code_file": "talkback-container-test.exit-code",
+    "stdout": "talkback-container-test.log"
+  },
+  "task": "NEX-CAM-DEPENDENCY-SECURITY-REMEDIATION-001",
+  "toolchain": {
+    "builder_arm64_manifest": "sha256:65d3a95d796975da5652187b1a07f045db323be4f36a9549d40b7a6ae36f51dc",
+    "go": "go1.27.5",
+    "production_runtime_base_arm64_manifest": "sha256:1bc76f0b74a48a40fc9856f2d412d6dded9c796c5bd36d7a3f4381f24b5f6bd3"
+  },
+  "trivy": {
+    "database_next_update": "2026-12-14T01:11:50Z",
+    "database_updated": "2026-12-13T01:11:50Z",
+    "options": "image --scanners vuln --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --format json; no ignore-unfixed or ignore file",
+    "runtime_images": [
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:22fa3d65de213cdcfb8514b2cf6358007f8b90aef6b3b58252431623f6932a77",
+        "scan": "trivy-runtime-agent-a.json",
+        "target": "runtime-agent-a"
+      },
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:a0053a400eecab1a756cb2a7eb3f59fe7a68fef671eb942c31c47a989da70c8e",
+        "scan": "trivy-runtime-agent-b.json",
+        "target": "runtime-agent-b"
+      },
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:9b9b012f39f48511843a4a35dc878ab7f2bb6b574c4fb1455da6d042187e96a5",
+        "scan": "trivy-runtime-platform.json",
+        "target": "runtime-platform"
+      },
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:7a9c8393471787ae110b05d48670673f0aca56467fe37f857a5dfcab468c83eb",
+        "scan": "trivy-runtime-webrtc.json",
+        "target": "runtime-webrtc"
+      }
+    ],
+    "target_images": [
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:156fe3b315b083c72ba87fab5e31c7694ebd1a7cb65caefaad4f34921419caec",
+        "scan": "trivy-agent-production.json",
+        "target": "agent-production"
+      },
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:2f45fae5afcdf93fb7610eca9d1c218d8b0a4f3218cca3581d19c95c04f516c0",
+        "scan": "trivy-agent-default.json",
+        "target": "agent-default"
+      },
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:1d51e254a9ac6a0c8d40039c0328e88b91e064d545f53942d7993087a4eb3fb7",
+        "scan": "trivy-agent-acceptance.json",
+        "target": "agent-acceptance"
+      },
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:36f0a5244fcbe9d3612abf3482b1c5d96de53ce21ccc97804e12177f10748614",
+        "scan": "trivy-camera-platform.json",
+        "target": "camera-platform"
+      },
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:a78f5efeb7e2e76f2ec2eec6b5d7c3d2e7ae04214b6a69f7c293e14a9c79e974",
+        "scan": "trivy-camera-webrtc.json",
+        "target": "camera-webrtc"
+      },
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:e77e8705adcf201566ec8632c7ae6451076552fcaea625b316d1b02f885b1d2e",
+        "scan": "trivy-camera-talkback.json",
+        "target": "camera-talkback"
+      },
+      {
+        "exit_code": 0,
+        "findings": 0,
+        "image_id": "sha256:ccbd2121ac7fca23a15fc0f261436082129b7928f3cb5ffb65c66e8d1c7a1d3c",
+        "scan": "trivy-talkback-test.json",
+        "target": "talkback-test"
+      },
+      {
+        "exit_code": 0,
+        "findings": 28,
+        "image_id": "sha256:e5aedf238e02b40d4fa132be07f2472c54f2f42bf67c48a3ce88f58088d9b5f8",
+        "scan": "trivy-virtual-camera-final.json",
+        "severity": {
+          "HIGH": 7,
+          "LOW": 10,
+          "MEDIUM": 11
+        },
+        "target": "virtual-camera-final",
+        "unfixed": 0
+      },
+      {
+        "exit_code": 0,
+        "findings": 28,
+        "image_id": "sha256:2ec0b6b877483c91b8b0d972aa7295216dc64aac06d6d222302cf069f5fa2292",
+        "scan": "trivy-virtual-camera-lab-final.json",
+        "severity": {
+          "HIGH": 7,
+          "LOW": 10,
+          "MEDIUM": 11
+        },
+        "target": "virtual-camera-lab-final",
+        "unfixed": 0
+      }
+    ],
+    "version": "0.77.0"
+  }
+}
