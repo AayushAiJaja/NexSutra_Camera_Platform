@@ -1,0 +1,29 @@
+{
+  "review_type": "independent read-only verification review",
+  "reviewer": "camera_testing_verification specialist",
+  "reviewed_component": "gate-c3-resume-runner-v2.py and gate-c3-resume-runner-v2-test.py",
+  "initial_disposition": "FAIL",
+  "finding_count": 1,
+  "findings": [
+    {
+      "severity": "P2",
+      "category": "batch-accounting defect",
+      "finding": "An active batch with no result row was always classified BLOCKED_PRELAUNCH, including a failure after successful Popen but before result append.",
+      "impact": "Could incorrectly report that a launched Go batch never launched.",
+      "required_correction": "Track launch state and distinguish a launched-but-incomplete batch from a prelaunch block.",
+      "status": "CORRECTED_PENDING_INDEPENDENT_RECHECK"
+    }
+  ],
+  "reviewed_requirements_passed": [
+    "resource measurement snapshot persisted before threshold evaluation",
+    "timestamped metrics, exact thresholds, comparisons, failure reasons, and batch identity recorded",
+    "partial measurement errors persisted",
+    "threshold and evidence write errors fail closed before launcher",
+    "synthetic Python tests cover exact boundaries and failure cases"
+  ],
+  "review_execution": {
+    "C3_runner_invoked": false,
+    "Go_invoked": false,
+    "Python_stdlib_tests_rerun_by_reviewer": false
+  }
+}

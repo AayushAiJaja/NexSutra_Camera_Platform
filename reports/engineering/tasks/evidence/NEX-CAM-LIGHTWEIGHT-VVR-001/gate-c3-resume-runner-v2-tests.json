@@ -1,0 +1,52 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001-RUNNER-FIX",
+  "execution_branch": "codex/nex-cam-lightweight-vvr-001",
+  "instruction_commit": "4cbd29b4f89796b77349d58cf82346f6c4a10809",
+  "authorization": {
+    "owner": "Rupesh Basnet",
+    "risk": "LOW",
+    "expiry_utc": "2026-12-15T22:50:20Z"
+  },
+  "neaf": {
+    "tag": "v0.1.0-operational.2",
+    "commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854"
+  },
+  "interpreter": "Python 3.15.2",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/gate-c3-resume-runner-v2-test.py",
+  "exit_status": 0,
+  "result": "PASS",
+  "tests_total": 10,
+  "tests_passed": 10,
+  "tests_failed": 0,
+  "independent_reviewer_rerun": {
+    "result": "PASS",
+    "tests_passed": 10,
+    "tests_failed": 0,
+    "go_invoked": false
+  },
+  "cases": [
+    "test_exact_threshold_boundaries_pass",
+    "test_each_individual_threshold_failure_is_recorded",
+    "test_multiple_threshold_failures_are_all_recorded",
+    "test_measurement_failure_preserves_partial_metrics_and_error",
+    "test_measurement_failure_never_invokes_launcher",
+    "test_first_persisted_snapshot_precedes_threshold_evaluation",
+    "test_threshold_failure_never_invokes_launcher",
+    "test_evidence_write_failure_never_invokes_launcher",
+    "test_batch_accounting_marks_blocked_batch_and_later_not_run",
+    "test_batch_accounting_does_not_call_launched_batch_prelaunch_blocked"
+  ],
+  "synthetic_only": true,
+  "host_resource_measurements": false,
+  "gate_c3_runner_invoked": false,
+  "go_processes_launched": 0,
+  "ffmpeg_invoked": false,
+  "dependencies_downloaded": false,
+  "historical_runner": {
+    "path": "reports/engineering/tasks/evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/gate-c3-resume-runner.py",
+    "working_tree_blob_sha1": "a5d43834976e875603d37a0fcfb210f0b3800fee",
+    "instruction_commit_blob_sha1": "a5d43834976e875603d37a0fcfb210f0b3800fee",
+    "unchanged": true
+  },
+  "test_scope_note": "Only the named offline Python standard-library unit suite was executed. No product, Go, FFmpeg, Docker, hosted-CI, or runtime acceptance checks were run."
+}
