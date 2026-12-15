@@ -1,0 +1,732 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001 Gate C3 consolidated plan",
+  "plan_status": "PROPOSED_NOT_AUTHORIZED",
+  "product_source_baseline": "099d0828f252b6aba60d37204c8ba69734218da8",
+  "inventory_source": "docs/camera-platform/verification/lightweight-test-inventory.json",
+  "inventory_sha256": "903d356c47c9b46e4ae15acf8f18edd40125767a34158c7c726195a9ec8006e8",
+  "gate_prerequisites": {
+    "gate_c1": "PASS for TestEntityIdentifierIsSourceScoped",
+        "gate_c2": "PASS for both owner-approved ownership claim-secret tests; C3 starts only after this recorded result and a separate C3 authorization.",
+    "owner_authorization": "One explicit Gate C3 authorization must approve this exact ordered manifest and policy. That single authorization covers automatic progression through passing batches; no per-batch approvals are needed.",
+    "authorization_expiry": "Recheck each batch; do not start a batch after the owner-approved absolute expiry."
+  },
+  "scope": {
+    "eligible_tiers": [
+      "U0",
+      "U1",
+      "U2"
+    ],
+    "eligible_test_count": 241,
+    "package_batch_count": 17,
+    "already_executed_and_excluded": [
+      "TestClaimSecretParsersRejectWrongLengthAndEncoding",
+      "TestEntityIdentifierIsSourceScoped",
+      "TestNewClaimSecretIsHighEntropyEncodedAndHashOnly"
+    ],
+    "exclusions": [
+      "C1 external-process tests",
+      "I1/I2 service/integration tests",
+      "H1 hardware/physical-device tests",
+      "UNKNOWN classification",
+      "all tests outside the 17 listed package batches",
+      "all Go tests not individually classified U0/U1/U2"
+    ],
+    "scope_limit": "This plan covers only the remaining inventory entries classified U0/U1/U2 after excluding the three Gate C1/C2 test names. It does not broaden test eligibility or qualify product behavior."
+  },
+  "environment": {
+    "go_version": "go1.27.5 darwin/arm64",
+    "goroot": "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go",
+    "goenv": "off",
+    "gowork": "off",
+    "gotoolchain": "local",
+    "goproxy": "off",
+    "gosumdb": "off",
+    "gomodcache": "/private/tmp/nex-cam-lightweight-vvr-001/gomod",
+    "gocache": "/private/tmp/nex-cam-lightweight-vvr-001/gocache",
+    "gomaxprocs": 2,
+    "module_downloads": "PROHIBITED; absent dependencies stop the sequence and are reported, never fetched."
+  },
+  "per_batch_controls": {
+    "execution_order": "Sequential; exactly one package command at a time.",
+    "run_count": 1,
+    "test_timeout_seconds": 90,
+    "whole_command_wall_timeout_seconds": 120,
+    "whole_sequence_wall_budget_seconds": 2700,
+    "compile_parallelism": 1,
+    "disk_free_start_min_kib": 8388608,
+    "disk_free_stop_kib": 5242880,
+    "memory_pressure_free_start_min_percent": 35,
+    "memory_pressure_free_stop_percent": 30,
+    "combined_task_cache_stop_kib": 524288,
+    "process_monitoring": "Use the corrected, independently reviewed task-owned process-group wrapper; one-second resource samples; macOS-supported PGID/process start-time fields; never signal any process outside the task group.",
+    "integrity_preflight": "Before every batch, verify immutable product source baseline, clean tracked/untracked checkout, pinned toolchain/hash, authorization validity, package dependency/init closure and offline cache availability.",
+    "cleanup": "On wall timeout, stop threshold, interruption or wrapper error, SIGTERM the task-owned group, wait five seconds, SIGKILL only the still-verified task group if needed, reap and verify the group empty. Any inconclusive cleanup is a hard stop."
+  },
+  "automatic_stop_conditions": [
+    "Any expected test fails, skips, runs zero/multiple times, or produces unexpected test events.",
+    "Nonzero Go command exit, compile failure, timeout, missing module/dependency, offline resolution failure, or any request to access the network.",
+    "Disk falls below 5 GiB free, memory-pressure free falls below 30%, task-owned combined Go cache exceeds 512 MiB, or unexplained resource pressure occurs.",
+    "Process monitoring becomes unavailable, a child escapes the task process group, cleanup is inconclusive, or a prohibited service/process/network dependency is discovered.",
+    "Security finding, secret-like material in output, unexpected test side effect, or source/baseline/worktree identity mismatch.",
+    "Owner authorization expires or is revoked."
+  ],
+  "failure_handling": "On the first stop condition, terminate only the current task-owned process group, preserve sanitized evidence, mark the current batch FAIL/BLOCKED/INCONCLUSIVE as appropriate, mark all later batches NOT_RUN, and stop for owner direction. Passing batches before the stop remain individually recorded; no result is recast as product qualification.",
+  "batches": [
+    {
+      "sequence": 1,
+      "inventory_priority_position": 1,
+      "package": "./internal/domain",
+      "eligible_test_count": 11,
+      "tier_counts": {
+        "U0": 11
+      },
+      "test_names": [
+        "TestRelationshipAuthorityAndValidityAreExplicit",
+        "TestRelationshipStatesRemainDistinctIncludingPartial",
+        "TestMetricDistinguishesZeroFromMissing",
+        "TestAvailabilityAndHealthAreSeparateDimensions",
+        "TestSubscriberSessionSupportsPPPoEAndIPoE",
+        "TestSubscriberSessionCanRemainUncorrelatedAndFreshnessIsTemporal",
+        "TestDHCPLeaseIsTemporal",
+        "TestIPAddressSupportsIPv4AndIPv6",
+        "TestDiagnosticSeverityConfidenceAndFiveDomains",
+        "TestProposedActionCatalogAndDistinctExecutionVerification",
+        "TestCapabilityIsNotAuthorization"
+      ],
+      "anchored_run_regex": "^(TestRelationshipAuthorityAndValidityAreExplicit|TestRelationshipStatesRemainDistinctIncludingPartial|TestMetricDistinguishesZeroFromMissing|TestAvailabilityAndHealthAreSeparateDimensions|TestSubscriberSessionSupportsPPPoEAndIPoE|TestSubscriberSessionCanRemainUncorrelatedAndFreshnessIsTemporal|TestDHCPLeaseIsTemporal|TestIPAddressSupportsIPv4AndIPv6|TestDiagnosticSeverityConfidenceAndFiveDomains|TestProposedActionCatalogAndDistinctExecutionVerification|TestCapabilityIsNotAuthorization)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestRelationshipAuthorityAndValidityAreExplicit|TestRelationshipStatesRemainDistinctIncludingPartial|TestMetricDistinguishesZeroFromMissing|TestAvailabilityAndHealthAreSeparateDimensions|TestSubscriberSessionSupportsPPPoEAndIPoE|TestSubscriberSessionCanRemainUncorrelatedAndFreshnessIsTemporal|TestDHCPLeaseIsTemporal|TestIPAddressSupportsIPv4AndIPv6|TestDiagnosticSeverityConfidenceAndFiveDomains|TestProposedActionCatalogAndDistinctExecutionVerification|TestCapabilityIsNotAuthorization)$",
+        "./internal/domain"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 2,
+      "inventory_priority_position": 2,
+      "package": "./internal/camera/identity",
+      "eligible_test_count": 17,
+      "tier_counts": {
+        "U0": 6,
+        "U2": 11
+      },
+      "test_names": [
+        "TestSecureConfigRequiresExplicitCompleteTrustMapping",
+        "TestSessionEncryptionKeyMustBeBase64Encoded32Bytes",
+        "TestSecurePrincipalMappingDoesNotRequireCameraAssignments",
+        "TestDevelopmentProfileDoesNotInferSecureProfile",
+        "TestSecureConfigAllowsHTTPOnlyForLoopbackURLs",
+        "TestProductionCannotSelectDevelopmentProfile",
+        "TestSecureLoginSessionAndLocalLogout",
+        "TestVerifiedSessionProtectsAPIAndLogoutRevokesAccess",
+        "TestExpiredServerSessionAndUnconfiguredDevelopmentFixtureAreRejected",
+        "TestLoopbackHTTPLoginKeepsSecureCookiesAndExactOrigin",
+        "TestSecureLoginRejectsOriginStateMappingReplayAndCSRF",
+        "TestOIDCCallbackExchangesCodeServerSideAndUsesBoundReturnURI",
+        "TestSessionStoreUncertaintyFailsClosed",
+        "TestLogoutRejectsWrongOriginAndCSRF",
+        "TestLogoutFailuresDoNotReportSuccess",
+        "TestAuthorizationURLPreservesOIDCParametersWithoutForcingReauthentication",
+        "TestIDTokenSignatureAndClaimsAreValidated"
+      ],
+      "anchored_run_regex": "^(TestSecureConfigRequiresExplicitCompleteTrustMapping|TestSessionEncryptionKeyMustBeBase64Encoded32Bytes|TestSecurePrincipalMappingDoesNotRequireCameraAssignments|TestDevelopmentProfileDoesNotInferSecureProfile|TestSecureConfigAllowsHTTPOnlyForLoopbackURLs|TestProductionCannotSelectDevelopmentProfile|TestSecureLoginSessionAndLocalLogout|TestVerifiedSessionProtectsAPIAndLogoutRevokesAccess|TestExpiredServerSessionAndUnconfiguredDevelopmentFixtureAreRejected|TestLoopbackHTTPLoginKeepsSecureCookiesAndExactOrigin|TestSecureLoginRejectsOriginStateMappingReplayAndCSRF|TestOIDCCallbackExchangesCodeServerSideAndUsesBoundReturnURI|TestSessionStoreUncertaintyFailsClosed|TestLogoutRejectsWrongOriginAndCSRF|TestLogoutFailuresDoNotReportSuccess|TestAuthorizationURLPreservesOIDCParametersWithoutForcingReauthentication|TestIDTokenSignatureAndClaimsAreValidated)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestSecureConfigRequiresExplicitCompleteTrustMapping|TestSessionEncryptionKeyMustBeBase64Encoded32Bytes|TestSecurePrincipalMappingDoesNotRequireCameraAssignments|TestDevelopmentProfileDoesNotInferSecureProfile|TestSecureConfigAllowsHTTPOnlyForLoopbackURLs|TestProductionCannotSelectDevelopmentProfile|TestSecureLoginSessionAndLocalLogout|TestVerifiedSessionProtectsAPIAndLogoutRevokesAccess|TestExpiredServerSessionAndUnconfiguredDevelopmentFixtureAreRejected|TestLoopbackHTTPLoginKeepsSecureCookiesAndExactOrigin|TestSecureLoginRejectsOriginStateMappingReplayAndCSRF|TestOIDCCallbackExchangesCodeServerSideAndUsesBoundReturnURI|TestSessionStoreUncertaintyFailsClosed|TestLogoutRejectsWrongOriginAndCSRF|TestLogoutFailuresDoNotReportSuccess|TestAuthorizationURLPreservesOIDCParametersWithoutForcingReauthentication|TestIDTokenSignatureAndClaimsAreValidated)$",
+        "./internal/camera/identity"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 3,
+      "inventory_priority_position": 3,
+      "package": "./internal/camera/connectivity",
+      "eligible_test_count": 45,
+      "tier_counts": {
+        "U2": 45
+      },
+      "test_names": [
+        "TestCredentialIssueRotationAndRestartPersistence",
+        "TestCredentialRevocationClosesActiveSessionAndRejectsReconnect",
+        "TestDeviceAgentReturnsTerminalCredentialErrorOnActiveRevocation",
+        "TestRevokedCredentialCanOnlyRecoverThroughExplicitRotation",
+        "TestExpiredCredentialAndUnavailableStoreFailClosed",
+        "TestActiveSessionExpiresAtCredentialDeadline",
+        "TestCommandFailsClosedWhenPersistentCredentialStoreUnavailable",
+        "TestEnrollmentFailsClosedWhenCredentialStoreUnavailable",
+        "TestCommandCancellationDuringPersistentCredentialLookupPreservesSession",
+        "TestCommandDeadlineDuringPersistentCredentialLookupPreservesSession",
+        "TestCredentialAdminRequiresExplicitAuthorizationAndReason",
+        "TestCredentialAdminRejectsBrowserOriginAndSecurePlainHTTP",
+        "TestClaimSecretAdminEndpointRequiresOperatorAndReturnsSecretOnce",
+        "TestEnrollmentTicketCannotRaceCredentialRevocation",
+        "TestNewServerWithCredentialStoreFailsClosedOnListError",
+        "TestPersistentRegistryAndFakeStoreEnforceCredentialHashUniqueness",
+        "TestUnknownEnrollmentAndUnauthenticatedAdministrationLeaveNoTransientOrDurableState",
+        "TestEnrollmentAndAuthenticatedCommandCorrelation",
+        "TestEnrollmentRejectsUnknownExpiredRevokedAndWrongCredentials",
+        "TestThreeDevicesRemainIndependentAndDuplicateConnectionRejected",
+        "TestHeartbeatTimeoutDisconnectsAndCommandAuthorization",
+        "TestCommandTimeoutAndDisconnectFailPendingWork",
+        "TestCommandWritePreservesCallerCancellation",
+        "TestCommandCanceledBeforeSessionLookupReturnsCallerCancellation",
+        "TestCommandDeadlineBoundsLifecycleLockWait",
+        "TestCommandCallerDeadlineWhileAwaitingAckAndResult",
+        "TestCommandContextErrorPreservesFirstTerminationCause",
+        "TestCommandCancellationWhileWaitingForWriteGate",
+        "TestCommandTerminalOutcomeIsStableDuringBlockedWrite",
+        "TestCommandStagesDuplicateAckAndEarlyResultUntilWriteSuccess",
+        "TestCommandWriteFailureAndInternalDeadlineAreClassifiedAndCleaned",
+        "TestCommandSimultaneousCancellationAndDisconnectCompletesExactlyOnce",
+        "TestCommandTerminalOrderingAfterDispatch",
+        "TestCommandCancellationOrDisconnectWinsOverFailedBlockedWrite",
+        "TestStagedResponsesAreDiscardedWhenWriteFails",
+        "TestDeviceReplacementBeforeWriteClaimDoesNotDispatchOnOldGeneration",
+        "TestOldSessionCleanupCannotRemoveReplacementOrRedirectPendingCommand",
+        "TestConcurrentCommandsRemainCorrelatedOnSameDevice",
+        "TestCommandsOnDifferentDevicesProgressIndependently",
+        "TestOversizedOrMalformedWebSocketMessageClosesSession",
+        "TestProvisioningAndEnvelopeValidation",
+        "TestDeviceAgentConnectsSendsHeartbeatAndReconnects",
+        "TestLabOperatorRoutesRequireDevelopmentToken",
+        "TestTransportRequiresTLSOutsideDevelopmentAndAgentVerifiesCertificates",
+        "TestAgentRejectsCanonicalCameraMappingMismatch"
+      ],
+      "anchored_run_regex": "^(TestCredentialIssueRotationAndRestartPersistence|TestCredentialRevocationClosesActiveSessionAndRejectsReconnect|TestDeviceAgentReturnsTerminalCredentialErrorOnActiveRevocation|TestRevokedCredentialCanOnlyRecoverThroughExplicitRotation|TestExpiredCredentialAndUnavailableStoreFailClosed|TestActiveSessionExpiresAtCredentialDeadline|TestCommandFailsClosedWhenPersistentCredentialStoreUnavailable|TestEnrollmentFailsClosedWhenCredentialStoreUnavailable|TestCommandCancellationDuringPersistentCredentialLookupPreservesSession|TestCommandDeadlineDuringPersistentCredentialLookupPreservesSession|TestCredentialAdminRequiresExplicitAuthorizationAndReason|TestCredentialAdminRejectsBrowserOriginAndSecurePlainHTTP|TestClaimSecretAdminEndpointRequiresOperatorAndReturnsSecretOnce|TestEnrollmentTicketCannotRaceCredentialRevocation|TestNewServerWithCredentialStoreFailsClosedOnListError|TestPersistentRegistryAndFakeStoreEnforceCredentialHashUniqueness|TestUnknownEnrollmentAndUnauthenticatedAdministrationLeaveNoTransientOrDurableState|TestEnrollmentAndAuthenticatedCommandCorrelation|TestEnrollmentRejectsUnknownExpiredRevokedAndWrongCredentials|TestThreeDevicesRemainIndependentAndDuplicateConnectionRejected|TestHeartbeatTimeoutDisconnectsAndCommandAuthorization|TestCommandTimeoutAndDisconnectFailPendingWork|TestCommandWritePreservesCallerCancellation|TestCommandCanceledBeforeSessionLookupReturnsCallerCancellation|TestCommandDeadlineBoundsLifecycleLockWait|TestCommandCallerDeadlineWhileAwaitingAckAndResult|TestCommandContextErrorPreservesFirstTerminationCause|TestCommandCancellationWhileWaitingForWriteGate|TestCommandTerminalOutcomeIsStableDuringBlockedWrite|TestCommandStagesDuplicateAckAndEarlyResultUntilWriteSuccess|TestCommandWriteFailureAndInternalDeadlineAreClassifiedAndCleaned|TestCommandSimultaneousCancellationAndDisconnectCompletesExactlyOnce|TestCommandTerminalOrderingAfterDispatch|TestCommandCancellationOrDisconnectWinsOverFailedBlockedWrite|TestStagedResponsesAreDiscardedWhenWriteFails|TestDeviceReplacementBeforeWriteClaimDoesNotDispatchOnOldGeneration|TestOldSessionCleanupCannotRemoveReplacementOrRedirectPendingCommand|TestConcurrentCommandsRemainCorrelatedOnSameDevice|TestCommandsOnDifferentDevicesProgressIndependently|TestOversizedOrMalformedWebSocketMessageClosesSession|TestProvisioningAndEnvelopeValidation|TestDeviceAgentConnectsSendsHeartbeatAndReconnects|TestLabOperatorRoutesRequireDevelopmentToken|TestTransportRequiresTLSOutsideDevelopmentAndAgentVerifiesCertificates|TestAgentRejectsCanonicalCameraMappingMismatch)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestCredentialIssueRotationAndRestartPersistence|TestCredentialRevocationClosesActiveSessionAndRejectsReconnect|TestDeviceAgentReturnsTerminalCredentialErrorOnActiveRevocation|TestRevokedCredentialCanOnlyRecoverThroughExplicitRotation|TestExpiredCredentialAndUnavailableStoreFailClosed|TestActiveSessionExpiresAtCredentialDeadline|TestCommandFailsClosedWhenPersistentCredentialStoreUnavailable|TestEnrollmentFailsClosedWhenCredentialStoreUnavailable|TestCommandCancellationDuringPersistentCredentialLookupPreservesSession|TestCommandDeadlineDuringPersistentCredentialLookupPreservesSession|TestCredentialAdminRequiresExplicitAuthorizationAndReason|TestCredentialAdminRejectsBrowserOriginAndSecurePlainHTTP|TestClaimSecretAdminEndpointRequiresOperatorAndReturnsSecretOnce|TestEnrollmentTicketCannotRaceCredentialRevocation|TestNewServerWithCredentialStoreFailsClosedOnListError|TestPersistentRegistryAndFakeStoreEnforceCredentialHashUniqueness|TestUnknownEnrollmentAndUnauthenticatedAdministrationLeaveNoTransientOrDurableState|TestEnrollmentAndAuthenticatedCommandCorrelation|TestEnrollmentRejectsUnknownExpiredRevokedAndWrongCredentials|TestThreeDevicesRemainIndependentAndDuplicateConnectionRejected|TestHeartbeatTimeoutDisconnectsAndCommandAuthorization|TestCommandTimeoutAndDisconnectFailPendingWork|TestCommandWritePreservesCallerCancellation|TestCommandCanceledBeforeSessionLookupReturnsCallerCancellation|TestCommandDeadlineBoundsLifecycleLockWait|TestCommandCallerDeadlineWhileAwaitingAckAndResult|TestCommandContextErrorPreservesFirstTerminationCause|TestCommandCancellationWhileWaitingForWriteGate|TestCommandTerminalOutcomeIsStableDuringBlockedWrite|TestCommandStagesDuplicateAckAndEarlyResultUntilWriteSuccess|TestCommandWriteFailureAndInternalDeadlineAreClassifiedAndCleaned|TestCommandSimultaneousCancellationAndDisconnectCompletesExactlyOnce|TestCommandTerminalOrderingAfterDispatch|TestCommandCancellationOrDisconnectWinsOverFailedBlockedWrite|TestStagedResponsesAreDiscardedWhenWriteFails|TestDeviceReplacementBeforeWriteClaimDoesNotDispatchOnOldGeneration|TestOldSessionCleanupCannotRemoveReplacementOrRedirectPendingCommand|TestConcurrentCommandsRemainCorrelatedOnSameDevice|TestCommandsOnDifferentDevicesProgressIndependently|TestOversizedOrMalformedWebSocketMessageClosesSession|TestProvisioningAndEnvelopeValidation|TestDeviceAgentConnectsSendsHeartbeatAndReconnects|TestLabOperatorRoutesRequireDevelopmentToken|TestTransportRequiresTLSOutsideDevelopmentAndAgentVerifiesCertificates|TestAgentRejectsCanonicalCameraMappingMismatch)$",
+        "./internal/camera/connectivity"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 4,
+      "inventory_priority_position": 4,
+      "package": "./internal/camera/api",
+      "eligible_test_count": 5,
+      "tier_counts": {
+        "U2": 5
+      },
+      "test_names": [
+        "TestCameraPlatformCanonicalRoutesAndDemoIsolation",
+        "TestAuthenticatedSubscriberClaimsOwnsAndReleasesCamera",
+        "TestClaimUsesVerifiedBFFPrincipalAndRejectsUnauthenticatedRequest",
+        "TestConfiguredPolicyRejectsCrossTenantCameraGrants",
+        "TestCommandAuthorizationAndCorrelationBoundary"
+      ],
+      "anchored_run_regex": "^(TestCameraPlatformCanonicalRoutesAndDemoIsolation|TestAuthenticatedSubscriberClaimsOwnsAndReleasesCamera|TestClaimUsesVerifiedBFFPrincipalAndRejectsUnauthenticatedRequest|TestConfiguredPolicyRejectsCrossTenantCameraGrants|TestCommandAuthorizationAndCorrelationBoundary)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestCameraPlatformCanonicalRoutesAndDemoIsolation|TestAuthenticatedSubscriberClaimsOwnsAndReleasesCamera|TestClaimUsesVerifiedBFFPrincipalAndRejectsUnauthenticatedRequest|TestConfiguredPolicyRejectsCrossTenantCameraGrants|TestCommandAuthorizationAndCorrelationBoundary)$",
+        "./internal/camera/api"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 5,
+      "inventory_priority_position": 5,
+      "package": "./internal/camera/media",
+      "eligible_test_count": 22,
+      "tier_counts": {
+        "U2": 22
+      },
+      "test_names": [
+        "TestDemoCameraListReadsOnlyExplicitlyAssignedCameras",
+        "TestCreateRequiresConfiguredDemoAssignmentAndValidProfile",
+        "TestCreateAuthorizedDoesNotRequireDemoSubscriberAssignment",
+        "TestProtectedPathsReturnsUniqueConfiguredPaths",
+        "TestPlaybackGrantValidatesScopeExpiryAndRevocation",
+        "TestSessionBoundRenewalRotatesCredentialWithoutCreatingAnotherReader",
+        "TestSessionBoundRenewalRejectsExpiredGrantWithoutResurrection",
+        "TestEarlyGrantExpiryCallbackReschedulesTimer",
+        "TestRevokePrincipalAndCameraTerminatesOnlyMatchingViewerSessions",
+        "TestFailedKickLeavesRevokedGrantAndRetryableSessionID",
+        "TestGrantExpiryTerminatesActiveWebRTCSession",
+        "TestConcurrentViewerCredentialsRemainIsolated",
+        "TestHTTPWebRTCSessionKickerUsesAuthenticatedV3KickEndpoint",
+        "TestHTTPWebRTCSessionKickerTreatsNotFoundAsAlreadyTerminated",
+        "TestReconcileProtectedWebRTCSessionsEnumeratesAndSelectivelyKicks",
+        "TestReconcileProtectedWebRTCSessionsFailsClosedOnInvalidList",
+        "TestReconcileRequiresSessionsToDisappearAfterKick",
+        "TestMissingMediaMappingIsExplicit",
+        "TestProfileScopedMappingDoesNotAuthorizeOtherProfiles",
+        "TestUnknownCameraIsNotFound",
+        "TestNewServiceRejectsSharedMediaPathAcrossCameras",
+        "TestSessionExpiresAndIsRemoved"
+      ],
+      "anchored_run_regex": "^(TestDemoCameraListReadsOnlyExplicitlyAssignedCameras|TestCreateRequiresConfiguredDemoAssignmentAndValidProfile|TestCreateAuthorizedDoesNotRequireDemoSubscriberAssignment|TestProtectedPathsReturnsUniqueConfiguredPaths|TestPlaybackGrantValidatesScopeExpiryAndRevocation|TestSessionBoundRenewalRotatesCredentialWithoutCreatingAnotherReader|TestSessionBoundRenewalRejectsExpiredGrantWithoutResurrection|TestEarlyGrantExpiryCallbackReschedulesTimer|TestRevokePrincipalAndCameraTerminatesOnlyMatchingViewerSessions|TestFailedKickLeavesRevokedGrantAndRetryableSessionID|TestGrantExpiryTerminatesActiveWebRTCSession|TestConcurrentViewerCredentialsRemainIsolated|TestHTTPWebRTCSessionKickerUsesAuthenticatedV3KickEndpoint|TestHTTPWebRTCSessionKickerTreatsNotFoundAsAlreadyTerminated|TestReconcileProtectedWebRTCSessionsEnumeratesAndSelectivelyKicks|TestReconcileProtectedWebRTCSessionsFailsClosedOnInvalidList|TestReconcileRequiresSessionsToDisappearAfterKick|TestMissingMediaMappingIsExplicit|TestProfileScopedMappingDoesNotAuthorizeOtherProfiles|TestUnknownCameraIsNotFound|TestNewServiceRejectsSharedMediaPathAcrossCameras|TestSessionExpiresAndIsRemoved)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestDemoCameraListReadsOnlyExplicitlyAssignedCameras|TestCreateRequiresConfiguredDemoAssignmentAndValidProfile|TestCreateAuthorizedDoesNotRequireDemoSubscriberAssignment|TestProtectedPathsReturnsUniqueConfiguredPaths|TestPlaybackGrantValidatesScopeExpiryAndRevocation|TestSessionBoundRenewalRotatesCredentialWithoutCreatingAnotherReader|TestSessionBoundRenewalRejectsExpiredGrantWithoutResurrection|TestEarlyGrantExpiryCallbackReschedulesTimer|TestRevokePrincipalAndCameraTerminatesOnlyMatchingViewerSessions|TestFailedKickLeavesRevokedGrantAndRetryableSessionID|TestGrantExpiryTerminatesActiveWebRTCSession|TestConcurrentViewerCredentialsRemainIsolated|TestHTTPWebRTCSessionKickerUsesAuthenticatedV3KickEndpoint|TestHTTPWebRTCSessionKickerTreatsNotFoundAsAlreadyTerminated|TestReconcileProtectedWebRTCSessionsEnumeratesAndSelectivelyKicks|TestReconcileProtectedWebRTCSessionsFailsClosedOnInvalidList|TestReconcileRequiresSessionsToDisappearAfterKick|TestMissingMediaMappingIsExplicit|TestProfileScopedMappingDoesNotAuthorizeOtherProfiles|TestUnknownCameraIsNotFound|TestNewServiceRejectsSharedMediaPathAcrossCameras|TestSessionExpiresAndIsRemoved)$",
+        "./internal/camera/media"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 6,
+      "inventory_priority_position": 6,
+      "package": "./internal/camera/deviceagent",
+      "eligible_test_count": 2,
+      "tier_counts": {
+        "U0": 2
+      },
+      "test_names": [
+        "TestSupervisorStopsSiblingAfterCredentialRevocation",
+        "TestSupervisorStopsAllClientsOnParentCancellation"
+      ],
+      "anchored_run_regex": "^(TestSupervisorStopsSiblingAfterCredentialRevocation|TestSupervisorStopsAllClientsOnParentCancellation)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestSupervisorStopsSiblingAfterCredentialRevocation|TestSupervisorStopsAllClientsOnParentCancellation)$",
+        "./internal/camera/deviceagent"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 7,
+      "inventory_priority_position": 7,
+      "package": "./internal/camera/signaling",
+      "eligible_test_count": 52,
+      "tier_counts": {
+        "U0": 20,
+        "U1": 23,
+        "U2": 9
+      },
+      "test_names": [
+        "TestLocalAndSignalingCommandsShareOneMediaOwner",
+        "TestRootCancellationStopsActiveSessionMedia",
+        "TestSignalingReconnectRestartsEncodedVideoSource",
+        "TestLocalStatusAndCommandsWithoutSession",
+        "TestNewAgentMediaSourceConfiguration",
+        "TestH264IsExplicitSyntheticOnlyOptIn",
+        "TestOptimizedAssetDetection",
+        "TestMockSDKProfilesSeparateHardwareSDKAndAgentCapabilities",
+        "TestMockSDKDeviceAndEncoderLifetimesAreIndependent",
+        "TestMockSDKShutdownSerializesWithEncoderStartup",
+        "TestMockSDKProfilesDeliverH264ThroughAgentPipeline",
+        "TestMockSDKMissingInitialH264KeyframeRecoversAtPeriodicIDR",
+        "TestMockSDKInitializationFailureIsFatalAndExplicit",
+        "TestMockSDKAgentOwnsOneDeviceLifetimeAcrossRunAndCancellation",
+        "TestMockSDKEncoderStartupStallHonorsCancellation",
+        "TestMockSDKReadCancellationClosesEncoderPromptly",
+        "TestMockSDKBufferOwnershipAndExactlyOnceRelease",
+        "TestMockSDKFaultsPreserveKeyframeGateAndTimestampDiscontinuity",
+        "TestMockSDKAgentConfigKeepsVP8DefaultAndH264DevelopmentOnly",
+        "TestMessageValidationRejectsUnknownCommandAndVersion",
+        "TestMessageValidationRequiresTypedStatusPayload",
+        "TestCommandResponseRequiresCommandSpecificPayload",
+        "TestWaitResponseTimesOut",
+        "TestNewAgentRejectsUnsafeSignalingURL",
+        "TestNewAgentRequiresSecureSignalingOutsideDevelopment",
+        "TestNewAgentRequiresIdentityAndSignalingConfiguration",
+        "TestStopDuringPublisherCreationClosesLatePublisher",
+        "TestDisconnectDuringPublisherCreationClosesLatePublisher",
+        "TestDisconnectCancelsSessionAndFailsPendingCommands",
+        "TestPublisherFailureBackoffAndRetry",
+        "TestRepeatedPublisherStartStopAndExactlyOnceCleanup",
+        "TestPublisherCompletionAfterSessionReplacementCannotInstall",
+        "TestConcurrentEnsureAndStopAreSafe",
+        "TestNewServerRejectsSharedMediaPathAcrossCameras",
+        "TestWebRTCDataChannelCommandRoundTripAndAuth",
+        "TestWebRTCSessionReconnectsTwentyTimesWithoutGoroutineGrowth",
+        "TestServerVideoCodecIsOptInAndRejectsMismatchedRTPTracks",
+        "TestH264PionTrackEmitsRFC6184RTPAnd90KHzTimestamps",
+        "TestAnnexBReaderPreservesNALUnitsAcrossStartCodeSizes",
+        "TestEncodedVideoSourceOpenReadCloseLifecycle",
+        "TestEncodedVideoReadCancellationClosesSource",
+        "TestEncodedVideoOpenHonorsCancellationAndClosesPartialSource",
+        "TestAccessUnitReturnedWithErrorIsReleased",
+        "TestAccessUnitBufferReleasedExactlyOnceOnWriteFailure",
+        "TestTimestampConversionAndDiscontinuityHandling",
+        "TestDiscontinuityDropsDeltaFramesUntilKeyframe",
+        "TestIVFParserPreservesTimestampAndVP8KeyframeMetadata",
+        "TestIVFSourceMarksTimestampResetAsDiscontinuity",
+        "TestSyntheticVP8SourceProducesEncodedAccessUnits",
+        "TestSourceControllerRestartAndOpenFailureCleanup",
+        "TestWHIPNegotiationCancellationClosesPendingRequest",
+        "TestWHIPNegotiationAlreadyCanceled"
+      ],
+      "anchored_run_regex": "^(TestLocalAndSignalingCommandsShareOneMediaOwner|TestRootCancellationStopsActiveSessionMedia|TestSignalingReconnectRestartsEncodedVideoSource|TestLocalStatusAndCommandsWithoutSession|TestNewAgentMediaSourceConfiguration|TestH264IsExplicitSyntheticOnlyOptIn|TestOptimizedAssetDetection|TestMockSDKProfilesSeparateHardwareSDKAndAgentCapabilities|TestMockSDKDeviceAndEncoderLifetimesAreIndependent|TestMockSDKShutdownSerializesWithEncoderStartup|TestMockSDKProfilesDeliverH264ThroughAgentPipeline|TestMockSDKMissingInitialH264KeyframeRecoversAtPeriodicIDR|TestMockSDKInitializationFailureIsFatalAndExplicit|TestMockSDKAgentOwnsOneDeviceLifetimeAcrossRunAndCancellation|TestMockSDKEncoderStartupStallHonorsCancellation|TestMockSDKReadCancellationClosesEncoderPromptly|TestMockSDKBufferOwnershipAndExactlyOnceRelease|TestMockSDKFaultsPreserveKeyframeGateAndTimestampDiscontinuity|TestMockSDKAgentConfigKeepsVP8DefaultAndH264DevelopmentOnly|TestMessageValidationRejectsUnknownCommandAndVersion|TestMessageValidationRequiresTypedStatusPayload|TestCommandResponseRequiresCommandSpecificPayload|TestWaitResponseTimesOut|TestNewAgentRejectsUnsafeSignalingURL|TestNewAgentRequiresSecureSignalingOutsideDevelopment|TestNewAgentRequiresIdentityAndSignalingConfiguration|TestStopDuringPublisherCreationClosesLatePublisher|TestDisconnectDuringPublisherCreationClosesLatePublisher|TestDisconnectCancelsSessionAndFailsPendingCommands|TestPublisherFailureBackoffAndRetry|TestRepeatedPublisherStartStopAndExactlyOnceCleanup|TestPublisherCompletionAfterSessionReplacementCannotInstall|TestConcurrentEnsureAndStopAreSafe|TestNewServerRejectsSharedMediaPathAcrossCameras|TestWebRTCDataChannelCommandRoundTripAndAuth|TestWebRTCSessionReconnectsTwentyTimesWithoutGoroutineGrowth|TestServerVideoCodecIsOptInAndRejectsMismatchedRTPTracks|TestH264PionTrackEmitsRFC6184RTPAnd90KHzTimestamps|TestAnnexBReaderPreservesNALUnitsAcrossStartCodeSizes|TestEncodedVideoSourceOpenReadCloseLifecycle|TestEncodedVideoReadCancellationClosesSource|TestEncodedVideoOpenHonorsCancellationAndClosesPartialSource|TestAccessUnitReturnedWithErrorIsReleased|TestAccessUnitBufferReleasedExactlyOnceOnWriteFailure|TestTimestampConversionAndDiscontinuityHandling|TestDiscontinuityDropsDeltaFramesUntilKeyframe|TestIVFParserPreservesTimestampAndVP8KeyframeMetadata|TestIVFSourceMarksTimestampResetAsDiscontinuity|TestSyntheticVP8SourceProducesEncodedAccessUnits|TestSourceControllerRestartAndOpenFailureCleanup|TestWHIPNegotiationCancellationClosesPendingRequest|TestWHIPNegotiationAlreadyCanceled)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestLocalAndSignalingCommandsShareOneMediaOwner|TestRootCancellationStopsActiveSessionMedia|TestSignalingReconnectRestartsEncodedVideoSource|TestLocalStatusAndCommandsWithoutSession|TestNewAgentMediaSourceConfiguration|TestH264IsExplicitSyntheticOnlyOptIn|TestOptimizedAssetDetection|TestMockSDKProfilesSeparateHardwareSDKAndAgentCapabilities|TestMockSDKDeviceAndEncoderLifetimesAreIndependent|TestMockSDKShutdownSerializesWithEncoderStartup|TestMockSDKProfilesDeliverH264ThroughAgentPipeline|TestMockSDKMissingInitialH264KeyframeRecoversAtPeriodicIDR|TestMockSDKInitializationFailureIsFatalAndExplicit|TestMockSDKAgentOwnsOneDeviceLifetimeAcrossRunAndCancellation|TestMockSDKEncoderStartupStallHonorsCancellation|TestMockSDKReadCancellationClosesEncoderPromptly|TestMockSDKBufferOwnershipAndExactlyOnceRelease|TestMockSDKFaultsPreserveKeyframeGateAndTimestampDiscontinuity|TestMockSDKAgentConfigKeepsVP8DefaultAndH264DevelopmentOnly|TestMessageValidationRejectsUnknownCommandAndVersion|TestMessageValidationRequiresTypedStatusPayload|TestCommandResponseRequiresCommandSpecificPayload|TestWaitResponseTimesOut|TestNewAgentRejectsUnsafeSignalingURL|TestNewAgentRequiresSecureSignalingOutsideDevelopment|TestNewAgentRequiresIdentityAndSignalingConfiguration|TestStopDuringPublisherCreationClosesLatePublisher|TestDisconnectDuringPublisherCreationClosesLatePublisher|TestDisconnectCancelsSessionAndFailsPendingCommands|TestPublisherFailureBackoffAndRetry|TestRepeatedPublisherStartStopAndExactlyOnceCleanup|TestPublisherCompletionAfterSessionReplacementCannotInstall|TestConcurrentEnsureAndStopAreSafe|TestNewServerRejectsSharedMediaPathAcrossCameras|TestWebRTCDataChannelCommandRoundTripAndAuth|TestWebRTCSessionReconnectsTwentyTimesWithoutGoroutineGrowth|TestServerVideoCodecIsOptInAndRejectsMismatchedRTPTracks|TestH264PionTrackEmitsRFC6184RTPAnd90KHzTimestamps|TestAnnexBReaderPreservesNALUnitsAcrossStartCodeSizes|TestEncodedVideoSourceOpenReadCloseLifecycle|TestEncodedVideoReadCancellationClosesSource|TestEncodedVideoOpenHonorsCancellationAndClosesPartialSource|TestAccessUnitReturnedWithErrorIsReleased|TestAccessUnitBufferReleasedExactlyOnceOnWriteFailure|TestTimestampConversionAndDiscontinuityHandling|TestDiscontinuityDropsDeltaFramesUntilKeyframe|TestIVFParserPreservesTimestampAndVP8KeyframeMetadata|TestIVFSourceMarksTimestampResetAsDiscontinuity|TestSyntheticVP8SourceProducesEncodedAccessUnits|TestSourceControllerRestartAndOpenFailureCleanup|TestWHIPNegotiationCancellationClosesPendingRequest|TestWHIPNegotiationAlreadyCanceled)$",
+        "./internal/camera/signaling"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 8,
+      "inventory_priority_position": 8,
+      "package": "./internal/camera/virtual-lab",
+      "eligible_test_count": 30,
+      "tier_counts": {
+        "U1": 27,
+        "U2": 3
+      },
+      "test_names": [
+        "TestLoadConfigValidatesThreeIndependentSourcesAndPathsWithSpaces",
+        "TestLoadConfigRejectsCredentialBearingRTSPBaseURL",
+        "TestLoadConfigRejectsMissingAndEscapingFiles",
+        "TestLoadConfigRejectsDuplicateIDsPathsAndUnsafeHookMode",
+        "TestSafeIDsRejectSeparators",
+        "TestServerControlAuthAndLabHooksAreOptIn",
+        "TestAuthenticatedAPICannotBypassRTSPPublisherContainment",
+        "TestServerCommandLifecycleAndIndependentStatus",
+        "TestIndependentCameraStreamsAndFailureIsolation",
+        "TestRTSPPublisherIsDisabledBeforeReadinessOrProcessCreation",
+        "TestFFmpegFactoryIsDisabledBeforeLaunchingChildren",
+        "TestConcurrentRepeatedStartStopIsIdempotent",
+        "TestFFmpegArgumentsRouteEachCameraAndMapOnlyMediaTracks",
+        "TestMediaStreamTypesIdentifiesVideoAndOptionalAudio",
+        "TestReadinessFailureAndOfflineRejectStart",
+        "TestStopDuringStartupCancelsFactoryAndLeavesNoStartingState",
+        "TestPublisherExitBeforeReadyIncludesExitStatusAndRuntimeFailure",
+        "TestPublisherExitAndStartupCancellationBothReadyPrefersExitDiagnostic",
+        "TestConcurrentStopAndPublisherExitPreservesIntentionalCancellation",
+        "TestPublisherAliveUntilReadinessDeadlineIsReportedAndCleaned",
+        "TestPublisherReadyWithinExistingDeadline",
+        "TestFailedStartupCanBeExplicitlyRestarted",
+        "TestCallerTimeoutCleansPublisherBeforeReturningAndAllowsRestart",
+        "TestCallerCancellationAtReadinessCleansPublisher",
+        "TestRepeatedStopRestartLifecycle",
+        "TestConcurrentStartsCreateOnePublisher",
+        "TestCleanupFailureIsReportedAndBlocksDuplicateStart",
+        "TestBoundedDiagnosticCaptureAndSanitization",
+        "TestUnexpectedPublisherExitClearsStreamingRuntime",
+        "TestStaleReadyPathCannotBeAdopted"
+      ],
+      "anchored_run_regex": "^(TestLoadConfigValidatesThreeIndependentSourcesAndPathsWithSpaces|TestLoadConfigRejectsCredentialBearingRTSPBaseURL|TestLoadConfigRejectsMissingAndEscapingFiles|TestLoadConfigRejectsDuplicateIDsPathsAndUnsafeHookMode|TestSafeIDsRejectSeparators|TestServerControlAuthAndLabHooksAreOptIn|TestAuthenticatedAPICannotBypassRTSPPublisherContainment|TestServerCommandLifecycleAndIndependentStatus|TestIndependentCameraStreamsAndFailureIsolation|TestRTSPPublisherIsDisabledBeforeReadinessOrProcessCreation|TestFFmpegFactoryIsDisabledBeforeLaunchingChildren|TestConcurrentRepeatedStartStopIsIdempotent|TestFFmpegArgumentsRouteEachCameraAndMapOnlyMediaTracks|TestMediaStreamTypesIdentifiesVideoAndOptionalAudio|TestReadinessFailureAndOfflineRejectStart|TestStopDuringStartupCancelsFactoryAndLeavesNoStartingState|TestPublisherExitBeforeReadyIncludesExitStatusAndRuntimeFailure|TestPublisherExitAndStartupCancellationBothReadyPrefersExitDiagnostic|TestConcurrentStopAndPublisherExitPreservesIntentionalCancellation|TestPublisherAliveUntilReadinessDeadlineIsReportedAndCleaned|TestPublisherReadyWithinExistingDeadline|TestFailedStartupCanBeExplicitlyRestarted|TestCallerTimeoutCleansPublisherBeforeReturningAndAllowsRestart|TestCallerCancellationAtReadinessCleansPublisher|TestRepeatedStopRestartLifecycle|TestConcurrentStartsCreateOnePublisher|TestCleanupFailureIsReportedAndBlocksDuplicateStart|TestBoundedDiagnosticCaptureAndSanitization|TestUnexpectedPublisherExitClearsStreamingRuntime|TestStaleReadyPathCannotBeAdopted)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestLoadConfigValidatesThreeIndependentSourcesAndPathsWithSpaces|TestLoadConfigRejectsCredentialBearingRTSPBaseURL|TestLoadConfigRejectsMissingAndEscapingFiles|TestLoadConfigRejectsDuplicateIDsPathsAndUnsafeHookMode|TestSafeIDsRejectSeparators|TestServerControlAuthAndLabHooksAreOptIn|TestAuthenticatedAPICannotBypassRTSPPublisherContainment|TestServerCommandLifecycleAndIndependentStatus|TestIndependentCameraStreamsAndFailureIsolation|TestRTSPPublisherIsDisabledBeforeReadinessOrProcessCreation|TestFFmpegFactoryIsDisabledBeforeLaunchingChildren|TestConcurrentRepeatedStartStopIsIdempotent|TestFFmpegArgumentsRouteEachCameraAndMapOnlyMediaTracks|TestMediaStreamTypesIdentifiesVideoAndOptionalAudio|TestReadinessFailureAndOfflineRejectStart|TestStopDuringStartupCancelsFactoryAndLeavesNoStartingState|TestPublisherExitBeforeReadyIncludesExitStatusAndRuntimeFailure|TestPublisherExitAndStartupCancellationBothReadyPrefersExitDiagnostic|TestConcurrentStopAndPublisherExitPreservesIntentionalCancellation|TestPublisherAliveUntilReadinessDeadlineIsReportedAndCleaned|TestPublisherReadyWithinExistingDeadline|TestFailedStartupCanBeExplicitlyRestarted|TestCallerTimeoutCleansPublisherBeforeReturningAndAllowsRestart|TestCallerCancellationAtReadinessCleansPublisher|TestRepeatedStopRestartLifecycle|TestConcurrentStartsCreateOnePublisher|TestCleanupFailureIsReportedAndBlocksDuplicateStart|TestBoundedDiagnosticCaptureAndSanitization|TestUnexpectedPublisherExitClearsStreamingRuntime|TestStaleReadyPathCannotBeAdopted)$",
+        "./internal/camera/virtual-lab"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 9,
+      "inventory_priority_position": 9,
+      "package": "./internal/config",
+      "eligible_test_count": 19,
+      "tier_counts": {
+        "U0": 19
+      },
+      "test_names": [
+        "TestLoadDefaults",
+        "TestLoadForCameraIgnoresISPConfiguration",
+        "TestLoopbackHTTPAuthRequiresLoopbackListener",
+        "TestSecureMediaGrantLifetimeDoesNotOutliveBFFIdleSession",
+        "TestDevelopmentFixtureMediaCredentialsRejectedOutsideDevelopment",
+        "TestCameraLabConfigIsOptionalButExplicitWhenEnabled",
+        "TestLoadCameraCatalogConfig",
+        "TestParseVirtualCameraCatalogRejectsMalformedAndDuplicateEntries",
+        "TestConfiguredCameraCatalogRequiresExistingControlClient",
+        "TestLoadForISPDoesNotRequireCameraConfiguration",
+        "TestLoadForRejectsUnknownMode",
+        "TestLoadCORSOrigins",
+        "TestLoadRejectsInvalidLogLevel",
+        "TestLoadGenieACSConfigurationAndValidation",
+        "TestLoadONVIFConfiguredCamerasResolveCredentialsFromEnvironment",
+        "TestLoadRejectsInvalidONVIFConfiguration",
+        "TestLoadMediaSessionConfiguration",
+        "TestLoadVirtualOLTConfiguration",
+        "TestLoadVirtualBNGConfiguration"
+      ],
+      "anchored_run_regex": "^(TestLoadDefaults|TestLoadForCameraIgnoresISPConfiguration|TestLoopbackHTTPAuthRequiresLoopbackListener|TestSecureMediaGrantLifetimeDoesNotOutliveBFFIdleSession|TestDevelopmentFixtureMediaCredentialsRejectedOutsideDevelopment|TestCameraLabConfigIsOptionalButExplicitWhenEnabled|TestLoadCameraCatalogConfig|TestParseVirtualCameraCatalogRejectsMalformedAndDuplicateEntries|TestConfiguredCameraCatalogRequiresExistingControlClient|TestLoadForISPDoesNotRequireCameraConfiguration|TestLoadForRejectsUnknownMode|TestLoadCORSOrigins|TestLoadRejectsInvalidLogLevel|TestLoadGenieACSConfigurationAndValidation|TestLoadONVIFConfiguredCamerasResolveCredentialsFromEnvironment|TestLoadRejectsInvalidONVIFConfiguration|TestLoadMediaSessionConfiguration|TestLoadVirtualOLTConfiguration|TestLoadVirtualBNGConfiguration)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestLoadDefaults|TestLoadForCameraIgnoresISPConfiguration|TestLoopbackHTTPAuthRequiresLoopbackListener|TestSecureMediaGrantLifetimeDoesNotOutliveBFFIdleSession|TestDevelopmentFixtureMediaCredentialsRejectedOutsideDevelopment|TestCameraLabConfigIsOptionalButExplicitWhenEnabled|TestLoadCameraCatalogConfig|TestParseVirtualCameraCatalogRejectsMalformedAndDuplicateEntries|TestConfiguredCameraCatalogRequiresExistingControlClient|TestLoadForISPDoesNotRequireCameraConfiguration|TestLoadForRejectsUnknownMode|TestLoadCORSOrigins|TestLoadRejectsInvalidLogLevel|TestLoadGenieACSConfigurationAndValidation|TestLoadONVIFConfiguredCamerasResolveCredentialsFromEnvironment|TestLoadRejectsInvalidONVIFConfiguration|TestLoadMediaSessionConfiguration|TestLoadVirtualOLTConfiguration|TestLoadVirtualBNGConfiguration)$",
+        "./internal/config"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 10,
+      "inventory_priority_position": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "eligible_test_count": 9,
+      "tier_counts": {
+        "U2": 9
+      },
+      "test_names": [
+        "TestAdapterStableCanonicalCameraAndVendorNeutralProfiles",
+        "TestAdapterSupportsConfiguredCanonicalCameraID",
+        "TestAdapterRejectsDuplicateConfiguredSourceIdentity",
+        "TestReadOnlyONVIFOperationsNormalizeDeviceAndProfiles",
+        "TestONVIFServiceEndpointMustStayOnConfiguredOrigin",
+        "TestONVIFClientDoesNotFollowRedirects",
+        "TestONVIFMapsAuthTimeoutMalformedAndSOAPFaults",
+        "TestSafeFaultCodeIncludesOnlyBoundedCodeValues",
+        "TestONVIFDigestIsNotPlainPassword"
+      ],
+      "anchored_run_regex": "^(TestAdapterStableCanonicalCameraAndVendorNeutralProfiles|TestAdapterSupportsConfiguredCanonicalCameraID|TestAdapterRejectsDuplicateConfiguredSourceIdentity|TestReadOnlyONVIFOperationsNormalizeDeviceAndProfiles|TestONVIFServiceEndpointMustStayOnConfiguredOrigin|TestONVIFClientDoesNotFollowRedirects|TestONVIFMapsAuthTimeoutMalformedAndSOAPFaults|TestSafeFaultCodeIncludesOnlyBoundedCodeValues|TestONVIFDigestIsNotPlainPassword)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestAdapterStableCanonicalCameraAndVendorNeutralProfiles|TestAdapterSupportsConfiguredCanonicalCameraID|TestAdapterRejectsDuplicateConfiguredSourceIdentity|TestReadOnlyONVIFOperationsNormalizeDeviceAndProfiles|TestONVIFServiceEndpointMustStayOnConfiguredOrigin|TestONVIFClientDoesNotFollowRedirects|TestONVIFMapsAuthTimeoutMalformedAndSOAPFaults|TestSafeFaultCodeIncludesOnlyBoundedCodeValues|TestONVIFDigestIsNotPlainPassword)$",
+        "./internal/camera/adapters/onvif"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 11,
+      "inventory_priority_position": 11,
+      "package": "./internal/camera/adapters/virtualcameralab",
+      "eligible_test_count": 3,
+      "tier_counts": {
+        "U2": 3
+      },
+      "test_names": [
+        "TestAdapterNormalizesStableIndependentCameraInventory",
+        "TestAdapterRejectsMalformedAndUnknownCameraData",
+        "TestAdapterRequestTimeoutIsBounded"
+      ],
+      "anchored_run_regex": "^(TestAdapterNormalizesStableIndependentCameraInventory|TestAdapterRejectsMalformedAndUnknownCameraData|TestAdapterRequestTimeoutIsBounded)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestAdapterNormalizesStableIndependentCameraInventory|TestAdapterRejectsMalformedAndUnknownCameraData|TestAdapterRequestTimeoutIsBounded)$",
+        "./internal/camera/adapters/virtualcameralab"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 12,
+      "inventory_priority_position": 12,
+      "package": "./internal/camera/catalog",
+      "eligible_test_count": 2,
+      "tier_counts": {
+        "U0": 2
+      },
+      "test_names": [
+        "TestControlRouterUsesConfiguredCameraIDsAndFallback",
+        "TestCompositeProviderPreservesAvailableCameraWhenOneSourceFails"
+      ],
+      "anchored_run_regex": "^(TestControlRouterUsesConfiguredCameraIDsAndFallback|TestCompositeProviderPreservesAvailableCameraWhenOneSourceFails)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestControlRouterUsesConfiguredCameraIDsAndFallback|TestCompositeProviderPreservesAvailableCameraWhenOneSourceFails)$",
+        "./internal/camera/catalog"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 13,
+      "inventory_priority_position": 13,
+      "package": "./internal/camera/virtualcamera",
+      "eligible_test_count": 3,
+      "tier_counts": {
+        "U2": 3
+      },
+      "test_names": [
+        "TestCatalogEntriesExposeIndependentCameraProfiles",
+        "TestCatalogEntriesAreVisibleThroughCanonicalCameraAPI",
+        "TestNewCatalogEntriesRejectsMalformedAndDuplicateEntries"
+      ],
+      "anchored_run_regex": "^(TestCatalogEntriesExposeIndependentCameraProfiles|TestCatalogEntriesAreVisibleThroughCanonicalCameraAPI|TestNewCatalogEntriesRejectsMalformedAndDuplicateEntries)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestCatalogEntriesExposeIndependentCameraProfiles|TestCatalogEntriesAreVisibleThroughCanonicalCameraAPI|TestNewCatalogEntriesRejectsMalformedAndDuplicateEntries)$",
+        "./internal/camera/virtualcamera"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 14,
+      "inventory_priority_position": 14,
+      "package": "./internal/camera/mediaio",
+      "eligible_test_count": 1,
+      "tier_counts": {
+        "U0": 1
+      },
+      "test_names": [
+        "TestAccessUnitReleaseRunsCallbackExactlyOnceConcurrently"
+      ],
+      "anchored_run_regex": "^(TestAccessUnitReleaseRunsCallbackExactlyOnceConcurrently)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestAccessUnitReleaseRunsCallbackExactlyOnceConcurrently)$",
+        "./internal/camera/mediaio"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 15,
+      "inventory_priority_position": 15,
+      "package": "./internal/camera/talkback",
+      "eligible_test_count": 11,
+      "tier_counts": {
+        "U0": 7,
+        "U2": 4
+      },
+      "test_names": [
+        "TestEncodeDecodeToneProducesMeasurablePCM",
+        "TestPCMUDecodesSilence",
+        "TestMemorySpeakerWindowRMSTracksTalkAndSilence",
+        "TestRTPSequenceValidation",
+        "TestConfigRejectsUnsafePathsAndURLs",
+        "TestCoordinatorRejectsDuplicateCameraOwner",
+        "TestReceiveBoundsCaptureDuration",
+        "TestDeleteResourceStatusHandling",
+        "TestFailedNegotiationReportsSessionCleanupError",
+        "TestMalformedSDPResponseStillDeletesWHIPResource",
+        "TestDeleteResourceReportsNetworkFailure"
+      ],
+      "anchored_run_regex": "^(TestEncodeDecodeToneProducesMeasurablePCM|TestPCMUDecodesSilence|TestMemorySpeakerWindowRMSTracksTalkAndSilence|TestRTPSequenceValidation|TestConfigRejectsUnsafePathsAndURLs|TestCoordinatorRejectsDuplicateCameraOwner|TestReceiveBoundsCaptureDuration|TestDeleteResourceStatusHandling|TestFailedNegotiationReportsSessionCleanupError|TestMalformedSDPResponseStillDeletesWHIPResource|TestDeleteResourceReportsNetworkFailure)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestEncodeDecodeToneProducesMeasurablePCM|TestPCMUDecodesSilence|TestMemorySpeakerWindowRMSTracksTalkAndSilence|TestRTPSequenceValidation|TestConfigRejectsUnsafePathsAndURLs|TestCoordinatorRejectsDuplicateCameraOwner|TestReceiveBoundsCaptureDuration|TestDeleteResourceStatusHandling|TestFailedNegotiationReportsSessionCleanupError|TestMalformedSDPResponseStillDeletesWHIPResource|TestDeleteResourceReportsNetworkFailure)$",
+        "./internal/camera/talkback"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 16,
+      "inventory_priority_position": 16,
+      "package": "./cmd/camera-device-agent",
+      "eligible_test_count": 2,
+      "tier_counts": {
+        "U0": 1,
+        "U1": 1
+      },
+      "test_names": [
+        "TestUnifiedMediaAgentPropagatesCodecConfiguration",
+        "TestProvisionForCameraRequiresOneMatchingActiveDevice"
+      ],
+      "anchored_run_regex": "^(TestUnifiedMediaAgentPropagatesCodecConfiguration|TestProvisionForCameraRequiresOneMatchingActiveDevice)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestUnifiedMediaAgentPropagatesCodecConfiguration|TestProvisionForCameraRequiresOneMatchingActiveDevice)$",
+        "./cmd/camera-device-agent"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    },
+    {
+      "sequence": 17,
+      "inventory_priority_position": 17,
+      "package": "./cmd/camera-platform",
+      "eligible_test_count": 7,
+      "tier_counts": {
+        "U0": 1,
+        "U2": 6
+      },
+      "test_names": [
+        "TestCameraEntrypointDoesNotImportISPAdapters",
+        "TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI",
+        "TestStartupGateAllowsOnlyMediaCallbackUntilRecoveryCompletes",
+        "TestBuildCameraControlRouterSelectsConfiguredSources",
+        "TestDeviceCredentialAdminAuthorizer",
+        "TestDeviceCredentialAdminAuthorizerRejectsUntrustedNetwork",
+        "TestDeviceCredentialAdminAuthorizerRequiresStrongConfiguredToken"
+      ],
+      "anchored_run_regex": "^(TestCameraEntrypointDoesNotImportISPAdapters|TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI|TestStartupGateAllowsOnlyMediaCallbackUntilRecoveryCompletes|TestBuildCameraControlRouterSelectsConfiguredSources|TestDeviceCredentialAdminAuthorizer|TestDeviceCredentialAdminAuthorizerRejectsUntrustedNetwork|TestDeviceCredentialAdminAuthorizerRequiresStrongConfiguredToken)$",
+      "command_argv": [
+        "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go/bin/go",
+        "test",
+        "-json",
+        "-p=1",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^(TestCameraEntrypointDoesNotImportISPAdapters|TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI|TestStartupGateAllowsOnlyMediaCallbackUntilRecoveryCompletes|TestBuildCameraControlRouterSelectsConfiguredSources|TestDeviceCredentialAdminAuthorizer|TestDeviceCredentialAdminAuthorizerRejectsUntrustedNetwork|TestDeviceCredentialAdminAuthorizerRequiresStrongConfiguredToken)$",
+        "./cmd/camera-platform"
+      ],
+      "automatic_progression": "Continue to next batch only after every expected name emits exactly one run/pass and zero fail/skip, no unexpected test event, command exit 0, and all resource/cleanup gates pass."
+    }
+  ]
+}

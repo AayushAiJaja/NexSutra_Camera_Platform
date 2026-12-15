@@ -95,6 +95,23 @@ Evidence: [gate-c1-execution.json](evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/gate-c1-
 Stop for owner authorization. The proposed next progressive batch is the two U0 claim-secret tests in `internal/camera/ownership`, using the exact command and preconditions in the [verification plan](../../../docs/camera-platform/verification/LIGHTWEIGHT-VERIFICATION-PLAN.md#gate-c2-proposal--owner-authorization-required). This small in-process package advances camera ownership coverage while avoiding the separately inventoried PostgreSQL integration tests. Confirm imported package initialization and dependency closure before any later Gate C2 approval.
 
 
+## Continuation checkpoint — Gate C2 (2026-12-14)
+
+**Gate C2 PASS for the two D-C2A-approved ownership tests. Gate C3 is not authorized. Overall verification remains partial and not qualified.** Owner approval commit `307a97a2c5f439b3e741e8541a444e7694b560ed` was verified; PR #13 head `c558f3fcaad413c84e50d2ca3b30c6219927349f` was clean locally and remotely before fast-forward. Execution branch is `codex/nex-cam-lightweight-vvr-001`, product source baseline `099d0828f252b6aba60d37204c8ba69734218da8`, NEAF `v0.1.0-operational.2` / `fe35da4d1180d7b1fb17bf0cec0f1dc025c41854`.
+
+### C2 results
+
+The two selected U0 tests in `./internal/camera/ownership` both passed exactly once. Structured events showed two `run`, two `pass`, zero `fail`, zero `skip`, and zero unexpected test events. Go exit status was 0. Package test time was 0.352 seconds; whole command time was 9.094 seconds. The package start event was 8.117 seconds after launch, an approximate compile/startup interval. No module was downloaded, stderr was empty, and no product source changed.
+
+Preflight: 11,252,160 KiB disk free and 47% memory-pressure free. During the nine one-second samples, minimum free disk was 11,403,411,456 bytes, minimum memory-pressure free 43%, peak task cache 131.94 MiB, peak process-group RSS 155,744 KiB, and peak sampled `ps %cpu` 110.2% (not an interval utilization integral). Post-run memory-pressure free was 46%, disk free 11,196,744 KiB, module cache 0 KiB, build cache 135,148 KiB, task directory 480,056 KiB. The process group was verified empty. Swap readback was denied. No threshold was violated.
+
+Independent wrapper review passed before execution, including exact two-test selection, zero-skip enforcement, offline dependency closure, resource controls and task-scoped cleanup. Final independent result/evidence and Gate C3 plan review: **PASS after corrections**. The reviewer verified C2 outcomes and resource arithmetic, the 241-test manifest coverage across 17 batches, tier totals, regexes, command arguments, progression model and mandatory stop rules. Full evidence: [gate-c2-execution.json](evidence/NEX-CAM-LIGHTWEIGHT-VVR-001/gate-c2-execution.json).
+
+### Gate C3 proposal
+
+The [Gate C3 plan](../../../docs/camera-platform/verification/NEX-CAM-LIGHTWEIGHT-VVR-001-GATE-C3-PLAN.md) and [machine-readable manifest](../../../docs/camera-platform/verification/NEX-CAM-LIGHTWEIGHT-VVR-001-GATE-C3-PLAN.json) cover the remaining 241 eligible local Go tests in 17 sequential package batches. One future authorization will bind the exact manifest and allow automatic progression between passing batches. Any failed/skipped/unexpected test, missing offline dependency, resource violation, security concern, timeout, or uncertain cleanup stops the sequence and marks later batches `NOT_RUN`. The plan authorizes no execution; Gate C3 awaits a separate owner decision.
+
+
 ## Continuation checkpoint — Gate A (2026-12-14)
 
 **Disposition: PARTIAL / NOT QUALIFIED; Gate A complete, Gate B not authorized.** The existing execution branch was clean at accepted PR #13 head `c287aa6d672a5e5f978b96b134c5b1bada3be282`, then fast-forwarded to verified continuation instruction commit `b235d612bd3e613959eb121cfd92e9e6eb79402d`. The source under verification remains the engineering baseline `099d0828f252b6aba60d37204c8ba69734218da8`; NEAF remains `v0.1.0-operational.2` / `fe35da4d1180d7b1fb17bf0cec0f1dc025c41854`. Existing LOW authorization expires `2026-12-15T22:00:00Z`.
