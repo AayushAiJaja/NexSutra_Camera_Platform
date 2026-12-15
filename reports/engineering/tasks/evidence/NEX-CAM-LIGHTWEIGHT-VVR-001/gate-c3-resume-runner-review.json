@@ -1,0 +1,27 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001 Gate C3 resume",
+  "review_type": "independent_verification",
+  "reviewer": "gate_c1_wrapper_review",
+  "disposition": "PASS",
+  "review_scope": [
+    "immutable 17-batch / 241-test manifest binding",
+    "exact expected package and named test event oracle, including 60 selected subtest events",
+    "Go JSON event integrity and private raw output handling",
+    "offline-only Go environment and minimal child environment",
+    "1 GiB combined cache and disk/memory start and stop thresholds",
+    "one-second process/resource monitoring, 120-second command timer and 45-minute sequence budget",
+    "authorization expiry checks before and after each batch",
+    "task-owned process group identity, escalation, reap and empty-group verification",
+    "FFmpeg path, version, SHA-256, encoder capabilities and pre/post batch identity binding",
+    "preflight evidence accuracy and no-execution boundary"
+  ],
+  "findings": [],
+  "reviewer_statement": "The final runner's watchdog callback only signals and returns; the main thread joins it before bounded cleanup and final process-group verification. The timer is anchored to command start. Expiry and sequence limits are checked before accepting a result. Existing run directories are rejected. The exact manifest test names and 60 statically enumerated selected subtests are checked with run/pass/fail/skip counts and expected package paths. FFmpeg identity is constrained and rechecked across batches. Any monitor or cleanup exception prevents PASS and stops progression.",
+  "reviewer_actions": {
+    "files_changed": false,
+    "go_commands_run": false,
+    "builds_run": false,
+    "tests_run": false
+  },
+  "runner_sha256": "14c4677708cb941c6fad6bf9d65c2c817e44982a7c80486c53ff83777aed0c58"
+}
