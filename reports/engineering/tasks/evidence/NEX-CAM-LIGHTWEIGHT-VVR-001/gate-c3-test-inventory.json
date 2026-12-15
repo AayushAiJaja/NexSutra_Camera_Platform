@@ -1,0 +1,1699 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001 Gate C3",
+  "manifest_sha256": "7b9609a3a511d2c1f5b96188ac45b318ea79036dd1275144081b83797d8c2911",
+  "preflight_disposition": "BLOCKED_PHASE_B_NOT_STARTED",
+  "counts": {
+    "candidate_tests": 241,
+    "batches": 17,
+    "not_run": 241
+  },
+  "tests": [
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestRelationshipAuthorityAndValidityAreExplicit",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestRelationshipStatesRemainDistinctIncludingPartial",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestMetricDistinguishesZeroFromMissing",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestAvailabilityAndHealthAreSeparateDimensions",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestSubscriberSessionSupportsPPPoEAndIPoE",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestSubscriberSessionCanRemainUncorrelatedAndFreshnessIsTemporal",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestDHCPLeaseIsTemporal",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestIPAddressSupportsIPv4AndIPv6",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestDiagnosticSeverityConfidenceAndFiveDomains",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestProposedActionCatalogAndDistinctExecutionVerification",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 1,
+      "package": "./internal/domain",
+      "name": "TestCapabilityIsNotAuthorization",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestSecureConfigRequiresExplicitCompleteTrustMapping",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestSessionEncryptionKeyMustBeBase64Encoded32Bytes",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestSecurePrincipalMappingDoesNotRequireCameraAssignments",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestDevelopmentProfileDoesNotInferSecureProfile",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestSecureConfigAllowsHTTPOnlyForLoopbackURLs",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestProductionCannotSelectDevelopmentProfile",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestSecureLoginSessionAndLocalLogout",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestVerifiedSessionProtectsAPIAndLogoutRevokesAccess",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestExpiredServerSessionAndUnconfiguredDevelopmentFixtureAreRejected",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestLoopbackHTTPLoginKeepsSecureCookiesAndExactOrigin",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestSecureLoginRejectsOriginStateMappingReplayAndCSRF",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestOIDCCallbackExchangesCodeServerSideAndUsesBoundReturnURI",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestSessionStoreUncertaintyFailsClosed",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestLogoutRejectsWrongOriginAndCSRF",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestLogoutFailuresDoNotReportSuccess",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestAuthorizationURLPreservesOIDCParametersWithoutForcingReauthentication",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 2,
+      "package": "./internal/camera/identity",
+      "name": "TestIDTokenSignatureAndClaimsAreValidated",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCredentialIssueRotationAndRestartPersistence",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCredentialRevocationClosesActiveSessionAndRejectsReconnect",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestDeviceAgentReturnsTerminalCredentialErrorOnActiveRevocation",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestRevokedCredentialCanOnlyRecoverThroughExplicitRotation",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestExpiredCredentialAndUnavailableStoreFailClosed",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestActiveSessionExpiresAtCredentialDeadline",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandFailsClosedWhenPersistentCredentialStoreUnavailable",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestEnrollmentFailsClosedWhenCredentialStoreUnavailable",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandCancellationDuringPersistentCredentialLookupPreservesSession",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandDeadlineDuringPersistentCredentialLookupPreservesSession",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCredentialAdminRequiresExplicitAuthorizationAndReason",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCredentialAdminRejectsBrowserOriginAndSecurePlainHTTP",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestClaimSecretAdminEndpointRequiresOperatorAndReturnsSecretOnce",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestEnrollmentTicketCannotRaceCredentialRevocation",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestNewServerWithCredentialStoreFailsClosedOnListError",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestPersistentRegistryAndFakeStoreEnforceCredentialHashUniqueness",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestUnknownEnrollmentAndUnauthenticatedAdministrationLeaveNoTransientOrDurableState",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestEnrollmentAndAuthenticatedCommandCorrelation",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestEnrollmentRejectsUnknownExpiredRevokedAndWrongCredentials",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestThreeDevicesRemainIndependentAndDuplicateConnectionRejected",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestHeartbeatTimeoutDisconnectsAndCommandAuthorization",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandTimeoutAndDisconnectFailPendingWork",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandWritePreservesCallerCancellation",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandCanceledBeforeSessionLookupReturnsCallerCancellation",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandDeadlineBoundsLifecycleLockWait",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandCallerDeadlineWhileAwaitingAckAndResult",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandContextErrorPreservesFirstTerminationCause",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandCancellationWhileWaitingForWriteGate",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandTerminalOutcomeIsStableDuringBlockedWrite",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandStagesDuplicateAckAndEarlyResultUntilWriteSuccess",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandWriteFailureAndInternalDeadlineAreClassifiedAndCleaned",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandSimultaneousCancellationAndDisconnectCompletesExactlyOnce",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandTerminalOrderingAfterDispatch",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandCancellationOrDisconnectWinsOverFailedBlockedWrite",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestStagedResponsesAreDiscardedWhenWriteFails",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestDeviceReplacementBeforeWriteClaimDoesNotDispatchOnOldGeneration",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestOldSessionCleanupCannotRemoveReplacementOrRedirectPendingCommand",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestConcurrentCommandsRemainCorrelatedOnSameDevice",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestCommandsOnDifferentDevicesProgressIndependently",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestOversizedOrMalformedWebSocketMessageClosesSession",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestProvisioningAndEnvelopeValidation",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestDeviceAgentConnectsSendsHeartbeatAndReconnects",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestLabOperatorRoutesRequireDevelopmentToken",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestTransportRequiresTLSOutsideDevelopmentAndAgentVerifiesCertificates",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 3,
+      "package": "./internal/camera/connectivity",
+      "name": "TestAgentRejectsCanonicalCameraMappingMismatch",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 4,
+      "package": "./internal/camera/api",
+      "name": "TestCameraPlatformCanonicalRoutesAndDemoIsolation",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 4,
+      "package": "./internal/camera/api",
+      "name": "TestAuthenticatedSubscriberClaimsOwnsAndReleasesCamera",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 4,
+      "package": "./internal/camera/api",
+      "name": "TestClaimUsesVerifiedBFFPrincipalAndRejectsUnauthenticatedRequest",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 4,
+      "package": "./internal/camera/api",
+      "name": "TestConfiguredPolicyRejectsCrossTenantCameraGrants",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 4,
+      "package": "./internal/camera/api",
+      "name": "TestCommandAuthorizationAndCorrelationBoundary",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestDemoCameraListReadsOnlyExplicitlyAssignedCameras",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestCreateRequiresConfiguredDemoAssignmentAndValidProfile",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestCreateAuthorizedDoesNotRequireDemoSubscriberAssignment",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestProtectedPathsReturnsUniqueConfiguredPaths",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestPlaybackGrantValidatesScopeExpiryAndRevocation",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestSessionBoundRenewalRotatesCredentialWithoutCreatingAnotherReader",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestSessionBoundRenewalRejectsExpiredGrantWithoutResurrection",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestEarlyGrantExpiryCallbackReschedulesTimer",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestRevokePrincipalAndCameraTerminatesOnlyMatchingViewerSessions",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestFailedKickLeavesRevokedGrantAndRetryableSessionID",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestGrantExpiryTerminatesActiveWebRTCSession",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestConcurrentViewerCredentialsRemainIsolated",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestHTTPWebRTCSessionKickerUsesAuthenticatedV3KickEndpoint",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestHTTPWebRTCSessionKickerTreatsNotFoundAsAlreadyTerminated",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestReconcileProtectedWebRTCSessionsEnumeratesAndSelectivelyKicks",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestReconcileProtectedWebRTCSessionsFailsClosedOnInvalidList",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestReconcileRequiresSessionsToDisappearAfterKick",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestMissingMediaMappingIsExplicit",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestProfileScopedMappingDoesNotAuthorizeOtherProfiles",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestUnknownCameraIsNotFound",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestNewServiceRejectsSharedMediaPathAcrossCameras",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 5,
+      "package": "./internal/camera/media",
+      "name": "TestSessionExpiresAndIsRemoved",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 6,
+      "package": "./internal/camera/deviceagent",
+      "name": "TestSupervisorStopsSiblingAfterCredentialRevocation",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 6,
+      "package": "./internal/camera/deviceagent",
+      "name": "TestSupervisorStopsAllClientsOnParentCancellation",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestLocalAndSignalingCommandsShareOneMediaOwner",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestRootCancellationStopsActiveSessionMedia",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestSignalingReconnectRestartsEncodedVideoSource",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestLocalStatusAndCommandsWithoutSession",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestNewAgentMediaSourceConfiguration",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestH264IsExplicitSyntheticOnlyOptIn",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestOptimizedAssetDetection",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKProfilesSeparateHardwareSDKAndAgentCapabilities",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKDeviceAndEncoderLifetimesAreIndependent",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKShutdownSerializesWithEncoderStartup",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKProfilesDeliverH264ThroughAgentPipeline",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKMissingInitialH264KeyframeRecoversAtPeriodicIDR",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKInitializationFailureIsFatalAndExplicit",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKAgentOwnsOneDeviceLifetimeAcrossRunAndCancellation",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKEncoderStartupStallHonorsCancellation",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKReadCancellationClosesEncoderPromptly",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKBufferOwnershipAndExactlyOnceRelease",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKFaultsPreserveKeyframeGateAndTimestampDiscontinuity",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMockSDKAgentConfigKeepsVP8DefaultAndH264DevelopmentOnly",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMessageValidationRejectsUnknownCommandAndVersion",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestMessageValidationRequiresTypedStatusPayload",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestCommandResponseRequiresCommandSpecificPayload",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestWaitResponseTimesOut",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestNewAgentRejectsUnsafeSignalingURL",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestNewAgentRequiresSecureSignalingOutsideDevelopment",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestNewAgentRequiresIdentityAndSignalingConfiguration",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestStopDuringPublisherCreationClosesLatePublisher",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestDisconnectDuringPublisherCreationClosesLatePublisher",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestDisconnectCancelsSessionAndFailsPendingCommands",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestPublisherFailureBackoffAndRetry",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestRepeatedPublisherStartStopAndExactlyOnceCleanup",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestPublisherCompletionAfterSessionReplacementCannotInstall",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestConcurrentEnsureAndStopAreSafe",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestNewServerRejectsSharedMediaPathAcrossCameras",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestWebRTCDataChannelCommandRoundTripAndAuth",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestWebRTCSessionReconnectsTwentyTimesWithoutGoroutineGrowth",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestServerVideoCodecIsOptInAndRejectsMismatchedRTPTracks",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestH264PionTrackEmitsRFC6184RTPAnd90KHzTimestamps",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestAnnexBReaderPreservesNALUnitsAcrossStartCodeSizes",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestEncodedVideoSourceOpenReadCloseLifecycle",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestEncodedVideoReadCancellationClosesSource",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestEncodedVideoOpenHonorsCancellationAndClosesPartialSource",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestAccessUnitReturnedWithErrorIsReleased",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestAccessUnitBufferReleasedExactlyOnceOnWriteFailure",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestTimestampConversionAndDiscontinuityHandling",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestDiscontinuityDropsDeltaFramesUntilKeyframe",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestIVFParserPreservesTimestampAndVP8KeyframeMetadata",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestIVFSourceMarksTimestampResetAsDiscontinuity",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestSyntheticVP8SourceProducesEncodedAccessUnits",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestSourceControllerRestartAndOpenFailureCleanup",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestWHIPNegotiationCancellationClosesPendingRequest",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 7,
+      "package": "./internal/camera/signaling",
+      "name": "TestWHIPNegotiationAlreadyCanceled",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestLoadConfigValidatesThreeIndependentSourcesAndPathsWithSpaces",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestLoadConfigRejectsCredentialBearingRTSPBaseURL",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestLoadConfigRejectsMissingAndEscapingFiles",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestLoadConfigRejectsDuplicateIDsPathsAndUnsafeHookMode",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestSafeIDsRejectSeparators",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestServerControlAuthAndLabHooksAreOptIn",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestAuthenticatedAPICannotBypassRTSPPublisherContainment",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestServerCommandLifecycleAndIndependentStatus",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestIndependentCameraStreamsAndFailureIsolation",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestRTSPPublisherIsDisabledBeforeReadinessOrProcessCreation",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestFFmpegFactoryIsDisabledBeforeLaunchingChildren",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestConcurrentRepeatedStartStopIsIdempotent",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestFFmpegArgumentsRouteEachCameraAndMapOnlyMediaTracks",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestMediaStreamTypesIdentifiesVideoAndOptionalAudio",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestReadinessFailureAndOfflineRejectStart",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestStopDuringStartupCancelsFactoryAndLeavesNoStartingState",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestPublisherExitBeforeReadyIncludesExitStatusAndRuntimeFailure",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestPublisherExitAndStartupCancellationBothReadyPrefersExitDiagnostic",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestConcurrentStopAndPublisherExitPreservesIntentionalCancellation",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestPublisherAliveUntilReadinessDeadlineIsReportedAndCleaned",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestPublisherReadyWithinExistingDeadline",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestFailedStartupCanBeExplicitlyRestarted",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestCallerTimeoutCleansPublisherBeforeReturningAndAllowsRestart",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestCallerCancellationAtReadinessCleansPublisher",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestRepeatedStopRestartLifecycle",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestConcurrentStartsCreateOnePublisher",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestCleanupFailureIsReportedAndBlocksDuplicateStart",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestBoundedDiagnosticCaptureAndSanitization",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestUnexpectedPublisherExitClearsStreamingRuntime",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 8,
+      "package": "./internal/camera/virtual-lab",
+      "name": "TestStaleReadyPathCannotBeAdopted",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadDefaults",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadForCameraIgnoresISPConfiguration",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoopbackHTTPAuthRequiresLoopbackListener",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestSecureMediaGrantLifetimeDoesNotOutliveBFFIdleSession",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestDevelopmentFixtureMediaCredentialsRejectedOutsideDevelopment",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestCameraLabConfigIsOptionalButExplicitWhenEnabled",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadCameraCatalogConfig",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestParseVirtualCameraCatalogRejectsMalformedAndDuplicateEntries",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestConfiguredCameraCatalogRequiresExistingControlClient",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadForISPDoesNotRequireCameraConfiguration",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadForRejectsUnknownMode",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadCORSOrigins",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadRejectsInvalidLogLevel",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadGenieACSConfigurationAndValidation",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadONVIFConfiguredCamerasResolveCredentialsFromEnvironment",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadRejectsInvalidONVIFConfiguration",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadMediaSessionConfiguration",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadVirtualOLTConfiguration",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 9,
+      "package": "./internal/config",
+      "name": "TestLoadVirtualBNGConfiguration",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "name": "TestAdapterStableCanonicalCameraAndVendorNeutralProfiles",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "name": "TestAdapterSupportsConfiguredCanonicalCameraID",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "name": "TestAdapterRejectsDuplicateConfiguredSourceIdentity",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "name": "TestReadOnlyONVIFOperationsNormalizeDeviceAndProfiles",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "name": "TestONVIFServiceEndpointMustStayOnConfiguredOrigin",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "name": "TestONVIFClientDoesNotFollowRedirects",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "name": "TestONVIFMapsAuthTimeoutMalformedAndSOAPFaults",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "name": "TestSafeFaultCodeIncludesOnlyBoundedCodeValues",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 10,
+      "package": "./internal/camera/adapters/onvif",
+      "name": "TestONVIFDigestIsNotPlainPassword",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 11,
+      "package": "./internal/camera/adapters/virtualcameralab",
+      "name": "TestAdapterNormalizesStableIndependentCameraInventory",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 11,
+      "package": "./internal/camera/adapters/virtualcameralab",
+      "name": "TestAdapterRejectsMalformedAndUnknownCameraData",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 11,
+      "package": "./internal/camera/adapters/virtualcameralab",
+      "name": "TestAdapterRequestTimeoutIsBounded",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 12,
+      "package": "./internal/camera/catalog",
+      "name": "TestControlRouterUsesConfiguredCameraIDsAndFallback",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 12,
+      "package": "./internal/camera/catalog",
+      "name": "TestCompositeProviderPreservesAvailableCameraWhenOneSourceFails",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 13,
+      "package": "./internal/camera/virtualcamera",
+      "name": "TestCatalogEntriesExposeIndependentCameraProfiles",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 13,
+      "package": "./internal/camera/virtualcamera",
+      "name": "TestCatalogEntriesAreVisibleThroughCanonicalCameraAPI",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 13,
+      "package": "./internal/camera/virtualcamera",
+      "name": "TestNewCatalogEntriesRejectsMalformedAndDuplicateEntries",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 14,
+      "package": "./internal/camera/mediaio",
+      "name": "TestAccessUnitReleaseRunsCallbackExactlyOnceConcurrently",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestEncodeDecodeToneProducesMeasurablePCM",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestPCMUDecodesSilence",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestMemorySpeakerWindowRMSTracksTalkAndSilence",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestRTPSequenceValidation",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestConfigRejectsUnsafePathsAndURLs",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestCoordinatorRejectsDuplicateCameraOwner",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestReceiveBoundsCaptureDuration",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestDeleteResourceStatusHandling",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestFailedNegotiationReportsSessionCleanupError",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestMalformedSDPResponseStillDeletesWHIPResource",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 15,
+      "package": "./internal/camera/talkback",
+      "name": "TestDeleteResourceReportsNetworkFailure",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 16,
+      "package": "./cmd/camera-device-agent",
+      "name": "TestUnifiedMediaAgentPropagatesCodecConfiguration",
+      "tier": "U1",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 16,
+      "package": "./cmd/camera-device-agent",
+      "name": "TestProvisionForCameraRequiresOneMatchingActiveDevice",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 17,
+      "package": "./cmd/camera-platform",
+      "name": "TestCameraEntrypointDoesNotImportISPAdapters",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 17,
+      "package": "./cmd/camera-platform",
+      "name": "TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 17,
+      "package": "./cmd/camera-platform",
+      "name": "TestStartupGateAllowsOnlyMediaCallbackUntilRecoveryCompletes",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 17,
+      "package": "./cmd/camera-platform",
+      "name": "TestBuildCameraControlRouterSelectsConfiguredSources",
+      "tier": "U0",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 17,
+      "package": "./cmd/camera-platform",
+      "name": "TestDeviceCredentialAdminAuthorizer",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 17,
+      "package": "./cmd/camera-platform",
+      "name": "TestDeviceCredentialAdminAuthorizerRejectsUntrustedNetwork",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    },
+    {
+      "batch": 17,
+      "package": "./cmd/camera-platform",
+      "name": "TestDeviceCredentialAdminAuthorizerRequiresStrongConfiguredToken",
+      "tier": "U2",
+      "disposition": "NOT_RUN_PHASE_A_DEPENDENCY_GATE"
+    }
+  ]
+}

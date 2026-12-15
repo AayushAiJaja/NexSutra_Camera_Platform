@@ -1,0 +1,60 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001 Gate C3",
+  "phase": "A_CONSOLIDATED_DEPENDENCY_PREFLIGHT",
+  "disposition": "BLOCKED_PHASE_B_NOT_STARTED",
+  "authorization_commit": "0f00c9e619d75febc900519fecd6b6e98146776c",
+  "execution_branch": "codex/nex-cam-lightweight-vvr-001",
+  "product_source_baseline": "099d0828f252b6aba60d37204c8ba69734218da8",
+  "execution_head_at_preflight": "0f00c9e619d75febc900519fecd6b6e98146776c",
+  "neaf_commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+  "manifest": {
+    "path": "docs/camera-platform/verification/NEX-CAM-LIGHTWEIGHT-VVR-001-GATE-C3-PLAN.json",
+    "sha256": "7b9609a3a511d2c1f5b96188ac45b318ea79036dd1275144081b83797d8c2911",
+    "inventory_path": "docs/camera-platform/verification/lightweight-test-inventory.json",
+    "inventory_sha256": "903d356c47c9b46e4ae15acf8f18edd40125767a34158c7c726195a9ec8006e8",
+    "candidate_tests": 241,
+    "ordered_batches": 17,
+    "tier_counts": {"U0": 70, "U1": 51, "U2": 120}
+  },
+  "toolchain": {
+    "version": "go1.27.5",
+    "goos": "darwin",
+    "goarch": "arm64",
+    "goroot": "/private/tmp/nex-cam-lightweight-vvr-001/toolchain/go",
+    "go_binary_sha256": "36596af896fb5cf4601a7a061e2df0df2a9367179692a0bf11a230908ffbf972"
+  },
+  "resources_before_listing": {
+    "free_disk_gib_approx": 13,
+    "system_memory_free_percent": 50,
+    "task_gomodcache_kib": 0,
+    "task_gocache_kib": 135984,
+    "toolchain_kib": 278100
+  },
+  "dependency_listing": {
+    "command": "go list -e -test -deps with GOPROXY=off, GOSUMDB=off, GOTOOLCHAIN=local, GOENV=off, GOWORK=off; all 17 manifest package roots listed",
+    "compilation_performed": false,
+    "tests_executed": false,
+    "network_enabled": false,
+    "module_downloads": false,
+    "gomodcache_after_kib": 0,
+    "blocked_batches": [
+      {"sequence": 3, "package": "./internal/camera/connectivity", "missing_roots": ["github.com/coder/websocket@v1.8.15", "github.com/jackc/pgx/v5@v5.11.0"]},
+      {"sequence": 4, "package": "./internal/camera/api", "missing_roots": ["github.com/pion/webrtc/v4@v4.2.23"]},
+      {"sequence": 7, "package": "./internal/camera/signaling", "missing_roots": ["github.com/coder/websocket@v1.8.15", "github.com/pion/rtp@v1.10.5", "github.com/pion/webrtc/v4@v4.2.23"]},
+      {"sequence": 15, "package": "./internal/camera/talkback", "missing_roots": ["github.com/pion/rtp@v1.10.5", "github.com/pion/webrtc/v4@v4.2.23"]},
+      {"sequence": 16, "package": "./cmd/camera-device-agent", "missing_roots": ["github.com/coder/websocket@v1.8.15", "github.com/pion/rtp@v1.10.5", "github.com/pion/webrtc/v4@v4.2.23"]},
+      {"sequence": 17, "package": "./cmd/camera-platform", "missing_roots": ["github.com/coder/websocket@v1.8.15", "github.com/jackc/pgx/v5@v5.11.0", "github.com/pion/rtp@v1.10.5", "github.com/pion/webrtc/v4@v4.2.23"]}
+    ],
+    "otherwise_resolved_batches": [1, 2, 5, 6, 8, 9, 10, 11, 12, 13, 14],
+    "all_required_transitive_modules": "Unavailable from the empty task-owned module cache and must be prepared as an exact go.mod/go.sum closure before any later offline execution; no transitive download was attempted."
+  },
+  "eligibility_and_side_effect_review": {
+    "source": "Existing lightweight-test-inventory.json and exact 241-name manifest, cross-checked against source package roots and Go test dependency listing.",
+    "test_name_tiers": {"U0": 70, "U1": 51, "U2": 120},
+    "initialization": "Inventory scan found no func init() or TestMain in the test sources; imported package initialization was not runtime-verified.",
+    "side_effect_markers": "Existing inventory records local_http_or_socket, media_or_encoder, database and external_process markers per test file; the manifest excludes I1/I2 service/database and C1 external-process test names. U2 remains limited to reviewed task-owned loopback fixtures under the plan.",
+    "eligibility_disposition": "Static inventory classifications reused; no execution-based confirmation performed. Package/test closure inspection is blocked for the six listed batches by missing modules."
+  },
+  "phase_b": {"status": "NOT_RUN", "reason": "Phase A found missing dependencies; the owner authorization explicitly requires stopping before Phase B."},
+  "prohibited_actions_not_performed": ["module download", "compilation", "test execution", "Docker or service startup", "subscriber runtime", "hosted CI"]
+}
