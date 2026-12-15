@@ -1,0 +1,603 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001 bounded module cache preparation",
+  "authorization_commit": "8812ce9627caa28ce10a1514f1a86901831ac84c",
+  "execution_branch": "codex/nex-cam-lightweight-vvr-001",
+  "product_source_baseline": "099d0828f252b6aba60d37204c8ba69734218da8",
+  "execution_head_at_capture": "8812ce9627caa28ce10a1514f1a86901831ac84c",
+  "neaf_commit": "fe35da4d1180d7b1fb17bf0cec0f1dc025c41854",
+  "manifest_sha256": "7b9609a3a511d2c1f5b96188ac45b318ea79036dd1275144081b83797d8c2911",
+  "manifests": {
+    "go_mod_sha256": "83f4c1fb8e841d18bd474238ea1d783b7121da9e3ac6147b560250f1366675bb",
+    "go_sum_sha256": "2c970eb4548a56eef812e80983221523a0105371d27cc88d9262fa50cf8489ed"
+  },
+  "toolchain": {
+    "version": "go1.27.5",
+    "goos": "darwin",
+    "goarch": "arm64",
+    "go_binary_sha256": "36596af896fb5cf4601a7a061e2df0df2a9367179692a0bf11a230908ffbf972"
+  },
+  "acquisition": {
+    "command": "go mod download -json with 29 explicit module@version arguments derived from go mod edit -json",
+    "goproxy": "https://proxy.golang.org (single endpoint; no direct fallback)",
+    "gosumdb": "sum.golang.org",
+    "goprivate": "none",
+    "gonoproxy": "none",
+    "gonosumdb": "none",
+    "goinsecure": "unset/empty",
+    "tls_verification": "Go and curl default TLS certificate verification enabled",
+    "proxy_head_check": {
+      "url": "https://proxy.golang.org/github.com/pion/webrtc/v4/@v/v4.2.23.zip",
+      "result": "HTTP/2 200",
+      "content_length": 803738,
+      "redirects": 0
+    },
+    "sumdb_lookup": "All 29 archive and go.mod checksum records were already present in the pinned go.sum. Go compared downloaded module checksums with those records; no separate checksum database lookup was needed.",
+    "endpoint_observation_note": "The original Go acquisition was constrained to this sole GOPROXY. A post-acquisition header-only HEAD matrix checked all 87 exact .info/.mod/.zip URLs for the 29 modules; each returned 200 directly from proxy.golang.org with zero redirect. This validates current endpoint routing; the original Go transfer did not emit an HTTP trace."
+  },
+  "module_count": {
+    "total": 29,
+    "direct": 4,
+    "indirect": 25
+  },
+  "modules": [
+    {
+      "path": "github.com/coder/websocket",
+      "version": "v1.8.15",
+      "kind": "direct",
+      "go_sum_h1": "h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=",
+      "go_mod_sum_h1": "h1:NX3SzP+inril6yawo5CQXx8+fk145lPDC6pumgx0mVg=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "4f1d890bc5131f335737bbb6241e3958758c8774b3e6d1c905f713f604af6209",
+      "archive_bytes": 81554,
+      "module_go_mod_sha256": "0cab443e389cef98e63828bd7ce82224bf192732a18795581314766eb14ea275",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/coder/websocket",
+        "commit": "9c8faadccd1b679e811a79ce506f8a10237251ad",
+        "ref": "refs/tags/v1.8.15"
+      }
+    },
+    {
+      "path": "github.com/jackc/pgx/v5",
+      "version": "v5.11.0",
+      "kind": "direct",
+      "go_sum_h1": "h1:IzBBtyK9AHqf98cctWFifYSci2hgQR/cd56wB4p+ogg=",
+      "go_mod_sum_h1": "h1:mal1tBGAFfLHvZzaYh77YS/eC6IX9OWbRV1QIIM0Jn4=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "ada62e95244336484f86c274e04a6845f0c494c93b69d24f2ac4181b7c58b11d",
+      "archive_bytes": 762523,
+      "module_go_mod_sha256": "5bb85082d4aef07908c0ea914a1603ab40454968a95bf569cd89eb0c4df03d74",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/jackc/pgx",
+        "commit": "5e583fa7aabfa88b796292f849fc9d7d75ac159d",
+        "ref": "refs/tags/v5.11.0"
+      }
+    },
+    {
+      "path": "github.com/pion/rtp",
+      "version": "v1.10.5",
+      "kind": "direct",
+      "go_sum_h1": "h1:ip0HhO/wYZqQ4bKS+R99KnZh/GRCmIT0jDXikub7vlE=",
+      "go_mod_sum_h1": "h1:Au8fc6cEByy8RLTwKTQTEeQqDB/SJDxwL4mZuxYA5Pk=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "2b4ce26966cc2f3de9c732699aec551616808c6656bc861e7f0b720dab1e4ff3",
+      "archive_bytes": 182106,
+      "module_go_mod_sha256": "7f132f63de5e5ce3faee1a8dee62894d985e1ba81595b824f3a0140e48079fef",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/rtp",
+        "commit": "e61bd16da5287b0ae211a8624aee62b03ff2306c",
+        "ref": "refs/tags/v1.10.5"
+      }
+    },
+    {
+      "path": "github.com/pion/webrtc/v4",
+      "version": "v4.2.23",
+      "kind": "direct",
+      "go_sum_h1": "h1:AlVixhTtQmxrheSv6lAH0w2sH5qjM7OTos5Lt811nk0=",
+      "go_mod_sum_h1": "h1:vzf5RQ0uMBuXAYTK2pabZUtnZyj2t3TF88eL4xzQZvI=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "96ad707ce331d9c99638725820d7049c47b59f9db556a5e6ab79e37c570b8f7c",
+      "archive_bytes": 803738,
+      "module_go_mod_sha256": "5332766b3503ef9ecc543ed526c2ba1fa4b3e092347dac1f3c20ed4c225d7efb",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/webrtc",
+        "commit": "4e97c00697d17f8d1852df09cc9adcde4bc62a01",
+        "ref": "refs/tags/v4.2.23"
+      }
+    },
+    {
+      "path": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+      "go_mod_sum_h1": "h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "d0f02f377217f42702e259684e06441edbf5140dddcc34ba9bea56038b38a6ed",
+      "archive_bytes": 31981,
+      "module_go_mod_sha256": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/google/uuid",
+        "commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+        "ref": "refs/tags/v1.6.0"
+      }
+    },
+    {
+      "path": "github.com/jackc/pgpassfile",
+      "version": "v1.0.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=",
+      "go_mod_sum_h1": "h1:CEx0iS5ambNFdcRtxPj5JhEz+xB6uRky5eyVu/W2HEg=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "1cc79fb0b80f54b568afd3f4648dd1c349f746ad7c379df8d7f9e0eb1cac938b",
+      "archive_bytes": 4375,
+      "module_go_mod_sha256": "8ea95fa2499f4c600f7fd1f0afe745ecc0ae25121a3c823408f4a2961a05ee48",
+      "origin_metadata": {
+        "vcs": null,
+        "url": null,
+        "commit": null,
+        "ref": null
+      }
+    },
+    {
+      "path": "github.com/jackc/pgservicefile",
+      "version": "v0.0.0-20240606120523-5a60cdf6a761",
+      "kind": "indirect",
+      "go_sum_h1": "h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=",
+      "go_mod_sum_h1": "h1:5TJZWKEWniPve33vlWYSoGYefn3gLQRzjfDlhSJ9ZKM=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "c9e31c91aebf96eb246bd410d1849cc7666d955a1e20ca2eba1c30b4eb89335f",
+      "archive_bytes": 4880,
+      "module_go_mod_sha256": "5f70111b892c17eecec6f97e0cd961cc3922b5daece59c099c855e1062ed0277",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/jackc/pgservicefile",
+        "commit": "5a60cdf6a76120dc3d5152b95f3b5fd8aa7cc9eb",
+        "ref": null
+      }
+    },
+    {
+      "path": "github.com/jackc/puddle/v2",
+      "version": "v2.2.2",
+      "kind": "indirect",
+      "go_sum_h1": "h1:PR8nw+E/1w0GLuRFSmiioY6UooMp6KJv0/61nB7icHo=",
+      "go_mod_sum_h1": "h1:vriiEXHvEE654aYKXXjOvZM39qJ0q+azkZFrfEOc3H4=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "f1f0789098a0bcb5ff3c7024f9ee387a6748446e1bc6713b13a63d763a9fb11e",
+      "archive_bytes": 24095,
+      "module_go_mod_sha256": "b2be8f437fdf5c550522c8bca62194c2c1afb221b29bbf984db0599d33c55224",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/jackc/puddle",
+        "commit": "bd09d14bd4018b6d65a9d7770e2f3ddf8b00af1c",
+        "ref": "refs/tags/v2.2.2"
+      }
+    },
+    {
+      "path": "github.com/pion/datachannel",
+      "version": "v1.6.3",
+      "kind": "indirect",
+      "go_sum_h1": "h1:HZAYLpunVI0xi057ZiANl558d0uSpomcWw4UEPz3qXs=",
+      "go_mod_sum_h1": "h1:oRmkXVVXxkUbqa8MatgdNHW29kvtQY3HUdjJQsfv2GE=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "2e0a1a4f6c4e6c06ed6ac5ad0a710097f6bb6525cea08f4b93ba0dbaacf9e4b2",
+      "archive_bytes": 29510,
+      "module_go_mod_sha256": "3836d7710b49c3fe391dacd4de6d83ba448deaf28d43b899f3dbe4e2b6855675",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/datachannel",
+        "commit": "2e39cf66d325476785895649d98deefb4bed04f8",
+        "ref": "refs/tags/v1.6.3"
+      }
+    },
+    {
+      "path": "github.com/pion/dtls/v3",
+      "version": "v3.1.15",
+      "kind": "indirect",
+      "go_sum_h1": "h1:okWk5LNwU21DfhvG8z4wm45knHVSPEdkihwp6BxfQcc=",
+      "go_mod_sum_h1": "h1:iKFQNYrjsN2TiA2YKKMqB9MOZaFpjFULBI/A4sW0eyc=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "d4632201d26699c7bc5f2692c7b59e58fa6f60397949a3cd5a1409dbe128c33c",
+      "archive_bytes": 513432,
+      "module_go_mod_sha256": "cf3b3707a8935558be68cec98dbabbde1941469e134d442ecbff5d63f29804a5",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/dtls",
+        "commit": "1293c7e8fe0dfeba4272dbde31d0f86fbee92910",
+        "ref": "refs/tags/v3.1.15"
+      }
+    },
+    {
+      "path": "github.com/pion/ice/v4",
+      "version": "v4.4.7",
+      "kind": "indirect",
+      "go_sum_h1": "h1:JiI6VId3XnIztxKE8RjTC0SeXrp7ppkAO0jGez3/sIE=",
+      "go_mod_sum_h1": "h1:zCRRg4Mkpdbx9B+75fd4z2APvIXeIraeUOB7IMPt8mU=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "62a4c7259ae1f5d30b3d8b42111d1da9173ec092484e8af8485493eebe16946c",
+      "archive_bytes": 321004,
+      "module_go_mod_sha256": "81f98c1d2966a44800d45287123c7ef315a111370d551f3abb36af268594fdb4",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/ice",
+        "commit": "5efd70314b68a41434ee217b32ecb6eab86bd6bc",
+        "ref": "refs/tags/v4.4.7"
+      }
+    },
+    {
+      "path": "github.com/pion/interceptor",
+      "version": "v0.1.49",
+      "kind": "indirect",
+      "go_sum_h1": "h1:iyBsNHRoLNNXZiJA/DdGvJgdyfS8YWDCzxIAlVjt5nY=",
+      "go_mod_sum_h1": "h1:MZ6PJkja/TCo350HAnBrs/rUIyad9mWjpcvytrf3ViQ=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "cf3e3ab5a695d09952d5547fa45cb2042f2a364aea7b18b98148870fd322c623",
+      "archive_bytes": 226290,
+      "module_go_mod_sha256": "58607cb7a02e2f82ed6880d0aafe9fd00afc645501d11fa4f6823952f0f5fc44",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/interceptor",
+        "commit": "a921ef919ccc48c693f30f7847325b2cb4c7212d",
+        "ref": "refs/tags/v0.1.49"
+      }
+    },
+    {
+      "path": "github.com/pion/logging",
+      "version": "v0.2.4",
+      "kind": "indirect",
+      "go_sum_h1": "h1:tTew+7cmQ+Mc1pTBLKH2puKsOvhm32dROumOZ655zB8=",
+      "go_mod_sum_h1": "h1:DffhXTKYdNZU+KtJ5pyQDjvOAh/GsNSyv1lbkFbe3so=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "b904074dd76009e71b4e4e0e004a2c7862bff0a8690b4f47410c46b172b3830c",
+      "archive_bytes": 20167,
+      "module_go_mod_sha256": "bfbce8d81a9eaf0b1ba6d3c4d0a58f7e7d6d1be06bec518db96f62f7feeb3d6f",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/logging",
+        "commit": "39ff9235799bde6d2c7b3f5e21579159e5bbe332",
+        "ref": "refs/tags/v0.2.4"
+      }
+    },
+    {
+      "path": "github.com/pion/mdns/v2",
+      "version": "v2.2.2",
+      "kind": "indirect",
+      "go_sum_h1": "h1:qq9Kj3PnjF0mfSwd8Icu0CXy5aoYdQKnNUIsGPeUpgk=",
+      "go_mod_sum_h1": "h1:ZX5f0AAH1D6TOjdjvcBORZZHaZuG0t9+br78lHEwiJ4=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "8ffd39b3118b760b24555c02d489b688bca5184c21d1bd16b49b564b5c92b74d",
+      "archive_bytes": 95523,
+      "module_go_mod_sha256": "3f2203e1a4cb3b943590b00f2a12dbd77678e405f8040b0d557a2b98ee55c11e",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/mdns",
+        "commit": "5b0a717e4ff6e81300d54ce2fef53e635b95fe3c",
+        "ref": "refs/tags/v2.2.2"
+      }
+    },
+    {
+      "path": "github.com/pion/randutil",
+      "version": "v0.1.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:CFG1UdESneORglEsnimhUjf33Rwjubwj6xfiOXBa3mA=",
+      "go_mod_sum_h1": "h1:XcJrSMMbbMRhASFVOlj/5hQial/Y8oH/HVo7TBZq+j8=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "35161b7c4ff98bb09fd8055537f9b2499116c19a89b9700b9b1986b7147b6805",
+      "archive_bytes": 13546,
+      "module_go_mod_sha256": "2a2b0f630a629b3c9f4bfd02db3263a9b474bb8d48d19a52daeb98f5056dc321",
+      "origin_metadata": {
+        "vcs": null,
+        "url": null,
+        "commit": null,
+        "ref": null
+      }
+    },
+    {
+      "path": "github.com/pion/rtcp",
+      "version": "v1.2.19",
+      "kind": "indirect",
+      "go_sum_h1": "h1:T79lR2Tfd/7zj+41nsUrftrUEee+Z03NQr9GSPSQ/WU=",
+      "go_mod_sum_h1": "h1:vX7Es6skWYm4oVvOSC5+4WHLYUTZHcbGNmk5wjzMGH4=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "2318d87d211fb863764a84c1e2bd10a753367840a06102d1f196a345c0bf28a5",
+      "archive_bytes": 111351,
+      "module_go_mod_sha256": "cec7fe4edc8809680dcef9e17c511d1eae0689c7e7e07b3cee2080af537658e7",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/rtcp",
+        "commit": "09df03af9612ef9ed56c073b9a8de82f2ee035d2",
+        "ref": "refs/tags/v1.2.19"
+      }
+    },
+    {
+      "path": "github.com/pion/sctp",
+      "version": "v1.12.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:AzUdVkVBNyGY1W4crWO1/aOWzMaW3zsVHGrNuAfFQiI=",
+      "go_mod_sum_h1": "h1:6k1zrpkrxSwbisitn/AlzDQaa15DR49MFsrMochG/yc=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "94472ad3f15ab3a7d1f0fc59d4b5ae691c51309645602452b720160b80e0b9a1",
+      "archive_bytes": 236781,
+      "module_go_mod_sha256": "8b737208c179da775e76d7464246dfb3986e1708c645d12b9a6a6490ff901306",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/sctp",
+        "commit": "e1fbf8bf616e1c4916bc9c5c6009640856863a1d",
+        "ref": "refs/tags/v1.12.0"
+      }
+    },
+    {
+      "path": "github.com/pion/sdp/v3",
+      "version": "v3.0.20",
+      "kind": "indirect",
+      "go_sum_h1": "h1:TS6DViqcmp+49f0+mjw9anbr9xY3vJtsZewxAvlMCRQ=",
+      "go_mod_sum_h1": "h1:slIMXDK5OKj0nhISwjfeN18AzTBCt2LYZq9uPw0cU5Q=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "7441a81b54b3c02e2882711c01b7cf8a14d692bcba551b40ab9200c685f6364f",
+      "archive_bytes": 60395,
+      "module_go_mod_sha256": "d750f13e9c75ae01d8ab7b2c3d752b5bf9bd1f72dea9e587f752ef6d16ace080",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/sdp",
+        "commit": "8921edc83d51945017b2e1a987733a23bb9a9004",
+        "ref": "refs/tags/v3.0.20"
+      }
+    },
+    {
+      "path": "github.com/pion/srtp/v3",
+      "version": "v3.1.3",
+      "kind": "indirect",
+      "go_sum_h1": "h1:O3sfbfWfq/OyEaXRbX02Z0SNQRijS9nDdc/DEb8jxlU=",
+      "go_mod_sum_h1": "h1:v3uQtrCz9LH3aahau0jtzRDsWGwKkh4a0BiBwzzxhtQ=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "16cf9a9bb9475eb21a61fcfe05a159e93044bb451c7cf72dede423474eb31eba",
+      "archive_bytes": 109371,
+      "module_go_mod_sha256": "efc71bde37c1dc4d99b883e4a422b3aef225c897e525e4be2b763f0695faedcc",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/srtp",
+        "commit": "508d3e9955121cfe30d7e15791d5810d1290c438",
+        "ref": "refs/tags/v3.1.3"
+      }
+    },
+    {
+      "path": "github.com/pion/stun/v4",
+      "version": "v4.0.1",
+      "kind": "indirect",
+      "go_sum_h1": "h1:S2ggK4hsUJJKoZfpL90uIqIRTj6xJ0NOIEkXgcpQif0=",
+      "go_mod_sum_h1": "h1:byktbPA8U7HjJ2H8w3moP7nzq0Q+kYNulvMLPaubQL4=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "5491d3c230f0a1fccbb88d259d0baf4feca256e8d7b262e6b8058e9af982bfd4",
+      "archive_bytes": 141187,
+      "module_go_mod_sha256": "a93d2426a33c6a43b5b2203b1b88212bac14a83248c411110799e181f61c1551",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/stun",
+        "commit": "45d610324d90b26e95024a7febcaa86fdc7f83d7",
+        "ref": "refs/tags/v4.0.1"
+      }
+    },
+    {
+      "path": "github.com/pion/transport/v5",
+      "version": "v5.1.1",
+      "kind": "indirect",
+      "go_sum_h1": "h1:Sauq8YJqRopgRfIgnpfKpdpKG14g0N4jWlRgpWsEfN8=",
+      "go_mod_sum_h1": "h1:Qxw6fCEjFWQkRDZOhS4Vf+neJBcihauvA3uyEa1J1F0=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "6a8f94c9e479e3f817b9ced7a3a4f15b32155fa8d4acebc0d87246adf20556c3",
+      "archive_bytes": 180439,
+      "module_go_mod_sha256": "3efa42d02c1e05da1bdedb0da9a9b18bfd3b7cd86f3ffbbe1d4a0c464978ba96",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/transport",
+        "commit": "8dfdb15a911f98298dab83680c8ec9f8e59f964f",
+        "ref": "refs/tags/v5.1.1"
+      }
+    },
+    {
+      "path": "github.com/pion/turn/v5",
+      "version": "v5.1.2",
+      "kind": "indirect",
+      "go_sum_h1": "h1:acEOO+D5txJ52vKfcilmSMItfP23Q9K6pJ1LM5P2VV0=",
+      "go_mod_sum_h1": "h1:57Oadc8fHnac15VFyCd6nEaBTVZBxQe2POUMD4lsHRA=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "87716d531d741ca07afcc2acab4bde6037b0df405887a6143067e01d2203dd9b",
+      "archive_bytes": 282097,
+      "module_go_mod_sha256": "8180ca3fde97b4fa333dae8645e2cc3e44da20688251e0384bc97dafd22ecbab",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/pion/turn",
+        "commit": "d7e65399091d5833d5d18bf265e4b0c42fd49de0",
+        "ref": "refs/tags/v5.1.2"
+      }
+    },
+    {
+      "path": "github.com/wlynxg/anet",
+      "version": "v0.0.5",
+      "kind": "indirect",
+      "go_sum_h1": "h1:J3VJGi1gvo0JwZ/P1/Yc/8p63SoW98B5dHkYDmpgvvU=",
+      "go_mod_sum_h1": "h1:eay5PRQr7fIVAMbTbchTnO9gG65Hg/uYGdc7mguHxoA=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "5d6e471ccaa553e0cac56e17f8e44499f99ca1a1e37d80d5fdb3c64d4d50d02a",
+      "archive_bytes": 5480183,
+      "module_go_mod_sha256": "369638e1ee3561f2601ea5552b1df7267cfe3bc68d41955f0d8176eac045ce8b",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://github.com/wlynxg/anet",
+        "commit": "839bc3a920f1b87dd3ce1386e425aa5ef2e69d24",
+        "ref": "refs/tags/v0.0.5"
+      }
+    },
+    {
+      "path": "golang.org/x/crypto",
+      "version": "v0.60.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=",
+      "go_mod_sum_h1": "h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "9e6c799df7d9d95a47ca1773ba0d141ca6068059c9169bc79c18fe0e5b5e27a1",
+      "archive_bytes": 2196107,
+      "module_go_mod_sha256": "25c02ae7b3768133bc5e104ad669c3413f6b0362bd659925ec2586361a1e947f",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://go.googlesource.com/crypto",
+        "commit": "988db5b9fb6ef97414c924ef49936378bcf0ca9c",
+        "ref": "refs/tags/v0.60.0"
+      }
+    },
+    {
+      "path": "golang.org/x/net",
+      "version": "v0.64.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=",
+      "go_mod_sum_h1": "h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "d6118fb0b4e314f520d73c7e3eed71f5442cdeeb49e6ef141b8826f95d5080d7",
+      "archive_bytes": 1876993,
+      "module_go_mod_sha256": "c329a2874153bc269518b12a50b7c9deca0630f1cdd1cc97de3723fcf307cf7b",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://go.googlesource.com/net",
+        "commit": "65c284c7f939c05cc59a39ffb1ce2d420c74c273",
+        "ref": "refs/tags/v0.64.0"
+      }
+    },
+    {
+      "path": "golang.org/x/sync",
+      "version": "v0.25.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=",
+      "go_mod_sum_h1": "h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "c27da17d7e217dec0c2f8c715e5ce2b92815fa76fc08da13c41a73dd6a67dfe0",
+      "archive_bytes": 26257,
+      "module_go_mod_sha256": "febf4fed5dc12c0de24528f7065bf071cc74a2424070194aaf24617b91066cda",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://go.googlesource.com/sync",
+        "commit": "1f920df1e8fcf601d1aaf0f2ea500e1d2ccce105",
+        "ref": "refs/tags/v0.25.0"
+      }
+    },
+    {
+      "path": "golang.org/x/sys",
+      "version": "v0.50.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=",
+      "go_mod_sum_h1": "h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "b115e8a144a7c9d1df3ffb8af20b283e162844b5b624a97ee342955cca69b9e6",
+      "archive_bytes": 2120584,
+      "module_go_mod_sha256": "9522f4c9806d1c26586ea80fa56292929bd295865e71981927f52996c6b1c831",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://go.googlesource.com/sys",
+        "commit": "00227f1d192842e243cba7763c1f9a1fcb1c4344",
+        "ref": "refs/tags/v0.50.0"
+      }
+    },
+    {
+      "path": "golang.org/x/text",
+      "version": "v0.44.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=",
+      "go_mod_sum_h1": "h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "e51c60a7d121a493048b1638023983ce183bd5d70df1db495423ce1415663202",
+      "archive_bytes": 7338565,
+      "module_go_mod_sha256": "3ca6d2dce274503d9a474a63448b0afac858be1cac8e6ea5dfdb1d0c38bb64da",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://go.googlesource.com/text",
+        "commit": "6070ac32abcdd1670599eeb3ee4d513c8184a513",
+        "ref": "refs/tags/v0.44.0"
+      }
+    },
+    {
+      "path": "golang.org/x/time",
+      "version": "v0.14.0",
+      "kind": "indirect",
+      "go_sum_h1": "h1:MRx4UaLrDotUKUdCIqzPC48t1Y9hANFKIRpNx+Te8PI=",
+      "go_mod_sum_h1": "h1:eL/Oa2bBBK0TkX57Fyni+NgnyQQN4LitPmob2Hjnqw4=",
+      "checksum_matches_committed_go_sum": true,
+      "archive_sha256": "0e2d2e47d107859130c7088346966d99a14ec0f7a42290c4acc0e2cc568e7a81",
+      "archive_bytes": 15014,
+      "module_go_mod_sha256": "aa3637dd0ff835535d1f78e9430f121038d363b4a36967c26fa3502302d90d11",
+      "origin_metadata": {
+        "vcs": "git",
+        "url": "https://go.googlesource.com/time",
+        "commit": "2b4e43900c03fd6b77109b7b2b6d77583f48bc1c",
+        "ref": "refs/tags/v0.14.0"
+      }
+    }
+  ],
+  "cache": {
+    "path": "/private/tmp/nex-cam-lightweight-vvr-001/gomod",
+    "initial_kib": 0,
+    "final_kib": 104868,
+    "additional_bytes": 107409408,
+    "limit_bytes": 1073741824,
+    "within_limit": true,
+    "build_cache_kib": 137180,
+    "combined_cache_bytes": 247857152,
+    "combined_gate_c3_budget_bytes": 536870912,
+    "module_cache_bytes": 107384832,
+    "module_cache_kib": 104868,
+    "build_cache_bytes": 140472320,
+    "combined_cache_mib": 236.38,
+    "existing_budget_kib": 524288,
+    "headroom_kib": 282240,
+    "transient_download_readback_bytes": 24576,
+    "additional_task_owned_bytes": 107409408,
+    "additional_task_owned_kib": 104892,
+    "final_bytes": 107384832
+  },
+  "source_manifest_unchanged": true,
+  "download_errors": [],
+  "broad_go_mod_verify": {
+    "status": "BLOCKED_OUTSIDE_PACKAGE_CLOSURE",
+    "observed_error": "github.com/jackc/pgpassfile@v1.0.0 requires github.com/stretchr/testify@v1.3.0; offline lookup disabled.",
+    "scope_note": "go.sum contains the v1.3.0 go.mod checksum but no archive checksum; testify is not imported by any of the 17 package/test dependency listings. It was not acquired."
+  },
+  "compilation_or_tests": "NOT_RUN",
+  "resource_measurements": {
+    "pre_acquisition": {
+      "disk_free_kib": 16069324,
+      "memory_pressure_free_percent": 47,
+      "gomodcache_kib": 0,
+      "gocache_kib": 135984
+    },
+    "during_acquisition": {
+      "disk_free_kib": 15962936,
+      "memory_pressure_free_percent": 48,
+      "gomodcache_kib": 104868
+    },
+    "post_acquisition": {
+      "disk_free_kib": 15711360,
+      "memory_pressure_free_percent": 38,
+      "gomodcache_kib": 104868,
+      "gocache_kib": 137180
+    },
+    "cpu_count": "NOT_READ_BACK; sysctl access denied",
+    "swap": "NOT_READ_BACK; sysctl vm.swapusage denied",
+    "thresholds": {
+      "start_disk_min_kib": 8388608,
+      "start_memory_pressure_free_min_percent": 35,
+      "stop_disk_kib": 5242880,
+      "stop_memory_pressure_free_percent": 30,
+      "preparation_increment_cap_bytes": 1073741824
+    }
+  },
+  "go_mod_hash_unchanged_after_acquisition": true,
+  "go_sum_hash_unchanged_after_acquisition": true,
+  "proxy_endpoint_matrix": {
+    "evidence": "gate-c3-proxy-endpoints.json",
+    "endpoint_count": 87,
+    "all_200": true,
+    "redirect_count": 0,
+    "matrix_matches_all_29_modules_info_mod_zip": true
+  }
+}

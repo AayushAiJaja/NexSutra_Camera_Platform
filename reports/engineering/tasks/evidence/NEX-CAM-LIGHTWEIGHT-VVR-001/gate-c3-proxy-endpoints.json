@@ -1,0 +1,366 @@
+{
+  "task": "NEX-CAM-LIGHTWEIGHT-VVR-001 bounded module cache preparation",
+  "method": "header-only HEAD checks after acquisition; no module bodies downloaded",
+  "origin": "https://proxy.golang.org",
+  "tls_verification": "curl default CA/hostname validation enabled; no insecure flags",
+  "endpoint_count": 87,
+  "expected_count": 87,
+  "statuses": {
+    "200": 87,
+    "other": 0
+  },
+  "redirect_count": 0,
+  "redirect_hosts": [],
+  "endpoints": [
+    {
+      "path": "/github.com/coder/websocket/@v/v1.8.15.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/coder/websocket/@v/v1.8.15.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/coder/websocket/@v/v1.8.15.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/pgx/v5/@v/v5.11.0.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/pgx/v5/@v/v5.11.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/pgx/v5/@v/v5.11.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/rtp/@v/v1.10.5.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/rtp/@v/v1.10.5.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/rtp/@v/v1.10.5.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/webrtc/v4/@v/v4.2.23.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/webrtc/v4/@v/v4.2.23.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/webrtc/v4/@v/v4.2.23.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/google/uuid/@v/v1.6.0.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/google/uuid/@v/v1.6.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/google/uuid/@v/v1.6.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/pgpassfile/@v/v1.0.0.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/pgpassfile/@v/v1.0.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/pgpassfile/@v/v1.0.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/pgservicefile/@v/v0.0.0-20240606120523-5a60cdf6a761.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/pgservicefile/@v/v0.0.0-20240606120523-5a60cdf6a761.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/pgservicefile/@v/v0.0.0-20240606120523-5a60cdf6a761.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/puddle/v2/@v/v2.2.2.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/puddle/v2/@v/v2.2.2.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/jackc/puddle/v2/@v/v2.2.2.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/datachannel/@v/v1.6.3.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/datachannel/@v/v1.6.3.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/datachannel/@v/v1.6.3.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/dtls/v3/@v/v3.1.15.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/dtls/v3/@v/v3.1.15.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/dtls/v3/@v/v3.1.15.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/ice/v4/@v/v4.4.7.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/ice/v4/@v/v4.4.7.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/ice/v4/@v/v4.4.7.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/interceptor/@v/v0.1.49.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/interceptor/@v/v0.1.49.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/interceptor/@v/v0.1.49.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/logging/@v/v0.2.4.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/logging/@v/v0.2.4.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/logging/@v/v0.2.4.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/mdns/v2/@v/v2.2.2.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/mdns/v2/@v/v2.2.2.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/mdns/v2/@v/v2.2.2.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/randutil/@v/v0.1.0.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/randutil/@v/v0.1.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/randutil/@v/v0.1.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/rtcp/@v/v1.2.19.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/rtcp/@v/v1.2.19.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/rtcp/@v/v1.2.19.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/sctp/@v/v1.12.0.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/sctp/@v/v1.12.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/sctp/@v/v1.12.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/sdp/v3/@v/v3.0.20.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/sdp/v3/@v/v3.0.20.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/sdp/v3/@v/v3.0.20.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/srtp/v3/@v/v3.1.3.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/srtp/v3/@v/v3.1.3.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/srtp/v3/@v/v3.1.3.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/stun/v4/@v/v4.0.1.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/stun/v4/@v/v4.0.1.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/stun/v4/@v/v4.0.1.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/transport/v5/@v/v5.1.1.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/transport/v5/@v/v5.1.1.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/transport/v5/@v/v5.1.1.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/turn/v5/@v/v5.1.2.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/turn/v5/@v/v5.1.2.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/pion/turn/v5/@v/v5.1.2.zip",
+      "status": 200
+    },
+    {
+      "path": "/github.com/wlynxg/anet/@v/v0.0.5.info",
+      "status": 200
+    },
+    {
+      "path": "/github.com/wlynxg/anet/@v/v0.0.5.mod",
+      "status": 200
+    },
+    {
+      "path": "/github.com/wlynxg/anet/@v/v0.0.5.zip",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/crypto/@v/v0.60.0.info",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/crypto/@v/v0.60.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/crypto/@v/v0.60.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/net/@v/v0.64.0.info",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/net/@v/v0.64.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/net/@v/v0.64.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/sync/@v/v0.25.0.info",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/sync/@v/v0.25.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/sync/@v/v0.25.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/sys/@v/v0.50.0.info",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/sys/@v/v0.50.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/sys/@v/v0.50.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/text/@v/v0.44.0.info",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/text/@v/v0.44.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/text/@v/v0.44.0.zip",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/time/@v/v0.14.0.info",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/time/@v/v0.14.0.mod",
+      "status": 200
+    },
+    {
+      "path": "/golang.org/x/time/@v/v0.14.0.zip",
+      "status": 200
+    }
+  ],
+  "matches_exact_29_module_info_mod_zip_matrix": true,
+  "errors": []
+}
