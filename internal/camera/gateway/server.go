@@ -1,0 +1,974 @@
+package gateway
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"io"
+	"net"
+	"net/http"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/coder/websocket"
+	"golang.org/x/time/rate"
+)
+
+// AdminAuthorizer authenticates Platform admin requests for /gateway/admin/v1/*.
+type AdminAuthorizer interface {
+	Authorize(r *http.Request) (AdminActor, error)
+}
+
+// MediaRevoker notifies the media plane when a gateway or child binding is revoked.
+type MediaRevoker interface {
+	RevokeGatewayMedia(ctx context.Context, gatewayID string) error
+	RevokeChildMedia(ctx context.Context, gatewayID, childID string) error
+}
+
+// Config configures the WP1-C v0.4 Gateway HTTP/WSS Server.
+type Config struct {
+	Store             Store
+	CertSigner        *CertSigner
+	AdminAuthorizer   AdminAuthorizer
+	MediaRevoker      MediaRevoker
+	Now               func() time.Time
+	ConnectionTTL     time.Duration
+	HeartbeatInterval time.Duration
+	SessionLease      time.Duration
+	MaxChildren       int
+	IdempotencyTTL    time.Duration
+}
+
+type activeSession struct {
+	sessionID  string
+	gatewayID  string
+	conn       *websocket.Conn
+	cancel     context.CancelFunc
+	writeMu    sync.Mutex
+	leaseUntil time.Time
+	mu         sync.Mutex
+}
+
+func (s *activeSession) writeJSON(ctx context.Context, env MessageEnvelope) error {
+	raw, err := json.Marshal(env)
+	if err != nil {
+		return err
+	}
+	s.writeMu.Lock()
+	defer s.writeMu.Unlock()
+	return s.conn.Write(ctx, websocket.MessageText, raw)
+}
+
+func (s *activeSession) extendLease(now time.Time, lease time.Duration) time.Duration {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.leaseUntil = now.Add(lease)
+	return lease
+}
+
+func (s *activeSession) leaseExpired(now time.Time) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return !now.Before(s.leaseUntil)
+}
+
+// Server serves /gateway/v1/* (mTLS) and /gateway/admin/v1/* (admin auth).
+type Server struct {
+	cfg      Config
+	now      func() time.Time
+	mu       sync.Mutex
+	sessions map[string]*activeSession
+
+	gwEnrollLimiters  map[string]*rate.Limiter
+	ipEnrollLimiters  map[string]*rate.Limiter
+	gwConnectLimiters map[string]*rate.Limiter
+}
+
+func NewServer(cfg Config) (*Server, error) {
+	if cfg.Store == nil {
+		return nil, errors.New("gateway store is required")
+	}
+	if cfg.Now == nil {
+		cfg.Now = time.Now
+	}
+	if cfg.ConnectionTTL <= 0 || cfg.ConnectionTTL > MaxConnectionTTL {
+		cfg.ConnectionTTL = MaxConnectionTTL
+	}
+	if cfg.HeartbeatInterval <= 0 {
+		cfg.HeartbeatInterval = 15 * time.Second
+	}
+	if cfg.SessionLease <= cfg.HeartbeatInterval {
+		cfg.SessionLease = 45 * time.Second
+	}
+	if cfg.MaxChildren <= 0 || cfg.MaxChildren > 1024 {
+		cfg.MaxChildren = 64
+	}
+	if cfg.IdempotencyTTL <= 0 {
+		cfg.IdempotencyTTL = 24 * time.Hour
+	}
+	return &Server{
+		cfg:               cfg,
+		now:               cfg.Now,
+		sessions:          make(map[string]*activeSession),
+		gwEnrollLimiters:  make(map[string]*rate.Limiter),
+		ipEnrollLimiters:  make(map[string]*rate.Limiter),
+		gwConnectLimiters: make(map[string]*rate.Limiter),
+	}, nil
+}
+
+// Handler returns the HTTP mux for /gateway/v1/* and (if configured) /gateway/admin/v1/*.
+func (s *Server) Handler() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("POST /gateway/v1/enroll", s.handleEnroll)
+	mux.HandleFunc("GET /gateway/v1/connect", s.handleConnect)
+	if s.cfg.AdminAuthorizer != nil {
+		mux.HandleFunc("POST /gateway/admin/v1/bindings", s.handleCreateBinding)
+		mux.HandleFunc("PUT /gateway/admin/v1/bindings/{binding_id}", s.handleUpdateBinding)
+		mux.HandleFunc("DELETE /gateway/admin/v1/bindings/{binding_id}", s.handleRevokeBinding)
+		mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/credentials/issue", s.handleIssueCredential)
+		mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/credentials/rotate", s.handleRotateCredential)
+		mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/credentials/revoke", s.handleRevokeCredential)
+	}
+	return mux
+}
+
+func (s *Server) allowEnrollIP(r *http.Request) bool {
+	ip := remoteIP(r)
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	lim, ok := s.ipEnrollLimiters[ip]
+	if !ok {
+		// <= 30 req/min per source IP
+		lim = rate.NewLimiter(rate.Every(2*time.Second), 30)
+		s.ipEnrollLimiters[ip] = lim
+	}
+	return lim.Allow()
+}
+
+func (s *Server) allowEnrollGateway(gwID string) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	lim, ok := s.gwEnrollLimiters[gwID]
+	if !ok {
+		// <= 10 req/min per gateway identity
+		lim = rate.NewLimiter(rate.Every(6*time.Second), 10)
+		s.gwEnrollLimiters[gwID] = lim
+	}
+	return lim.Allow()
+}
+
+func (s *Server) allowConnectGateway(gwID string) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	lim, ok := s.gwConnectLimiters[gwID]
+	if !ok {
+		// <= 6 attempts/min per gateway identity
+		lim = rate.NewLimiter(rate.Every(10*time.Second), 6)
+		s.gwConnectLimiters[gwID] = lim
+	}
+	return lim.Allow()
+}
+
+// handleEnroll implements POST /gateway/v1/enroll with strict anti-enumeration:
+//   1. Reject browser Origin header with 403 FORBIDDEN.
+//   2. Per-IP rate limit (429 RATE_LIMITED).
+//   3. Strict JSON schema decode (400 INVALID).
+//   4. Constant-time mTLS cert / fingerprint / credential_version / gateway_id auth
+//      BEFORE evaluating 403/409/426; any failure returns identical 401 UNAUTHORIZED.
+//   5. Per-gateway rate limit (429 RATE_LIMITED).
+//   6. Protocol version negotiation (426 UNSUPPORTED_VERSION; no downgrade).
+//   7. Return 201 with single-use opaque connection token (<= 60s TTL).
+func (s *Server) handleEnroll(w http.ResponseWriter, r *http.Request) {
+	if r.Header.Get("Origin") != "" {
+		writeError(w, http.StatusForbidden, "FORBIDDEN")
+		return
+	}
+	if !s.allowEnrollIP(r) {
+		writeError(w, http.StatusTooManyRequests, "RATE_LIMITED")
+		return
+	}
+	body, err := readBoundedBody(r, MaxMessageBytes)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	var req EnrollmentRequest
+	if err := DecodeStrictJSON(body, MaxMessageBytes, &req); err != nil || !req.ValidateStructure() {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+
+	now := s.now().UTC()
+	peer, ok := ExtractPeerIdentity(r.TLS, now)
+	if !ok {
+		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		return
+	}
+	cred, err := s.cfg.Store.GetCredentialByFingerprint(r.Context(), peer.CertFingerprintSHA256)
+	if err != nil {
+		if errors.Is(err, ErrNotFound) {
+			writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+			return
+		}
+		writeError(w, http.StatusServiceUnavailable, "AUTHORITY_UNAVAILABLE")
+		return
+	}
+	// Constant-time identity checks; identical 401 for any failure.
+	gwMatch := constantTimeEqualString(peer.GatewayID, req.GatewayID) && constantTimeEqualString(cred.GatewayID, req.GatewayID)
+	sanMatch := constantTimeEqualString(cred.SANURI, ExpectedSANURI(req.GatewayID))
+	fpMatch := constantTimeEqualString(cred.CertFingerprintSHA256, peer.CertFingerprintSHA256)
+	active := cred.State == "active" && cred.RevokedAt == nil && !now.Before(cred.NotBefore) && !now.After(cred.NotAfter)
+	verMatch := cred.CredentialVersion == req.CredentialVersion
+	if !gwMatch || !sanMatch || !fpMatch || !active || !verMatch {
+		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		return
+	}
+
+	if !s.allowEnrollGateway(req.GatewayID) {
+		writeError(w, http.StatusTooManyRequests, "RATE_LIMITED")
+		return
+	}
+	if !req.SupportsV1() {
+		writeError(w, http.StatusUpgradeRequired, "UNSUPPORTED_VERSION")
+		return
+	}
+
+	token, err := generateOpaqueToken()
+	if err != nil {
+		writeError(w, http.StatusServiceUnavailable, "AUTHORITY_UNAVAILABLE")
+		return
+	}
+	expiresAt := now.Add(s.cfg.ConnectionTTL)
+	if err := s.cfg.Store.SaveConnectionToken(r.Context(), ConnectionTokenRecord{
+		TokenHash:             hashToken(token),
+		GatewayID:             cred.GatewayID,
+		CertFingerprintSHA256: peer.CertFingerprintSHA256,
+		CredentialVersion:     cred.CredentialVersion,
+		ExpiresAt:             expiresAt,
+	}); err != nil {
+		writeError(w, http.StatusServiceUnavailable, "AUTHORITY_UNAVAILABLE")
+		return
+	}
+	writeJSON(w, http.StatusCreated, EnrollmentSuccess{
+		GatewayID:       cred.GatewayID,
+		SelectedVersion: Subprotocol,
+		ConnectionToken: token,
+		ExpiresAt:       FormatUTC(expiresAt),
+	})
+}
+
+// handleConnect implements GET /gateway/v1/connect (mTLS WSS, subprotocol nexsutra.gateway.v1).
+func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
+	if r.Header.Get("Origin") != "" {
+		writeError(w, http.StatusForbidden, "FORBIDDEN")
+		return
+	}
+	token := extractBearerHeader(r.Header.Get("Authorization"))
+	if len(token) < 32 || len(token) > 4096 {
+		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		return
+	}
+	now := s.now().UTC()
+	peer, ok := ExtractPeerIdentity(r.TLS, now)
+	if !ok {
+		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		return
+	}
+	cred, err := s.cfg.Store.GetCredentialByFingerprint(r.Context(), peer.CertFingerprintSHA256)
+	if err != nil || cred.State != "active" || cred.RevokedAt != nil || cred.GatewayID != peer.GatewayID || now.Before(cred.NotBefore) || now.After(cred.NotAfter) {
+		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		return
+	}
+	if !s.allowConnectGateway(peer.GatewayID) {
+		writeError(w, http.StatusTooManyRequests, "RATE_LIMITED")
+		return
+	}
+	if !hasSubprotocol(r, Subprotocol) {
+		writeError(w, http.StatusUpgradeRequired, "UNSUPPORTED_VERSION")
+		return
+	}
+	if err := s.cfg.Store.ConsumeConnectionToken(r.Context(), hashToken(token), peer.GatewayID, peer.CertFingerprintSHA256, cred.CredentialVersion, now); err != nil {
+		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		return
+	}
+
+	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{
+		Subprotocols: []string{Subprotocol},
+	})
+	if err != nil {
+		return
+	}
+	conn.SetReadLimit(MaxMessageBytes)
+
+	sessionCtx, cancel := context.WithCancel(r.Context())
+	defer cancel()
+	sess := &activeSession{
+		sessionID:  newID("sess"),
+		gatewayID:  peer.GatewayID,
+		conn:       conn,
+		cancel:     cancel,
+		leaseUntil: now.Add(s.cfg.SessionLease),
+	}
+
+	// Atomically fence any prior active session for this gateway_id.
+	s.mu.Lock()
+	prior := s.sessions[peer.GatewayID]
+	s.sessions[peer.GatewayID] = sess
+	s.mu.Unlock()
+	if prior != nil {
+		go func(p *activeSession) {
+			_ = p.conn.Close(websocket.StatusCode(CloseCodeFenced), "FENCED")
+			p.cancel()
+		}(prior)
+	}
+
+	defer func() {
+		s.mu.Lock()
+		if s.sessions[peer.GatewayID] == sess {
+			delete(s.sessions, peer.GatewayID)
+		}
+		s.mu.Unlock()
+		_ = conn.Close(websocket.StatusNormalClosure, "closed")
+	}()
+
+	// Send hello before any commands or snapshots.
+	helloPayload, _ := json.Marshal(map[string]any{
+		"heartbeat_interval_s": int(s.cfg.HeartbeatInterval.Seconds()),
+		"session_lease_s":      int(s.cfg.SessionLease.Seconds()),
+		"max_children":         s.cfg.MaxChildren,
+	})
+	if err := sess.writeJSON(sessionCtx, MessageEnvelope{
+		Protocol:  Subprotocol,
+		Type:      "hello",
+		GatewayID: sess.gatewayID,
+		SessionID: sess.sessionID,
+		MessageID: newID("msg"),
+		SentAt:    FormatUTC(s.now()),
+		Payload:   helloPayload,
+	}); err != nil {
+		return
+	}
+
+	// Send authoritative binding snapshot (empty snapshot clears all bindings).
+	bindings, err := s.cfg.Store.ListActiveBindings(sessionCtx, sess.gatewayID)
+	if err != nil {
+		return
+	}
+	if err := s.sendBindingSnapshot(sessionCtx, sess, bindings); err != nil {
+		return
+	}
+
+	// Inbound control frame limiter: 32 msg/s sustained, 64 burst.
+	msgLimiter := rate.NewLimiter(rate.Limit(32), 64)
+	for {
+		if sess.leaseExpired(s.now()) {
+			_ = conn.Close(websocket.StatusCode(CloseCodeLeaseExpired), "LEASE_EXPIRED")
+			return
+		}
+		readCtx, readCancel := context.WithTimeout(sessionCtx, s.cfg.SessionLease)
+		msgType, raw, err := conn.Read(readCtx)
+		readCancel()
+		if err != nil {
+			if errors.Is(readCtx.Err(), context.DeadlineExceeded) {
+				_ = conn.Close(websocket.StatusCode(CloseCodeLeaseExpired), "LEASE_EXPIRED")
+			}
+			return
+		}
+		if msgType != websocket.MessageText || !msgLimiter.Allow() {
+			_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+			return
+		}
+		var env MessageEnvelope
+		if err := DecodeStrictJSON(raw, MaxMessageBytes, &env); err != nil || !env.ValidateCommon() {
+			_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+			return
+		}
+		if env.GatewayID != sess.gatewayID || env.SessionID != sess.sessionID {
+			_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+			return
+		}
+		switch env.Type {
+		case "heartbeat":
+			var hb struct {
+				BootID string `json:"boot_id"`
+				Seq    int64  `json:"seq"`
+			}
+			if err := DecodeStrictJSON(env.Payload, MaxMessageBytes, &hb); err != nil || !SafeIdentifier(hb.BootID) || hb.Seq < 0 {
+				_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+				return
+			}
+			rem := sess.extendLease(s.now(), s.cfg.SessionLease)
+			ackPayload, _ := json.Marshal(map[string]any{
+				"seq":                hb.Seq,
+				"lease_remaining_ms": rem.Milliseconds(),
+			})
+			if err := sess.writeJSON(sessionCtx, MessageEnvelope{
+				Protocol:  Subprotocol,
+				Type:      "heartbeat_ack",
+				GatewayID: sess.gatewayID,
+				SessionID: sess.sessionID,
+				MessageID: newID("msg"),
+				SentAt:    FormatUTC(s.now()),
+				Payload:   ackPayload,
+			}); err != nil {
+				return
+			}
+		case "snapshot_applied", "snapshot_rejected", "child_observation", "command_ack", "command_result":
+			// Valid gateway->server message types; state handling attaches at platform integration layer.
+		default:
+			// Server->gateway types received from gateway are protocol violations.
+			_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+			return
+		}
+	}
+}
+
+func (s *Server) sendBindingSnapshot(ctx context.Context, sess *activeSession, bindings []BindingRecord) error {
+	snapshotID := newID("snap")
+	type entry struct {
+		ChildID         string           `json:"child_id"`
+		BindingRevision int64            `json:"binding_revision"`
+		Profiles        []ProfileBinding `json:"profiles"`
+	}
+	pages := 1
+	if len(bindings) > 0 {
+		pages = (len(bindings) + MaxBindingsPerPage - 1) / MaxBindingsPerPage
+	}
+	for page := 0; page < pages; page++ {
+		start := page * MaxBindingsPerPage
+		end := start + MaxBindingsPerPage
+		if end > len(bindings) {
+			end = len(bindings)
+		}
+		entries := make([]entry, 0, max(0, end-start))
+		for i := start; i < end; i++ {
+			entries = append(entries, entry{
+				ChildID:         bindings[i].ChildID,
+				BindingRevision: bindings[i].BindingRevision,
+				Profiles:        bindings[i].Profiles,
+			})
+		}
+		payload, _ := json.Marshal(map[string]any{
+			"snapshot_id":   snapshotID,
+			"page":          page,
+			"page_count":    pages,
+			"final":         page == pages-1,
+			"expires_in_ms": 60000,
+			"entries":       entries,
+		})
+		if err := sess.writeJSON(ctx, MessageEnvelope{
+			Protocol:  Subprotocol,
+			Type:      "binding_snapshot",
+			GatewayID: sess.gatewayID,
+			SessionID: sess.sessionID,
+			MessageID: newID("msg"),
+			SentAt:    FormatUTC(s.now()),
+			Payload:   payload,
+		}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// RevokeGatewaySession sends revoke_gateway and closes the active WSS with 4002 REVOKED.
+func (s *Server) RevokeGatewaySession(ctx context.Context, gatewayID, reason string) {
+	s.mu.Lock()
+	sess := s.sessions[gatewayID]
+	delete(s.sessions, gatewayID)
+	s.mu.Unlock()
+	if sess != nil {
+		payload, _ := json.Marshal(map[string]string{"reason": reason})
+		_ = sess.writeJSON(ctx, MessageEnvelope{
+			Protocol:  Subprotocol,
+			Type:      "revoke_gateway",
+			GatewayID: gatewayID,
+			SessionID: sess.sessionID,
+			MessageID: newID("msg"),
+			SentAt:    FormatUTC(s.now()),
+			Payload:   payload,
+		})
+		go func(s *activeSession) {
+			_ = s.conn.Close(websocket.StatusCode(CloseCodeRevoked), "REVOKED")
+			s.cancel()
+		}(sess)
+	}
+	if s.cfg.MediaRevoker != nil {
+		_ = s.cfg.MediaRevoker.RevokeGatewayMedia(ctx, gatewayID)
+	}
+}
+
+// RevokeChildSession notifies an active gateway session to stop one child.
+func (s *Server) RevokeChildSession(ctx context.Context, gatewayID, childID string, bindingRevision int64, reason string) {
+	s.mu.Lock()
+	sess := s.sessions[gatewayID]
+	s.mu.Unlock()
+	if sess != nil {
+		payload, _ := json.Marshal(map[string]string{"reason": reason})
+		_ = sess.writeJSON(ctx, MessageEnvelope{
+			Protocol:        Subprotocol,
+			Type:            "revoke_child",
+			GatewayID:       gatewayID,
+			SessionID:       sess.sessionID,
+			MessageID:       newID("msg"),
+			SentAt:          FormatUTC(s.now()),
+			ChildID:         childID,
+			BindingRevision: bindingRevision,
+			Payload:         payload,
+		})
+	}
+	if s.cfg.MediaRevoker != nil {
+		_ = s.cfg.MediaRevoker.RevokeChildMedia(ctx, gatewayID, childID)
+	}
+}
+
+func (s *Server) authAdmin(w http.ResponseWriter, r *http.Request) (AdminActor, string, bool) {
+	actor, err := s.cfg.AdminAuthorizer.Authorize(r)
+	if err != nil || !SafeIdentifier(actor.ActorID) || !SafeIdentifier(actor.TenantID) {
+		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		return AdminActor{}, "", false
+	}
+	key := strings.TrimSpace(r.Header.Get("Idempotency-Key"))
+	if !SafeIdentifier(key) {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return AdminActor{}, "", false
+	}
+	return actor, key, true
+}
+
+func (s *Server) handleCreateBinding(w http.ResponseWriter, r *http.Request) {
+	actor, idem, ok := s.authAdmin(w, r)
+	if !ok {
+		return
+	}
+	body, err := readBoundedBody(r, MaxMessageBytes)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	if replayed := s.checkIdempotency(w, r, actor.ActorID, "create_binding", idem, body); replayed {
+		return
+	}
+	var req CreateBindingRequest
+	if err := DecodeStrictJSON(body, MaxMessageBytes, &req); err != nil || !req.Validate() {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	now := s.now().UTC()
+	bindingID := newID("bind")
+	audit := AuditEvent{
+		EventID:     newID("evt"),
+		EventType:   "binding.approved",
+		OccurredAt:  FormatUTC(now),
+		ActorID:     actor.ActorID,
+		ActorRole:   actor.Role,
+		TenantID:    actor.TenantID,
+		SiteID:      req.SiteID,
+		GatewayID:   req.GatewayID,
+		ChildID:     req.ChildID,
+		BindingID:   bindingID,
+		OldRevision: 0,
+		NewRevision: 1,
+		Outcome:     "succeeded",
+		ReasonCode:  req.OperatorConfirmationRef,
+	}
+	rec, err := s.cfg.Store.CreateBinding(r.Context(), BindingRecord{
+		BindingID:               bindingID,
+		GatewayID:               req.GatewayID,
+		TenantID:                actor.TenantID,
+		SiteID:                  req.SiteID,
+		LocalSourceID:           req.LocalSourceID,
+		ChildID:                 req.ChildID,
+		Profiles:                req.Profiles,
+		OperatorConfirmationRef: req.OperatorConfirmationRef,
+		UpdatedAt:               now,
+	}, audit)
+	if err != nil {
+		writeStoreError(w, err)
+		return
+	}
+	s.respondWithIdempotency(w, r, actor.ActorID, "create_binding", idem, body, http.StatusCreated, rec.ToResponse())
+}
+
+func (s *Server) handleUpdateBinding(w http.ResponseWriter, r *http.Request) {
+	actor, idem, ok := s.authAdmin(w, r)
+	if !ok {
+		return
+	}
+	bindingID := r.PathValue("binding_id")
+	if !SafeIdentifier(bindingID) {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	body, err := readBoundedBody(r, MaxMessageBytes)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	if replayed := s.checkIdempotency(w, r, actor.ActorID, "update_binding", idem, body); replayed {
+		return
+	}
+	var req UpdateBindingRequest
+	if err := DecodeStrictJSON(body, MaxMessageBytes, &req); err != nil || !req.Validate() {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	now := s.now().UTC()
+	audit := AuditEvent{
+		EventID:    newID("evt"),
+		EventType:  "binding.rebound",
+		OccurredAt: FormatUTC(now),
+		ActorID:    actor.ActorID,
+		ActorRole:  actor.Role,
+		TenantID:   actor.TenantID,
+		SiteID:     "pending",
+		GatewayID:  "pending",
+		BindingID:  bindingID,
+		Outcome:    "succeeded",
+		ReasonCode: req.OperatorConfirmationRef,
+	}
+	rec, err := s.cfg.Store.UpdateBinding(r.Context(), bindingID, req.ExpectedBindingRevision, req.Profiles, req.OperatorConfirmationRef, audit)
+	if err != nil {
+		writeStoreError(w, err)
+		return
+	}
+	s.respondWithIdempotency(w, r, actor.ActorID, "update_binding", idem, body, http.StatusOK, rec.ToResponse())
+}
+
+func (s *Server) handleRevokeBinding(w http.ResponseWriter, r *http.Request) {
+	actor, idem, ok := s.authAdmin(w, r)
+	if !ok {
+		return
+	}
+	bindingID := r.PathValue("binding_id")
+	if !SafeIdentifier(bindingID) {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	body, err := readBoundedBody(r, MaxMessageBytes)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	if replayed := s.checkIdempotency(w, r, actor.ActorID, "revoke_binding", idem, body); replayed {
+		return
+	}
+	var req RevokeBindingRequest
+	if err := DecodeStrictJSON(body, MaxMessageBytes, &req); err != nil || !req.Validate() {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	now := s.now().UTC()
+	audit := AuditEvent{
+		EventID:    newID("evt"),
+		EventType:  "binding.revoked",
+		OccurredAt: FormatUTC(now),
+		ActorID:    actor.ActorID,
+		ActorRole:  actor.Role,
+		TenantID:   actor.TenantID,
+		SiteID:     "pending",
+		GatewayID:  "pending",
+		BindingID:  bindingID,
+		Outcome:    "succeeded",
+		ReasonCode: req.Reason,
+	}
+	rec, err := s.cfg.Store.RevokeBinding(r.Context(), bindingID, req.ExpectedBindingRevision, req.Reason, audit)
+	if err != nil {
+		writeStoreError(w, err)
+		return
+	}
+	s.RevokeChildSession(r.Context(), rec.GatewayID, rec.ChildID, rec.BindingRevision, req.Reason)
+	s.respondWithIdempotency(w, r, actor.ActorID, "revoke_binding", idem, body, http.StatusOK, rec.ToResponse())
+}
+
+func (s *Server) handleIssueCredential(w http.ResponseWriter, r *http.Request) {
+	actor, idem, ok := s.authAdmin(w, r)
+	if !ok {
+		return
+	}
+	if s.cfg.CertSigner == nil {
+		writeError(w, http.StatusServiceUnavailable, "AUDIT_UNAVAILABLE")
+		return
+	}
+	gatewayID := r.PathValue("gateway_id")
+	if !SafeIdentifier(gatewayID) {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	body, err := readBoundedBody(r, MaxMessageBytes)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	if replayed := s.checkIdempotency(w, r, actor.ActorID, "issue_credential", idem, body); replayed {
+		return
+	}
+	var req IssueCredentialRequest
+	if err := DecodeStrictJSON(body, MaxMessageBytes, &req); err != nil || !req.Validate() {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	now := s.now().UTC()
+	signed, err := s.cfg.CertSigner.SignGatewayCSR(gatewayID, req.CSRPEM, req.ValidityDays, now)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	audit := AuditEvent{
+		EventID:               newID("evt"),
+		EventType:             "gateway_credential.issued",
+		OccurredAt:            FormatUTC(now),
+		ActorID:               actor.ActorID,
+		ActorRole:             actor.Role,
+		TenantID:              actor.TenantID,
+		SiteID:                "site-default",
+		GatewayID:             gatewayID,
+		CertFingerprintSHA256: signed.CertFingerprintSHA256,
+		Outcome:               "succeeded",
+		ReasonCode:            req.Reason,
+	}
+	rec, err := s.cfg.Store.IssueCredential(r.Context(), CredentialRecord{
+		GatewayID:             gatewayID,
+		TenantID:              actor.TenantID,
+		SiteID:                "site-default",
+		CertFingerprintSHA256: signed.CertFingerprintSHA256,
+		SerialNumber:          signed.SerialNumber,
+		SANURI:                signed.SANURI,
+		State:                 "active",
+		NotBefore:             signed.NotBefore,
+		NotAfter:              signed.NotAfter,
+	}, audit)
+	if err != nil {
+		writeStoreError(w, err)
+		return
+	}
+	s.respondWithIdempotency(w, r, actor.ActorID, "issue_credential", idem, body, http.StatusCreated, rec.ToResponse(signed.CertPEM))
+}
+
+func (s *Server) handleRotateCredential(w http.ResponseWriter, r *http.Request) {
+	actor, idem, ok := s.authAdmin(w, r)
+	if !ok {
+		return
+	}
+	if s.cfg.CertSigner == nil {
+		writeError(w, http.StatusServiceUnavailable, "AUDIT_UNAVAILABLE")
+		return
+	}
+	gatewayID := r.PathValue("gateway_id")
+	if !SafeIdentifier(gatewayID) {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	body, err := readBoundedBody(r, MaxMessageBytes)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	if replayed := s.checkIdempotency(w, r, actor.ActorID, "rotate_credential", idem, body); replayed {
+		return
+	}
+	var req RotateCredentialRequest
+	if err := DecodeStrictJSON(body, MaxMessageBytes, &req); err != nil || !req.Validate() {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	now := s.now().UTC()
+	signed, err := s.cfg.CertSigner.SignGatewayCSR(gatewayID, req.CSRPEM, req.ValidityDays, now)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	audit := AuditEvent{
+		EventID:               newID("evt"),
+		EventType:             "gateway_credential.rotated",
+		OccurredAt:            FormatUTC(now),
+		ActorID:               actor.ActorID,
+		ActorRole:             actor.Role,
+		TenantID:              actor.TenantID,
+		SiteID:                "site-default",
+		GatewayID:             gatewayID,
+		CertFingerprintSHA256: signed.CertFingerprintSHA256,
+		Outcome:               "succeeded",
+		ReasonCode:            req.Reason,
+	}
+	rec, err := s.cfg.Store.RotateCredential(r.Context(), gatewayID, req.ExpectedCredentialVersion, CredentialRecord{
+		GatewayID:             gatewayID,
+		TenantID:              actor.TenantID,
+		SiteID:                "site-default",
+		CertFingerprintSHA256: signed.CertFingerprintSHA256,
+		SerialNumber:          signed.SerialNumber,
+		SANURI:                signed.SANURI,
+		State:                 "active",
+		NotBefore:             signed.NotBefore,
+		NotAfter:              signed.NotAfter,
+	}, req.RevokePreviousImmediately, audit)
+	if err != nil {
+		writeStoreError(w, err)
+		return
+	}
+	if req.RevokePreviousImmediately {
+		s.RevokeGatewaySession(r.Context(), gatewayID, "rotated")
+	}
+	s.respondWithIdempotency(w, r, actor.ActorID, "rotate_credential", idem, body, http.StatusOK, rec.ToResponse(signed.CertPEM))
+}
+
+func (s *Server) handleRevokeCredential(w http.ResponseWriter, r *http.Request) {
+	actor, idem, ok := s.authAdmin(w, r)
+	if !ok {
+		return
+	}
+	gatewayID := r.PathValue("gateway_id")
+	if !SafeIdentifier(gatewayID) {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	body, err := readBoundedBody(r, MaxMessageBytes)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	if replayed := s.checkIdempotency(w, r, actor.ActorID, "revoke_credential", idem, body); replayed {
+		return
+	}
+	var req RevokeCredentialRequest
+	if err := DecodeStrictJSON(body, MaxMessageBytes, &req); err != nil || !req.Validate() {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
+	now := s.now().UTC()
+	audit := AuditEvent{
+		EventID:               newID("evt"),
+		EventType:             "gateway_credential.revoked",
+		OccurredAt:            FormatUTC(now),
+		ActorID:               actor.ActorID,
+		ActorRole:             actor.Role,
+		TenantID:              actor.TenantID,
+		SiteID:                "site-default",
+		GatewayID:             gatewayID,
+		CertFingerprintSHA256: req.CertFingerprintSHA256,
+		Outcome:               "succeeded",
+		ReasonCode:            req.Reason,
+	}
+	rec, err := s.cfg.Store.RevokeCredential(r.Context(), gatewayID, req.ExpectedCredentialVersion, req.CertFingerprintSHA256, audit)
+	if err != nil {
+		writeStoreError(w, err)
+		return
+	}
+	s.RevokeGatewaySession(r.Context(), gatewayID, "revoked")
+	s.respondWithIdempotency(w, r, actor.ActorID, "revoke_credential", idem, body, http.StatusOK, rec.ToResponse(""))
+}
+
+func (s *Server) checkIdempotency(w http.ResponseWriter, r *http.Request, actorID, op, key string, body []byte) bool {
+	rec, ok, err := s.cfg.Store.GetIdempotency(r.Context(), actorID, op, key)
+	if err != nil || !ok {
+		return false
+	}
+	sum := sha256.Sum256(body)
+	if rec.RequestHash != sum {
+		writeError(w, http.StatusConflict, "CONFLICT")
+		return true
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(rec.StatusCode)
+	_, _ = w.Write(rec.ResponseBody)
+	return true
+}
+
+func (s *Server) respondWithIdempotency(w http.ResponseWriter, r *http.Request, actorID, op, key string, reqBody []byte, status int, resp any) {
+	raw, err := json.Marshal(resp)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "INTERNAL")
+		return
+	}
+	_ = s.cfg.Store.PutIdempotency(r.Context(), IdempotencyRecord{
+		ActorID:      actorID,
+		Operation:    op,
+		Key:          key,
+		RequestHash:  sha256.Sum256(reqBody),
+		StatusCode:   status,
+		ResponseBody: raw,
+		ExpiresAt:    s.now().UTC().Add(s.cfg.IdempotencyTTL),
+	})
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_, _ = w.Write(raw)
+}
+
+func writeStoreError(w http.ResponseWriter, err error) {
+	switch {
+	case errors.Is(err, ErrNotFound):
+		writeError(w, http.StatusNotFound, "NOT_FOUND")
+	case errors.Is(err, ErrDuplicateBinding):
+		writeError(w, http.StatusConflict, "DUPLICATE_BINDING")
+	case errors.Is(err, ErrStaleRevision):
+		writeError(w, http.StatusConflict, "STALE_REVISION")
+	case errors.Is(err, ErrConflict):
+		writeError(w, http.StatusConflict, "CONFLICT")
+	case errors.Is(err, ErrAuditUnavailable):
+		writeError(w, http.StatusServiceUnavailable, "AUDIT_UNAVAILABLE")
+	default:
+		writeError(w, http.StatusServiceUnavailable, "AUDIT_UNAVAILABLE")
+	}
+}
+
+func writeError(w http.ResponseWriter, status int, code string) {
+	writeJSON(w, status, WireErrorBody{Error: WireErrorCode{Code: code}})
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(v)
+}
+
+func readBoundedBody(r *http.Request, limit int64) ([]byte, error) {
+	defer r.Body.Close()
+	data, err := io.ReadAll(io.LimitReader(r.Body, limit+1))
+	if err != nil || int64(len(data)) > limit {
+		return nil, ErrInvalidJSON
+	}
+	return data, nil
+}
+
+func generateOpaqueToken() (string, error) {
+	var b [32]byte
+	if _, err := rand.Read(b[:]); err != nil {
+		return "", err
+	}
+	return base64.RawURLEncoding.EncodeToString(b[:]), nil
+}
+
+func extractBearerHeader(h string) string {
+	const prefix = "Bearer "
+	if !strings.HasPrefix(h, prefix) {
+		return ""
+	}
+	tok := strings.TrimSpace(strings.TrimPrefix(h, prefix))
+	if strings.ContainsAny(tok, " \t\r\n") {
+		return ""
+	}
+	return tok
+}
+
+func hasSubprotocol(r *http.Request, target string) bool {
+	for _, hdr := range r.Header.Values("Sec-WebSocket-Protocol") {
+		for _, part := range strings.Split(hdr, ",") {
+			if strings.TrimSpace(part) == target {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func remoteIP(r *http.Request) string {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		return r.RemoteAddr
+	}
+	return host
+}
