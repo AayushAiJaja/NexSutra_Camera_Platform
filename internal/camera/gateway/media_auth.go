@@ -85,10 +85,10 @@ type MediaGrant struct {
 	Path                  string
 	ExpiresAt             time.Time
 
-	tokenHash      [32]byte
-	consumed       bool
-	revoked        bool
-	mediaSessionID string
+	tokenHash       [32]byte
+	consumed        bool
+	revoked         bool
+	mediaSessionIDs map[string]struct{}
 }
 
 // MediaMTXControlClient lists and terminates active WebRTC sessions via the
@@ -175,15 +175,16 @@ func (c *HTTPControlClient) KickWebRTCSession(ctx context.Context, sessionID str
 
 // MediaAuthConfig configures the MediaMTX v1.12.2 gateway /auth authority.
 type MediaAuthConfig struct {
-	// CallbackSecretHash is an optional SHA-256 digest checked via CallbackSecretHeader
-	// when mTLS is not directly terminated on this listener. Zero secrets in URLs.
-	CallbackSecret string
-	APIUsername    string
-	APIPassword    string
-	ControlClient  MediaMTXControlClient
-	Now            func() time.Time
-	OnEvent        func(SanitizedAuthEvent)
-	OnQuarantine   func(path, sessionID, reason string)
+	// CallbackSecret is checked via CallbackSecretHeader when mTLS is not
+	// directly terminated on this listener. Zero secrets in URLs.
+	CallbackSecret                string
+	AllowUnauthenticatedCallback  bool
+	APIUsername                   string
+	APIPassword                   string
+	ControlClient                 MediaMTXControlClient
+	Now                           func() time.Time
+	OnEvent                       func(SanitizedAuthEvent)
+	OnQuarantine                  func(path, sessionID, reason string)
 }
 
 // MediaAuthAuthority enforces per-child publish/read grants, MediaMTX v1.12.2
@@ -214,6 +215,8 @@ func NewMediaAuthAuthority(cfg MediaAuthConfig) (*MediaAuthAuthority, error) {
 		}
 		sum := sha256.Sum256([]byte(cfg.CallbackSecret))
 		secret = sum[:]
+	} else if !cfg.AllowUnauthenticatedCallback {
+		return nil, errors.New("MediaMTX callback authentication secret (or explicit AllowUnauthenticatedCallback for mTLS/isolated tests) is required")
 	}
 	return &MediaAuthAuthority{
 		cfg:            cfg,
@@ -316,7 +319,7 @@ func (a *MediaAuthAuthority) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req MediaMTXAuthRequest
-	if err := json.Unmarshal(body, &req); err != nil {
+	if err := DecodeStrictJSON(body, MaxMessageBytes, &req); err != nil {
 		w.WriteHeader(http.StatusBadRequest)
 		return
 	}
@@ -395,7 +398,10 @@ func (a *MediaAuthAuthority) evaluate(req MediaMTXAuthRequest) (bool, string) {
 		return false, "grant_replayed"
 	}
 	g.consumed = true
-	g.mediaSessionID = req.ID
+	if g.mediaSessionIDs == nil {
+		g.mediaSessionIDs = make(map[string]struct{})
+	}
+	g.mediaSessionIDs[req.ID] = struct{}{}
 	return true, "authorized"
 }
 
@@ -433,13 +439,22 @@ func (a *MediaAuthAuthority) RevokeGrant(ctx context.Context, grantID string) er
 	}
 	g.revoked = true
 	path := g.Path
-	sessionID := g.mediaSessionID
+	sessionIDs := make([]string, 0, len(g.mediaSessionIDs))
+	for sid := range g.mediaSessionIDs {
+		sessionIDs = append(sessionIDs, sid)
+	}
 	a.mu.Unlock()
 
-	if sessionID != "" && a.cfg.ControlClient != nil {
-		if err := a.cfg.ControlClient.KickWebRTCSession(ctx, sessionID); err != nil {
-			a.quarantine(path, sessionID, "kick_failed")
-			return err
+	if a.cfg.ControlClient != nil {
+		var errs []error
+		for _, sid := range sessionIDs {
+			if err := a.cfg.ControlClient.KickWebRTCSession(ctx, sid); err != nil {
+				a.quarantine(path, sid, "kick_failed")
+				errs = append(errs, err)
+			}
+		}
+		if len(errs) > 0 {
+			return errors.Join(errs...)
 		}
 	}
 	return nil
@@ -469,8 +484,8 @@ func (a *MediaAuthAuthority) revokeMatching(ctx context.Context, match func(*Med
 	for _, g := range a.grants {
 		if match(g) && !g.revoked {
 			g.revoked = true
-			if g.mediaSessionID != "" {
-				targets = append(targets, kickTarget{path: g.Path, sessionID: g.mediaSessionID})
+			for sid := range g.mediaSessionIDs {
+				targets = append(targets, kickTarget{path: g.Path, sessionID: sid})
 			}
 		}
 	}
@@ -505,13 +520,16 @@ func (a *MediaAuthAuthority) ReconcileOrphans(ctx context.Context) (int, error) 
 	activeSessions := make(map[string]struct{}, len(a.grants))
 	now := a.now().UTC()
 	for _, g := range a.grants {
-		if !g.revoked && now.Before(g.ExpiresAt) && g.mediaSessionID != "" {
-			activeSessions[g.mediaSessionID] = struct{}{}
+		if !g.revoked && now.Before(g.ExpiresAt) {
+			for sid := range g.mediaSessionIDs {
+				activeSessions[sid] = struct{}{}
+			}
 		}
 	}
 	a.mu.Unlock()
 
 	kicked := 0
+	var errs []error
 	for _, sess := range sessions {
 		if !strings.HasPrefix(sess.Path, "gw/") {
 			continue
@@ -521,9 +539,13 @@ func (a *MediaAuthAuthority) ReconcileOrphans(ctx context.Context) (int, error) 
 		}
 		if err := a.cfg.ControlClient.KickWebRTCSession(ctx, sess.ID); err != nil {
 			a.quarantine(sess.Path, sess.ID, "orphan_kick_failed")
-			return kicked, err
+			errs = append(errs, err)
+			continue
 		}
 		kicked++
+	}
+	if len(errs) > 0 {
+		return kicked, errors.Join(errs...)
 	}
 	return kicked, nil
 }

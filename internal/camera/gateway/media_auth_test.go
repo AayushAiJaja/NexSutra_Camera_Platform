@@ -250,10 +250,11 @@ func TestEdgeRawQueryRejectionAndFailedKickQuarantine(t *testing.T) {
 	ctrl.failKick = true
 	quarantined := ""
 	auth, err := NewMediaAuthAuthority(MediaAuthConfig{
-		APIUsername:   "ctrl-svc",
-		APIPassword:   "ctrl-pass-super-secret",
-		ControlClient: ctrl,
-		OnQuarantine:  func(path, _, _ string) { quarantined = path },
+		AllowUnauthenticatedCallback: true,
+		APIUsername:                  "ctrl-svc",
+		APIPassword:                  "ctrl-pass-super-secret",
+		ControlClient:                ctrl,
+		OnQuarantine:                 func(path, _, _ string) { quarantined = path },
 	})
 	if err != nil {
 		t.Fatal(err)
