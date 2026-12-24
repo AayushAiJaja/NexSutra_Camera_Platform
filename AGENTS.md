@@ -1,5 +1,12 @@
 # Engineering guidance
 
+## Framework & Agent Kits (Read Before Work)
+- Tier-1 NEAF governance: `.neaf/neaf/AGENTS.md` and `.neaf/neaf/docs/WORKFLOW.md` (`v1.0.0_simple_neaf_adoption`).
+- Tier-2 Agent Kits: `.agent_kits/nexsutra-agent-kits/plugins/` via `.agents/plugins.json` (`nexsutra-iot-core`, `nexsutra-camera-kit`) and `.agents/skills.json` (`v1.0.0_iot_camera_kits`).
+- Tier-3 Project Context: `.agents/project-context.md`. Dispatch specialist subagents (`cloud-media-engineer`, `infra-integration-engineer`, and read-only `contract-architect`, `security-reviewer`, `vvr-verifier`) via `iot-subagent-dispatch` with `builder != reviewer`.
+
+## Repository Invariants
+
 - Work on the NexSutra camera platform only. Keep the product vendor-independent and independent of ACS, CPE management and unrelated ISP services.
 - Preserve the existing source paths and Go module name `isp_management_abstraction`. Avoid broad refactors, module renames, NEAF dependencies and Docker management redesign unless a separately approved product task requires them.
 - The three legacy subscriber portal files formerly under `web_acs_integration/TechMind_GenieACS_Integration_FIXED/` are now in `legacy_subscriber_portal/` under the authorized NEX-PORTAL-REORG-001 move. Preserve this legacy implementation without broadening it; do not make core camera functionality depend on ACS or the portal. Other migration-era references remain historical unless explicitly updated by a scoped task.
