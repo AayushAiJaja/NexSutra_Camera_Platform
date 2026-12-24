@@ -55,7 +55,7 @@ func TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI(t *testing.T) {
 	done := make(chan error, 1)
 	startupComplete := make(chan struct{})
 	go func() {
-		done <- serveCamera(ctx, server, nil, cameraconnectivity.ListenerConfig{}, slog.New(slog.NewTextHandler(io.Discard, nil)), config.Config{HTTPAddress: address}, func() error {
+		done <- serveCamera(ctx, server, nil, cameraconnectivity.ListenerConfig{}, nil, slog.New(slog.NewTextHandler(io.Discard, nil)), config.Config{HTTPAddress: address}, func() error {
 			client := &http.Client{Timeout: time.Second}
 			callback, err := client.Post("http://"+address+"/internal/media/authorize", "application/json", nil)
 			if err != nil {

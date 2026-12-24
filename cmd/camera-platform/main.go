@@ -18,6 +18,7 @@ import (
 	"isp_management_abstraction/internal/camera/api"
 	"isp_management_abstraction/internal/camera/catalog"
 	"isp_management_abstraction/internal/camera/connectivity"
+	"isp_management_abstraction/internal/camera/gateway"
 	"isp_management_abstraction/internal/camera/connectivity/postgresstore"
 	"isp_management_abstraction/internal/camera/identity"
 	identitypostgres "isp_management_abstraction/internal/camera/identity/postgresstore"
@@ -264,9 +265,18 @@ func run() error {
 			return errors.New("configure isolated camera development fixtures failed")
 		}
 	}
-	if cfg.MediaMTXAuthCallbackSecret != "" {
+	gwRuntime, err := loadGatewayRuntime(credentialPool, logger, os.Getenv)
+	if err != nil {
+		return err
+	}
+	if cfg.MediaMTXAuthCallbackSecret != "" || (gwRuntime != nil && gwRuntime.mediaAuth != nil) {
 		outer := http.NewServeMux()
-		outer.Handle("/internal/media/authorize", cameraHandler)
+		if cfg.MediaMTXAuthCallbackSecret != "" {
+			outer.Handle("/internal/media/authorize", cameraHandler)
+		}
+		if gwRuntime != nil && gwRuntime.mediaAuth != nil {
+			outer.Handle(gateway.GatewayMediaAuthRoute, gwRuntime.mediaAuth)
+		}
 		outer.Handle("/", apiHandler)
 		apiHandler = outer
 	}
@@ -281,12 +291,15 @@ func run() error {
 	}
 	var apiReady atomic.Bool
 	server := &http.Server{Addr: cfg.HTTPAddress, Handler: startupGateHandler{next: apiHandler, ready: &apiReady}, ReadHeaderTimeout: 5 * time.Second}
-	return serveCamera(ctx, server, deviceServer, deviceListener, logger, cfg, func() error {
+	return serveCamera(ctx, server, deviceServer, deviceListener, gwRuntime, logger, cfg, func() error {
 		if reconcileMediaSessions != nil {
 			if err := reconcileMediaSessions(); err != nil {
 				return err
 			}
 			go mediaService.RunMaintenance(ctx, 15*time.Second)
+		}
+		if err := gwRuntime.reconcileOnStartup(ctx, logger); err != nil {
+			return err
 		}
 		apiReady.Store(true)
 		return nil
@@ -299,7 +312,7 @@ type startupGateHandler struct {
 }
 
 func (h startupGateHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	if h.ready.Load() || r.URL.Path == "/internal/media/authorize" {
+	if h.ready.Load() || r.URL.Path == "/internal/media/authorize" || r.URL.Path == gateway.GatewayMediaAuthRoute {
 		h.next.ServeHTTP(w, r)
 		return
 	}
@@ -320,8 +333,8 @@ func (p claimSecretProvisioner) IssueCameraClaimSecret(ctx context.Context, came
 	return secret, nil
 }
 
-func serveCamera(ctx context.Context, apiServer *http.Server, deviceServer *cameraconnectivity.Server, listener cameraconnectivity.ListenerConfig, logger *slog.Logger, cfg config.Config, startup func() error) error {
-	serverErrors := make(chan error, 2)
+func serveCamera(ctx context.Context, apiServer *http.Server, deviceServer *cameraconnectivity.Server, listener cameraconnectivity.ListenerConfig, gwRuntime *gatewayRuntime, logger *slog.Logger, cfg config.Config, startup func() error) error {
+	serverErrors := make(chan error, 3)
 	apiListener, err := net.Listen("tcp", apiServer.Addr)
 	if err != nil {
 		return err
@@ -356,6 +369,16 @@ func serveCamera(ctx context.Context, apiServer *http.Server, deviceServer *came
 			}
 		}()
 	}
+	var gwHTTP *http.Server
+	if gwRuntime != nil {
+		gwHTTP = gwRuntime.newHTTPServer()
+		go func() {
+			logger.Info("camera gateway mTLS endpoint listening", "address", gwRuntime.tlsAddr)
+			if err := gwHTTP.ListenAndServeTLS("", ""); err != nil && !errors.Is(err, http.ErrServerClosed) {
+				serverErrors <- err
+			}
+		}()
+	}
 	select {
 	case err := <-serverErrors:
 		if deviceServer != nil {
@@ -366,8 +389,13 @@ func serveCamera(ctx context.Context, apiServer *http.Server, deviceServer *came
 		shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		var shutdownErr error
+		if gwHTTP != nil {
+			if err := gwHTTP.Shutdown(shutdownCtx); err != nil {
+				shutdownErr = err
+			}
+		}
 		if deviceHTTP != nil {
-			if err := deviceHTTP.Shutdown(shutdownCtx); err != nil {
+			if err := deviceHTTP.Shutdown(shutdownCtx); err != nil && shutdownErr == nil {
 				shutdownErr = err
 			}
 			deviceServer.Close()
