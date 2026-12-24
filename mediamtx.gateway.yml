@@ -18,18 +18,21 @@ apiAddress: 127.0.0.1:9997
 
 authMethod: http
 authHTTPAddress: http://camera-platform:8080/internal/gateway/media/authorize
+# Explicit empty list is REQUIRED in MediaMTX v1.12.2; omitting it silently
+# falls back to the built-in default that excludes action: api/metrics/pprof.
+authHTTPExclude: []
 
 rtsp: false
 rtmp: false
 hls: false
 srt: false
-moq: false
 
 webrtc: true
 webrtcAddress: 127.0.0.1:8889
 webrtcLocalUDPAddress: :8189
 webrtcLocalTCPAddress: :8189
 webrtcIPsFromInterfaces: false
+webrtcAdditionalHosts: [127.0.0.1]
 webrtcICEServers2: []
 
 paths:
