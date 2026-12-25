@@ -275,8 +275,11 @@ func TestEnrollmentMTLSAntiEnumerationAndWSSFencing(t *testing.T) {
 	req.Header.Set("X-Test-Admin", "ok")
 	req.Header.Set("Idempotency-Key", "idem-issue-1")
 	resp, err := http.DefaultClient.Do(req)
-	if err != nil || resp.StatusCode != http.StatusCreated {
-		t.Fatalf("issue credential failed: status=%v err=%v", resp.StatusCode, err)
+	if err != nil {
+		t.Fatalf("issue credential request error: %v", err)
+	}
+	if resp.StatusCode != http.StatusCreated {
+		t.Fatalf("issue credential failed: status=%d", resp.StatusCode)
 	}
 	var credResp CredentialResponse
 	if err := json.NewDecoder(resp.Body).Decode(&credResp); err != nil {

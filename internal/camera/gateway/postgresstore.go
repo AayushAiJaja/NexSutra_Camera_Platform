@@ -48,9 +48,21 @@ func (s *PostgresStore) IssueCredential(ctx context.Context, rec CredentialRecor
 	}
 	defer tx.Rollback(ctx)
 
+	if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtext($1))`, rec.GatewayID); err != nil {
+		return CredentialRecord{}, err
+	}
 	var maxVer int64
 	if err := tx.QueryRow(ctx, `SELECT COALESCE(MAX(credential_version), 0) FROM gateway_credentials WHERE gateway_id = $1`, rec.GatewayID).Scan(&maxVer); err != nil {
 		return CredentialRecord{}, err
+	}
+	if maxVer > 0 && audit.TenantID != "" {
+		var existingTenant string
+		if err := tx.QueryRow(ctx, `SELECT tenant_id FROM gateway_credentials WHERE gateway_id = $1 AND credential_version = $2`, rec.GatewayID, maxVer).Scan(&existingTenant); err != nil {
+			return CredentialRecord{}, err
+		}
+		if existingTenant != audit.TenantID {
+			return CredentialRecord{}, ErrNotFound
+		}
 	}
 	rec.CredentialVersion = maxVer + 1
 	rec.State = "active"
@@ -85,6 +97,9 @@ func (s *PostgresStore) RotateCredential(ctx context.Context, gatewayID string, 
 	}
 	defer tx.Rollback(ctx)
 
+	if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtext($1))`, gatewayID); err != nil {
+		return CredentialRecord{}, err
+	}
 	var maxVer int64
 	if err := tx.QueryRow(ctx, `SELECT COALESCE(MAX(credential_version), 0) FROM gateway_credentials WHERE gateway_id = $1`, gatewayID).Scan(&maxVer); err != nil {
 		return CredentialRecord{}, err
@@ -95,6 +110,17 @@ func (s *PostgresStore) RotateCredential(ctx context.Context, gatewayID string, 
 	if maxVer != expectedVersion {
 		return CredentialRecord{}, ErrStaleRevision
 	}
+	var existingTenant, existingSite string
+	if err := tx.QueryRow(ctx, `SELECT tenant_id, site_id FROM gateway_credentials WHERE gateway_id = $1 AND credential_version = $2`, gatewayID, maxVer).Scan(&existingTenant, &existingSite); err != nil {
+		return CredentialRecord{}, err
+	}
+	if audit.TenantID != "" && existingTenant != audit.TenantID {
+		return CredentialRecord{}, ErrNotFound
+	}
+	next.TenantID = existingTenant
+	next.SiteID = existingSite
+	audit.TenantID = existingTenant
+	audit.SiteID = existingSite
 	if revokePrevious {
 		if _, err := tx.Exec(ctx, `UPDATE gateway_credentials SET state = 'revoked', revoked_at = now(), updated_at = now() WHERE gateway_id = $1 AND state = 'active'`, gatewayID); err != nil {
 			return CredentialRecord{}, err
@@ -154,6 +180,9 @@ func (s *PostgresStore) RevokeCredential(ctx context.Context, gatewayID string, 
 	if err != nil {
 		return CredentialRecord{}, err
 	}
+	if audit.TenantID != "" && rec.TenantID != audit.TenantID {
+		return CredentialRecord{}, ErrNotFound
+	}
 	if rec.CredentialVersion != expectedVersion {
 		return CredentialRecord{}, ErrStaleRevision
 	}
@@ -170,6 +199,9 @@ func (s *PostgresStore) RevokeCredential(ctx context.Context, gatewayID string, 
 	}
 	rec.State = "revoked"
 	rec.RevokedAt = &revokedAt
+	audit.TenantID = rec.TenantID
+	audit.SiteID = rec.SiteID
+	audit.GatewayID = rec.GatewayID
 	audit.OldRevision = rec.CredentialVersion
 	audit.NewRevision = rec.CredentialVersion
 	if err := insertAudit(ctx, tx, audit); err != nil {
@@ -215,6 +247,16 @@ func (s *PostgresStore) CreateBinding(ctx context.Context, rec BindingRecord, au
 		return BindingRecord{}, err
 	}
 	defer tx.Rollback(ctx)
+	if audit.TenantID != "" {
+		var existingTenant string
+		err := tx.QueryRow(ctx, `SELECT tenant_id FROM gateway_credentials WHERE gateway_id = $1 ORDER BY credential_version DESC LIMIT 1`, rec.GatewayID).Scan(&existingTenant)
+		if err == nil && existingTenant != audit.TenantID {
+			return BindingRecord{}, ErrNotFound
+		}
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			return BindingRecord{}, err
+		}
+	}
 	profilesJSON, err := json.Marshal(rec.Profiles)
 	if err != nil {
 		return BindingRecord{}, err
@@ -265,6 +307,9 @@ func (s *PostgresStore) UpdateBinding(ctx context.Context, bindingID string, exp
 	if err != nil {
 		return BindingRecord{}, err
 	}
+	if audit.TenantID != "" && rec.TenantID != audit.TenantID {
+		return BindingRecord{}, ErrNotFound
+	}
 	if rec.State != "active" {
 		return BindingRecord{}, ErrConflict
 	}
@@ -287,6 +332,10 @@ func (s *PostgresStore) UpdateBinding(ctx context.Context, bindingID string, exp
 	`, bindingID, rec.BindingRevision, profilesJSON, confirmRef).Scan(&rec.UpdatedAt); err != nil {
 		return BindingRecord{}, err
 	}
+	audit.TenantID = rec.TenantID
+	audit.SiteID = rec.SiteID
+	audit.GatewayID = rec.GatewayID
+	audit.ChildID = rec.ChildID
 	audit.OldRevision = oldRev
 	audit.NewRevision = rec.BindingRevision
 	if err := insertAudit(ctx, tx, audit); err != nil {
@@ -318,6 +367,9 @@ func (s *PostgresStore) RevokeBinding(ctx context.Context, bindingID string, exp
 	if err != nil {
 		return BindingRecord{}, err
 	}
+	if audit.TenantID != "" && rec.TenantID != audit.TenantID {
+		return BindingRecord{}, ErrNotFound
+	}
 	if rec.BindingRevision != expectedRevision {
 		return BindingRecord{}, ErrStaleRevision
 	}
@@ -333,6 +385,10 @@ func (s *PostgresStore) RevokeBinding(ctx context.Context, bindingID string, exp
 	`, bindingID, rec.BindingRevision).Scan(&rec.UpdatedAt); err != nil {
 		return BindingRecord{}, err
 	}
+	audit.TenantID = rec.TenantID
+	audit.SiteID = rec.SiteID
+	audit.GatewayID = rec.GatewayID
+	audit.ChildID = rec.ChildID
 	audit.OldRevision = oldRev
 	audit.NewRevision = rec.BindingRevision
 	audit.ReasonCode = reason

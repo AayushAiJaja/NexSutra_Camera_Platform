@@ -1,0 +1,41 @@
+# MediaMTX v1.12.2 configuration for NexSutra Legacy Gateway (NEX-LG-MEDIA-AUTH-001).
+# Preserves mediamtx.camera-only.yml untouched for native lab runs.
+#
+# MANDATORY EDGE / REVERSE PROXY REQUIREMENT (spike e438f0c):
+#   The TLS edge proxy in front of :8889 MUST reject (400/403) any WHIP/WHEP
+#   request containing a raw '?' query string BEFORE it reaches MediaMTX, and
+#   must redact Authorization headers from access logs.
+#
+# MediaMTX Control API (:9997) is loopback-only and authenticated via
+# authMethod: http (NO authHTTPExclude for action: api).
+# Zero callback secrets in authHTTPAddress URL; authenticate over private
+# loopback/mTLS or X-NexSutra-MediaMTX-Auth header.
+# Zero static publisher credentials.
+
+logLevel: info
+api: true
+apiAddress: 127.0.0.1:9997
+
+authMethod: http
+authHTTPAddress: http://camera-platform:8080/internal/gateway/media/authorize
+# Explicit empty list is REQUIRED in MediaMTX v1.12.2; omitting it silently
+# falls back to the built-in default that excludes action: api/metrics/pprof.
+authHTTPExclude: []
+
+rtsp: false
+rtmp: false
+hls: false
+srt: false
+
+webrtc: true
+webrtcAddress: 127.0.0.1:8889
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcIPsFromInterfaces: false
+webrtcAdditionalHosts: [127.0.0.1]
+webrtcICEServers2: []
+
+paths:
+  # Isolated gateway namespace: gw/<gateway_id>/child/<child_id>/<profile_id>
+  "~^gw/[A-Za-z0-9._-]+/child/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$":
+    source: publisher

@@ -29,6 +29,12 @@ type MediaRevoker interface {
 	RevokeChildMedia(ctx context.Context, gatewayID, childID string) error
 }
 
+// FingerprintMediaRevoker is an optional extension allowing revocation of only
+// grants bound to a superseded/revoked certificate fingerprint.
+type FingerprintMediaRevoker interface {
+	RevokeCredentialMedia(ctx context.Context, gatewayID, certFingerprint string) error
+}
+
 // Config configures the WP1-C v0.4 Gateway HTTP/WSS Server.
 type Config struct {
 	Store             Store
@@ -44,13 +50,15 @@ type Config struct {
 }
 
 type activeSession struct {
-	sessionID  string
-	gatewayID  string
-	conn       *websocket.Conn
-	cancel     context.CancelFunc
-	writeMu    sync.Mutex
-	leaseUntil time.Time
-	mu         sync.Mutex
+	sessionID         string
+	gatewayID         string
+	credentialVersion int64
+	certFingerprint   string
+	conn              *websocket.Conn
+	cancel            context.CancelFunc
+	writeMu           sync.Mutex
+	leaseUntil        time.Time
+	mu                sync.Mutex
 }
 
 func (s *activeSession) writeJSON(ctx context.Context, env MessageEnvelope) error {
@@ -182,7 +190,19 @@ func (s *Server) allowConnectGateway(gwID string) bool {
 //   5. Per-gateway rate limit (429 RATE_LIMITED).
 //   6. Protocol version negotiation (426 UNSUPPORTED_VERSION; no downgrade).
 //   7. Return 201 with single-use opaque connection token (<= 60s TTL).
+func verifyActiveCredential(peer PeerIdentity, cred CredentialRecord, gwID string, now time.Time) bool {
+	gwMatch := constantTimeEqualString(peer.GatewayID, gwID) && constantTimeEqualString(cred.GatewayID, gwID)
+	sanMatch := constantTimeEqualString(cred.SANURI, ExpectedSANURI(gwID))
+	fpMatch := constantTimeEqualString(cred.CertFingerprintSHA256, peer.CertFingerprintSHA256)
+	active := cred.State == "active" && cred.RevokedAt == nil && !now.Before(cred.NotBefore) && !now.After(cred.NotAfter)
+	return gwMatch && sanMatch && fpMatch && active
+}
+
 func (s *Server) handleEnroll(w http.ResponseWriter, r *http.Request) {
+	if r.URL.RawQuery != "" {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
 	if r.Header.Get("Origin") != "" {
 		writeError(w, http.StatusForbidden, "FORBIDDEN")
 		return
@@ -218,12 +238,8 @@ func (s *Server) handleEnroll(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Constant-time identity checks; identical 401 for any failure.
-	gwMatch := constantTimeEqualString(peer.GatewayID, req.GatewayID) && constantTimeEqualString(cred.GatewayID, req.GatewayID)
-	sanMatch := constantTimeEqualString(cred.SANURI, ExpectedSANURI(req.GatewayID))
-	fpMatch := constantTimeEqualString(cred.CertFingerprintSHA256, peer.CertFingerprintSHA256)
-	active := cred.State == "active" && cred.RevokedAt == nil && !now.Before(cred.NotBefore) && !now.After(cred.NotAfter)
 	verMatch := cred.CredentialVersion == req.CredentialVersion
-	if !gwMatch || !sanMatch || !fpMatch || !active || !verMatch {
+	if !verifyActiveCredential(peer, cred, req.GatewayID, now) || !verMatch {
 		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
 		return
 	}
@@ -263,6 +279,10 @@ func (s *Server) handleEnroll(w http.ResponseWriter, r *http.Request) {
 
 // handleConnect implements GET /gateway/v1/connect (mTLS WSS, subprotocol nexsutra.gateway.v1).
 func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
+	if r.URL.RawQuery != "" {
+		writeError(w, http.StatusBadRequest, "INVALID")
+		return
+	}
 	if r.Header.Get("Origin") != "" {
 		writeError(w, http.StatusForbidden, "FORBIDDEN")
 		return
@@ -279,7 +299,7 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	cred, err := s.cfg.Store.GetCredentialByFingerprint(r.Context(), peer.CertFingerprintSHA256)
-	if err != nil || cred.State != "active" || cred.RevokedAt != nil || cred.GatewayID != peer.GatewayID || now.Before(cred.NotBefore) || now.After(cred.NotAfter) {
+	if err != nil || !verifyActiveCredential(peer, cred, peer.GatewayID, now) {
 		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
 		return
 	}
@@ -307,11 +327,13 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 	sessionCtx, cancel := context.WithCancel(r.Context())
 	defer cancel()
 	sess := &activeSession{
-		sessionID:  newID("sess"),
-		gatewayID:  peer.GatewayID,
-		conn:       conn,
-		cancel:     cancel,
-		leaseUntil: now.Add(s.cfg.SessionLease),
+		sessionID:         newID("sess"),
+		gatewayID:         peer.GatewayID,
+		credentialVersion: cred.CredentialVersion,
+		certFingerprint:   peer.CertFingerprintSHA256,
+		conn:              conn,
+		cancel:            cancel,
+		leaseUntil:        now.Add(s.cfg.SessionLease),
 	}
 
 	// Atomically fence any prior active session for this gateway_id.
@@ -625,8 +647,6 @@ func (s *Server) handleUpdateBinding(w http.ResponseWriter, r *http.Request) {
 		ActorID:    actor.ActorID,
 		ActorRole:  actor.Role,
 		TenantID:   actor.TenantID,
-		SiteID:     "pending",
-		GatewayID:  "pending",
 		BindingID:  bindingID,
 		Outcome:    "succeeded",
 		ReasonCode: req.OperatorConfirmationRef,
@@ -670,8 +690,6 @@ func (s *Server) handleRevokeBinding(w http.ResponseWriter, r *http.Request) {
 		ActorID:    actor.ActorID,
 		ActorRole:  actor.Role,
 		TenantID:   actor.TenantID,
-		SiteID:     "pending",
-		GatewayID:  "pending",
 		BindingID:  bindingID,
 		Outcome:    "succeeded",
 		ReasonCode: req.Reason,
@@ -816,6 +834,44 @@ func (s *Server) handleRotateCredential(w http.ResponseWriter, r *http.Request) 
 	s.respondWithIdempotency(w, r, actor.ActorID, "rotate_credential", idem, body, http.StatusOK, rec.ToResponse(signed.CertPEM))
 }
 
+// RevokeGatewayCredentialSession closes the active WSS only if it matches the
+// revoked credential fingerprint (prevents disconnecting a healthy rotated session),
+// and revokes any unexpired media grants tied to the revoked fingerprint.
+func (s *Server) RevokeGatewayCredentialSession(ctx context.Context, gatewayID, fingerprint, reason string) {
+	s.mu.Lock()
+	sess := s.sessions[gatewayID]
+	matchesSession := sess != nil && (fingerprint == "" || constantTimeEqualString(sess.certFingerprint, fingerprint))
+	if matchesSession {
+		delete(s.sessions, gatewayID)
+	}
+	s.mu.Unlock()
+	if matchesSession {
+		payload, _ := json.Marshal(map[string]string{"reason": reason})
+		_ = sess.writeJSON(ctx, MessageEnvelope{
+			Protocol:  Subprotocol,
+			Type:      "revoke_gateway",
+			GatewayID: gatewayID,
+			SessionID: sess.sessionID,
+			MessageID: newID("msg"),
+			SentAt:    FormatUTC(s.now()),
+			Payload:   payload,
+		})
+		go func(s *activeSession) {
+			_ = s.conn.Close(websocket.StatusCode(CloseCodeRevoked), "REVOKED")
+			s.cancel()
+		}(sess)
+	}
+	if s.cfg.MediaRevoker != nil {
+		if fpRevoker, ok := s.cfg.MediaRevoker.(FingerprintMediaRevoker); ok && fingerprint != "" {
+			_ = fpRevoker.RevokeCredentialMedia(ctx, gatewayID, fingerprint)
+			return
+		}
+		if matchesSession || sess == nil {
+			_ = s.cfg.MediaRevoker.RevokeGatewayMedia(ctx, gatewayID)
+		}
+	}
+}
+
 func (s *Server) handleRevokeCredential(w http.ResponseWriter, r *http.Request) {
 	actor, idem, ok := s.authAdmin(w, r)
 	if !ok {
@@ -858,7 +914,7 @@ func (s *Server) handleRevokeCredential(w http.ResponseWriter, r *http.Request) 
 		writeStoreError(w, err)
 		return
 	}
-	s.RevokeGatewaySession(r.Context(), gatewayID, "revoked")
+	s.RevokeGatewayCredentialSession(r.Context(), gatewayID, req.CertFingerprintSHA256, "revoked")
 	s.respondWithIdempotency(w, r, actor.ActorID, "revoke_credential", idem, body, http.StatusOK, rec.ToResponse(""))
 }
 

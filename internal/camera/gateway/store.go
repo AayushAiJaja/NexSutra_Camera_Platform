@@ -204,14 +204,27 @@ func (m *MemoryStore) IssueCredential(_ context.Context, rec CredentialRecord, a
 	if _, exists := m.credentials[rec.CertFingerprintSHA256]; exists {
 		return CredentialRecord{}, ErrConflict
 	}
-	if cur := m.gwVersions[rec.GatewayID]; cur > 0 {
+	cur := m.gwVersions[rec.GatewayID]
+	if cur > 0 {
+		for _, c := range m.credentials {
+			if c.GatewayID == rec.GatewayID && c.CredentialVersion == cur {
+				if audit.TenantID != "" && c.TenantID != audit.TenantID {
+					return CredentialRecord{}, ErrNotFound
+				}
+				break
+			}
+		}
 		// Initial issue requires no existing version unless reprovisioning;
 		// bump monotonically if reprovisioning.
 		rec.CredentialVersion = cur + 1
 	} else if rec.CredentialVersion < 1 {
 		rec.CredentialVersion = 1
 	}
+	audit.OldRevision = cur
 	audit.NewRevision = rec.CredentialVersion
+	if audit.SiteID == "" {
+		audit.SiteID = rec.SiteID
+	}
 	m.credentials[rec.CertFingerprintSHA256] = rec
 	m.gwVersions[rec.GatewayID] = rec.CredentialVersion
 	m.auditEvents = append(m.auditEvents, audit)
@@ -227,6 +240,17 @@ func (m *MemoryStore) RotateCredential(_ context.Context, gatewayID string, expe
 	}
 	if curVer != expectedVersion {
 		return CredentialRecord{}, ErrStaleRevision
+	}
+	var existingTenant, existingSite string
+	for _, c := range m.credentials {
+		if c.GatewayID == gatewayID && c.CredentialVersion == curVer {
+			existingTenant = c.TenantID
+			existingSite = c.SiteID
+			break
+		}
+	}
+	if existingTenant != "" && audit.TenantID != "" && existingTenant != audit.TenantID {
+		return CredentialRecord{}, ErrNotFound
 	}
 	if _, exists := m.credentials[next.CertFingerprintSHA256]; exists {
 		return CredentialRecord{}, ErrConflict
@@ -256,6 +280,14 @@ func (m *MemoryStore) RotateCredential(_ context.Context, gatewayID string, expe
 	next.CredentialVersion = curVer + 1
 	next.State = "active"
 	next.RevokedAt = nil
+	if existingSite != "" {
+		next.SiteID = existingSite
+		audit.SiteID = existingSite
+	}
+	if existingTenant != "" {
+		next.TenantID = existingTenant
+		audit.TenantID = existingTenant
+	}
 	m.credentials[next.CertFingerprintSHA256] = next
 	m.gwVersions[gatewayID] = next.CredentialVersion
 	audit.OldRevision = curVer
@@ -268,7 +300,7 @@ func (m *MemoryStore) RevokeCredential(_ context.Context, gatewayID string, expe
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	rec, ok := m.credentials[fingerprint]
-	if !ok || rec.GatewayID != gatewayID {
+	if !ok || rec.GatewayID != gatewayID || (audit.TenantID != "" && rec.TenantID != audit.TenantID) {
 		return CredentialRecord{}, ErrNotFound
 	}
 	if rec.CredentialVersion != expectedVersion {
@@ -289,6 +321,9 @@ func (m *MemoryStore) RevokeCredential(_ context.Context, gatewayID string, expe
 			m.tokens[h] = tok
 		}
 	}
+	audit.TenantID = rec.TenantID
+	audit.SiteID = rec.SiteID
+	audit.GatewayID = rec.GatewayID
 	audit.OldRevision = rec.CredentialVersion
 	audit.NewRevision = rec.CredentialVersion
 	m.auditEvents = append(m.auditEvents, audit)
@@ -321,6 +356,13 @@ func (m *MemoryStore) ConsumeConnectionToken(_ context.Context, tokenHash [32]by
 func (m *MemoryStore) CreateBinding(_ context.Context, rec BindingRecord, audit AuditEvent) (BindingRecord, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if cur := m.gwVersions[rec.GatewayID]; cur > 0 && audit.TenantID != "" {
+		for _, c := range m.credentials {
+			if c.GatewayID == rec.GatewayID && c.CredentialVersion == cur && c.TenantID != audit.TenantID {
+				return BindingRecord{}, ErrNotFound
+			}
+		}
+	}
 	if _, exists := m.activeChild[rec.ChildID]; exists {
 		return BindingRecord{}, ErrDuplicateBinding
 	}
@@ -342,7 +384,7 @@ func (m *MemoryStore) UpdateBinding(_ context.Context, bindingID string, expecte
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	rec, ok := m.bindings[bindingID]
-	if !ok {
+	if !ok || (audit.TenantID != "" && rec.TenantID != audit.TenantID) {
 		return BindingRecord{}, ErrNotFound
 	}
 	if rec.State != "active" {
@@ -362,6 +404,10 @@ func (m *MemoryStore) UpdateBinding(_ context.Context, bindingID string, expecte
 	rec.OperatorConfirmationRef = confirmRef
 	rec.UpdatedAt = time.Now().UTC()
 	m.bindings[bindingID] = rec
+	audit.TenantID = rec.TenantID
+	audit.SiteID = rec.SiteID
+	audit.GatewayID = rec.GatewayID
+	audit.ChildID = rec.ChildID
 	audit.OldRevision = oldRev
 	audit.NewRevision = rec.BindingRevision
 	m.auditEvents = append(m.auditEvents, audit)
@@ -372,7 +418,7 @@ func (m *MemoryStore) RevokeBinding(_ context.Context, bindingID string, expecte
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	rec, ok := m.bindings[bindingID]
-	if !ok {
+	if !ok || (audit.TenantID != "" && rec.TenantID != audit.TenantID) {
 		return BindingRecord{}, ErrNotFound
 	}
 	if rec.BindingRevision != expectedRevision {
@@ -390,6 +436,10 @@ func (m *MemoryStore) RevokeBinding(_ context.Context, bindingID string, expecte
 	if m.activeChild[rec.ChildID] == bindingID {
 		delete(m.activeChild, rec.ChildID)
 	}
+	audit.TenantID = rec.TenantID
+	audit.SiteID = rec.SiteID
+	audit.GatewayID = rec.GatewayID
+	audit.ChildID = rec.ChildID
 	audit.OldRevision = oldRev
 	audit.NewRevision = rec.BindingRevision
 	audit.ReasonCode = reason
