@@ -1,6 +1,6 @@
 # Architecture Plan: Edge Motion Gating & Cloud AI Frame Inference (`NEX-LG-EDGE-MOTION-CLOUD-AI-001`)
 
-> **Status:** Draft Proposal — Revision 2 (Post-Review Remediation; Pending Independent Re-Review & Owner Decisions)
+> **Status:** Draft Proposal — Revision 2 (Post-Review Remediation; Owner Decisions D01–D07 Recorded; Pending Independent Re-Review)
 > **Repository:** `NexSutra/NexSutra_Camera_Platform` (PR #22, branch `docs/nex-lg-edge-motion-cloud-ai-plan`)
 > **Reviewed Candidate:** `5a1886c3ec94b5ef133f94d7c2192b88897d50ec`
 > **Baselines:**
@@ -400,17 +400,17 @@ Absolute "zero performance impact" claims are replaced with **measurable regress
 
 ---
 
-## 12. Owner Decision Register (Unresolved — Recommendations Only)
+## 12. Owner Decision Register (Recorded `2026-12-25`)
 
-| ID | Decision | Options | Recommended Direction (Pending Owner Approval) |
+| ID | Decision | Approved Direction | Status |
 |---|---|---|---|
-| **D01** | Edge hardware class | (A) Constrained ARM64 CPU; (B) NPU-equipped gateway (Hailo/Jetson) | **(A)** Constrained ARM64 CPU baseline; optional NPU expansion later |
-| **D02** | Snapshot upload transport | (A) Direct mTLS HTTPS to Platform; (B) Presigned object-storage URLs | **(A)** Direct mTLS HTTPS for Phases 2–3 |
-| **D03** | Default retention & limits | TTL `24h` vs `7d`; cooldown `5s` vs `10s`; rate caps | Start evaluating **`24h` TTL** & **`10s` cooldown**; finalize via Phase 0 benchmark |
-| **D04** | Edge H.264 decoder | (A) Persistent LGPL FFmpeg subprocess; (B) CGO `libavcodec`; (C) Pure-Go | Benchmark **(A)** in Phase 0 before selection |
-| **D05** | Cloud AI backend | (A) Self-hosted ISP-hosted ONNX/YOLO; (B) Managed cloud API | **(A)** Self-hosted, vendor-independent inference service |
-| **D06** | Live-view regression thresholds | Define exact startup latency, drop-rate, CPU/RAM deltas | Owner sign-off during Phase 0 before Phase 1 exit |
-| **D07** | Real-AI accuracy thresholds | Precision, recall, false-positive rate per class | Owner sign-off prior to Phase 4 qualification |
+| **D01** | Edge hardware class | Constrained ARM64 CPU baseline; optional NPU expansion later | `OWNER_APPROVED` |
+| **D02** | Snapshot upload transport | Direct mTLS HTTPS upload to Camera Platform (Phases 2–3) | `OWNER_APPROVED` |
+| **D03** | Default retention & limits | Start evaluating **`24h` TTL** & **`10s` cooldown**; finalize exact caps via Phase 0 benchmark | `OWNER_APPROVED` |
+| **D04** | Edge H.264 decoder | Benchmark a persistent LGPL-only FFmpeg subprocess (cleared env, no shell) in Phase 0 before locking in | `OWNER_APPROVED` |
+| **D05** | Cloud AI backend | Self-hosted, vendor-independent ISP-hosted inference service | `OWNER_APPROVED` |
+| **D06** | Live-view regression thresholds | Use measurable startup latency, drop-rate, and CPU/RAM deltas; finalize exact numeric values in Phase 0 before Phase 1 exit | `OWNER_APPROVED` |
+| **D07** | Real-AI accuracy thresholds | Precision, recall, and false-positive rate per class; finalize exact numeric values prior to Phase 4 qualification | `OWNER_APPROVED` |
 
 ---
 
