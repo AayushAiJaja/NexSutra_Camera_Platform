@@ -1,0 +1,327 @@
+{
+  "task_id": "NEX-LG-PHASE0-DECODER-BENCH-001",
+  "timestamp_utc": "2026-12-25T20:06:10.164195+00:00",
+  "git_head_sha": "af6bf6d5bdbf7f118dc8b5a2510f5c1d64595030",
+  "host": {
+    "platform": "macOS-15.7.4-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "python_version": "3.15.2",
+    "ffmpeg_version_line": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffmpeg_config_line": "configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.0.2 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon",
+    "ffmpeg_has_enable_gpl": true,
+    "ffmpeg_license_summary": "ffmpeg is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 3 of the License, or (at your option) any later version."
+  },
+  "fixtures": [
+    {
+      "name": "c360",
+      "resolution": "640x360",
+      "fps": 15,
+      "seconds": 6,
+      "gop": 15,
+      "source": "testsrc2",
+      "stream_bytes": 946737,
+      "stream_sha256": "e0ce507c8423a56b5c6690ba84a13d09001884c523708c30fe524582737f68a8",
+      "idr_au_count": 6
+    },
+    {
+      "name": "c360_bright",
+      "resolution": "640x360",
+      "fps": 15,
+      "seconds": 4,
+      "gop": 15,
+      "source": "bright",
+      "stream_bytes": 3478833,
+      "stream_sha256": "5db0422c4d7d9d7c4ac859436b02b66dfca8051063081ae07e95963dccca48bb",
+      "idr_au_count": 4
+    },
+    {
+      "name": "c720",
+      "resolution": "1280x720",
+      "fps": 15,
+      "seconds": 6,
+      "gop": 15,
+      "source": "testsrc2",
+      "stream_bytes": 3454969,
+      "stream_sha256": "11262f38225da387e7f674104acc1fb4a7c5cea7292eb6f70ab4b5901c6ca7e3",
+      "idr_au_count": 6
+    },
+    {
+      "name": "c720_dark",
+      "resolution": "1280x720",
+      "fps": 15,
+      "seconds": 4,
+      "gop": 15,
+      "source": "dark",
+      "stream_bytes": 11185677,
+      "stream_sha256": "5e528f6f858aa4de2cf394d928f53608c7e0fdc857314b5b504c6271e70e0cc5",
+      "idr_au_count": 4
+    },
+    {
+      "name": "c1080",
+      "resolution": "1920x1080",
+      "fps": 15,
+      "seconds": 6,
+      "gop": 15,
+      "source": "testsrc2",
+      "stream_bytes": 6941348,
+      "stream_sha256": "3d468bb5d4e0cbd2213957cecd5182b8261453eb9bd89182aa092b99fad96944",
+      "idr_au_count": 6
+    }
+  ],
+  "benchmarks": [
+    {
+      "mode": "subprocess_per_frame_baseline_isolated",
+      "iterations": 10,
+      "latency_ms_avg": 29.01,
+      "latency_ms_min": 27.42,
+      "latency_ms_max": 34.81,
+      "per_spawn_ru_maxrss_mib_avg": 13.76,
+      "per_spawn_ru_maxrss_mib_max": 14.73,
+      "per_spawn_cpu_ms_avg": 25.81
+    },
+    {
+      "mode": "persistent_pipe_160x90_gray",
+      "profile": "640x360_baseline",
+      "threads": 1,
+      "probesize": 4096,
+      "iterations_per_run": 30,
+      "runs_count": 3,
+      "idr_au_avg_kib": 20.8,
+      "idr_au_max_kib": 22.57,
+      "first_frame_ms_avg": 111.34,
+      "initial_buffer_depth_frames": 2,
+      "latency_ms_avg": 0.76,
+      "latency_ms_p95_max": 0.95,
+      "latency_ms_max": 0.97,
+      "ru_maxrss_mib_max": 16.91,
+      "cpu_ms_per_frame_avg": 1.71,
+      "runs": [
+        {
+          "run": 1,
+          "first_frame_ms": 111.38,
+          "initial_buffer_depth_frames": 2,
+          "latency_ms_avg": 0.76,
+          "latency_ms_p95": 0.88,
+          "latency_ms_max": 0.94,
+          "ru_maxrss_mib": 16.14,
+          "cpu_total_ms": 54.06,
+          "cpu_ms_per_frame_amortized": 1.64
+        },
+        {
+          "run": 2,
+          "first_frame_ms": 111.16,
+          "initial_buffer_depth_frames": 2,
+          "latency_ms_avg": 0.75,
+          "latency_ms_p95": 0.88,
+          "latency_ms_max": 0.94,
+          "ru_maxrss_mib": 16.91,
+          "cpu_total_ms": 56.92,
+          "cpu_ms_per_frame_amortized": 1.72
+        },
+        {
+          "run": 3,
+          "first_frame_ms": 111.47,
+          "initial_buffer_depth_frames": 2,
+          "latency_ms_avg": 0.76,
+          "latency_ms_p95": 0.95,
+          "latency_ms_max": 0.97,
+          "ru_maxrss_mib": 16.86,
+          "cpu_total_ms": 58.06,
+          "cpu_ms_per_frame_amortized": 1.76
+        }
+      ]
+    },
+    {
+      "mode": "persistent_pipe_160x90_gray",
+      "profile": "1280x720_baseline",
+      "threads": 1,
+      "probesize": 4096,
+      "iterations_per_run": 30,
+      "runs_count": 3,
+      "idr_au_avg_kib": 62.64,
+      "idr_au_max_kib": 67.56,
+      "first_frame_ms_avg": 109.44,
+      "initial_buffer_depth_frames": 2,
+      "latency_ms_avg": 1.77,
+      "latency_ms_p95_max": 2.23,
+      "latency_ms_max": 2.43,
+      "ru_maxrss_mib_max": 22.36,
+      "cpu_ms_per_frame_avg": 2.91,
+      "runs": [
+        {
+          "run": 1,
+          "first_frame_ms": 112.99,
+          "initial_buffer_depth_frames": 2,
+          "latency_ms_avg": 1.75,
+          "latency_ms_p95": 2.15,
+          "latency_ms_max": 2.29,
+          "ru_maxrss_mib": 22.36,
+          "cpu_total_ms": 97.73,
+          "cpu_ms_per_frame_amortized": 2.96
+        },
+        {
+          "run": 2,
+          "first_frame_ms": 108.91,
+          "initial_buffer_depth_frames": 2,
+          "latency_ms_avg": 1.77,
+          "latency_ms_p95": 2.2,
+          "latency_ms_max": 2.39,
+          "ru_maxrss_mib": 20.88,
+          "cpu_total_ms": 94.58,
+          "cpu_ms_per_frame_amortized": 2.87
+        },
+        {
+          "run": 3,
+          "first_frame_ms": 106.41,
+          "initial_buffer_depth_frames": 2,
+          "latency_ms_avg": 1.8,
+          "latency_ms_p95": 2.23,
+          "latency_ms_max": 2.43,
+          "ru_maxrss_mib": 20.34,
+          "cpu_total_ms": 95.3,
+          "cpu_ms_per_frame_amortized": 2.89
+        }
+      ]
+    },
+    {
+      "mode": "persistent_pipe_160x90_gray",
+      "profile": "1920x1080_baseline",
+      "threads": 1,
+      "probesize": 4096,
+      "iterations_per_run": 30,
+      "runs_count": 3,
+      "idr_au_avg_kib": 111.49,
+      "idr_au_max_kib": 117.39,
+      "first_frame_ms_avg": 136.14,
+      "initial_buffer_depth_frames": 2,
+      "latency_ms_avg": 3.03,
+      "latency_ms_p95_max": 4.38,
+      "latency_ms_max": 4.42,
+      "ru_maxrss_mib_max": 30.88,
+      "cpu_ms_per_frame_avg": 4.5,
+      "runs": [
+        {
+          "run": 1,
+          "first_frame_ms": 136.25,
+          "initial_buffer_depth_frames": 2,
+          "latency_ms_avg": 3.07,
+          "latency_ms_p95": 3.96,
+          "latency_ms_max": 4.34,
+          "ru_maxrss_mib": 27.08,
+          "cpu_total_ms": 150.19,
+          "cpu_ms_per_frame_amortized": 4.55
+        },
+        {
+          "run": 2,
+          "first_frame_ms": 133.7,
+          "initial_buffer_depth_frames": 2,
+          "latency_ms_avg": 2.91,
+          "latency_ms_p95": 3.55,
+          "latency_ms_max": 3.71,
+          "ru_maxrss_mib": 30.88,
+          "cpu_total_ms": 143.31,
+          "cpu_ms_per_frame_amortized": 4.34
+        },
+        {
+          "run": 3,
+          "first_frame_ms": 138.46,
+          "initial_buffer_depth_frames": 2,
+          "latency_ms_avg": 3.11,
+          "latency_ms_p95": 4.38,
+          "latency_ms_max": 4.42,
+          "ru_maxrss_mib": 25.67,
+          "cpu_total_ms": 151.68,
+          "cpu_ms_per_frame_amortized": 4.6
+        }
+      ]
+    },
+    {
+      "mode": "single_idr_and_context_switching",
+      "isolated_single_idr_emits_without_next_frame": false,
+      "repeated_isolated_switch_count": 6,
+      "switch_startup_ms_avg": 157.48,
+      "switch_startup_ms_max": 169.04,
+      "all_switch_attributions_ok": true,
+      "parallel_two_cam_bright_luma": 254.42,
+      "parallel_two_cam_dark_luma": 0.15,
+      "parallel_cross_camera_contamination": false,
+      "switches": [
+        {
+          "cycle": 1,
+          "camera": "cam_a_360p_bright",
+          "buffer_depth": 2,
+          "switch_startup_ms": 168.51,
+          "mean_luma": 254.42,
+          "attribution_ok": true
+        },
+        {
+          "cycle": 1,
+          "camera": "cam_b_720p_dark",
+          "buffer_depth": 2,
+          "switch_startup_ms": 169.04,
+          "mean_luma": 0.15,
+          "attribution_ok": true
+        },
+        {
+          "cycle": 2,
+          "camera": "cam_a_360p_bright",
+          "buffer_depth": 2,
+          "switch_startup_ms": 144.6,
+          "mean_luma": 254.42,
+          "attribution_ok": true
+        },
+        {
+          "cycle": 2,
+          "camera": "cam_b_720p_dark",
+          "buffer_depth": 2,
+          "switch_startup_ms": 161.15,
+          "mean_luma": 0.15,
+          "attribution_ok": true
+        },
+        {
+          "cycle": 3,
+          "camera": "cam_a_360p_bright",
+          "buffer_depth": 2,
+          "switch_startup_ms": 143.5,
+          "mean_luma": 254.42,
+          "attribution_ok": true
+        },
+        {
+          "cycle": 3,
+          "camera": "cam_b_720p_dark",
+          "buffer_depth": 2,
+          "switch_startup_ms": 158.08,
+          "mean_luma": 0.15,
+          "attribution_ok": true
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "mode": "jpeg_snapshot_encode",
+      "target_resolution": "640x360",
+      "qscale": 5,
+      "jpeg_kib": 13.86,
+      "encode_ms": 40.36,
+      "ru_maxrss_mib": 17.92
+    },
+    {
+      "mode": "jpeg_snapshot_encode",
+      "target_resolution": "1280x720",
+      "qscale": 5,
+      "jpeg_kib": 39.12,
+      "encode_ms": 37.06,
+      "ru_maxrss_mib": 23.56
+    },
+    {
+      "mode": "malformed_and_crash_recovery",
+      "malformed_rc": 69,
+      "malformed_emitted_frame": false,
+      "sigkill_restart_recovery_ms": 113.84,
+      "recovery_warmup_depth_frames": 2,
+      "recovered": true,
+      "result": "PASS"
+    }
+  ]
+}
