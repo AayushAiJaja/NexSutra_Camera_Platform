@@ -1,0 +1,41 @@
+# MediaMTX v1.12.2 configuration for the NexSutra Legacy Gateway reference
+# Compose stack (docker-compose.gateway.yml).
+#
+# Preserves mediamtx.gateway.yml and mediamtx.camera-only.yml untouched.
+#
+# Security design:
+# - Control API (:9997) is bound to pod-local loopback only; remote access
+#   from camera-platform goes over TLS through mediamtx-sidecar (:9443).
+# - WHIP/WHEP HTTP signaling (:8889) is bound to pod-local loopback only;
+#   external access goes through gateway-edge-proxy which rejects raw '?'
+#   query strings and redacts Authorization headers from access logs.
+# - Outbound /auth callbacks go to pod-local mediamtx-sidecar (127.0.0.1:18080)
+#   which injects X-NexSutra-MediaMTX-Auth (zero callback secrets in URL).
+# - Explicit authHTTPExclude: [] is REQUIRED in MediaMTX v1.12.2 so action: api
+#   is authenticated via authMethod: http.
+
+logLevel: info
+api: true
+apiAddress: 127.0.0.1:9997
+
+authMethod: http
+authHTTPAddress: http://127.0.0.1:18080/internal/gateway/media/authorize
+authHTTPExclude: []
+
+rtsp: false
+rtmp: false
+hls: false
+srt: false
+
+webrtc: true
+webrtcAddress: 127.0.0.1:8889
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcIPsFromInterfaces: false
+webrtcAdditionalHosts: [127.0.0.1]
+webrtcICEServers2: []
+
+paths:
+  # Isolated gateway namespace: gw/<gateway_id>/child/<child_id>/<profile_id>
+  "~^gw/[A-Za-z0-9._-]+/child/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$":
+    source: publisher

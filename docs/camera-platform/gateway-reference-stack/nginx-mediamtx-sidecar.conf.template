@@ -1,0 +1,111 @@
+# Pod-local sidecar for MediaMTX v1.12.2 (runs with network_mode: service:mediamtx).
+# Requires NGINX_ENVSUBST_FILTER="CAMERA_GATEWAY_MEDIA_AUTH_SECRET|CAMERA_PLATFORM_INTERNAL_HOST"
+# so nginx built-in $ variables are preserved verbatim.
+#
+# Responsibilities:
+# 1. 127.0.0.1:18080 -> outbound MediaMTX /auth callback proxy that injects
+#    X-NexSutra-MediaMTX-Auth header (zero secrets in authHTTPAddress URL).
+# 2. 0.0.0.0:9443 (TLS) -> inbound Control API proxy to 127.0.0.1:9997 so
+#    camera-platform's HTTPControlClient satisfies its non-loopback https:// rule.
+# 3. 0.0.0.0:8890 -> internal WHIP/WHEP forwarder from gateway-edge-proxy to
+#    127.0.0.1:8889 (with defense-in-depth raw '?' rejection).
+
+server_tokens off;
+
+log_format gateway_redacted '$remote_addr - [$time_local] "$request_method $uri $server_protocol" '
+                            '$status $body_bytes_sent';
+
+# 1. Outbound MediaMTX /auth callback -> camera-platform (loopback only).
+# Use Docker's embedded DNS resolver with a variable upstream so nginx starts
+# cleanly before camera-platform joins the network (avoids startup race).
+server {
+    listen 127.0.0.1:18080;
+    access_log /var/log/nginx/access.log gateway_redacted;
+    resolver 127.0.0.11 valid=10s ipv6=off;
+
+    location = /internal/gateway/media/authorize {
+        limit_except POST {
+            deny all;
+        }
+        set $camera_platform_auth_url "http://${CAMERA_PLATFORM_INTERNAL_HOST}/internal/gateway/media/authorize";
+        proxy_http_version 1.1;
+        proxy_set_header Host ${CAMERA_PLATFORM_INTERNAL_HOST};
+        proxy_set_header X-NexSutra-MediaMTX-Auth "${CAMERA_GATEWAY_MEDIA_AUTH_SECRET}";
+        proxy_set_header Authorization "";
+        proxy_pass $camera_platform_auth_url;
+    }
+
+    location / {
+        return 403;
+    }
+}
+
+# 2. Inbound TLS-terminated MediaMTX v3 Control API -> 127.0.0.1:9997.
+# NewHTTPControlClient uses Basic auth over verified HTTPS (SSL_CERT_FILE).
+# To require mTLS client certs here as well, wire a client cert into
+# HTTPControlClient and change ssl_verify_client to "on".
+server {
+    listen 9443 ssl;
+    access_log /var/log/nginx/access.log gateway_redacted;
+    ssl_certificate     /run/gateway-tls/mediamtx-sidecar.crt;
+    ssl_certificate_key /run/gateway-tls/mediamtx-sidecar.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_verify_client   off;
+
+    location = /v3/webrtcsessions/list {
+        limit_except GET {
+            deny all;
+        }
+        proxy_http_version 1.1;
+        proxy_set_header Host 127.0.0.1:9997;
+        proxy_pass http://127.0.0.1:9997;
+    }
+
+    location ~ ^/v3/webrtcsessions/kick/[0-9a-fA-F-]+$ {
+        limit_except POST {
+            deny all;
+        }
+        proxy_http_version 1.1;
+        proxy_set_header Host 127.0.0.1:9997;
+        proxy_pass http://127.0.0.1:9997;
+    }
+
+    location = /v3/paths/list {
+        limit_except GET {
+            deny all;
+        }
+        proxy_http_version 1.1;
+        proxy_set_header Host 127.0.0.1:9997;
+        proxy_pass http://127.0.0.1:9997;
+    }
+
+    location / {
+        return 403;
+    }
+}
+
+# 3. Internal WHIP/WHEP forwarder from gateway-edge-proxy -> 127.0.0.1:8889.
+server {
+    listen 8890;
+    access_log /var/log/nginx/access.log gateway_redacted;
+
+    # Defense-in-depth: reject any raw '?' query string (including bare '?').
+    if ($request_uri ~ "\?") {
+        return 400;
+    }
+
+    location ~ ^/gw/[A-Za-z0-9._-]+/child/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/(whip|whep)(/[A-Za-z0-9._-]+)?$ {
+        limit_except OPTIONS POST PATCH DELETE {
+            deny all;
+        }
+        proxy_http_version 1.1;
+        proxy_buffering off;
+        proxy_set_header Host $http_host;
+        proxy_pass_header Authorization;
+        proxy_pass http://127.0.0.1:8889;
+    }
+
+    location / {
+        return 403;
+    }
+}
