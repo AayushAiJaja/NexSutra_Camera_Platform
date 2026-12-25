@@ -38,9 +38,9 @@ gateway-postgres (postgres:16-alpine) ◄── camera-platform (migrations 001-
 | Control API authenticated | `authHTTPExclude: []` (explicit empty list required in MediaMTX v1.12.2). |
 | Non-loopback Control API TLS | `mediamtx-sidecar` terminates TLS on `:9443`; `camera-platform` verifies it via `SSL_CERT_FILE=/run/gateway-tls/internal-ca.crt`. |
 | Raw `?` rejection before MediaMTX | `gateway-edge-proxy` returns `400` on `if ($request_uri ~ "\?")` (defense-in-depth copy also in `mediamtx-sidecar:8890`). |
-| Redacted access logs | Custom `log_format` omits `$http_authorization`, `$request_uri`, and `$args` (logs `$uri` only). |
+| Redacted access logs | Server-scoped custom `log_format` omits `$http_authorization`, `$request_uri`, and `$args` (logs `$uri` only). |
 | Isolated DB & control networks | `gateway-db` and `gateway-control` are `internal: true`; Postgres has no host port. |
-| Startup deadlock avoided | `mediamtx` healthcheck checks listener returns fail-closed `401|403` (not `200`, which would mask an `authHTTPExclude` regression); `startupGateHandler` already serves `/internal/gateway/media/authorize` during startup reconciliation. |
+| Startup deadlock avoided | `mediamtx-sidecar` healthcheck checks listener returns fail-closed `401|403` (not `200`, which would mask an `authHTTPExclude` regression); `startupGateHandler` already serves `/internal/gateway/media/authorize` during startup reconciliation. |
 
 ## Files
 
@@ -49,36 +49,140 @@ gateway-postgres (postgres:16-alpine) ◄── camera-platform (migrations 001-
 - [`nginx-mediamtx-sidecar.conf.template`](nginx-mediamtx-sidecar.conf.template)
 - [`nginx-edge-proxy.conf`](nginx-edge-proxy.conf)
 
-## Required Environment Variables (Supply Externally — Do Not Commit)
+## 1. Prerequisites
 
-- `GATEWAY_POSTGRES_PASSWORD` (non-empty; URL-safe characters recommended since it is interpolated into `DATABASE_URL`)
-- `CAMERA_GATEWAY_MEDIAMTX_API_USER` / `CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD`
-- `CAMERA_GATEWAY_MEDIA_AUTH_SECRET` (**>= 32 bytes**, hex or base64url alphabet only — no `"`, `\`, `$`, or newlines, since `envsubst` interpolates it inside nginx double quotes; shared by `camera-platform` and `mediamtx-sidecar`)
-- `CAMERA_DEVICE_OPERATOR_TOKEN` (**>= 32 bytes**, required by `camera-platform` when `APP_ENV=development`)
-- `GATEWAY_TLS_HOST_DIR` — directory containing synthetic/local test TLS files:
-  - `internal-ca.crt`
-  - `gateway-client-ca.crt`
-  - `platform-server.crt` / `platform-server.key`
-  - `mediamtx-sidecar.crt` / `mediamtx-sidecar.key` (SAN: `DNS:mediamtx`)
-  - `edge-proxy.crt` / `edge-proxy.key` (SAN: `DNS:localhost,IP:127.0.0.1`)
+- Docker Engine + Docker Compose (`docker compose` or `docker-compose`)
+- `openssl` (for local synthetic TLS/mTLS certificate generation)
+- `curl` (for smoke checks)
+- Optional (for browser E2E testing): Go `1.27+`, `ffmpeg`, Google Chrome
 
-## Smoke Checks (When Running Locally)
+## 2. Generate Synthetic Certificates (Do Not Commit)
 
-1. Raw `?` query string rejected before MediaMTX:
+Create a temporary directory outside the repository:
+
+```sh
+export GATEWAY_TLS_HOST_DIR="$(mktemp -d /tmp/nexsutra-gw-tls.XXXXXX)"
+cd "$GATEWAY_TLS_HOST_DIR"
+
+# Synthetic internal CA and gateway client CA
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
+  -nodes -keyout internal-ca.key -out internal-ca.crt -days 2 \
+  -subj "/CN=NexSutra-Synthetic-CA"
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
+  -nodes -keyout gateway-client-ca.key -out gateway-client-ca.crt -days 2 \
+  -subj "/CN=NexSutra-Synthetic-Gateway-Client-CA"
+
+# Leaf certs for camera-platform, mediamtx-sidecar, and gateway-edge-proxy
+for spec in \
+  "platform-server:camera-platform:DNS:camera-platform,DNS:localhost,IP:127.0.0.1" \
+  "mediamtx-sidecar:mediamtx:DNS:mediamtx,DNS:localhost,IP:127.0.0.1" \
+  "edge-proxy:localhost:DNS:localhost,IP:127.0.0.1"; do
+  name="${spec%%:*}"; rest="${spec#*:}"; cn="${rest%%:*}"; san="${rest#*:}"
+  openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
+    -nodes -keyout "${name}.key" -out "${name}.csr" -subj "/CN=${cn}"
+  printf "subjectAltName=%s\n" "${san}" > "${name}.ext"
+  openssl x509 -req -in "${name}.csr" -CA internal-ca.crt -CAkey internal-ca.key \
+    -CAcreateserial -out "${name}.crt" -days 2 -extfile "${name}.ext"
+  chmod 0644 "${name}.key"
+done
+cd -
+```
+
+## 3. Configure Synthetic Secrets & Environment Variables
+
+Export required variables in your shell (never commit a `.env` file). Use hex or base64url characters only for `CAMERA_GATEWAY_MEDIA_AUTH_SECRET` (no `"`, `\`, `$`, or newlines) and URL-safe characters for `GATEWAY_POSTGRES_PASSWORD`:
+
+```sh
+export GATEWAY_POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+export CAMERA_GATEWAY_MEDIAMTX_API_USER="mtx-api-local"
+export CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD="$(openssl rand -hex 24)"
+export CAMERA_GATEWAY_MEDIA_AUTH_SECRET="$(openssl rand -hex 32)"
+export CAMERA_DEVICE_OPERATOR_TOKEN="$(openssl rand -hex 32)"
+```
+
+Optional admin API variables (required to call `/gateway/admin/v1/*` endpoints):
+- `CAMERA_GATEWAY_SIGNER_CA_CERT_FILE` / `CAMERA_GATEWAY_SIGNER_CA_KEY_FILE`
+- `CAMERA_GATEWAY_ADMIN_TOKEN`
+- `CAMERA_GATEWAY_ADMIN_ALLOWED_CIDRS`
+- `CAMERA_GATEWAY_ADMIN_TENANT_ID`
+
+## 4. Start the Stack
+
+```sh
+docker-compose -p nex-lg-ref -f docker-compose.gateway.yml up -d --build
+docker ps --filter name=nex-lg-ref
+```
+
+Expected: `gateway-postgres`, `mediamtx-sidecar`, and `camera-platform` all report `(healthy)`. `camera-platform` automatically applies migrations `001`–`005` (including `005_gateway_v1.sql`).
+
+## 5. Smoke Checks
+
+1. Verify `005_gateway_v1.sql` tables exist in PostgreSQL:
+   ```sh
+   docker exec nex-lg-ref-gateway-postgres-1 psql -U nexsutra -d nexsutra_camera -Atc \
+     "SELECT tablename FROM pg_tables WHERE schemaname='public' AND tablename LIKE 'gateway_%' ORDER BY tablename;"
+   ```
+   Expected: `gateway_audit_events`, `gateway_bindings`, `gateway_connection_tokens`, `gateway_credentials`, `gateway_idempotency_keys`.
+
+2. Raw `?` query string rejected before MediaMTX:
    ```sh
    curl -sk -o /dev/null -w "%{http_code}\n" "https://127.0.0.1:18443/gw/gw-1/child/c-1/main/whip?token=forbidden"
    # Expected: 400
    curl -sk -o /dev/null -w "%{http_code}\n" "https://127.0.0.1:18443/gw/gw-1/child/c-1/main/whip?"
    # Expected: 400
    ```
-2. Control API and internal auth callback blocked at the edge:
+
+3. Control API and internal auth callback blocked at the edge:
    ```sh
    curl -sk -o /dev/null -w "%{http_code}\n" "https://127.0.0.1:18443/v3/paths/list"
    # Expected: 403
    curl -sk -o /dev/null -w "%{http_code}\n" "https://127.0.0.1:18443/internal/gateway/media/authorize"
    # Expected: 403
    ```
-3. Unauthenticated `POST /internal/gateway/media/authorize` returns `401`/`403` (missing `X-NexSutra-MediaMTX-Auth`).
+
+4. Unauthenticated internal callback and MediaMTX Control API denied:
+   ```sh
+   docker exec nex-lg-ref-mediamtx-sidecar-1 wget -q -S -O /dev/null \
+     http://camera-platform:8080/readyz 2>&1 | grep -m1 'HTTP/'
+   # Expected: HTTP/1.1 200 OK
+   docker exec nex-lg-ref-mediamtx-sidecar-1 wget -q -S -O /dev/null \
+     --post-data='{"action":"read","path":"gw/gw-1/child/c-1/main"}' \
+     --header='Content-Type: application/json' \
+     http://camera-platform:8080/internal/gateway/media/authorize 2>&1 | grep -m1 'HTTP/'
+   # Expected: HTTP/1.1 401 Unauthorized
+   ```
+
+## 6. Gateway Enrollment, Binding & Browser Viewing
+
+`camera-platform` exposes mTLS gateway and admin endpoints on `:8443`:
+- `POST /gateway/admin/v1/gateways/{gateway_id}/credentials/issue`
+- `POST /gateway/admin/v1/bindings`
+- `POST /gateway/v1/enroll` (mTLS client cert required)
+- `GET /gateway/v1/connect` (mTLS WSS with `nexsutra.gateway.v1` subprotocol)
+
+> [!NOTE]
+> `camera-platform` does not yet expose an external HTTP admin route for
+> triggering `start_stream` or issuing WHEP reader grants; those are invoked
+> in-process via `gateway.Server` / `gateway.MediaAuthAuthority`.
+
+For browser WHEP viewing against an active path `gw/<gateway_id>/child/<child_id>/<profile_id>`:
+- Point the WebRTC client to `https://127.0.0.1:18443/gw/<gateway_id>/child/<child_id>/<profile_id>/whep`.
+- Send `Authorization: Bearer <read_grant_token>` as a header (never in the URL query string).
+- For automated H.264 RTSP → `NexSutra_Legacy_Gateway` → MediaMTX v1.12.2 → headless Chrome verification, run `TestRTSPToMediaMTXToChromeE2E` (and `TestRTSPSustainedAndConcurrentChromeE2E`) in `NexSutra_Legacy_Gateway`.
+
+## 7. Troubleshooting
+
+- **`camera-platform` exits with `insecure camera device transport`**: ensure `CAMERA_DEVICE_ALLOW_INSECURE=true` (default in this reference Compose file for `APP_ENV=development`).
+- **`camera-platform` exits with `operator token`**: ensure `CAMERA_DEVICE_OPERATOR_TOKEN` is >= 32 bytes.
+- **`mediamtx-sidecar` fails to start**: verify `GATEWAY_TLS_HOST_DIR` contains `mediamtx-sidecar.{crt,key}` and that `CAMERA_GATEWAY_MEDIA_AUTH_SECRET` contains no `"`, `\`, `$`, or newlines.
+- **Inspect logs**: `docker logs nex-lg-ref-camera-platform-1`, `docker logs nex-lg-ref-mediamtx-sidecar-1`, `docker logs nex-lg-ref-gateway-edge-proxy-1`.
+
+## 8. Cleanup
+
+```sh
+docker-compose -p nex-lg-ref -f docker-compose.gateway.yml down -v
+rm -rf "$GATEWAY_TLS_HOST_DIR"
+```
 
 ## Known Limitations (Before Any Production Use)
 
@@ -89,3 +193,4 @@ gateway-postgres (postgres:16-alpine) ◄── camera-platform (migrations 001-
 - nginx `error_log` is not overridden and may include raw request lines (including query strings) on upstream or rewrite errors; treat `error_log` as sensitive in log pipelines.
 - `SSL_CERT_FILE` overrides the root CA bundle process-wide for `camera-platform`; when enabling external OIDC in production, bundle public roots or wire a scoped CA pool into `HTTPControlClient`.
 - `APP_ENV` defaults to `development` in the reference Compose file; `APP_ENV=production` requires OIDC and BFF encryption key configuration.
+- `camera-platform` keeps its ports on internal-only networks (`gateway-db` and `gateway-control`); attach a dedicated TLS ingress network only if external mTLS gateway access from outside Docker is needed.
