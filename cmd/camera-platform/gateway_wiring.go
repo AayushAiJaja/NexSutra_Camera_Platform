@@ -146,14 +146,18 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 	}
 
 	var revoker gateway.MediaRevoker
+	var issuer gateway.MediaGrantIssuer
 	if mediaAuth != nil {
 		revoker = mediaAuth
+		issuer = mediaAuth
 	}
 	gwServer, err := gateway.NewServer(gateway.Config{
-		Store:           store,
-		CertSigner:      signer,
-		AdminAuthorizer: adminAuth,
-		MediaRevoker:    revoker,
+		Store:            store,
+		CertSigner:       signer,
+		AdminAuthorizer:  adminAuth,
+		MediaRevoker:     revoker,
+		MediaGrantIssuer: issuer,
+		WHIPEndpointID:   strings.TrimSpace(getenv("CAMERA_GATEWAY_WHIP_ENDPOINT_ID")),
 	})
 	if err != nil {
 		return nil, err
