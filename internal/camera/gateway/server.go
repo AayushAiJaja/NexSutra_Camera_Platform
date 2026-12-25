@@ -443,6 +443,9 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 			}); err != nil {
 				return
 			}
+			if s.cfg.OnSessionMessage != nil {
+				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, "heartbeat_ack")
+			}
 		case "snapshot_applied", "snapshot_rejected", "child_observation", "command_ack", "command_result":
 			if s.cfg.OnSessionMessage != nil {
 				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, env.Type)

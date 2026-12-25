@@ -174,6 +174,7 @@ func TestLegacyGatewayWSSAndMediaComponentIntegration(t *testing.T) {
 	var msgMu sync.Mutex
 	var snapAppliedCount int
 	var heartbeatCount int
+	var heartbeatAckCount int
 	var firstSessionID string
 	var sessionChanged bool
 	var enrollCount atomic.Int32
@@ -186,7 +187,7 @@ func TestLegacyGatewayWSSAndMediaComponentIntegration(t *testing.T) {
 		AdminAuthorizer:   e2eAdmin{},
 		MediaRevoker:      mediaAuth,
 		HeartbeatInterval: 1 * time.Second,
-		SessionLease:      10 * time.Second,
+		SessionLease:      3 * time.Second,
 		OnSessionMessage: func(_, sessionID, msgType string) {
 			msgMu.Lock()
 			defer msgMu.Unlock()
@@ -200,6 +201,8 @@ func TestLegacyGatewayWSSAndMediaComponentIntegration(t *testing.T) {
 				snapAppliedCount++
 			case "heartbeat":
 				heartbeatCount++
+			case "heartbeat_ack":
+				heartbeatAckCount++
 			}
 		},
 	})
@@ -318,31 +321,33 @@ func TestLegacyGatewayWSSAndMediaComponentIntegration(t *testing.T) {
 		_ = lgCmd.Process.Kill()
 	}()
 
-	// Wait for snapshot_applied on the single enrolled/connected WSS session.
-	// NOTE: NexSutra_Legacy_Gateway @ 016530e defines CloudClient.SendHeartbeat()
-	// and parses hello.heartbeat_interval_s, but RunSession/RunCloudLoop does not
-	// start a heartbeat ticker yet; see docs/camera-platform/evidence/NEX-LG-WP1C-WIRE-FIX-001/README.md.
-	deadline := time.Now().Add(8 * time.Second)
-	snapOK := false
+	// STRICT R02: Require snapshot_applied >= 1, >= 3 consecutive heartbeat/ack
+	// exchanges, AND sustained WSS connectivity BEYOND the original 3s SessionLease
+	// on the exact same session (enroll=1, connect=1, zero reconnect loops).
+	sessionStart := time.Now()
+	deadline := sessionStart.Add(10 * time.Second)
+	sustainedOK := false
 	for time.Now().Before(deadline) {
 		msgMu.Lock()
-		sa, hb, changed := snapAppliedCount, heartbeatCount, sessionChanged
+		sa, hb, hba, changed := snapAppliedCount, heartbeatCount, heartbeatAckCount, sessionChanged
 		msgMu.Unlock()
 		if changed {
-			t.Fatalf("WSS session changed unexpectedly (reconnect loop detected); enroll=%d connect=%d", enrollCount.Load(), connectCount.Load())
+			t.Fatalf("R02 failed: WSS session changed unexpectedly (reconnect loop); enroll=%d connect=%d", enrollCount.Load(), connectCount.Load())
 		}
-		if sa >= 1 {
-			snapOK = true
-			t.Logf("PASS R02 snapshot_applied=%d heartbeat=%d enroll=%d connect=%d session_id=%s", sa, hb, enrollCount.Load(), connectCount.Load(), firstSessionID)
-			if hb == 0 {
-				t.Log("NOTE R02 sibling defect: legacy-gateway binary @ 016530e sent 0 heartbeats (no ticker in RunSession/RunCloudLoop); Platform heartbeat->heartbeat_ack verified deterministically in TestBindingSnapshotWireKeysAndPaging")
-			}
+		if sa >= 1 && hb >= 3 && hba >= 3 && time.Since(sessionStart) >= 3500*time.Millisecond {
+			sustainedOK = true
+			t.Logf("PASS R02 sustained WSS beyond lease (elapsed=%v > 3s): enroll=1 connect=1 snapshot_applied=%d heartbeat=%d heartbeat_ack=%d session_id=%s",
+				time.Since(sessionStart).Round(time.Millisecond), sa, hb, hba, firstSessionID)
 			break
 		}
 		time.Sleep(100 * time.Millisecond)
 	}
-	if !snapOK {
-		t.Fatalf("R02 failed: snapshot_applied=0 enroll=%d connect=%d out=%s", enrollCount.Load(), connectCount.Load(), lgOut.String())
+	if !sustainedOK {
+		msgMu.Lock()
+		sa, hb, hba := snapAppliedCount, heartbeatCount, heartbeatAckCount
+		msgMu.Unlock()
+		t.Fatalf("R02 failed: snapshot_applied=%d heartbeat=%d heartbeat_ack=%d elapsed=%v enroll=%d connect=%d out=%s",
+			sa, hb, hba, time.Since(sessionStart).Round(time.Millisecond), enrollCount.Load(), connectCount.Load(), lgOut.String())
 	}
 	if enrollCount.Load() != 1 || connectCount.Load() != 1 {
 		t.Fatalf("R02 expected exactly 1 enroll and 1 connect, got enroll=%d connect=%d", enrollCount.Load(), connectCount.Load())
@@ -530,7 +535,12 @@ func TestLegacyGatewayWSSAndMediaComponentIntegration(t *testing.T) {
 	if err != nil || len(afterSessions) != 0 {
 		t.Fatalf("R03 expected 0 MediaMTX sessions after revoke, got %+v err=%v", afterSessions, err)
 	}
-	// Replay revoked publish grant -> MUST be denied (non-201).
+	// Replay revoked publish grant -> assert BOTH HTTP denial AND explicit
+	// correlated MediaAuthAuthority SanitizedAuthEvent reason ("grant_revoked").
+	evMu.Lock()
+	preReplayEvents := len(authEvents)
+	evMu.Unlock()
+
 	replayReq, _ := http.NewRequestWithContext(ctx, http.MethodPost, whipURL, strings.NewReader(pubPC.LocalDescription().SDP))
 	replayReq.Header.Set("Content-Type", "application/sdp")
 	replayReq.Header.Set("Authorization", "Bearer "+pubTok)
@@ -541,6 +551,18 @@ func TestLegacyGatewayWSSAndMediaComponentIntegration(t *testing.T) {
 	_ = replayResp.Body.Close()
 	if replayResp.StatusCode == http.StatusCreated || replayResp.StatusCode == http.StatusOK {
 		t.Fatalf("R03 expected revoked publish grant replay to be denied, got HTTP %d", replayResp.StatusCode)
+	}
+	replayReasonFound := false
+	evMu.Lock()
+	for _, ev := range authEvents[preReplayEvents:] {
+		if ev.Action == "publish" && ev.Path == pubGrant.Path && !ev.Allowed && ev.Reason == "grant_revoked" {
+			replayReasonFound = true
+			break
+		}
+	}
+	evMu.Unlock()
+	if !replayReasonFound {
+		t.Fatal("R03 failed: did not observe correlated MediaAuthAuthority denial event with reason=grant_revoked")
 	}
 	// Real legacy-gateway binary must exit on 4002 REVOKED without re-enrolling.
 	select {
