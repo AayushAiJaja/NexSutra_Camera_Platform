@@ -16,6 +16,7 @@ import (
 )
 
 const (
+	ProtocolVersion     = 1
 	Subprotocol         = "nexsutra.gateway.v1"
 	SANURIPrefix        = "urn:nexsutra:gateway:"
 	MaxMessageBytes     = 16 * 1024
@@ -239,26 +240,27 @@ type WireErrorCode struct {
 	Code string `json:"code"`
 }
 
-// MessageEnvelope matches the common fields of gateway-v1-message.schema.json.
+// MessageEnvelope matches the exact common fields of gateway-v1-message.schema.json
+// and NexSutra_Legacy_Gateway/internal/cloud/parser.go.
 type MessageEnvelope struct {
-	Protocol        string          `json:"protocol"`
+	Version         int             `json:"version"`
 	Type            string          `json:"type"`
 	GatewayID       string          `json:"gateway_id"`
 	SessionID       string          `json:"session_id"`
-	MessageID       string          `json:"message_id"`
-	SentAt          string          `json:"sent_at"`
+	Timestamp       string          `json:"timestamp"`
 	ChildID         string          `json:"child_id,omitempty"`
 	BindingRevision int64           `json:"binding_revision,omitempty"`
 	RequestID       string          `json:"request_id,omitempty"`
 	Command         string          `json:"command,omitempty"`
+	Deadline        string          `json:"deadline,omitempty"`
 	Payload         json.RawMessage `json:"payload"`
 }
 
 func (m MessageEnvelope) ValidateCommon() bool {
-	if m.Protocol != Subprotocol || !SafeIdentifier(m.Type) || !SafeIdentifier(m.GatewayID) || !SafeIdentifier(m.SessionID) || !SafeIdentifier(m.MessageID) {
+	if m.Version != ProtocolVersion || !SafeIdentifier(m.Type) || !SafeIdentifier(m.GatewayID) || !SafeIdentifier(m.SessionID) {
 		return false
 	}
-	if _, err := time.Parse(time.RFC3339Nano, m.SentAt); err != nil || !strings.HasSuffix(m.SentAt, "Z") {
+	if _, err := time.Parse(time.RFC3339Nano, m.Timestamp); err != nil || !strings.HasSuffix(m.Timestamp, "Z") {
 		return false
 	}
 	return len(m.Payload) > 0

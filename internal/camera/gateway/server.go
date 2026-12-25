@@ -364,12 +364,11 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		"max_children":         s.cfg.MaxChildren,
 	})
 	if err := sess.writeJSON(sessionCtx, MessageEnvelope{
-		Protocol:  Subprotocol,
+		Version:   ProtocolVersion,
 		Type:      "hello",
 		GatewayID: sess.gatewayID,
 		SessionID: sess.sessionID,
-		MessageID: newID("msg"),
-		SentAt:    FormatUTC(s.now()),
+		Timestamp: FormatUTC(s.now()),
 		Payload:   helloPayload,
 	}); err != nil {
 		return
@@ -429,12 +428,11 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 				"lease_remaining_ms": rem.Milliseconds(),
 			})
 			if err := sess.writeJSON(sessionCtx, MessageEnvelope{
-				Protocol:  Subprotocol,
+				Version:   ProtocolVersion,
 				Type:      "heartbeat_ack",
 				GatewayID: sess.gatewayID,
 				SessionID: sess.sessionID,
-				MessageID: newID("msg"),
-				SentAt:    FormatUTC(s.now()),
+				Timestamp: FormatUTC(s.now()),
 				Payload:   ackPayload,
 			}); err != nil {
 				return
@@ -452,6 +450,7 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 func (s *Server) sendBindingSnapshot(ctx context.Context, sess *activeSession, bindings []BindingRecord) error {
 	snapshotID := newID("snap")
 	type entry struct {
+		LocalSourceID   string           `json:"local_source_id"`
 		ChildID         string           `json:"child_id"`
 		BindingRevision int64            `json:"binding_revision"`
 		Profiles        []ProfileBinding `json:"profiles"`
@@ -469,6 +468,7 @@ func (s *Server) sendBindingSnapshot(ctx context.Context, sess *activeSession, b
 		entries := make([]entry, 0, max(0, end-start))
 		for i := start; i < end; i++ {
 			entries = append(entries, entry{
+				LocalSourceID:   bindings[i].LocalSourceID,
 				ChildID:         bindings[i].ChildID,
 				BindingRevision: bindings[i].BindingRevision,
 				Profiles:        bindings[i].Profiles,
@@ -483,12 +483,11 @@ func (s *Server) sendBindingSnapshot(ctx context.Context, sess *activeSession, b
 			"entries":       entries,
 		})
 		if err := sess.writeJSON(ctx, MessageEnvelope{
-			Protocol:  Subprotocol,
+			Version:   ProtocolVersion,
 			Type:      "binding_snapshot",
 			GatewayID: sess.gatewayID,
 			SessionID: sess.sessionID,
-			MessageID: newID("msg"),
-			SentAt:    FormatUTC(s.now()),
+			Timestamp: FormatUTC(s.now()),
 			Payload:   payload,
 		}); err != nil {
 			return err
@@ -506,12 +505,11 @@ func (s *Server) RevokeGatewaySession(ctx context.Context, gatewayID, reason str
 	if sess != nil {
 		payload, _ := json.Marshal(map[string]string{"reason": reason})
 		_ = sess.writeJSON(ctx, MessageEnvelope{
-			Protocol:  Subprotocol,
+			Version:   ProtocolVersion,
 			Type:      "revoke_gateway",
 			GatewayID: gatewayID,
 			SessionID: sess.sessionID,
-			MessageID: newID("msg"),
-			SentAt:    FormatUTC(s.now()),
+			Timestamp: FormatUTC(s.now()),
 			Payload:   payload,
 		})
 		go func(s *activeSession) {
@@ -532,12 +530,11 @@ func (s *Server) RevokeChildSession(ctx context.Context, gatewayID, childID stri
 	if sess != nil {
 		payload, _ := json.Marshal(map[string]string{"reason": reason})
 		_ = sess.writeJSON(ctx, MessageEnvelope{
-			Protocol:        Subprotocol,
+			Version:         ProtocolVersion,
 			Type:            "revoke_child",
 			GatewayID:       gatewayID,
 			SessionID:       sess.sessionID,
-			MessageID:       newID("msg"),
-			SentAt:          FormatUTC(s.now()),
+			Timestamp:       FormatUTC(s.now()),
 			ChildID:         childID,
 			BindingRevision: bindingRevision,
 			Payload:         payload,
@@ -848,12 +845,11 @@ func (s *Server) RevokeGatewayCredentialSession(ctx context.Context, gatewayID, 
 	if matchesSession {
 		payload, _ := json.Marshal(map[string]string{"reason": reason})
 		_ = sess.writeJSON(ctx, MessageEnvelope{
-			Protocol:  Subprotocol,
+			Version:   ProtocolVersion,
 			Type:      "revoke_gateway",
 			GatewayID: gatewayID,
 			SessionID: sess.sessionID,
-			MessageID: newID("msg"),
-			SentAt:    FormatUTC(s.now()),
+			Timestamp: FormatUTC(s.now()),
 			Payload:   payload,
 		})
 		go func(s *activeSession) {
