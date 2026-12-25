@@ -47,6 +47,9 @@ type Config struct {
 	SessionLease      time.Duration
 	MaxChildren       int
 	IdempotencyTTL    time.Duration
+	// OnSessionMessage is an optional observer for sanitized session telemetry
+	// (gatewayID, sessionID, messageType). Never receives payloads or tokens.
+	OnSessionMessage func(gatewayID, sessionID, msgType string)
 }
 
 type activeSession struct {
@@ -422,6 +425,9 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 				_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
 				return
 			}
+			if s.cfg.OnSessionMessage != nil {
+				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, "heartbeat")
+			}
 			rem := sess.extendLease(s.now(), s.cfg.SessionLease)
 			ackPayload, _ := json.Marshal(map[string]any{
 				"seq":                hb.Seq,
@@ -438,7 +444,9 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 		case "snapshot_applied", "snapshot_rejected", "child_observation", "command_ack", "command_result":
-			// Valid gateway->server message types; state handling attaches at platform integration layer.
+			if s.cfg.OnSessionMessage != nil {
+				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, env.Type)
+			}
 		default:
 			// Server->gateway types received from gateway are protocol violations.
 			_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
