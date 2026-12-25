@@ -1,6 +1,6 @@
 # Phase 0 Evidence Report — Decoder Feasibility & Resource Benchmark (`NEX-LG-PHASE0-DECODER-BENCH-001`)
 
-> **Status:** Revision 2 — WP-A Remediation (`B01`–`B04` Addressed; Pending Independent Re-Review & Owner `D06` Approval)
+> **Status:** Revision 2 — WP-A Remediation (`B01`–`B04` Addressed; Revised `D06` Package **`OWNER_APPROVED`** on `2026-12-25` for Bounded Synthetic-Only Phase 1; Target ARM64 Qualification Remains `NOT_RUN`)
 > **Parent Baseline:** [NEX-LG-EDGE-MOTION-CLOUD-AI-PLAN.md](../../plans/NEX-LG-EDGE-MOTION-CLOUD-AI-PLAN.md) (`ca2f1cc60ec621d63ea3128a274907791e85aa01`, Revision 4, merged via PR #22)
 > **Evidence Artifacts:** [phase0_decoder_bench.py](phase0_decoder_bench.py) | [raw-results.json](raw-results.json)
 > **Evidence Boundary:** **Synthetic macOS ARM64 host feasibility benchmark ONLY.** Does **not** constitute target Linux ARM64 Buildroot qualification, physical camera validation, real-AI accuracy qualification, production readiness, or ISP pilot readiness.
