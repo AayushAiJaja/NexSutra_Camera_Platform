@@ -42,8 +42,22 @@ gateway-postgres (postgres:16-alpine) ◄── camera-platform (migrations 001-
 | Isolated DB & control networks | `gateway-db` and `gateway-control` are `internal: true`; Postgres has no host port. |
 | Startup deadlock avoided | `mediamtx-sidecar` healthcheck checks listener returns fail-closed `401|403` (not `200`, which would mask an `authHTTPExclude` regression); `startupGateHandler` already serves `/internal/gateway/media/authorize` during startup reconciliation. |
 
+## Quick One-Command Dev Demo
+
+To launch the complete synthetic local stack (PostgreSQL, MediaMTX v1.12.2, sidecar, TLS edge proxy, `camera-platform`, `legacy-gateway-e2e`, two synthetic `ffmpeg` RTSP cameras, and `gateway-viewer`):
+
+```sh
+./docs/camera-platform/gateway-reference-stack/dev-demo.sh start
+# Open http://127.0.0.1:18090/ in Chrome and click Watch on both tiles.
+./docs/camera-platform/gateway-reference-stack/dev-demo.sh status
+./docs/camera-platform/gateway-reference-stack/dev-demo.sh stop
+```
+
+Set `LEGACY_GATEWAY_DIR` if `NexSutra_Legacy_Gateway` is not checked out at `../../NexSutra_Legacy_Camera/NexSutra_Legacy_Gateway`.
+
 ## Files
 
+- [`dev-demo.sh`](dev-demo.sh)
 - [`docker-compose.gateway.yml`](../../../docker-compose.gateway.yml)
 - [`mediamtx.gateway.compose.yml`](../../../mediamtx.gateway.compose.yml) (preserves `mediamtx.gateway.yml` and `mediamtx.camera-only.yml` untouched)
 - [`nginx-mediamtx-sidecar.conf.template`](nginx-mediamtx-sidecar.conf.template)
