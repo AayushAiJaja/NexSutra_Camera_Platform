@@ -1,8 +1,8 @@
 # Architecture Plan: Edge Motion Gating & Cloud AI Frame Inference (`NEX-LG-EDGE-MOTION-CLOUD-AI-001`)
 
-> **Status:** Draft Proposal — Revision 2 (Post-Review Remediation; Owner Decisions D01–D07 Recorded; Pending Independent Re-Review)
+> **Status:** Draft Proposal — Revision 3 (Round 2 Review Remediation; Owner Decisions D01–D07 Approved; Pending Focused Independent Closure Review)
 > **Repository:** `NexSutra/NexSutra_Camera_Platform` (PR #22, branch `docs/nex-lg-edge-motion-cloud-ai-plan`)
-> **Reviewed Candidate:** `5a1886c3ec94b5ef133f94d7c2192b88897d50ec`
+> **Reviewed Candidate:** `f916d009123bbc763c3ee774bf8cb4f00849ae5f`
 > **Baselines:**
 > - `NexSutra_Camera_Platform`: `v0.1.0-engineering.2` (`a62e946a60f1933af708e7a9786d091089362488`)
 > - `NexSutra_Legacy_Gateway`: `v0.1.0-engineering.1` (`2f830611e709d94821ff82049f85aabce864b9a6`)
@@ -134,7 +134,13 @@ independently of `MediaBridge`:
   - `revoke_child` detaches **both** `live` and `analytics` consumers for that child and zeros pending RAM snapshots.
   - `revoke_gateway` tears down **all** sources, consumers, decoders, and RAM buffers immediately.
   - The RTSP connection closes only when `refCount == 0`.
-- **Capacity reservation:** Live-view streaming slots (`maxConcurrentStreams`) are accounted separately from analytics consumers so enabled analytics cannot exhaust live-view capacity.
+- **Capacity reservation & admission control (`M01`):**
+  - Distinguish **RTSP source capacity** (`maxRTSPSources`, shared source queue memory, uplink budget) from **live publishing session capacity** (`maxConcurrentStreams`).
+  - Reserve dedicated headroom for authorized live viewing so analytics-only sources can never exhaust RTSP connections, source queue memory, or network slots needed for a new `start_stream`.
+  - When a live-view request arrives under source saturation: throttle, suspend, or preempt the lowest-priority analytics-only source (oldest/longest-running idle motion source first), then admit the live request.
+  - When live viewing ends and capacity returns, resume suspended analytics fairly (FIFO / round-robin by longest suspension time).
+  - **Late-joining live consumers:** Newly attached live consumers wait for a valid complete **SPS + PPS + IDR** access unit (re-emitting cached matching SDP/inline parameter sets ahead of the IDR) before transitioning to `publishing` — never forwarding mid-GOP P-frames.
+  - **Credential changes, rebinding & lease expiry:** Credential rotation or rebinding updates/reopens the affected `SourceManager` entry atomically; revoked authorization or **control-session lease expiry** (`LEASE_EXPIRED` / loss of trusted cloud control) suspends/stops affected analytics consumers and zeros pending RAM snapshots.
 - **Compatibility:** Existing WHIP publishing, `MediaAuthAuthority`, and RTSP/TCP security policies remain unchanged.
 
 ---
@@ -152,7 +158,10 @@ an intrusion occurring between widely spaced keyframes can be missed under IDR-o
 | Preferred IDR interval | `<= 1.0 s` | Best coverage for IDR-only edge motion gating |
 | Supported IDR interval | `<= 2.0 s` | Acceptable for basic motion alerts (higher latency) |
 | Maximum sampling gap before `DEGRADED` | `> 4.0 s` | Triggers `analytics_state: degraded` (`reason: idr_interval_exceeded`) |
-| Target motion-to-upload latency | `<= 5.0 s` (p95) | Measured from keyframe arrival to cloud upload completion |
+| Target keyframe-arrival-to-upload latency (`M06-A`) | `<= 5.0 s` (p95) | Measured from complete IDR keyframe arrival at gateway to cloud upload completion (excludes GOP wait) |
+| Target motion-onset-to-upload latency (`M06-A`) | `<= GOP + 5.0 s` (p95) | Includes sampling wait for the next IDR keyframe (`<= 6.0 s` @ 1 s GOP, `<= 7.0 s` @ 2 s GOP) |
+
+- **2 s – 4 s IDR gap band (`M06-A`):** Intervals in `(2.0 s, 4.0 s]` remain `active` with a warning telemetry counter (`idr_gap_warn`); intervals `> 4.0 s` transition to `degraded: idr_interval_exceeded` and recover back to `active` after 3 consecutive keyframes with interval `<= 2.0 s`.
 
 - **Complete access units required:** Only complete, sequence-continuous Annex-B H.264
   access units with matching **SPS + PPS + IDR** (from inline parameter sets or SDP
@@ -192,7 +201,11 @@ an intrusion occurring between widely spaced keyframes can be missed under IDR-o
 ### 5.2 Hard Processing Limits (Provisional)
 - **Max source resolution:** `1920x1080` (reject higher resolutions with `degraded: resolution_unsupported`).
 - **Max access unit size:** `1 MiB` (matches existing `maxAccessUnitBytes`).
-- **Concurrent decoders:** `1` persistent decoder worker per gateway on constrained ARM64 CPU (round-robin across enabled cameras), preventing per-frame process spawning.
+- **Concurrent decoders & context isolation (`M02`):**
+  - Provisional baseline is `1` persistent LGPL-only FFmpeg subprocess on constrained ARM64 CPU, **strictly subject to Phase 0 benchmarking** (if the benchmark disproves safe/fast source switching in a single shared process, allow a bounded alternative such as per-camera reset/restart or bounded worker pool within the RAM envelope).
+  - **Per-camera context isolation:** Maintain camera-specific SPS/PPS parameter sets, resolution metadata, and decoder state. Never feed frames from camera B into an unreset camera A decoder context. Flush/reset decoder context (or rotate worker instance) cleanly whenever `(local_source_id, profile_id, sps_pps_hash, resolution)` changes.
+  - **Strict output correlation:** Tag every decoded frame job with an immutable correlation tuple `(request_seq, gateway_id, child_id, local_source_id, profile_id, binding_revision, input_au_sha256, pts_ts)`. Any output whose tag or dimensions do not match the in-flight job is discarded and triggers worker recycle — preventing cross-camera attribution or cross-tenant exposure.
+  - **Max enabled cameras & fairness:** Bound enabled analytics cameras per gateway (`maxAnalyticsCameras`, provisional; finalized at Phase 0 exit) and schedule round-robin with starvation avoidance; shed lowest-priority/most-recently-sampled camera under overload.
 - **Per-frame decode deadline:** `250 ms` (timeout kills/recycles worker and emits `decoder_crashed` / `degraded`).
 - **Saturation behavior:** Drop pending analytics frames cleanly under CPU/RAM pressure; never throttle or disrupt live WHIP viewing.
 - **Crash isolation:** Decoder crash restarts with bounded backoff (`1s -> 5s -> 30s`, max 5 restarts/min -> `degraded: decoder_unavailable`).
@@ -266,24 +279,45 @@ EVENT_CREATED (edge RAM)
   -> DELETED (retention sweeper removes object + metadata/detections)
 ```
 
-### 7.3 Upload Grant Binding & Rules
+### 7.3 Upload Grant Binding, Atomic Fencing & Retry Semantics (`M03-B`, `M03-C`)
 Every upload grant is strictly bound to:
-`(grant_id, gateway_id, cert_fingerprint_sha256, session_id, auth_epoch, child_id, binding_revision, event_id, max_bytes, expires_at, single_use=true)`.
+`(grant_id, gateway_id, cert_fingerprint_sha256, session_id, auth_epoch, child_id, binding_revision, event_id, mask_policy_version, max_bytes, expires_at, single_use=true)`.
 - **`tenant_id` and `site_id` are NEVER trusted from the gateway** — always derived from the authoritative current binding row in PostgreSQL.
-- **Atomic single-use consumption:** `UPDATE gateway_snapshot_upload_grants SET consumed_at = now() WHERE grant_hash = $1 AND consumed_at IS NULL AND revoked_at IS NULL AND expires_at > now() RETURNING ...`.
+- **Transactional commit-time authorization (`M03-B`):** Do **not** perform an auth check before an unprotected storage commit. Serialize final upload acceptance inside a PostgreSQL transaction locking the authoritative `gateway_credentials`, active `gateway_bindings`, and `gateway_snapshot_upload_grants` rows (`SELECT ... FOR UPDATE` / serializable isolation) — verifying simultaneously:
+  1. mTLS `cert_fingerprint_sha256` matches active credential,
+  2. `session_id` matches live session with unexpired control-session lease (`lease_until > now()`),
+  3. `auth_epoch` and `binding_revision` match current binding,
+  4. `analytics_enabled == true` and `mask_policy_version` matches current mandatory policy revision (`M04-A`),
+  5. `tenant_id` unchanged, grant unconsumed/unrevoked/unexpired, and payload passes `image/jpeg`, `<= max_bytes`, `sha256`.
+  Only if **all** checks pass inside the commit transaction may the grant be marked `consumed_at = now()` and the snapshot transitioned from `STAGED -> COMMITTED/AVAILABLE` and queued for inference.
 - **Concurrent replay:** Only one concurrent upload succeeds; all others fail with `401/409` (`GRANT_USED`).
-- **Duplicate events & ambiguous responses:** Duplicate `event_id` returns the existing event status idempotently without minting a second grant or overwriting an uploaded snapshot.
-- **Final acceptance recheck:** Before committing the snapshot object & queueing inference, re-verify: credential active, `binding_revision` unchanged, `analytics_enabled == true`, `tenant_id` unchanged, not expired, and `sha256`/`image/jpeg`/`<= max_bytes`.
-- **Revocation / reassignment:**
+- **Event idempotency & retry matrix (`M03-C`):**
+  - Idempotency scope: `(gateway_id, child_id, binding_revision, event_id)` with request payload hash.
+  - Duplicate `event_id` with **conflicting payload hash** → reject `409 CONFLICT` (`IDEMPOTENCY_CONFLICT`).
+  - Retryable failures (network drop before server commit, `503`/`429` before `consumed_at` is set) → gateway queries `event_status` lookup first on ambiguous response; if still `GRANT_ISSUED` and within event max age (`60 s`), retry with the same unconsumed grant.
+  - **Replacement grants:** Permitted **only** when the prior grant expired unconsumed (`consumed_at IS NULL`) and event age `< 60 s` and current authorization/policy still passes — immediately revoking the superseded grant so single-use guarantees are never weakened.
+  - Terminal failures (`GRANT_USED`, `GRANT_REVOKED`, `STALE_SESSION`, `STALE_BINDING`, `POLICY_DISABLED`, `MASK_POLICY_INVALID`, `PAYLOAD_INVALID`) → drop snapshot immediately; **zero** retries, zero duplicate storage, zero duplicate inference jobs.
+- **Revocation / reassignment / lease expiry:**
   - *Policy disable:* cancels queued uploads, rejects in-flight uploads (`POLICY_DISABLED`).
+  - *Mask policy update:* invalidates queued/pending snapshots tagged with older `mask_policy_version` (`MASK_POLICY_STALE`).
   - *Child revoke / tenant reassignment:* revokes child grants, cancels queued/in-flight inference, increments `binding_revision`.
   - *Gateway / credential revoke:* revokes all gateway grants matching scope/fingerprint, tears down WSS, cancels queued uploads & inference.
-  - *Gateway reconnect:* old `session_id` grants fail fencing check (`STALE_SESSION`).
+  - *Gateway reconnect / lease expiry:* old `session_id` grants fail fencing check (`STALE_SESSION` / `LEASE_EXPIRED`).
 
-### 7.4 Backward Compatibility & Capability Negotiation
-- Add optional capability flags in `hello` / gateway handshake: `"capabilities": ["analytics_v1"]`.
-- Existing WP1-C v0.4 gateways (without `analytics_v1`) and native `/device/v1/*` sessions receive **no** new message types or fields and behave identically.
-- Closed negative error codes: `ANALYTICS_DISABLED`, `STALE_SESSION`, `STALE_BINDING`, `QUOTA_EXCEEDED`, `GRANT_EXPIRED`, `GRANT_USED`, `GRANT_REVOKED`, `PAYLOAD_INVALID`, `TENANT_MISMATCH`, `MASK_POLICY_INVALID`.
+### 7.4 Backward-Compatible Capability Negotiation (`M03-A`)
+> **Verified baseline constraint:** `NexSutra_Camera_Platform` (`internal/camera/gateway/server.go:377-390`) sends `hello` before receiving gateway messages, and `NexSutra_Legacy_Gateway` (`internal/cloud/parser.go:406-412`) enforces `requireExactKeys` (`heartbeat_interval_s`, `session_lease_s`, `max_children`). Adding new fields directly to `v1` `hello` **would break existing v0.4 gateways**.
+
+- **Selected mechanism:** Negotiate v0.5 analytics support via **WebSocket subprotocol selection** on `GET /gateway/v1/connect` — advertise `nexsutra.gateway.v2` (supporting `analytics_v1`) alongside existing `nexsutra.gateway.v1` — **before** sending `hello` or any extended messages. (Alternative: explicit `protocol_version` negotiation in `/gateway/v1/enroll` response, rejected unless paired with subprotocol check.)
+- **Fallback behavior:** If the gateway requests only `nexsutra.gateway.v1`, Platform negotiates `v1`, omits all analytics messages/fields, and leaves `analytics_enabled` inactive — zero weakening of mTLS, token auth, or fencing.
+- **Native `/device/v1/*`:** Completely unchanged.
+- **Compatibility matrix:**
+
+| Platform \ Gateway | Gateway v0.4 (`v1` only) | Gateway v0.5 (`v2` + `v1`) |
+|---|---|---|
+| **Platform v0.4** (`v1` only) | `v1` negotiated; live view works, analytics inactive | Falls back to `v1`; live view works, analytics inactive |
+| **Platform v0.5** (`v2` + `v1`) | Falls back to `v1`; strict `hello` keys preserved, analytics inactive | `v2` negotiated; `analytics_v1` enabled per child policy |
+
+- **Closed negative error codes:** `ANALYTICS_DISABLED`, `STALE_SESSION`, `LEASE_EXPIRED`, `STALE_BINDING`, `QUOTA_EXCEEDED`, `GRANT_EXPIRED`, `GRANT_USED`, `GRANT_REVOKED`, `PAYLOAD_INVALID`, `IDEMPOTENCY_CONFLICT`, `TENANT_MISMATCH`, `MASK_POLICY_INVALID`, `MASK_POLICY_STALE`.
 
 ### 7.5 Existing Audit Schema Restriction (`R09`)
 In `migrations/005_gateway_v1.sql:84-94`, `gateway_audit_events.event_type` has a strict
@@ -315,17 +349,19 @@ In `migrations/005_gateway_v1.sql:84-94`, `gateway_audit_events.event_type` has 
 | **Motion exclusion zone** | Ignore trees, roads, flags | Pixels remain visible; only excluded from motion score |
 | **Privacy redaction mask** | Hide sensitive areas (windows, neighbor property, public sidewalk) | Pixels **irreversibly filled** (solid black) **before** JPEG encoding and upload |
 
-- **Policy versioning:** Each mask policy carries `mask_policy_version` and normalized `[0.0, 1.0]` rectangles mapped accurately across rotation/aspect ratio.
+- **Policy versioning & stale-mask fencing (`M04-A`):** Each mask policy carries `mask_policy_version` and normalized `[0.0, 1.0]` rectangles mapped accurately across rotation/aspect ratio. Every snapshot and upload grant binds `mask_policy_version`:
+  - If a mandatory privacy policy updates from `v1` to `v2` while a `v1` snapshot is captured or queued in RAM, the gateway **discards** the `v1` snapshot immediately.
+  - At final upload commit, the Platform checks `grant.mask_policy_version == current_binding.mask_policy_version` inside the commit transaction and rejects mismatches with `MASK_POLICY_STALE`.
 - **Fail-closed:** If a mandatory privacy mask policy is missing, corrupt, stale, or fails to apply, **drop the frame** and report `degraded: mask_policy_invalid`. Never upload an unmasked frame.
 
-### 8.2 Retention, Read-Time Expiry & Consistency
-- **Server-authoritative `expires_at`:** Computed exclusively by Platform clock across `gateway_motion_events`, `gateway_snapshot_objects`, and `gateway_event_detections`.
-- **Read-time expiry enforcement:** Every API read enforces `WHERE expires_at > now() AND deleted_at IS NULL`, independent of periodic deletion lag.
-- **DB / object-store consistency:**
-  - Write object to staging key -> commit DB row atomically -> promote/mark `state = stored` -> on DB failure delete staging object immediately.
-  - Periodic sweeper removes: (a) expired rows + objects, (b) orphaned staging objects older than `10 min`, (c) interrupted uploads.
-  - Crash recovery reconciles `UPLOAD_IN_PROGRESS` and orphaned `INFERENCE_QUEUED` records on startup.
-- **In-flight inference:** Worker checks revocation & `expires_at > now()` **before starting** and **before writing detections**; discards results if revoked or expired mid-job.
+### 8.2 Snapshot Object States, Retention & Consistency (`M04-B`)
+- **Explicit object states:** `STAGED -> COMMITTED -> AVAILABLE -> EXPIRED -> DELETED` (only `AVAILABLE` rows with `expires_at > now()` are readable by authorized APIs or inference workers; `STAGED` objects are strictly invisible).
+- **Server-authoritative `expires_at`:** Computed exclusively by Platform clock; all derived inference detections **inherit** the exact parent event's absolute `expires_at` (never extending retention).
+- **Read-time expiry enforcement:** Every API read enforces `WHERE state = 'AVAILABLE' AND expires_at > now() AND deleted_at IS NULL`, independent of periodic deletion lag.
+- **Crash recovery & promotion consistency:**
+  - Write bytes to staging key -> enter DB commit transaction (rechecking auth, policy version, grant, expiry) -> mark `COMMITTED` -> promote object to final key & mark `AVAILABLE` only if still unrevoked and unexpired.
+  - On service restart or sweeper tick: delete `STAGED` objects older than `10 min`, retry incomplete `COMMITTED -> AVAILABLE` promotions only after rechecking revocation & expiry (else discard), and reconcile orphaned objects with bounded retries/backoff.
+- **In-flight inference:** Worker checks revocation, `mask_policy_version`, and `expires_at > now()` **before starting** and inside a **serialized commit transaction** before writing detections; discards results if revoked or expired mid-job.
 - **AI provider data-governance guardrail:** Prohibit external AI providers from retaining, training on, or onward-transferring subscriber snapshots (D05 strongly favors ISP-hosted / self-hosted inference).
 
 ---
@@ -341,7 +377,11 @@ In `migrations/005_gateway_v1.sql:84-94`, `gateway_audit_events.event_type` has 
 | Per tenant | Fair-share token bucket + bounded inference share | Prevent noisy-neighbor starvation |
 | Global cloud ingest | Bounded worker pool + queue depth + max snap age `60 s` | Shed load gracefully under storm |
 
-- **Retry & outage policy:** Max `2` retries with jittered exponential backoff; drop oldest pending snapshots older than `60 s`. Zero unbounded disk/RAM buffering during prolonged outages.
+- **Persistent-motion suppression & burst semantics (`M06-B`):**
+  - **Burst start:** Motion score exceeds `enter_threshold` for `>= min_enter_frames` (triggers immediately subject to cooldown; highest drop-retention priority).
+  - **Ongoing burst:** While score remains above `exit_threshold` (lower than `enter_threshold` for hysteresis), emit at most one periodic keepalive update every `ongoing_interval` (provisional: `30–60 s`, disabled by default until Phase 0 tuning) to prevent continuous motion from flooding cloud AI inference.
+  - **Burst end & rearm:** Motion score remains below `exit_threshold` for `>= quiet_rearm_duration` (provisional: `10 s`); resets state to idle so the next genuine motion event fires promptly.
+- **Retry & outage policy:** Max `2` retries (only for retryable failures per §7.3) with jittered exponential backoff; drop oldest pending snapshots older than `60 s`. Zero unbounded disk/RAM buffering during prolonged outages.
 - **Drop priority:** Drop low-score duplicate `motion` events first; preserve first event of each new burst and control-plane traffic (WSS heartbeats, live WHIP) at highest priority.
 - **Observability metrics:** `analytics_events_received`, `analytics_events_dropped{reason}`, `analytics_queue_depth`, `analytics_upload_latency_ms`, `analytics_inference_latency_ms`, `analytics_decoder_crashes`, `analytics_orphan_deleted`.
 
@@ -356,30 +396,38 @@ In `migrations/005_gateway_v1.sql:84-94`, `gateway_audit_events.event_type` has 
 
 ---
 
-## 10. Verification & Acceptance Matrix (R08)
+## 10. Verification & Acceptance Matrix (`R08`, `M05`)
 
-Absolute "zero performance impact" claims are replaced with **measurable regression thresholds**
-(to be confirmed by the owner in Phase 0).
+Absolute "zero performance impact" claims are replaced with **measurable regression thresholds**.
+**Gate timing (`M05`):** Owner-approved **numeric** live-view performance and edge resource
+thresholds (D06) are required at **Phase 0 exit** (prior to authorizing Phase 1 implementation).
+Phase 4 real-AI accuracy targets (D07) are required **prior to Phase 4 qualification testing**.
+Phase 0 decoder feasibility may use synthetic input on target ARM64 hardware without
+constituting physical-camera, real-AI, or production qualification.
 
 | Gate | Requirement / Scenario | Proposed Verification | Target / Threshold (Provisional) |
 |---|---|---|---|
 | **Functional** | Analytics active with 0 viewers | Unit + integration test (`SourceManager`) | Events fire with `live_consumers == 0` |
+| **Functional** | Source capacity contention (`M01`) | Analytics-only fill + new live `start_stream` | Analytics preempted/throttled; live admits + gets SPS/PPS+IDR; analytics resumes |
 | **Functional** | Simultaneous analytics + 2 live streams | Cross-repo synthetic E2E | All 3 consumers healthy; no deadlock |
 | **Functional** | Live start/stop while analytics stays on | `SourceManager` lifecycle test | Analytics stays `ACTIVE`, RTSP not closed |
-| **Functional** | Missing/irregular IDR frames | Synthetic GOP=`1s,2s,5s` clips | Reports `degraded: idr_interval_exceeded` at `> 4 s` |
-| **Performance** | Live-view regression with analytics on | Benchmark vs. baseline (`v0.1.0-engineering.1`) | Startup latency delta `<= 250 ms`, drop rate `< 1%` increase, CPU delta measured |
-| **Performance** | CPU & RAM saturation | Stress test (burst + slow upload) | Live WHIP continues within threshold; analytics sheds oldest cleanly |
+| **Functional** | Missing/irregular IDR frames (`M06-A`) | Synthetic GOP=`1s,2s,3s,5s` clips | Warns in `(2s,4s]`; `degraded` at `> 4 s`; recovers after 3 keyframes `<= 2 s` |
+| **Functional** | Persistent motion & flapping (`M06-B`) | Synthetic continuous/oscillating clips | Fires burst start once, suppresses spam, rearms after quiet window |
+| **Compat (`M03-A`)** | 2×2 protocol matrix (`v1`/`v2`) | Positive/negative WSS integration tests | All 4 cells pass; strict `v1` `hello` keys intact for v0.4 gateways |
+| **Isolation (`M02`)** | Cross-camera decoder contamination | Distinct colored/labeled synthetic fixtures | Zero mismatched frames or cross-camera attributions |
+| **Performance** | Live-view regression vs. baseline | Benchmark vs. `v0.1.0-engineering.1` (CPU, RAM, startup, drop rate, stability) | Owner-locked at **Phase 0 exit** (D06) |
+| **Performance** | CPU & RAM saturation | Stress test (burst + slow upload) | Live WHIP continues within D06 threshold; analytics sheds oldest cleanly |
 | **Robustness** | Malformed/oversized H.264 & JPEG | Fuzz/negative unit tests | Rejected cleanly; zero panic, zero OOM |
 | **Robustness** | Decoder crash & recovery | Kill decoder subprocess mid-stream | Live WHIP unaffected; decoder restarts with backoff |
-| **Security** | Concurrent single-use grant replay | Race test (`N=10` concurrent POSTs) | Exactly `1` succeeds; `9` fail (`GRANT_USED`) |
+| **Security** | Concurrent single-use grant replay (`M03-B/C`) | Race test (`N=10` concurrent POSTs) + conflicting dup `event_id` | Exactly `1` succeeds; `9` fail (`GRANT_USED`); conflict `409` |
 | **Security** | Cross-tenant access denial | Negative API tests | `404` on foreign event/snapshot/policy |
-| **Security** | Stale session & binding revision | Negative grant/upload tests | Rejected (`STALE_SESSION` / `STALE_BINDING`) |
-| **Security** | Revocation during upload & inference | Mid-flight revoke test | Upload denied; inference result discarded |
-| **Privacy** | Privacy-mask sentinel test | High-contrast sentinel inside masked box | Zero unmasked sentinel pixels in uploaded JPEG |
-| **Privacy** | Retention expiry & orphan cleanup | Clock-advance + failure-injection test | Read returns `404` immediately at `expires_at`; sweeper removes orphan |
+| **Security** | Stale session, lease expiry & binding rev | Negative grant/upload tests | Rejected (`STALE_SESSION` / `LEASE_EXPIRED` / `STALE_BINDING`) |
+| **Security** | Revocation during upload & inference | Mid-flight revoke + race test | Upload denied at commit tx; inference result discarded |
+| **Privacy (`M04-A`)** | Privacy-mask sentinel + stale policy update | Sentinel inside mask + update `v1->v2` during queue/upload | Zero unmasked pixels; `v1` snapshot discarded / `MASK_POLICY_STALE` |
+| **Privacy (`M04-B`)** | Object states, expiry & orphan cleanup | Clock-advance + crash between commit/promote | `STAGED` invisible; read `404` at `expires_at`; orphan cleaned |
 | **Resilience** | Inference timeout/overload/crash | Fault-injection test | Bounded queue sheds safely; reconciles on restart |
 | **Regression** | Native `/device/v1/*` & WP1-C v0.4 | Existing full test suites (`-race`) | 100% pass; no breaking wire changes |
-| **Real-AI Gate (Phase 4)** | Real model accuracy on labeled dataset | Separate qualification suite | Measure latency, precision, recall, false-positive rate (thresholds set by owner) |
+| **Real-AI Gate (Phase 4)** | Real model accuracy on labeled dataset | Separate qualification suite | Latency, precision, recall, FP rate (D07 locked before Phase 4) |
 | **Hardware Gate (Phase 4)** | Target ARM64 gateway + real cameras | Isolated lab run | Validated RSS, CPU, thermals, IR/night false positives |
 
 *Phases 0–3 produce **synthetic-only** evidence and do not qualify real AI accuracy, ARM64 hardware, or pilot readiness.*
@@ -409,7 +457,7 @@ Absolute "zero performance impact" claims are replaced with **measurable regress
 | **D03** | Default retention & limits | Start evaluating **`24h` TTL** & **`10s` cooldown**; finalize exact caps via Phase 0 benchmark | `OWNER_APPROVED` |
 | **D04** | Edge H.264 decoder | Benchmark a persistent LGPL-only FFmpeg subprocess (cleared env, no shell) in Phase 0 before locking in | `OWNER_APPROVED` |
 | **D05** | Cloud AI backend | Self-hosted, vendor-independent ISP-hosted inference service | `OWNER_APPROVED` |
-| **D06** | Live-view regression thresholds | Use measurable startup latency, drop-rate, and CPU/RAM deltas; finalize exact numeric values in Phase 0 before Phase 1 exit | `OWNER_APPROVED` |
+| **D06** | Live-view regression thresholds | Use measurable startup latency, drop-rate, and CPU/RAM deltas; finalize exact numeric values at **Phase 0 exit** (before Phase 1 authorization) | `OWNER_APPROVED` |
 | **D07** | Real-AI accuracy thresholds | Precision, recall, and false-positive rate per class; finalize exact numeric values prior to Phase 4 qualification | `OWNER_APPROVED` |
 
 ---
@@ -425,19 +473,39 @@ Absolute "zero performance impact" claims are replaced with **measurable regress
 
 ---
 
-## 14. Finding-by-Finding Remediation Matrix (`R01`–`R10`)
+## 14. Finding-by-Finding Remediation Matrix (`R01`–`R10` & Round 2 `M01`–`M06`)
 
-*Dispositions are **proposed** by the author; closure is reserved for independent re-review.*
+*Recorded document-level closures (`R04`, `R09`, `R10`) are preserved unchanged. For newly
+remediated Round 2 items, dispositions are **proposed** only — closure is reserved for
+focused independent re-review.*
 
-| Finding | Original Issue | Proposed Resolution | Revised Section | Supporting Evidence | Remaining Assumptions / Decisions | Proposed Disposition |
+### 14.1 Round 2 Correction Matrix (`M01`–`M06`)
+
+| Correction ID | Original Finding | Resolution | Exact Revised Section | Evidence | Remaining Limitation | Proposed Disposition |
 |---|---|---|---|---|---|---|
-| **R01** | Analytics tied to `MediaBridge` live `RTSPFrameSource` | Defined ref-counted `SourceManager` with independent live & analytics consumers, fan-out isolation, separate capacity | §2, §3 | `internal/media/bridge.go:73-92, 304-325, 421-460, 476-528` | Implementation deferred to Phase 1 | `ADDRESSED` |
-| **R02** | IDR-only 1 fps assumption & missed motion | Added IDR interval envelope, `degraded` states, SPS/PPS+IDR requirement, alternative substream/ONVIF inputs, non-intrusion boundary | §4 | Camera GOP variability; existing `ValidateAccessUnit` | Threshold tuning in Phase 4 lab | `ADDRESSED` |
-| **R03** | Unsubstantiated 2–4 MiB decoder budget & pure-Go risk | Separated provisional budgets (`~24–40 MiB`), persistent FFmpeg comparison, crash isolation, ARM64/Buildroot/LGPL check, Phase 0 benchmark | §5 | Existing `FrameQueue` (`2/4 MiB`), `maxAccessUnitBytes` (`1 MiB`) | Actual RSS/CPU numbers require Phase 0 benchmark (D04) | `ADDRESSED` |
-| **R04** | Motion thumbnail conflated with cloud inference image | Separated `160x90` motion grid from `640x360`/`1280x720` evaluation targets, JPEG/EXIF/bbox contract, Phase 4 suitability | §6 | Normalized `[0,1]` bbox + `reference_width/height` | Final resolution targets need D07 / Phase 4 | `ADDRESSED` |
-| **R05** | Incomplete upload grant state machine & fencing | Added full state machine, atomic single-use consume, binding tuple, final recheck, revocation/reconnect rules, `analytics_v1` negotiation, error codes | §7.2–7.4 | Existing WP1-C v0.4 fencing patterns | Wire JSON schema authoring in Phase 2 | `ADDRESSED` |
-| **R06** | Privacy masking conflated with motion exclusion & retention gaps | Separated exclusion vs. redaction masks, fail-closed masking, read-time expiry, staging/orphan reconciliation, in-flight cancellation, AI no-train rule | §8 | `gateway_snapshot_objects` + sweeper design | Legal/provider DPA review before prod | `ADDRESSED` |
-| **R07** | Per-camera cooldown insufficient for storms | Added multi-level quotas, hysteresis, bandwidth cap, tenant fairness, drop priority, max age `60 s`, metrics, 100/1k/10k capacity table | §9 | Illustrative math @ `128 KiB` avg JPEG | Final limits require benchmark (D03) | `ADDRESSED` |
-| **R08** | Weak "zero impact" & synthetic-only acceptance criteria | Replaced with measurable thresholds, 16-row verification matrix, separate Real-AI & Hardware qualification gates | §10 | Synthetic vs. lab/prod separation | Owner approval on D06/D07 thresholds | `ADDRESSED` |
-| **R09** | `005_gateway_v1.sql` fixed `event_type` `CHECK` | Added dedicated `gateway_analytics_audit_events` table in `006_gateway_events.sql` preserving `005` untouched | §7.5 | `migrations/005_gateway_v1.sql:84-94` | Exact SQL migration in Phase 2 | `ADDRESSED` |
-| **R10** | Presigned URL query-string / replay conflict | Added transport comparison; recommended direct mTLS HTTPS (D02) and strict requirements if signed URLs ever revisited | §7.1 | Existing zero-query-secret rule | Owner confirmation of D02 | `ADDRESSED` |
+| **M01** | `R01` | Added `SourceManager` admission control separating RTSP vs. live slots, preemption/throttling/fair resume, late-join SPS/PPS+IDR, credential/lease handling | §3.2, §10 | `internal/media/bridge.go:73-92, 304-325, 421-460, 476-528` | Implementation deferred to Phase 1 | `ADDRESSED` |
+| **M02** | `R03` | Defined per-camera decoder context isolation/reset, strict output correlation tuple, bounded fallback if shared process fails benchmark, contamination tests | §5.2, §10 | D04 preserved (Phase 0 benchmark) | ARM64 RSS/CPU unmeasured until Phase 0 | `ADDRESSED` |
+| **M03-A** | `R05` | Switched negotiation from `hello` field to WebSocket subprotocol (`nexsutra.gateway.v2` vs `v1`) with 2×2 compatibility matrix & fallback | §7.4, §10 | `server.go:377-390`, `parser.go:406-412` | Wire schema authored in Phase 2 | `ADDRESSED` |
+| **M03-B** | `R05` | Added commit-time serialized DB transaction verifying credential, session, lease, epoch, binding rev, policy version, tenant, single-use & payload | §7.3, §10 | WP1-C v0.4 fencing model | SQL tx implemented in Phase 2 | `ADDRESSED` |
+| **M03-C** | `R05` | Added event idempotency scope, conflicting payload `409`, retry vs. terminal matrix, ambiguous status lookup, unconsumed-only replacement grants | §7.3, §10 | D02 preserved (direct mTLS HTTPS) | Implementation deferred to Phase 2 | `ADDRESSED` |
+| **M04-A** | `R06` | Bound `mask_policy_version` to snapshots & grants; discard queued stale snapshots; commit-time `MASK_POLICY_STALE` check | §7.3, §8.1, §10 | Fail-closed redaction invariant | Implementation deferred to Phase 1–2 | `ADDRESSED` |
+| **M04-B** | `R06` | Added `STAGED -> COMMITTED -> AVAILABLE -> EXPIRED -> DELETED`, inherited `expires_at`, crash recovery, serialized inference commit checks | §8.2, §10 | Object-store/DB consistency pattern | Fault-injection tests in Phase 2–3 | `ADDRESSED` |
+| **M05** | `R08` | Moved D06 numeric sign-off to **Phase 0 exit**; added contention, isolation, compat, privacy-policy, and Phase 4 pre-test accuracy gates | §10, §12 | D06/D07 preserved | Numeric thresholds set at Phase 0 exit | `ADDRESSED` |
+| **M06-A** | `R02` | Split `keyframe-arrival->upload` vs. `motion-onset->upload`; clarified `(2s,4s]` warning band and recovery hysteresis | §4.2, §10 | Camera GOP variability | Lab tuning in Phase 4 | `ADDRESSED` |
+| **M06-B** | `R07` | Defined burst start, ongoing keepalive, hysteresis exit, quiet rearm window, and flapping/storm tests | §9.1, §10 | Provisional caps (D03) | Final numbers set in Phase 0 | `ADDRESSED` |
+| **M06-C** | Docs | Aligned header, decisions (D01–D07 `OWNER_APPROVED`), matrix, and PR #22 description | Header, §12, §14 | Git diff on PR #22 | None | `ADDRESSED` |
+
+### 14.2 Original Finding Traceability (`R01`–`R10`)
+
+| Finding | Status | Notes |
+|---|---|---|
+| **R01** | `ADDRESSED` (Round 2 `M01`) | Pending independent closure review |
+| **R02** | `ADDRESSED` (Round 2 `M06-A`) | Pending independent closure review |
+| **R03** | `ADDRESSED` (Round 2 `M02`) | Pending independent closure review |
+| **R04** | `CLOSED` (document level) | Preserved from Round 1 re-review |
+| **R05** | `ADDRESSED` (Round 2 `M03-A/B/C`) | Pending independent closure review |
+| **R06** | `ADDRESSED` (Round 2 `M04-A/B`) | Pending independent closure review |
+| **R07** | `ADDRESSED` (Round 2 `M06-B`) | Pending independent closure review |
+| **R08** | `ADDRESSED` (Round 2 `M05`) | Pending independent closure review |
+| **R09** | `CLOSED` (document level) | Preserved from Round 1 re-review |
+| **R10** | `CLOSED` (document level) | Preserved from Round 1 re-review |
