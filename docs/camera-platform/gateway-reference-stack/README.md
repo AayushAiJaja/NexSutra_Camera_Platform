@@ -168,7 +168,32 @@ Expected: `gateway-postgres`, `mediamtx-sidecar`, and `camera-platform` all repo
 For browser WHEP viewing against an active path `gw/<gateway_id>/child/<child_id>/<profile_id>`:
 - Point the WebRTC client to `https://127.0.0.1:18443/gw/<gateway_id>/child/<child_id>/<profile_id>/whep`.
 - Send `Authorization: Bearer <read_grant_token>` as a header (never in the URL query string).
-- For automated H.264 RTSP → `NexSutra_Legacy_Gateway` → MediaMTX v1.12.2 → headless Chrome verification, run `TestRTSPToMediaMTXToChromeE2E` (single camera) or `TestRTSPSustainedAndConcurrentChromeE2E` (dual-camera 60s sustained playback, R01/R02/R04/R05) in `NexSutra_Legacy_Gateway`:
+- For automated **unmocked cross-repository E2E** (real PostgreSQL 16 + real `gateway.Server` + real `gateway.MediaAuthAuthority` requiring `X-NexSutra-MediaMTX-Auth` + PR #19 `nginx-mediamtx-sidecar` & TLS `nginx-edge-proxy` + `bluenviron/mediamtx:1.12.2` + compiled `legacy-gateway-e2e` binary + dual simultaneous Chrome WHEP decode + real Admin API revoke & Postgres audit verification):
+
+1. Build the test-only `legacy-gateway-e2e` harness binary in `NexSutra_Legacy_Gateway` (never built without `-tags e2e`):
+   ```sh
+   cd /path/to/NexSutra_Legacy_Gateway
+   go build -tags e2e -o /tmp/legacy-gateway-e2e ./cmd/legacy-gateway-e2e
+   ```
+2. Start `postgres:16-alpine` (`127.0.0.1:15432`), `bluenviron/mediamtx:1.12.2` (`authHTTPExclude: []`, `rtsp: true` on `127.0.0.1:18554`, `webrtc: true`, `api: true`), `nginx-mediamtx-sidecar` (exposing TLS `:19443` and injecting `X-NexSutra-MediaMTX-Auth`), and `nginx-edge-proxy` (exposing TLS `:28443`).
+3. Run `TestCrossRepoFullStackE2E` in `NexSutra_Camera_Platform`:
+   ```sh
+   XREPO_DATABASE_URL="postgres://nexsutra:<pw>@127.0.0.1:15432/nexsutra_camera?sslmode=disable" \
+   XREPO_LG_E2E_BINARY="/tmp/legacy-gateway-e2e" \
+   CHROME_BINARY_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+   XREPO_RTSP_BASE_URL="rtsp://127.0.0.1:18554" \
+   XREPO_EDGE_HTTPS_URL="https://127.0.0.1:28443" \
+   XREPO_EDGE_CA_FILE="/tmp/nex-xrepo-tls/internal-ca.crt" \
+   XREPO_EDGE_CERT_FILE="/tmp/nex-xrepo-tls/edge-proxy.crt" \
+   XREPO_MEDIAMTX_API_URL="https://127.0.0.1:19443" \
+   XREPO_AUTH_ADDR="127.0.0.1:19998" \
+   XREPO_MEDIA_AUTH_SECRET="<>=32-byte-hex-secret>" \
+   XREPO_MEDIAMTX_API_USER="<api-user>" \
+   XREPO_MEDIAMTX_API_PASS="<api-pass>" \
+   go test -race -count=1 -timeout 90s -v -run TestCrossRepoFullStackE2E ./internal/camera/gateway/...
+   ```
+
+For standalone 60s sustained changing-frame / disconnect-recovery / active-revocation testing inside `NexSutra_Legacy_Gateway` (synthetic WSS control server), run `TestRTSPSustainedAndConcurrentChromeE2E`:
 
 ```sh
 E2E_RTSP_BASE_URL="rtsp://127.0.0.1:18554" \
