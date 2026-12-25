@@ -35,12 +35,21 @@ type FingerprintMediaRevoker interface {
 	RevokeCredentialMedia(ctx context.Context, gatewayID, certFingerprint string) error
 }
 
+// MediaGrantIssuer mints distinct, scoped, revocable publish and read grants
+// for authorized admin stream-control requests.
+type MediaGrantIssuer interface {
+	IssuePublishGrant(gatewayID, certFingerprint, sessionID, childID string, bindingRevision int64, profileID, streamID string, ttl time.Duration) (MediaGrant, string, error)
+	IssueReadGrant(gatewayID, childID string, bindingRevision int64, profileID, streamID string, ttl time.Duration) (MediaGrant, string, error)
+}
+
 // Config configures the WP1-C v0.4 Gateway HTTP/WSS Server.
 type Config struct {
 	Store             Store
 	CertSigner        *CertSigner
 	AdminAuthorizer   AdminAuthorizer
 	MediaRevoker      MediaRevoker
+	MediaGrantIssuer  MediaGrantIssuer
+	WHIPEndpointID    string
 	Now               func() time.Time
 	ConnectionTTL     time.Duration
 	HeartbeatInterval time.Duration
@@ -143,6 +152,11 @@ func (s *Server) Handler() http.Handler {
 		mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/credentials/issue", s.handleIssueCredential)
 		mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/credentials/rotate", s.handleRotateCredential)
 		mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/credentials/revoke", s.handleRevokeCredential)
+		if s.cfg.MediaGrantIssuer != nil {
+			mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/children/{child_id}/streams/start", s.handleStartStream)
+			mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/children/{child_id}/streams/stop", s.handleStopStream)
+			mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/children/{child_id}/read-grants", s.handleIssueReadGrant)
+		}
 	}
 	return mux
 }

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NexSutra Legacy Gateway — Dev Viewer</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 20px; background: #0f1117; color: #e5e7eb; }
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+    h1 { font-size: 18px; margin: 0; font-weight: 600; }
+    .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #1f2937; color: #93c5fd; border: 1px solid #374151; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    input { background: #181c26; color: #f3f4f6; border: 1px solid #303647; border-radius: 6px; padding: 6px 10px; font-size: 13px; width: 140px; }
+    button { background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+    button.secondary { background: #374151; }
+    button.danger { background: #dc2626; }
+    button:hover { opacity: 0.9; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+    .card { background: #161a24; border: 1px solid #282e3f; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid #282e3f; font-size: 13px; }
+    video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+    .stats { padding: 8px 12px; font-size: 12px; color: #9ca3af; font-family: ui-monospace, monospace; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 12px; }
+    .status-live { color: #34d399; }
+    .status-err { color: #f87171; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NexSutra Legacy Gateway Viewer</h1>
+    <span class="badge">DEV / SYNTHETIC ONLY</span>
+  </header>
+
+  <div class="bar">
+    <input id="gwInput" placeholder="gateway_id" value="gw-xrepo-1" />
+    <input id="childInput" placeholder="child_id" value="child-x1" />
+    <input id="profInput" placeholder="profile_id" value="main" />
+    <input id="streamInput" placeholder="stream_id" value="st-1" />
+    <button onclick="addTileFromInputs()">Add Camera Tile</button>
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <script>
+    const tiles = new Map();
+
+    function tileKey(gw, child, prof) { return `${gw}/${child}/${prof}`; }
+
+    function addTileFromInputs() {
+      const gw = document.getElementById('gwInput').value.trim();
+      const child = document.getElementById('childInput').value.trim();
+      const prof = document.getElementById('profInput').value.trim() || 'main';
+      const stream = document.getElementById('streamInput').value.trim() || 'st-1';
+      if (!gw || !child) return;
+      addTile(gw, child, prof, stream);
+    }
+
+    function addTile(gw, child, prof, stream) {
+      const key = tileKey(gw, child, prof);
+      if (tiles.has(key)) return;
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-head">
+          <strong class="title"></strong>
+          <span class="state">idle</span>
+        </div>
+        <video autoplay muted playsinline></video>
+        <div class="stats">resolution: - | frames: 0 | dropped: 0</div>
+        <div class="actions">
+          <button data-act="start">Start</button>
+          <button data-act="watch">Watch</button>
+          <button class="secondary" data-act="disconnect">Disconnect</button>
+          <button class="danger" data-act="stop">Stop</button>
+          <button class="secondary" data-act="remove">Remove</button>
+        </div>
+      `;
+      card.querySelector('.title').textContent = `${gw} / ${child} (${prof})`;
+      document.getElementById('grid').appendChild(card);
+
+      const entry = { gw, child, prof, stream, card, pc: null, timer: null };
+      const setState = (txt, cls) => {
+        const el = card.querySelector('.state');
+        el.textContent = txt;
+        el.className = 'state ' + (cls || '');
+      };
+      const video = card.querySelector('video');
+      const statsEl = card.querySelector('.stats');
+
+      entry.timer = setInterval(() => {
+        const q = video.getVideoPlaybackQuality ? video.getVideoPlaybackQuality() : { totalVideoFrames: 0, droppedVideoFrames: 0 };
+        const res = video.videoWidth > 0 ? `${video.videoWidth}x${video.videoHeight}` : '-';
+        statsEl.textContent = `resolution: ${res} | frames: ${q.totalVideoFrames} | dropped: ${q.droppedVideoFrames}`;
+      }, 500);
+
+      async function apiPost(url, payload) {
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!resp.ok) throw new Error(`${url} HTTP ${resp.status}`);
+        return resp.json();
+      }
+
+      card.querySelector('[data-act="start"]').onclick = async () => {
+        try {
+          setState('starting...');
+          await apiPost('/api/streams/start', { gateway_id: gw, child_id: child, profile_id: prof, stream_id: stream, ttl_seconds: 120 });
+          setState('start dispatched', 'status-live');
+        } catch (err) { setState(String(err), 'status-err'); }
+      };
+
+      card.querySelector('[data-act="stop"]').onclick = async () => {
+        try {
+          disconnectPeer();
+          await apiPost('/api/streams/stop', { gateway_id: gw, child_id: child, profile_id: prof, stream_id: stream });
+          setState('stopped');
+        } catch (err) { setState(String(err), 'status-err'); }
+      };
+
+      card.querySelector('[data-act="watch"]').onclick = async () => {
+        try {
+          disconnectPeer();
+          setState('issuing read grant...');
+          const grant = await apiPost('/api/read-grants', { gateway_id: gw, child_id: child, profile_id: prof, stream_id: stream, ttl_seconds: 120 });
+          const pc = new RTCPeerConnection();
+          entry.pc = pc;
+          pc.addTransceiver('video', { direction: 'recvonly' });
+          pc.ontrack = (e) => { video.srcObject = e.streams[0] || new MediaStream([e.track]); };
+          pc.onconnectionstatechange = () => {
+            if (pc.connectionState === 'connected') setState('live', 'status-live');
+            else if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') setState(pc.connectionState, 'status-err');
+          };
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          await new Promise(res => {
+            if (pc.iceGatheringState === 'complete') return res();
+            pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') res(); };
+          });
+          const whepResp = await fetch(`/api/whep/${encodeURIComponent(gw)}/${encodeURIComponent(child)}/${encodeURIComponent(prof)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/sdp', 'Authorization': 'Bearer ' + grant.token },
+            body: pc.localDescription.sdp,
+          });
+          if (!whepResp.ok) throw new Error('WHEP HTTP ' + whepResp.status);
+          await pc.setRemoteDescription({ type: 'answer', sdp: await whepResp.text() });
+          setState('connecting...');
+        } catch (err) { setState(String(err), 'status-err'); }
+      };
+
+      function disconnectPeer() {
+        if (entry.pc) { entry.pc.close(); entry.pc = null; }
+        video.srcObject = null;
+      }
+
+      card.querySelector('[data-act="disconnect"]').onclick = () => { disconnectPeer(); setState('disconnected'); };
+      card.querySelector('[data-act="remove"]').onclick = () => {
+        disconnectPeer();
+        clearInterval(entry.timer);
+        card.remove();
+        tiles.delete(key);
+      };
+
+      tiles.set(key, entry);
+    }
+
+    // Seed two default synthetic camera tiles for convenience.
+    addTile('gw-xrepo-1', 'child-x1', 'main', 'st-x1');
+    addTile('gw-xrepo-1', 'child-x2', 'main', 'st-x2');
+  </script>
+</body>
+</html>
