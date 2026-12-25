@@ -67,11 +67,13 @@ docker run -d --name nex-lg-mtx-r02v2 \
   -v /tmp/nex-lg-mtx.yml:/mediamtx.yml:ro \
   bluenviron/mediamtx:1.12.2 /mediamtx.yml
 
+# Bind the unauthenticated test-only callback listener to loopback (Docker Desktop)
+# or the isolated Docker bridge IP on Linux — NEVER 0.0.0.0.
 LG_BINARY_PATH="/tmp/legacy-gateway" \
 CHROME_BINARY_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
 BROWSER_SR06_MEDIAMTX_API_URL="http://127.0.0.1:19997" \
 BROWSER_SR06_MEDIAMTX_WEBRTC_URL="http://127.0.0.1:18889" \
-BROWSER_SR06_AUTH_ADDR="0.0.0.0:19998" \
+BROWSER_SR06_AUTH_ADDR="127.0.0.1:19998" \
 go test -race -count=1 -v ./internal/camera/gateway/...
 
 docker rm -f nex-lg-mtx-r02v2
