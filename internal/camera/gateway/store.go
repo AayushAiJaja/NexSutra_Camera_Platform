@@ -206,6 +206,14 @@ func (m *MemoryStore) IssueCredential(_ context.Context, rec CredentialRecord, a
 	}
 	cur := m.gwVersions[rec.GatewayID]
 	if cur > 0 {
+		for _, c := range m.credentials {
+			if c.GatewayID == rec.GatewayID && c.CredentialVersion == cur {
+				if audit.TenantID != "" && c.TenantID != audit.TenantID {
+					return CredentialRecord{}, ErrNotFound
+				}
+				break
+			}
+		}
 		// Initial issue requires no existing version unless reprovisioning;
 		// bump monotonically if reprovisioning.
 		rec.CredentialVersion = cur + 1
@@ -348,6 +356,13 @@ func (m *MemoryStore) ConsumeConnectionToken(_ context.Context, tokenHash [32]by
 func (m *MemoryStore) CreateBinding(_ context.Context, rec BindingRecord, audit AuditEvent) (BindingRecord, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if cur := m.gwVersions[rec.GatewayID]; cur > 0 && audit.TenantID != "" {
+		for _, c := range m.credentials {
+			if c.GatewayID == rec.GatewayID && c.CredentialVersion == cur && c.TenantID != audit.TenantID {
+				return BindingRecord{}, ErrNotFound
+			}
+		}
+	}
 	if _, exists := m.activeChild[rec.ChildID]; exists {
 		return BindingRecord{}, ErrDuplicateBinding
 	}

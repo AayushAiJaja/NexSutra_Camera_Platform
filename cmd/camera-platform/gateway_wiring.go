@@ -113,9 +113,14 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 	var hasCtrl bool
 	apiUser := strings.TrimSpace(getenv("CAMERA_GATEWAY_MEDIAMTX_API_USER"))
 	apiPass := getenv("CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD")
-	if apiUser != "" || apiPass != "" {
+	apiURL := strings.TrimSpace(getenv("CAMERA_GATEWAY_MEDIAMTX_API_URL"))
+	authSecret := getenv("CAMERA_GATEWAY_MEDIA_AUTH_SECRET")
+	if apiUser != "" || apiPass != "" || apiURL != "" || authSecret != "" {
+		if apiUser == "" || apiPass == "" {
+			return nil, errors.New("CAMERA_GATEWAY_MEDIAMTX_API_USER and CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD are required when gateway media auth is configured")
+		}
 		var ctrl gateway.MediaMTXControlClient
-		if apiURL := strings.TrimSpace(getenv("CAMERA_GATEWAY_MEDIAMTX_API_URL")); apiURL != "" {
+		if apiURL != "" {
 			ctrl, err = gateway.NewHTTPControlClient(apiURL, apiUser, apiPass)
 			if err != nil {
 				return nil, err
@@ -123,7 +128,7 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 			hasCtrl = true
 		}
 		mediaAuth, err = gateway.NewMediaAuthAuthority(gateway.MediaAuthConfig{
-			CallbackSecret: getenv("CAMERA_GATEWAY_MEDIA_AUTH_SECRET"),
+			CallbackSecret: authSecret,
 			APIUsername:    apiUser,
 			APIPassword:    apiPass,
 			ControlClient:  ctrl,

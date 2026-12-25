@@ -55,6 +55,15 @@ func (s *PostgresStore) IssueCredential(ctx context.Context, rec CredentialRecor
 	if err := tx.QueryRow(ctx, `SELECT COALESCE(MAX(credential_version), 0) FROM gateway_credentials WHERE gateway_id = $1`, rec.GatewayID).Scan(&maxVer); err != nil {
 		return CredentialRecord{}, err
 	}
+	if maxVer > 0 && audit.TenantID != "" {
+		var existingTenant string
+		if err := tx.QueryRow(ctx, `SELECT tenant_id FROM gateway_credentials WHERE gateway_id = $1 AND credential_version = $2`, rec.GatewayID, maxVer).Scan(&existingTenant); err != nil {
+			return CredentialRecord{}, err
+		}
+		if existingTenant != audit.TenantID {
+			return CredentialRecord{}, ErrNotFound
+		}
+	}
 	rec.CredentialVersion = maxVer + 1
 	rec.State = "active"
 	rec.RevokedAt = nil
@@ -238,6 +247,16 @@ func (s *PostgresStore) CreateBinding(ctx context.Context, rec BindingRecord, au
 		return BindingRecord{}, err
 	}
 	defer tx.Rollback(ctx)
+	if audit.TenantID != "" {
+		var existingTenant string
+		err := tx.QueryRow(ctx, `SELECT tenant_id FROM gateway_credentials WHERE gateway_id = $1 ORDER BY credential_version DESC LIMIT 1`, rec.GatewayID).Scan(&existingTenant)
+		if err == nil && existingTenant != audit.TenantID {
+			return BindingRecord{}, ErrNotFound
+		}
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			return BindingRecord{}, err
+		}
+	}
 	profilesJSON, err := json.Marshal(rec.Profiles)
 	if err != nil {
 		return BindingRecord{}, err

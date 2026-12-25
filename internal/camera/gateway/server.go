@@ -29,6 +29,12 @@ type MediaRevoker interface {
 	RevokeChildMedia(ctx context.Context, gatewayID, childID string) error
 }
 
+// FingerprintMediaRevoker is an optional extension allowing revocation of only
+// grants bound to a superseded/revoked certificate fingerprint.
+type FingerprintMediaRevoker interface {
+	RevokeCredentialMedia(ctx context.Context, gatewayID, certFingerprint string) error
+}
+
 // Config configures the WP1-C v0.4 Gateway HTTP/WSS Server.
 type Config struct {
 	Store             Store
@@ -829,17 +835,17 @@ func (s *Server) handleRotateCredential(w http.ResponseWriter, r *http.Request) 
 }
 
 // RevokeGatewayCredentialSession closes the active WSS only if it matches the
-// revoked credential fingerprint (prevents disconnecting a healthy rotated session).
+// revoked credential fingerprint (prevents disconnecting a healthy rotated session),
+// and revokes any unexpired media grants tied to the revoked fingerprint.
 func (s *Server) RevokeGatewayCredentialSession(ctx context.Context, gatewayID, fingerprint, reason string) {
 	s.mu.Lock()
 	sess := s.sessions[gatewayID]
-	if sess != nil && fingerprint != "" && !constantTimeEqualString(sess.certFingerprint, fingerprint) {
-		s.mu.Unlock()
-		return
+	matchesSession := sess != nil && (fingerprint == "" || constantTimeEqualString(sess.certFingerprint, fingerprint))
+	if matchesSession {
+		delete(s.sessions, gatewayID)
 	}
-	delete(s.sessions, gatewayID)
 	s.mu.Unlock()
-	if sess != nil {
+	if matchesSession {
 		payload, _ := json.Marshal(map[string]string{"reason": reason})
 		_ = sess.writeJSON(ctx, MessageEnvelope{
 			Protocol:  Subprotocol,
@@ -856,7 +862,13 @@ func (s *Server) RevokeGatewayCredentialSession(ctx context.Context, gatewayID, 
 		}(sess)
 	}
 	if s.cfg.MediaRevoker != nil {
-		_ = s.cfg.MediaRevoker.RevokeGatewayMedia(ctx, gatewayID)
+		if fpRevoker, ok := s.cfg.MediaRevoker.(FingerprintMediaRevoker); ok && fingerprint != "" {
+			_ = fpRevoker.RevokeCredentialMedia(ctx, gatewayID, fingerprint)
+			return
+		}
+		if matchesSession || sess == nil {
+			_ = s.cfg.MediaRevoker.RevokeGatewayMedia(ctx, gatewayID)
+		}
 	}
 }
 

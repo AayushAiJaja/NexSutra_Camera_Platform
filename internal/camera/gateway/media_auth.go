@@ -119,6 +119,9 @@ func NewHTTPControlClient(baseURL, username, password string) (*HTTPControlClien
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
 		return nil, errors.New("invalid MediaMTX control API base URL")
 	}
+	if u.Scheme == "http" && !isLoopbackHost(u.Hostname()) {
+		return nil, errors.New("MediaMTX control API requires https:// for non-loopback hosts")
+	}
 	if username == "" || password == "" {
 		return nil, errors.New("MediaMTX control API credentials are required")
 	}
@@ -128,6 +131,10 @@ func NewHTTPControlClient(baseURL, username, password string) (*HTTPControlClien
 		password: password,
 		client:   &http.Client{Timeout: 5 * time.Second},
 	}, nil
+}
+
+func isLoopbackHost(host string) bool {
+	return host == "127.0.0.1" || host == "::1" || strings.EqualFold(host, "localhost")
 }
 
 func (c *HTTPControlClient) ListWebRTCSessions(ctx context.Context) ([]MediaMTXWebRTCSession, error) {
@@ -474,6 +481,17 @@ func (a *MediaAuthAuthority) RevokeChildMedia(ctx context.Context, gatewayID, ch
 	})
 }
 
+// RevokeCredentialMedia revokes only grants bound to a specific revoked
+// gateway certificate fingerprint, preserving grants issued under a rotated cert.
+func (a *MediaAuthAuthority) RevokeCredentialMedia(ctx context.Context, gatewayID, certFingerprint string) error {
+	if certFingerprint == "" {
+		return a.RevokeGatewayMedia(ctx, gatewayID)
+	}
+	return a.revokeMatching(ctx, func(g *MediaGrant) bool {
+		return g.GatewayID == gatewayID && constantTimeEqualString(g.CertFingerprintSHA256, certFingerprint)
+	})
+}
+
 func (a *MediaAuthAuthority) revokeMatching(ctx context.Context, match func(*MediaGrant) bool) error {
 	type kickTarget struct {
 		path      string
@@ -494,16 +512,17 @@ func (a *MediaAuthAuthority) revokeMatching(ctx context.Context, match func(*Med
 	if a.cfg.ControlClient == nil {
 		return nil
 	}
-	var firstErr error
+	var errs []error
 	for _, t := range targets {
 		if err := a.cfg.ControlClient.KickWebRTCSession(ctx, t.sessionID); err != nil {
 			a.quarantine(t.path, t.sessionID, "kick_failed")
-			if firstErr == nil {
-				firstErr = err
-			}
+			errs = append(errs, err)
 		}
 	}
-	return firstErr
+	if len(errs) > 0 {
+		return errors.Join(errs...)
+	}
+	return nil
 }
 
 // ReconcileOrphans lists all active MediaMTX WebRTC sessions on gw/* paths and
