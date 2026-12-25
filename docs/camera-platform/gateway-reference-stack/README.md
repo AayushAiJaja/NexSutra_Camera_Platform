@@ -168,7 +168,18 @@ Expected: `gateway-postgres`, `mediamtx-sidecar`, and `camera-platform` all repo
 For browser WHEP viewing against an active path `gw/<gateway_id>/child/<child_id>/<profile_id>`:
 - Point the WebRTC client to `https://127.0.0.1:18443/gw/<gateway_id>/child/<child_id>/<profile_id>/whep`.
 - Send `Authorization: Bearer <read_grant_token>` as a header (never in the URL query string).
-- For automated H.264 RTSP → `NexSutra_Legacy_Gateway` → MediaMTX v1.12.2 → headless Chrome verification, run `TestRTSPToMediaMTXToChromeE2E` (and `TestRTSPSustainedAndConcurrentChromeE2E`) in `NexSutra_Legacy_Gateway`.
+- For automated H.264 RTSP → `NexSutra_Legacy_Gateway` → MediaMTX v1.12.2 → headless Chrome verification, run `TestRTSPToMediaMTXToChromeE2E` (single camera) or `TestRTSPSustainedAndConcurrentChromeE2E` (dual-camera 60s sustained playback, R01/R02/R04/R05) in `NexSutra_Legacy_Gateway`:
+
+```sh
+E2E_RTSP_BASE_URL="rtsp://127.0.0.1:18554" \
+E2E_MEDIAMTX_WEBRTC_URL="http://127.0.0.1:18889" \
+E2E_MEDIAMTX_API_URL="http://127.0.0.1:19997" \
+E2E_AUTH_ADDR="127.0.0.1:19998" \
+CHROME_BINARY_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+go test -race -count=1 -timeout 150s -v -run TestRTSPSustainedAndConcurrentChromeE2E ./cmd/legacy-gateway
+```
+
+Note: `TestLegacyGatewayWSSAndMediaComponentIntegration` in `NexSutra_Camera_Platform/internal/camera/gateway/browser_sr06_test.go` is retained separately as a mocked-media-driver / real-binary control-plane regression test. MediaMTX v1.12.2 maps upstream `/auth` HTTP `401` rejections to WHIP HTTP `400`, so revocation verification must always assert the correlated `reason=grant_revoked` event alongside the HTTP denial.
 
 ## 7. Troubleshooting
 
