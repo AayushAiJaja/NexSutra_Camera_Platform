@@ -1,8 +1,8 @@
 # Architecture Plan: Edge Motion Gating & Cloud AI Frame Inference (`NEX-LG-EDGE-MOTION-CLOUD-AI-001`)
 
-> **Status:** Draft Proposal — Revision 3 (Round 2 Review Remediation; Owner Decisions D01–D07 Approved; Pending Focused Independent Closure Review)
+> **Status:** Draft Proposal — Revision 4 (Final Architecture Closure Correction; Owner Decisions D01–D07 Approved; Pending Focused Independent Closure Review)
 > **Repository:** `NexSutra/NexSutra_Camera_Platform` (PR #22, branch `docs/nex-lg-edge-motion-cloud-ai-plan`)
-> **Reviewed Candidate:** `f916d009123bbc763c3ee774bf8cb4f00849ae5f`
+> **Reviewed Candidate:** `cc94d18240ec5cc3d68e7d6c7f8304fda2d87833`
 > **Baselines:**
 > - `NexSutra_Camera_Platform`: `v0.1.0-engineering.2` (`a62e946a60f1933af708e7a9786d091089362488`)
 > - `NexSutra_Legacy_Gateway`: `v0.1.0-engineering.1` (`2f830611e709d94821ff82049f85aabce864b9a6`)
@@ -283,13 +283,30 @@ EVENT_CREATED (edge RAM)
 Every upload grant is strictly bound to:
 `(grant_id, gateway_id, cert_fingerprint_sha256, session_id, auth_epoch, child_id, binding_revision, event_id, mask_policy_version, max_bytes, expires_at, single_use=true)`.
 - **`tenant_id` and `site_id` are NEVER trusted from the gateway** — always derived from the authoritative current binding row in PostgreSQL.
-- **Transactional commit-time authorization (`M03-B`):** Do **not** perform an auth check before an unprotected storage commit. Serialize final upload acceptance inside a PostgreSQL transaction locking the authoritative `gateway_credentials`, active `gateway_bindings`, and `gateway_snapshot_upload_grants` rows (`SELECT ... FOR UPDATE` / serializable isolation) — verifying simultaneously:
+- **Common authoritative serialization invariant (`M03-B` — Mandatory Phase 2 Entry Requirement):**
+  > **Verified baseline constraint:** `NexSutra_Camera_Platform` (`internal/camera/gateway/server.go:64-104, 347-375`) currently maintains `sessions` and `leaseUntil` in process memory, independent of PostgreSQL. **PostgreSQL row locking alone must NOT be assumed sufficient** to serialize changes to an independent in-memory session registry.
+
+  All state mutations and authorization decisions affecting:
+  - gateway session fencing and active lease state,
+  - credential revocation,
+  - binding changes (`binding_revision`, tenant/site assignment),
+  - authorization epochs (`auth_epoch`),
+  - mandatory privacy policy revisions (`mask_policy_version`), and
+  - snapshot availability transitions (`COMMITTED -> AVAILABLE`)
+
+  **must** be coordinated through a **single common authoritative serialization mechanism**.
+  The exact technical mechanism (e.g., migrating the authoritative session/lease state to a
+  persistent serialized registry or an equivalent single-writer coordination mechanism) shall be
+  designed, specified, and independently reviewed during Phase 2. **Phase 2 implementation
+  authorization remains BLOCKED** until the detailed security and protocol contract demonstrates
+  how these invariants are satisfied.
+- **Transactional commit-time authorization (`M03-B`):** Do **not** perform an auth check before an unprotected storage commit. Serialize final upload acceptance through the common authoritative serialization mechanism alongside the authoritative `gateway_credentials`, active `gateway_bindings`, session/lease state, and `gateway_snapshot_upload_grants` — verifying simultaneously:
   1. mTLS `cert_fingerprint_sha256` matches active credential,
   2. `session_id` matches live session with unexpired control-session lease (`lease_until > now()`),
   3. `auth_epoch` and `binding_revision` match current binding,
   4. `analytics_enabled == true` and `mask_policy_version` matches current mandatory policy revision (`M04-A`),
   5. `tenant_id` unchanged, grant unconsumed/unrevoked/unexpired, and payload passes `image/jpeg`, `<= max_bytes`, `sha256`.
-  Only if **all** checks pass inside the commit transaction may the grant be marked `consumed_at = now()` and the snapshot transitioned from `STAGED -> COMMITTED/AVAILABLE` and queued for inference.
+  Only if **all** checks pass under that serialized authorization boundary may the grant be marked `consumed_at = now()` and the snapshot advance through `STAGED -> COMMITTED -> AVAILABLE` per §8.2.
 - **Concurrent replay:** Only one concurrent upload succeeds; all others fail with `401/409` (`GRANT_USED`).
 - **Event idempotency & retry matrix (`M03-C`):**
   - Idempotency scope: `(gateway_id, child_id, binding_revision, event_id)` with request payload hash.
@@ -355,12 +372,22 @@ In `migrations/005_gateway_v1.sql:84-94`, `gateway_audit_events.event_type` has 
 - **Fail-closed:** If a mandatory privacy mask policy is missing, corrupt, stale, or fails to apply, **drop the frame** and report `degraded: mask_policy_invalid`. Never upload an unmasked frame.
 
 ### 8.2 Snapshot Object States, Retention & Consistency (`M04-B`)
-- **Explicit object states:** `STAGED -> COMMITTED -> AVAILABLE -> EXPIRED -> DELETED` (only `AVAILABLE` rows with `expires_at > now()` are readable by authorized APIs or inference workers; `STAGED` objects are strictly invisible).
+- **Explicit object states:** `STAGED -> COMMITTED -> AVAILABLE -> EXPIRED -> DELETED`.
+  - **Strict visibility invariant:** **No snapshot** may be accessible to subscribers or eligible for inference before its successful transition to `AVAILABLE` (and while `expires_at > now()` and `deleted_at IS NULL`). `STAGED` and `COMMITTED` objects are strictly invisible.
 - **Server-authoritative `expires_at`:** Computed exclusively by Platform clock; all derived inference detections **inherit** the exact parent event's absolute `expires_at` (never extending retention).
 - **Read-time expiry enforcement:** Every API read enforces `WHERE state = 'AVAILABLE' AND expires_at > now() AND deleted_at IS NULL`, independent of periodic deletion lag.
-- **Crash recovery & promotion consistency:**
-  - Write bytes to staging key -> enter DB commit transaction (rechecking auth, policy version, grant, expiry) -> mark `COMMITTED` -> promote object to final key & mark `AVAILABLE` only if still unrevoked and unexpired.
-  - On service restart or sweeper tick: delete `STAGED` objects older than `10 min`, retry incomplete `COMMITTED -> AVAILABLE` promotions only after rechecking revocation & expiry (else discard), and reconcile orphaned objects with bounded retries/backoff.
+- **Authoritative `COMMITTED -> AVAILABLE` transition & crash recovery:**
+  - Write bytes to staging key -> enter authoritative serialized commit check (§7.3) verifying auth, session/lease, policy version, grant, and expiry -> mark `COMMITTED` -> promote object to final key.
+  - Before marking `AVAILABLE`, execute an **authoritative, serialized recheck** through the common serialization mechanism (§7.3) confirming all six conditions still hold:
+    1. current gateway authorization,
+    2. active session and unexpired control-session lease,
+    3. current `binding_revision` and `auth_epoch`,
+    4. current mandatory `mask_policy_version`,
+    5. unrevoked status (credential, gateway, and child), and
+    6. snapshot not expired (`expires_at > now()`).
+  - **Inference queue publication invariant:** Enqueue inference work **only after** the transition to `AVAILABLE` succeeds, using reliable and idempotent coordination (e.g., transactional outbox or equivalent).
+  - **Concurrent-mutation fail-closed invariant:** Any concurrent revocation, mandatory privacy policy change, session fence, lease expiry, or snapshot expiry during staging, promotion, or transition **must** prevent the snapshot from becoming `AVAILABLE` and prevent subsequent inference execution.
+  - On service restart or sweeper tick: delete `STAGED` objects older than `10 min`, retry incomplete `COMMITTED -> AVAILABLE` promotions only after passing the full serialized recheck above (else discard and delete), and reconcile orphaned objects with bounded retries/backoff.
 - **In-flight inference:** Worker checks revocation, `mask_policy_version`, and `expires_at > now()` **before starting** and inside a **serialized commit transaction** before writing detections; discards results if revoked or expired mid-job.
 - **AI provider data-governance guardrail:** Prohibit external AI providers from retaining, training on, or onward-transferring subscriber snapshots (D05 strongly favors ISP-hosted / self-hosted inference).
 
@@ -423,6 +450,8 @@ constituting physical-camera, real-AI, or production qualification.
 | **Security** | Cross-tenant access denial | Negative API tests | `404` on foreign event/snapshot/policy |
 | **Security** | Stale session, lease expiry & binding rev | Negative grant/upload tests | Rejected (`STALE_SESSION` / `LEASE_EXPIRED` / `STALE_BINDING`) |
 | **Security** | Revocation during upload & inference | Mid-flight revoke + race test | Upload denied at commit tx; inference result discarded |
+| **Concurrency (`M03-B/M04-B`)** | Concurrent session fence, revoke, policy bump, or expiry during `COMMITTED -> AVAILABLE` | Deterministic barrier / race test across session registry and snapshot promoter | Serialized recheck prevents `AVAILABLE` transition; zero unauthorized visibility or inference enqueue |
+| **Crash Recovery (`M04-B`)** | Process crash between object promotion, `AVAILABLE` commit, and inference enqueue | Fault-injection kill + restart reconciliation | Zero pre-`AVAILABLE` reads; idempotent enqueue after `AVAILABLE` only; expired/revoked items discarded and orphans cleaned |
 | **Privacy (`M04-A`)** | Privacy-mask sentinel + stale policy update | Sentinel inside mask + update `v1->v2` during queue/upload | Zero unmasked pixels; `v1` snapshot discarded / `MASK_POLICY_STALE` |
 | **Privacy (`M04-B`)** | Object states, expiry & orphan cleanup | Clock-advance + crash between commit/promote | `STAGED` invisible; read `404` at `expires_at`; orphan cleaned |
 | **Resilience** | Inference timeout/overload/crash | Fault-injection test | Bounded queue sheds safely; reconciles on restart |
@@ -462,11 +491,19 @@ constituting physical-camera, real-AI, or production qualification.
 
 ---
 
-## 13. Revised Phased Implementation Roadmap
+## 13. Revised Phased Implementation Roadmap & Lifecycle Boundaries
 
-- **Phase 0 — Architecture Remediation, Feasibility & Owner Decisions:** Resolve D01–D07, run persistent FFmpeg LGPL ARM64/host decoder benchmark (RSS, CPU, decode time, licensing), lock provisional budgets.
-- **Phase 1 — Independent Edge Analytics Lifecycle (`NexSutra_Legacy_Gateway`):** Implement `SourceManager` (ref-counted fan-out), `internal/analytics/` motion gate, privacy redaction, bounded RAM `SnapshotQueue`, and synthetic tests.
-- **Phase 2 — Versioned Cloud Event Contract & Ingest (`NexSutra_Camera_Platform`):** WP1-C v0.5 capability negotiation (`analytics_v1`), `migrations/006_gateway_events.sql` (including `gateway_analytics_audit_events`), atomic single-use upload grants, direct mTLS HTTPS ingest, quotas, `EventSnapshotStore`, and read-time expiry + sweeper.
+> **Lifecycle Boundaries (Mandatory):**
+> - **Architecture acceptance != implementation completion.** Accepting this document establishes the design baseline only.
+> - **Phase 0** decoder feasibility and resource benchmarking may proceed **only after** architecture acceptance and applicable task authorization.
+> - **Phase 1** implementation requires successful Phase 0 verification **and** owner-approved numeric live-view performance and resource thresholds (`D06`).
+> - **Phase 2** implementation authorization remains **BLOCKED** until an accepted, independently reviewed detailed security and protocol contract demonstrates how the common authoritative serialization and `COMMITTED -> AVAILABLE` invariants (§7.3, §8.2) are satisfied.
+> - **Phase 4** real-AI qualification requires owner-approved numeric per-class accuracy thresholds (`D07`) locked prior to qualification testing.
+> - **Physical hardware qualification, real-AI accuracy, production readiness, and ISP pilot readiness remain unverified.**
+
+- **Phase 0 — Architecture Remediation, Feasibility & Owner Decisions:** Resolve D01–D07, run persistent FFmpeg LGPL ARM64/host decoder benchmark (RSS, CPU, decode time, licensing), lock numeric D06 thresholds & provisional budgets.
+- **Phase 1 — Independent Edge Analytics Lifecycle (`NexSutra_Legacy_Gateway`):** Implement `SourceManager` (ref-counted fan-out), `internal/analytics/` motion gate, privacy redaction, bounded RAM `SnapshotQueue`, and synthetic tests. *(Gate: Phase 0 complete + numeric D06 thresholds approved.)*
+- **Phase 2 — Versioned Cloud Event Contract & Ingest (`NexSutra_Camera_Platform`):** WP1-C v0.5 capability negotiation (`analytics_v1`), common authoritative serialization design & review (§7.3), `migrations/006_gateway_events.sql` (including `gateway_analytics_audit_events`), atomic single-use upload grants, direct mTLS HTTPS ingest, quotas, `EventSnapshotStore` (`COMMITTED -> AVAILABLE` invariant, §8.2), and read-time expiry + sweeper. *(Gate: **BLOCKED** pending accepted detailed security & protocol contract satisfying §7.3 and §8.2.)*
 - **Phase 3 — Synthetic Cross-Repo Integration & Dev Viewer:** Async `InferenceWorker` (synthetic dev adapter), full-stack synthetic E2E covering R01–R09 scenarios, optional `gateway-viewer` recent-events panel.
 - **Phase 4 — Real AI & Physical ARM64 Validation:** Labeled dataset evaluation (precision/recall/FP/latency), physical RTSP cameras, target ARM64 gateway RSS/CPU/thermal testing, IR/night false-positive tuning.
 - **Phase 5 — Future Security Features (Planning Only):** Intrusion detection, loitering, notifications, and active theft deterrence. *Outside immediate implementation scope.*
@@ -475,37 +512,37 @@ constituting physical-camera, real-AI, or production qualification.
 
 ## 14. Finding-by-Finding Remediation Matrix (`R01`–`R10` & Round 2 `M01`–`M06`)
 
-*Recorded document-level closures (`R04`, `R09`, `R10`) are preserved unchanged. For newly
-remediated Round 2 items, dispositions are **proposed** only — closure is reserved for
-focused independent re-review.*
+*Recorded document-level closures (`R01`–`R04`, `R07`–`R10`) are preserved unchanged.
+For the two residual items updated in Revision 4 (`M03-B`/`R05` and `M04-B`/`R06`),
+dispositions are **proposed** only — closure is reserved for focused independent review.*
 
 ### 14.1 Round 2 Correction Matrix (`M01`–`M06`)
 
 | Correction ID | Original Finding | Resolution | Exact Revised Section | Evidence | Remaining Limitation | Proposed Disposition |
 |---|---|---|---|---|---|---|
-| **M01** | `R01` | Added `SourceManager` admission control separating RTSP vs. live slots, preemption/throttling/fair resume, late-join SPS/PPS+IDR, credential/lease handling | §3.2, §10 | `internal/media/bridge.go:73-92, 304-325, 421-460, 476-528` | Implementation deferred to Phase 1 | `ADDRESSED` |
-| **M02** | `R03` | Defined per-camera decoder context isolation/reset, strict output correlation tuple, bounded fallback if shared process fails benchmark, contamination tests | §5.2, §10 | D04 preserved (Phase 0 benchmark) | ARM64 RSS/CPU unmeasured until Phase 0 | `ADDRESSED` |
-| **M03-A** | `R05` | Switched negotiation from `hello` field to WebSocket subprotocol (`nexsutra.gateway.v2` vs `v1`) with 2×2 compatibility matrix & fallback | §7.4, §10 | `server.go:377-390`, `parser.go:406-412` | Wire schema authored in Phase 2 | `ADDRESSED` |
-| **M03-B** | `R05` | Added commit-time serialized DB transaction verifying credential, session, lease, epoch, binding rev, policy version, tenant, single-use & payload | §7.3, §10 | WP1-C v0.4 fencing model | SQL tx implemented in Phase 2 | `ADDRESSED` |
-| **M03-C** | `R05` | Added event idempotency scope, conflicting payload `409`, retry vs. terminal matrix, ambiguous status lookup, unconsumed-only replacement grants | §7.3, §10 | D02 preserved (direct mTLS HTTPS) | Implementation deferred to Phase 2 | `ADDRESSED` |
-| **M04-A** | `R06` | Bound `mask_policy_version` to snapshots & grants; discard queued stale snapshots; commit-time `MASK_POLICY_STALE` check | §7.3, §8.1, §10 | Fail-closed redaction invariant | Implementation deferred to Phase 1–2 | `ADDRESSED` |
-| **M04-B** | `R06` | Added `STAGED -> COMMITTED -> AVAILABLE -> EXPIRED -> DELETED`, inherited `expires_at`, crash recovery, serialized inference commit checks | §8.2, §10 | Object-store/DB consistency pattern | Fault-injection tests in Phase 2–3 | `ADDRESSED` |
-| **M05** | `R08` | Moved D06 numeric sign-off to **Phase 0 exit**; added contention, isolation, compat, privacy-policy, and Phase 4 pre-test accuracy gates | §10, §12 | D06/D07 preserved | Numeric thresholds set at Phase 0 exit | `ADDRESSED` |
-| **M06-A** | `R02` | Split `keyframe-arrival->upload` vs. `motion-onset->upload`; clarified `(2s,4s]` warning band and recovery hysteresis | §4.2, §10 | Camera GOP variability | Lab tuning in Phase 4 | `ADDRESSED` |
-| **M06-B** | `R07` | Defined burst start, ongoing keepalive, hysteresis exit, quiet rearm window, and flapping/storm tests | §9.1, §10 | Provisional caps (D03) | Final numbers set in Phase 0 | `ADDRESSED` |
-| **M06-C** | Docs | Aligned header, decisions (D01–D07 `OWNER_APPROVED`), matrix, and PR #22 description | Header, §12, §14 | Git diff on PR #22 | None | `ADDRESSED` |
+| **M01** | `R01` | Added `SourceManager` admission control separating RTSP vs. live slots, preemption/throttling/fair resume, late-join SPS/PPS+IDR, credential/lease handling | §3.2, §10 | `internal/media/bridge.go:73-92, 304-325, 421-460, 476-528` | Implementation deferred to Phase 1 | `CLOSED` (document level) |
+| **M02** | `R03` | Defined per-camera decoder context isolation/reset, strict output correlation tuple, bounded fallback if shared process fails benchmark, contamination tests | §5.2, §10 | D04 preserved (Phase 0 benchmark) | ARM64 RSS/CPU unmeasured until Phase 0 | `CLOSED` (document level) |
+| **M03-A** | `R05` | Switched negotiation from `hello` field to WebSocket subprotocol (`nexsutra.gateway.v2` vs `v1`) with 2×2 compatibility matrix & fallback | §7.4, §10 | `server.go:377-390`, `parser.go:406-412` | Wire schema authored in Phase 2 | `CLOSED` (document level) |
+| **M03-B** | `R05` | Established mandatory common authoritative serialization invariant covering session/lease registry (`server.go:64-104, 347-375`), revocation, bindings, epochs, privacy policy, and snapshot availability; explicitly barred assuming PG row locks alone suffice; gated Phase 2 entry (**BLOCKED**) on reviewed contract | §7.3, §10, §13 | `internal/camera/gateway/server.go:64-104, 347-375` | Exact mechanism designed/reviewed in Phase 2 | `ADDRESSED` (proposed for closure) |
+| **M03-C** | `R05` | Added event idempotency scope, conflicting payload `409`, retry vs. terminal matrix, ambiguous status lookup, unconsumed-only replacement grants | §7.3, §10 | D02 preserved (direct mTLS HTTPS) | Implementation deferred to Phase 2 | `CLOSED` (document level) |
+| **M04-A** | `R06` | Bound `mask_policy_version` to snapshots & grants; discard queued stale snapshots; commit-time `MASK_POLICY_STALE` check | §7.3, §8.1, §10 | Fail-closed redaction invariant | Implementation deferred to Phase 1–2 | `CLOSED` (document level) |
+| **M04-B** | `R06` | Required authoritative serialized recheck of all 6 conditions before `COMMITTED -> AVAILABLE`, barred pre-`AVAILABLE` visibility/inference, mandated post-`AVAILABLE` reliable/idempotent inference enqueue, and added concurrency + crash-recovery test rows | §8.2, §10, §13 | Object-store/DB consistency invariant | Fault-injection tests implemented in Phase 2–3 | `ADDRESSED` (proposed for closure) |
+| **M05** | `R08` | Moved D06 numeric sign-off to **Phase 0 exit**; added contention, isolation, compat, privacy-policy, and Phase 4 pre-test accuracy gates | §10, §12 | D06/D07 preserved | Numeric thresholds set at Phase 0 exit | `CLOSED` (document level) |
+| **M06-A** | `R02` | Split `keyframe-arrival->upload` vs. `motion-onset->upload`; clarified `(2s,4s]` warning band and recovery hysteresis | §4.2, §10 | Camera GOP variability | Lab tuning in Phase 4 | `CLOSED` (document level) |
+| **M06-B** | `R07` | Defined burst start, ongoing keepalive, hysteresis exit, quiet rearm window, and flapping/storm tests | §9.1, §10 | Provisional caps (D03) | Final numbers set in Phase 0 | `CLOSED` (document level) |
+| **M06-C** | Docs | Aligned header, decisions (D01–D07 `OWNER_APPROVED`), matrix, and PR #22 description | Header, §12, §14 | Git diff on PR #22 | None | `CLOSED` (document level) |
 
 ### 14.2 Original Finding Traceability (`R01`–`R10`)
 
 | Finding | Status | Notes |
 |---|---|---|
-| **R01** | `ADDRESSED` (Round 2 `M01`) | Pending independent closure review |
-| **R02** | `ADDRESSED` (Round 2 `M06-A`) | Pending independent closure review |
-| **R03** | `ADDRESSED` (Round 2 `M02`) | Pending independent closure review |
+| **R01** | `CLOSED` (document level) | Preserved from Round 2 closure review (`M01`) |
+| **R02** | `CLOSED` (document level) | Preserved from Round 2 closure review (`M06-A`) |
+| **R03** | `CLOSED` (document level) | Preserved from Round 2 closure review (`M02`) |
 | **R04** | `CLOSED` (document level) | Preserved from Round 1 re-review |
-| **R05** | `ADDRESSED` (Round 2 `M03-A/B/C`) | Pending independent closure review |
-| **R06** | `ADDRESSED` (Round 2 `M04-A/B`) | Pending independent closure review |
-| **R07** | `ADDRESSED` (Round 2 `M06-B`) | Pending independent closure review |
-| **R08** | `ADDRESSED` (Round 2 `M05`) | Pending independent closure review |
+| **R05** | `ADDRESSED` (Round 4 `M03-B`) | Mandatory common serialization invariant & Phase 2 entry gate added; proposed for final independent closure review |
+| **R06** | `ADDRESSED` (Round 4 `M04-B`) | Serialized `COMMITTED -> AVAILABLE` recheck & post-`AVAILABLE` enqueue invariant added; proposed for final independent closure review |
+| **R07** | `CLOSED` (document level) | Preserved from Round 2 closure review (`M06-B`) |
+| **R08** | `CLOSED` (document level) | Preserved from Round 2 closure review (`M05`) |
 | **R09** | `CLOSED` (document level) | Preserved from Round 1 re-review |
 | **R10** | `CLOSED` (document level) | Preserved from Round 1 re-review |
