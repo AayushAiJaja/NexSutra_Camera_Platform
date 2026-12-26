@@ -237,6 +237,11 @@ func TestPhase2AMultiPodLiveWebSocket(t *testing.T) {
 		if status := websocket.CloseStatus(lErr); status != websocket.StatusCode(CloseCodeFenced) {
 			t.Fatalf("IT03: expected losing socket close status %d (FENCED), got status=%d err=%v", CloseCodeFenced, status, lErr)
 		}
+	} else if loserDialErr != nil {
+		// Reject arbitrary dial failures: losing client must have been explicitly fenced/closed.
+		if status := websocket.CloseStatus(loserDialErr); status != websocket.StatusCode(CloseCodeFenced) && !errors.Is(loserDialErr, ErrUnauthorized) {
+			t.Fatalf("IT03: losing client failed with unexpected non-fencing dial error: status=%d err=%v", status, loserDialErr)
+		}
 	}
 
 	// IT10: PostgreSQL outage before WebSocket upgrade MUST return HTTP 503 (never 401).
