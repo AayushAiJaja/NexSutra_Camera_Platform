@@ -142,16 +142,40 @@ func qualSendHB(ctx context.Context, conn *websocket.Conn, gwID, sessID string, 
 //   - selective dropping of PG wire NotificationResponse ('A') frames matching
 //     dropChannel so LISTEN/NOTIFY can be interrupted WITHOUT interrupting queries.
 type controlledPGProxy struct {
-	target      string
-	ln          net.Listener
-	mu          sync.Mutex
-	conns       map[net.Conn]struct{}
-	blocked     atomic.Bool
-	dropNotify  atomic.Bool
-	dropChannel string
-	droppedCnt  atomic.Int64
-	delivered   atomic.Int64
-	wg          sync.WaitGroup
+	target            string
+	ln                net.Listener
+	mu                sync.Mutex
+	conns             map[net.Conn]struct{}
+	blocked           atomic.Bool
+	dropNotify        atomic.Bool
+	dropChannel       string
+	droppedCnt        atomic.Int64
+	delivered         atomic.Int64
+	deliveredPayloads []string
+	droppedPayloads   []string
+	wg                sync.WaitGroup
+}
+
+func (p *controlledPGProxy) hasDeliveredPayload(want string) bool {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	for _, s := range p.deliveredPayloads {
+		if s == want {
+			return true
+		}
+	}
+	return false
+}
+
+func (p *controlledPGProxy) hasDroppedPayload(want string) bool {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	for _, s := range p.droppedPayloads {
+		if s == want {
+			return true
+		}
+	}
+	return false
 }
 
 func newControlledPGProxy(t *testing.T, target, dropChannel string) *controlledPGProxy {
@@ -275,11 +299,24 @@ func (p *controlledPGProxy) pipeServerToClient(src, dst net.Conn) {
 			if idx := bytes.IndexByte(rest, 0); idx > 0 {
 				channel := string(rest[:idx])
 				if channel == p.dropChannel {
+					// NotificationResponse body: [pid:4][channel\0][payload\0]
+					var payload string
+					if pRest := rest[idx+1:]; len(pRest) > 0 {
+						if pEnd := bytes.IndexByte(pRest, 0); pEnd >= 0 {
+							payload = string(pRest[:pEnd])
+						}
+					}
 					if p.dropNotify.Load() {
 						p.droppedCnt.Add(1)
+						p.mu.Lock()
+						p.droppedPayloads = append(p.droppedPayloads, payload)
+						p.mu.Unlock()
 						drop = true
 					} else {
 						p.delivered.Add(1)
+						p.mu.Lock()
+						p.deliveredPayloads = append(p.deliveredPayloads, payload)
+						p.mu.Unlock()
 					}
 				}
 			}
@@ -670,22 +707,53 @@ func TestPhase2AQualQ02ProductionListenerReconnect(t *testing.T) {
 
 	// 6. Restore notification delivery AND drop the old listener backend to force real reconnection!
 	proxy.dropNotify.Store(false)
-	deliveredBefore := proxy.delivered.Load()
+	if !proxy.hasDroppedPayload(gwID + ":2") {
+		t.Fatalf("Q02r: expected dropped notification payload %s:2", gwID)
+	}
+	reconnectStart := time.Now()
 	var terminated bool
 	if err := adminPool.QueryRow(ctx, `SELECT pg_terminate_backend($1)`, pid1).Scan(&terminated); err != nil || !terminated {
 		t.Fatalf("Q02r: failed to terminate old LISTEN backend pid=%d: terminated=%v err=%v", pid1, terminated, err)
 	}
 	pid2 := waitForListenerPID(t, ctx, adminPool, appNameA, pid1)
-	t.Logf("Q02r reconnected Server A LISTEN backend PID=%d (replaced PID=%d)", pid2, pid1)
+	reconnectElapsed := time.Since(reconnectStart)
+	t.Logf("Q02r reconnected Server A LISTEN backend PID=%d (replaced PID=%d) in %v", pid2, pid1, reconnectElapsed)
 
-	// 7. Establish new session on Server A (epoch 3), then trigger a genuine fence
-	// notification from Server B (epoch 4) and verify Server A receives & processes it.
+	// 7. Stop reconciliation-enabled Server A and start a fresh Server A2 using the
+	// exact same production StartSessionAuthority lifecycle and proxied poolA, but
+	// with ReconcileInterval=30s (>> 2s assertion timeout). This makes it impossible
+	// for periodic reconciliation to fence the obsolete session, conclusively proving
+	// that the reconnected LISTEN/NOTIFY callback drove the fencing!
+	stopStartA1 := time.Now()
+	stopA()
+	if stopDur := time.Since(stopStartA1); stopDur > 4*time.Second {
+		t.Fatalf("Q02r: bounded shutdown of srvA took too long: %v", stopDur)
+	}
+
+	srvA2, _ := NewServer(Config{Store: stA, ReconcileInterval: 30 * time.Second})
+	stopA2 := srvA2.StartSessionAuthority(ctx)
+	defer stopA2()
+	pid3 := waitForListenerPID(t, ctx, adminPool, appNameA, 0)
+	// Force one more real reconnect on srvA2 itself before the notification-only assertion.
+	reconn2Start := time.Now()
+	if err := adminPool.QueryRow(ctx, `SELECT pg_terminate_backend($1)`, pid3).Scan(&terminated); err != nil || !terminated {
+		t.Fatalf("Q02r: failed to terminate srvA2 LISTEN backend pid=%d: terminated=%v err=%v", pid3, terminated, err)
+	}
+	pid4 := waitForListenerPID(t, ctx, adminPool, appNameA, pid3)
+	reconn2Elapsed := time.Since(reconn2Start)
+	t.Logf("Q02r srvA2 (ReconcileInterval=30s) reconnected PID=%d (replaced PID=%d) in %v", pid4, pid3, reconn2Elapsed)
+
+	tsA2 := httptest.NewUnstartedServer(srvA2.Handler())
+	tsA2.TLS, _ = BuildServerTLSConfig(srvCert, caPool)
+	tsA2.StartTLS()
+	defer tsA2.Close()
+
 	tok3 := gwID + "-tok-3-333333333333333333333333"
 	tok4 := gwID + "-tok-4-444444444444444444444444"
 	saveTok(tok3)
 	saveTok(tok4)
 
-	connA3, _ := qualDialWS(t, ctx, httpClient, tsA.URL, tok3)
+	connA3, _ := qualDialWS(t, ctx, httpClient, tsA2.URL, tok3)
 	defer connA3.CloseNow()
 
 	startNotify := time.Now()
@@ -697,12 +765,13 @@ func TestPhase2AQualQ02ProductionListenerReconnect(t *testing.T) {
 	rCancel2()
 	notifyElapsed := time.Since(startNotify)
 	if status := websocket.CloseStatus(errA3); status != websocket.StatusCode(CloseCodeFenced) {
-		t.Fatalf("Q02r: expected reconnected listener to fence A3 with %d, got status=%d err=%v", CloseCodeFenced, status, errA3)
+		t.Fatalf("Q02r: expected reconnected notification-only listener to fence A3 with %d, got status=%d err=%v", CloseCodeFenced, status, errA3)
 	}
-	if proxy.delivered.Load() <= deliveredBefore {
-		t.Fatalf("Q02r: expected notification to be delivered after reconnect, delivered=%d", proxy.delivered.Load())
+	wantPayload := gwID + ":4"
+	if !proxy.hasDeliveredPayload(wantPayload) {
+		t.Fatalf("Q02r: expected delivered notification payload %q on reconnected listener", wantPayload)
 	}
-	t.Logf("Q02r post-reconnect LISTEN/NOTIFY fencing latency: %v (delivered=%d)", notifyElapsed, proxy.delivered.Load()-deliveredBefore)
+	t.Logf("Q02r latencies: reconciliation_fallback=%v listener_reconnect=%v (srvA2=%v) notification_driven_fencing=%v (payload=%s)", elapsed, reconnectElapsed, reconn2Elapsed, notifyElapsed, wantPayload)
 
 	// 8. Delayed/duplicate obsolete notification (epoch 2) MUST NOT fence winning epoch-4 session.
 	srvB.HandleSessionFence(gwID, 2)
@@ -714,7 +783,7 @@ func TestPhase2AQualQ02ProductionListenerReconnect(t *testing.T) {
 
 	// 9. Bounded shutdown releases resources cleanly.
 	stopStart := time.Now()
-	stopA()
+	stopA2()
 	stopB()
 	if stopDur := time.Since(stopStart); stopDur > 4*time.Second {
 		t.Fatalf("Q02r: bounded shutdown took too long: %v", stopDur)
