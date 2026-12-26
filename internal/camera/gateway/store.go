@@ -263,12 +263,14 @@ func (m *MemoryStore) RotateCredential(_ context.Context, gatewayID string, expe
 	}
 	now := time.Now().UTC()
 	if revokePrevious {
+		var revokedFPs []string
 		for fp, c := range m.credentials {
 			if c.GatewayID == gatewayID && c.State == "active" {
 				c.State = "revoked"
 				t := now
 				c.RevokedAt = &t
 				m.credentials[fp] = c
+				revokedFPs = append(revokedFPs, fp)
 			}
 		}
 		for h, tok := range m.tokens {
@@ -276,6 +278,18 @@ func (m *MemoryStore) RotateCredential(_ context.Context, gatewayID string, expe
 				t := now
 				tok.ConsumedAt = &t
 				m.tokens[h] = tok
+			}
+		}
+		if cur, ok := m.sessions[gatewayID]; ok {
+			for _, rfp := range revokedFPs {
+				if cur.CertFingerprintSHA256 == rfp {
+					cur.AuthEpoch++
+					cur.LeaseUntil = time.Time{}
+					cur.Tombstoned = true
+					cur.UpdatedAt = now
+					m.sessions[gatewayID] = cur
+					break
+				}
 			}
 		}
 	}
@@ -322,6 +336,13 @@ func (m *MemoryStore) RevokeCredential(_ context.Context, gatewayID string, expe
 			tok.ConsumedAt = &t
 			m.tokens[h] = tok
 		}
+	}
+	if cur, ok := m.sessions[gatewayID]; ok && cur.CertFingerprintSHA256 == fingerprint {
+		cur.AuthEpoch++
+		cur.LeaseUntil = time.Time{}
+		cur.Tombstoned = true
+		cur.UpdatedAt = now
+		m.sessions[gatewayID] = cur
 	}
 	audit.TenantID = rec.TenantID
 	audit.SiteID = rec.SiteID

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -128,11 +129,73 @@ func (s *PostgresStore) RotateCredential(ctx context.Context, gatewayID string, 
 	audit.TenantID = existingTenant
 	audit.SiteID = existingSite
 	if revokePrevious {
-		if _, err := tx.Exec(ctx, `UPDATE gateway_credentials SET state = 'revoked', revoked_at = now(), updated_at = now() WHERE gateway_id = $1 AND state = 'active'`, gatewayID); err != nil {
+		// Rank 1: lock all active credentials for this gateway deterministically and capture revoked fingerprints (F04).
+		rows, err := tx.Query(ctx, `
+			SELECT cert_fingerprint_sha256
+			FROM gateway_credentials
+			WHERE gateway_id = $1 AND state = 'active'
+			ORDER BY credential_version ASC
+			FOR UPDATE
+		`, gatewayID)
+		if err != nil {
 			return CredentialRecord{}, err
 		}
-		if _, err := tx.Exec(ctx, `UPDATE gateway_connection_tokens SET consumed_at = now() WHERE gateway_id = $1 AND consumed_at IS NULL`, gatewayID); err != nil {
+		var revokedFPs []string
+		for rows.Next() {
+			var fp string
+			if err := rows.Scan(&fp); err != nil {
+				rows.Close()
+				return CredentialRecord{}, err
+			}
+			revokedFPs = append(revokedFPs, fp)
+		}
+		rows.Close()
+		if err := rows.Err(); err != nil {
 			return CredentialRecord{}, err
+		}
+		// Rank 2: lock tokens deterministically.
+		if _, err := tx.Exec(ctx, `
+			SELECT token_hash FROM gateway_connection_tokens
+			WHERE gateway_id = $1 AND consumed_at IS NULL
+			ORDER BY token_hash ASC
+			FOR UPDATE
+		`, gatewayID); err != nil {
+			return CredentialRecord{}, err
+		}
+		// Rank 3: lock active session if present.
+		var activeFP string
+		sessErr := tx.QueryRow(ctx, `SELECT cert_fingerprint_sha256 FROM gateway_active_sessions WHERE gateway_id = $1 FOR UPDATE`, gatewayID).Scan(&activeFP)
+		if sessErr != nil && !errors.Is(sessErr, pgx.ErrNoRows) {
+			return CredentialRecord{}, sessErr
+		}
+		// Sample decision timestamp AFTER acquiring all locks (F05).
+		ts, err := decisionTimestamp(ctx, tx)
+		if err != nil {
+			return CredentialRecord{}, err
+		}
+		if _, err := tx.Exec(ctx, `UPDATE gateway_credentials SET state = 'revoked', revoked_at = $2, updated_at = $2 WHERE gateway_id = $1 AND state = 'active'`, gatewayID, ts); err != nil {
+			return CredentialRecord{}, err
+		}
+		if _, err := tx.Exec(ctx, `UPDATE gateway_connection_tokens SET consumed_at = $2, reserved_at = NULL, reserved_by = NULL WHERE gateway_id = $1 AND consumed_at IS NULL`, gatewayID, ts); err != nil {
+			return CredentialRecord{}, err
+		}
+		// Atomically fence session ONLY if its fingerprint is in revokedFPs (never newly issued cred; F03/F04).
+		for _, rfp := range revokedFPs {
+			if activeFP == rfp {
+				var newEpoch int64
+				if err := tx.QueryRow(ctx, `
+					UPDATE gateway_active_sessions
+					SET auth_epoch = auth_epoch + 1, lease_until = '-infinity', updated_at = $2
+					WHERE gateway_id = $1
+					RETURNING auth_epoch
+				`, gatewayID, ts).Scan(&newEpoch); err != nil {
+					return CredentialRecord{}, err
+				}
+				if _, err := tx.Exec(ctx, `SELECT pg_notify($1, $2)`, SessionFenceNotifyChannel, fmt.Sprintf("%s:%d", gatewayID, newEpoch)); err != nil {
+					return CredentialRecord{}, err
+				}
+				break
+			}
 		}
 	}
 	next.GatewayID = gatewayID
@@ -199,16 +262,51 @@ func (s *PostgresStore) RevokeCredential(ctx context.Context, gatewayID string, 
 	if rec.CredentialVersion != expectedVersion {
 		return CredentialRecord{}, ErrStaleRevision
 	}
-	var revokedAt time.Time
-	if err := tx.QueryRow(ctx, `
-		UPDATE gateway_credentials SET state = 'revoked', revoked_at = now(), updated_at = now()
-		WHERE gateway_id = $1 AND cert_fingerprint_sha256 = $2
-		RETURNING revoked_at
-	`, gatewayID, fingerprint).Scan(&revokedAt); err != nil {
+	// Rank 2: lock tokens for this fingerprint deterministically.
+	if _, err := tx.Exec(ctx, `
+		SELECT token_hash FROM gateway_connection_tokens
+		WHERE gateway_id = $1 AND cert_fingerprint_sha256 = $2 AND consumed_at IS NULL
+		ORDER BY token_hash ASC
+		FOR UPDATE
+	`, gatewayID, fingerprint); err != nil {
 		return CredentialRecord{}, err
 	}
-	if _, err := tx.Exec(ctx, `UPDATE gateway_connection_tokens SET consumed_at = now() WHERE gateway_id = $1 AND cert_fingerprint_sha256 = $2 AND consumed_at IS NULL`, gatewayID, fingerprint); err != nil {
+	// Rank 3: lock active session if present.
+	var activeFP string
+	sessErr := tx.QueryRow(ctx, `SELECT cert_fingerprint_sha256 FROM gateway_active_sessions WHERE gateway_id = $1 FOR UPDATE`, gatewayID).Scan(&activeFP)
+	if sessErr != nil && !errors.Is(sessErr, pgx.ErrNoRows) {
+		return CredentialRecord{}, sessErr
+	}
+	// Sample decision timestamp AFTER acquiring all locks (F05).
+	ts, err := decisionTimestamp(ctx, tx)
+	if err != nil {
 		return CredentialRecord{}, err
+	}
+	var revokedAt time.Time
+	if err := tx.QueryRow(ctx, `
+		UPDATE gateway_credentials SET state = 'revoked', revoked_at = $3, updated_at = $3
+		WHERE gateway_id = $1 AND cert_fingerprint_sha256 = $2
+		RETURNING revoked_at
+	`, gatewayID, fingerprint, ts).Scan(&revokedAt); err != nil {
+		return CredentialRecord{}, err
+	}
+	if _, err := tx.Exec(ctx, `UPDATE gateway_connection_tokens SET consumed_at = $3, reserved_at = NULL, reserved_by = NULL WHERE gateway_id = $1 AND cert_fingerprint_sha256 = $2 AND consumed_at IS NULL`, gatewayID, fingerprint, ts); err != nil {
+		return CredentialRecord{}, err
+	}
+	// Atomically fence session ONLY if its fingerprint matches the revoked credential (F03).
+	if sessErr == nil && activeFP == fingerprint {
+		var newEpoch int64
+		if err := tx.QueryRow(ctx, `
+			UPDATE gateway_active_sessions
+			SET auth_epoch = auth_epoch + 1, lease_until = '-infinity', updated_at = $2
+			WHERE gateway_id = $1
+			RETURNING auth_epoch
+		`, gatewayID, ts).Scan(&newEpoch); err != nil {
+			return CredentialRecord{}, err
+		}
+		if _, err := tx.Exec(ctx, `SELECT pg_notify($1, $2)`, SessionFenceNotifyChannel, fmt.Sprintf("%s:%d", gatewayID, newEpoch)); err != nil {
+			return CredentialRecord{}, err
+		}
 	}
 	rec.State = "revoked"
 	rec.RevokedAt = &revokedAt

@@ -15,6 +15,7 @@ type ActiveSessionRecord struct {
 	AuthEpoch             int64
 	Subprotocol           string
 	LeaseUntil            time.Time
+	Tombstoned            bool // True when PostgreSQL lease_until is '-infinity' (F07)
 	ConnectedAt           time.Time
 	UpdatedAt             time.Time
 }
@@ -100,7 +101,7 @@ func (m *MemoryStore) ActivateSession(_ context.Context, tokenHash [32]byte, rec
 		return ActiveSessionRecord{}, ErrUnauthorized
 	}
 	res, ok := m.reservations[tokenHash]
-	if !ok || res.by != rec.SessionID {
+	if !ok || res.by != rec.SessionID || !res.at.After(now.Add(-DefaultTokenReservationTTL)) {
 		return ActiveSessionRecord{}, ErrUnauthorized
 	}
 	tok.ConsumedAt = &now
@@ -140,7 +141,7 @@ func (m *MemoryStore) ExtendSessionLease(_ context.Context, gatewayID, sessionID
 		return ActiveSessionRecord{}, ErrUnauthorized
 	}
 	cur, ok := m.sessions[gatewayID]
-	if !ok || cur.SessionID != sessionID || cur.CertFingerprintSHA256 != fingerprint || !now.Before(cur.LeaseUntil) {
+	if !ok || cur.Tombstoned || cur.SessionID != sessionID || cur.CertFingerprintSHA256 != fingerprint || !now.Before(cur.LeaseUntil) {
 		return ActiveSessionRecord{}, ErrUnauthorized
 	}
 	cur.LeaseUntil = now.Add(leaseTTL)
@@ -166,6 +167,7 @@ func (m *MemoryStore) FenceSession(_ context.Context, gatewayID, sessionID strin
 	m.ensureSessionsLocked()
 	if cur, ok := m.sessions[gatewayID]; ok && cur.SessionID == sessionID {
 		cur.LeaseUntil = time.Time{} // Tombstone — row NEVER deleted
+		cur.Tombstoned = true
 		cur.UpdatedAt = m.memNowLocked()
 		m.sessions[gatewayID] = cur
 	}
@@ -181,6 +183,7 @@ func (m *MemoryStore) FenceGatewayCredentialSession(_ context.Context, gatewayID
 			cur.AuthEpoch++
 		}
 		cur.LeaseUntil = time.Time{} // Tombstone — row NEVER deleted
+		cur.Tombstoned = true
 		cur.UpdatedAt = m.memNowLocked()
 		m.sessions[gatewayID] = cur
 	}
