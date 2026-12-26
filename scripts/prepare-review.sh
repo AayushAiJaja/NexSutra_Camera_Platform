@@ -50,6 +50,7 @@ cleanup_worktree() {
   local wt_path="$1"
   [[ -n "$wt_path" ]] || die "--cleanup requires a worktree path"
   local wt_real="$wt_path"
+  local allow_sidecar=0
   if [[ -e "$wt_path" ]]; then
     wt_real="$(cd "$wt_path" && pwd -P)"
     if ! git worktree list --porcelain | grep -Fqx "worktree $wt_real" && \
@@ -58,20 +59,35 @@ cleanup_worktree() {
     fi
     git worktree remove --force "$wt_real"
     printf 'Removed review worktree: %s\n' "$wt_real"
+    allow_sidecar=1
   else
-    printf 'Worktree path does not exist: %s\n' "$wt_path" >&2
-  fi
-  for suffix in ".prompt.md" ".report.md"; do
-    local sidecar="${wt_path}${suffix}"
-    local sidecar_real="${wt_real}${suffix}"
-    if [[ -f "$sidecar_real" ]]; then
-      rm -f "$sidecar_real"
-      printf 'Removed: %s\n' "$sidecar_real"
-    elif [[ -f "$sidecar" ]]; then
-      rm -f "$sidecar"
-      printf 'Removed: %s\n' "$sidecar"
+    # Only remove orphaned sidecars when the path unambiguously matches this
+    # repository's generated /tmp/nex-review-<repo>-<short-sha> naming format.
+    local repo_root repo_name base_name dir_name
+    repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || die "Not inside a Git repository"
+    repo_name="$(repo_name_from_root "$repo_root")"
+    dir_name="$(dirname "$wt_path")"
+    base_name="$(basename "$wt_path")"
+    if [[ ( "$dir_name" == "/tmp" || "$dir_name" == "/private/tmp" ) && "$base_name" =~ ^nex-review-${repo_name}-[0-9a-f]{7,40}$ ]]; then
+      printf 'Worktree path does not exist (matched generated review prefix for %s): %s\n' "$repo_name" "$wt_path" >&2
+      allow_sidecar=1
+    else
+      die "Worktree path does not exist and does not match a generated review path for '$repo_name': $wt_path"
     fi
-  done
+  fi
+  if [[ "$allow_sidecar" -eq 1 ]]; then
+    for suffix in ".prompt.md" ".report.md"; do
+      local sidecar="${wt_path}${suffix}"
+      local sidecar_real="${wt_real}${suffix}"
+      if [[ -f "$sidecar_real" ]]; then
+        rm -f "$sidecar_real"
+        printf 'Removed: %s\n' "$sidecar_real"
+      elif [[ -f "$sidecar" ]]; then
+        rm -f "$sidecar"
+        printf 'Removed: %s\n' "$sidecar"
+      fi
+    done
+  fi
 }
 
 if [[ $# -eq 0 ]]; then
