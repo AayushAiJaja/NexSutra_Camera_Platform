@@ -1,26 +1,30 @@
 #!/usr/bin/env bash
 # Generic, model-agnostic helper to prepare an isolated detached Git worktree
 # and print a NEAF-aligned independent review prompt ready to paste into any
-# second LLM model or human reviewer. (Read-only review is a procedural mandate
-# in the prompt; git worktree add --detach does not enforce OS read-only perms.)
+# second LLM model or human reviewer. Reviews are stored locally in Git via
+# refs/notes/reviews without mutating the candidate commit SHA or working tree.
+# (Read-only source/tree review is a procedural mandate; git worktree add
+# --detach does not enforce OS read-only perms.)
 #
 # Usage:
 #   scripts/prepare-review.sh <base-sha> <candidate-sha> [options]
+#   scripts/prepare-review.sh --show-review <candidate-sha>
 #   scripts/prepare-review.sh --cleanup <worktree-path>
 #
 # Options:
-#   --prev <sha>       Previously reviewed candidate SHA (prints incremental delta)
-#   --spec <path>      Authoritative specification / contract / PR scope path
-#   --risk <tier>      LOW | MEDIUM | HIGH (default: MEDIUM)
-#   --dir <path>       Custom detached worktree path (default: /tmp/nex-review-<repo>-<short-sha>)
-#   --allow-dirty      Allow running when the current repo working tree has uncommitted changes
-#   --cleanup <path>   Remove a previously created detached review worktree and exit
-#   -h, --help         Show this help text
+#   --prev <sha>          Previously reviewed candidate SHA (prints incremental delta)
+#   --spec <path>         Authoritative specification / contract / PR scope path
+#   --risk <tier>         LOW | MEDIUM | HIGH (default: MEDIUM)
+#   --dir <path>          Custom detached worktree path (default: /tmp/nex-review-<repo>-<short-sha>)
+#   --allow-dirty         Allow running when the current repo working tree has uncommitted changes
+#   --show-review <sha>   Print the review stored in refs/notes/reviews for <sha> and exit
+#   --cleanup <path>      Remove a previously created detached review worktree and exit
+#   -h, --help            Show this help text
 
 set -euo pipefail
 
 usage() {
-  sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 die() {
@@ -52,6 +56,15 @@ fi
 
 if [[ "$1" == "-h" || "$1" == "--help" ]]; then
   usage
+  exit 0
+fi
+
+if [[ "$1" == "--show-review" ]]; then
+  [[ $# -eq 2 ]] || die "--show-review expects exactly one commit SHA/ref"
+  SHOW_FULL="$(git rev-parse --verify "${2}^{commit}" 2>/dev/null)" || die "Invalid commit ref: $2"
+  if ! git notes --ref=reviews show "$SHOW_FULL"; then
+    die "No review note found in refs/notes/reviews for $SHOW_FULL"
+  fi
   exit 0
 fi
 
@@ -205,7 +218,8 @@ SPEC_LINE="${SPEC_PATH:-NOT_SPECIFIED (inspect repo docs/PR scope directly)}"
 
 cat <<EOF
 You are an independent, strictly READ-ONLY reviewer (builder != reviewer).
-Do NOT modify files, create commits, push branches, merge, or approve on behalf of the human owner.
+Do NOT modify source/test files, create commits, push branches, merge, or approve on behalf of the human owner.
+The ONLY permitted local Git write is attaching your review report via \`git notes --ref=reviews\` on the exact reviewed commit SHA (never modifying the branch or candidate SHA).
 
 === Review Subject ===
 - Repository: ${REPO_NAME}
@@ -251,6 +265,20 @@ only be populated under the primary repo root rather than the detached worktree)
    - Checks actually executed vs unrun, strictly labeled: PASS | FAIL | INCONCLUSIVE | NOT_RUN
    - Explicit distinction between candidate regressions, pre-existing baseline failures, and environment limits
    - Items requiring explicit human owner decision and residual risks (no pilot/production claims from synthetic tests)
+
+=== Save Review Directly to Local Git (refs/notes/reviews) ===
+Attach your complete review report to the exact reviewed commit SHA so the
+builder agent and operator can read it directly from Git without changing HEAD:
+
+  git -C "${REPO_ROOT}" notes --ref=reviews add -f -F - ${CANDIDATE_FULL} <<'REVIEW_EOF'
+  <paste your complete review report here>
+  REVIEW_EOF
+
+Fallback: if your sandbox cannot write to "${REPO_ROOT}/.git", print the full
+review report to stdout and note \`NOTE_WRITE_BLOCKED\`. Do NOT edit any files.
+
+=== Read Review Back From Local Git (Builder / Operator) ===
+scripts/prepare-review.sh --show-review ${CANDIDATE_FULL}
 
 === Cleanup When Review Completes (Run By Operator, Not Sandboxed Reviewer) ===
 scripts/prepare-review.sh --cleanup "${WT_DIR}"
