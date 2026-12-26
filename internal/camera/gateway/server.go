@@ -350,7 +350,9 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 	})
 	if err != nil {
 		if hasSessionReg {
-			_ = reg.ReleaseConnectionTokenReservation(context.Background(), tokHash, sessID)
+			relCtx, relCancel := context.WithTimeout(context.Background(), 3*time.Second)
+			_ = reg.ReleaseConnectionTokenReservation(relCtx, tokHash, sessID)
+			relCancel()
 		}
 		return
 	}
@@ -398,7 +400,9 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 
 	defer func() {
 		if hasSessionReg {
-			_ = reg.FenceSession(context.Background(), peer.GatewayID, sess.sessionID)
+			fCtx, fCancel := context.WithTimeout(context.Background(), 3*time.Second)
+			_ = reg.FenceSession(fCtx, peer.GatewayID, sess.sessionID)
+			fCancel()
 		}
 		s.mu.Lock()
 		if s.sessions[peer.GatewayID] == sess {
@@ -885,6 +889,11 @@ func (s *Server) handleRotateCredential(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	if req.RevokePreviousImmediately {
+		if reg, ok := s.cfg.Store.(SessionRegistry); ok {
+			if active, err := reg.GetActiveSession(r.Context(), gatewayID); err == nil {
+				_ = reg.FenceGatewayCredentialSession(r.Context(), gatewayID, active.CertFingerprintSHA256)
+			}
+		}
 		s.RevokeGatewaySession(r.Context(), gatewayID, "rotated")
 	}
 	s.respondWithIdempotency(w, r, actor.ActorID, "rotate_credential", idem, body, http.StatusOK, rec.ToResponse(signed.CertPEM))

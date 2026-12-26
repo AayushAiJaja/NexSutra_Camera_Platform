@@ -33,12 +33,6 @@ type SessionRegistry interface {
 
 var _ SessionRegistry = (*MemoryStore)(nil)
 
-type memSessionState struct {
-	sessions     map[string]ActiveSessionRecord
-	reservations map[[32]byte]memReservation
-	nowFn        func() time.Time
-}
-
 type memReservation struct {
 	by string
 	at time.Time
@@ -142,7 +136,7 @@ func (m *MemoryStore) ExtendSessionLease(_ context.Context, gatewayID, sessionID
 	now := m.memNowLocked()
 
 	cred, ok := m.credentials[fingerprint]
-	if !ok || cred.GatewayID != gatewayID || cred.State != "active" {
+	if !ok || cred.GatewayID != gatewayID || cred.State != "active" || now.Before(cred.NotBefore) || !now.Before(cred.NotAfter) {
 		return ActiveSessionRecord{}, ErrUnauthorized
 	}
 	cur, ok := m.sessions[gatewayID]

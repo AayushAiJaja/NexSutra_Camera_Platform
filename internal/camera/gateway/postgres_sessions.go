@@ -211,13 +211,14 @@ func (s *PostgresStore) ExtendSessionLease(ctx context.Context, gatewayID, sessi
 		return ActiveSessionRecord{}, err
 	}
 	var credState string
+	var notBefore, notAfter time.Time
 	err = tx.QueryRow(ctx, `
-		SELECT state FROM gateway_credentials
+		SELECT state, not_before, not_after FROM gateway_credentials
 		WHERE gateway_id = $1 AND cert_fingerprint_sha256 = $2
 		ORDER BY credential_version ASC
 		FOR UPDATE
-	`, gatewayID, fingerprint).Scan(&credState)
-	if err != nil || credState != "active" {
+	`, gatewayID, fingerprint).Scan(&credState, &notBefore, &notAfter)
+	if err != nil || credState != "active" || ts.Before(notBefore) || !ts.Before(notAfter) {
 		return ActiveSessionRecord{}, ErrUnauthorized
 	}
 

@@ -16,7 +16,7 @@ func seedTestCredAndToken(t *testing.T, st *MemoryStore, gwID, fp string, ver in
 		CredentialVersion:     ver,
 		CertFingerprintSHA256: fp,
 		SerialNumber:          "ser-" + fp,
-		SANURI:                "spiffe://nexsutra/gateway/" + gwID,
+		SANURI:                "urn:nexsutra:gateway:" + gwID,
 		State:                 "active",
 		NotBefore:             now.Add(-time.Hour),
 		NotAfter:              now.Add(24 * time.Hour),

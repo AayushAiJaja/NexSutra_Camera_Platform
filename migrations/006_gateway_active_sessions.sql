@@ -9,7 +9,7 @@
 CREATE TABLE IF NOT EXISTS gateway_active_sessions (
     gateway_id               TEXT PRIMARY KEY,
     session_id               TEXT NOT NULL,
-    cert_fingerprint_sha256  TEXT NOT NULL,
+    cert_fingerprint_sha256  TEXT NOT NULL CHECK (char_length(cert_fingerprint_sha256) = 64 AND cert_fingerprint_sha256 ~ '^[0-9a-f]{64}$'),
     auth_epoch               BIGINT NOT NULL DEFAULT 1 CHECK (auth_epoch >= 1),
     subprotocol              TEXT NOT NULL CHECK (subprotocol IN ('nexsutra.gateway.v1', 'nexsutra.gateway.v2')),
     lease_until              TIMESTAMPTZ NOT NULL,
