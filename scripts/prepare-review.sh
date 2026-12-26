@@ -17,7 +17,6 @@
 #   --prev <sha>               Previously reviewed candidate SHA (prints incremental delta)
 #   --spec <path>              Authoritative specification / contract / PR scope path
 #   --risk <tier>              LOW | MEDIUM | HIGH (default: MEDIUM)
-#   --dir <path>               Custom detached worktree path (default: /tmp/nex-review-<repo>-<short-sha>)
 #   --print                    Also print the full generated prompt to stdout
 #   --allow-dirty              Allow running when the current repo working tree has uncommitted changes
 #   --attach-review <sha> [f]  Attach a review report file (default .report.md or stdin) to refs/notes/reviews
@@ -28,7 +27,7 @@
 set -euo pipefail
 
 usage() {
-  sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 die() {
@@ -176,7 +175,6 @@ shift 2
 PREV_REF=""
 SPEC_PATH=""
 RISK_TIER="MEDIUM"
-WT_DIR=""
 PRINT_FULL=0
 ALLOW_DIRTY=0
 
@@ -195,11 +193,6 @@ while [[ $# -gt 0 ]]; do
     --risk)
       [[ $# -ge 2 ]] || die "--risk requires LOW, MEDIUM, or HIGH"
       RISK_TIER="$2"
-      shift 2
-      ;;
-    --dir)
-      [[ $# -ge 2 ]] || die "--dir requires a directory path"
-      WT_DIR="$2"
       shift 2
       ;;
     --print)
@@ -250,9 +243,7 @@ if [[ -n "$PREV_REF" ]]; then
 fi
 
 CANDIDATE_SHORT="${CANDIDATE_FULL:0:7}"
-if [[ -z "$WT_DIR" ]]; then
-  WT_DIR="$(default_prefix "$REPO_NAME" "$CANDIDATE_SHORT")"
-fi
+WT_DIR="$(default_prefix "$REPO_NAME" "$CANDIDATE_SHORT")"
 
 # Create or reuse detached review worktree safely.
 if [[ -e "$WT_DIR" ]]; then
