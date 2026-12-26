@@ -458,7 +458,33 @@ func (s *PostgresStore) FenceGatewayCredentialSession(ctx context.Context, gatew
 // and invokes onFence(gatewayID, authEpoch) on every cross-pod fence notification (F01).
 // Automatically reconnects with bounded backoff until ctx is cancelled.
 func (s *PostgresStore) StartSessionFenceListener(ctx context.Context, onFence func(gatewayID string, authEpoch int64)) {
+	_ = s.StartSessionFenceListenerWithReconnect(ctx, onFence, nil)
+}
+
+// StartSessionFenceListenerWithReconnect subscribes to LISTEN gateway_session_fence,
+// invokes onFence for every fence notification, invokes onReconnect after establishing
+// (or re-establishing) the subscription so callers can reconcile missed notifications,
+// and closes the returned channel once the listener has released its connection and exited (F01).
+func (s *PostgresStore) StartSessionFenceListenerWithReconnect(ctx context.Context, onFence func(gatewayID string, authEpoch int64), onReconnect func()) <-chan struct{} {
+	done := make(chan struct{})
 	go func() {
+		defer close(done)
+		waitBackoff := func(backoff time.Duration) (time.Duration, bool) {
+			timer := time.NewTimer(backoff)
+			defer timer.Stop()
+			select {
+			case <-ctx.Done():
+				return backoff, false
+			case <-timer.C:
+				if backoff < 2*time.Second {
+					backoff *= 2
+					if backoff > 2*time.Second {
+						backoff = 2 * time.Second
+					}
+				}
+				return backoff, true
+			}
+		}
 		backoff := 100 * time.Millisecond
 		for {
 			if ctx.Err() != nil {
@@ -466,21 +492,24 @@ func (s *PostgresStore) StartSessionFenceListener(ctx context.Context, onFence f
 			}
 			conn, err := s.pool.Acquire(ctx)
 			if err != nil {
-				select {
-				case <-ctx.Done():
+				var ok bool
+				if backoff, ok = waitBackoff(backoff); !ok {
 					return
-				case <-time.After(backoff):
-					if backoff < 2*time.Second {
-						backoff *= 2
-					}
-					continue
 				}
+				continue
 			}
-			backoff = 100 * time.Millisecond
 			_, err = conn.Exec(ctx, `LISTEN `+SessionFenceNotifyChannel)
 			if err != nil {
 				conn.Release()
+				var ok bool
+				if backoff, ok = waitBackoff(backoff); !ok {
+					return
+				}
 				continue
+			}
+			backoff = 100 * time.Millisecond
+			if onReconnect != nil {
+				onReconnect()
 			}
 			for {
 				n, err := conn.Conn().WaitForNotification(ctx)
@@ -491,10 +520,20 @@ func (s *PostgresStore) StartSessionFenceListener(ctx context.Context, onFence f
 					onFence(gwID, epoch)
 				}
 			}
-			_, _ = conn.Exec(context.Background(), `UNLISTEN `+SessionFenceNotifyChannel)
+			unlistenCtx, unlistenCancel := context.WithTimeout(context.Background(), 2*time.Second)
+			_, _ = conn.Exec(unlistenCtx, `UNLISTEN `+SessionFenceNotifyChannel)
+			unlistenCancel()
 			conn.Release()
+			if ctx.Err() != nil {
+				return
+			}
+			var ok bool
+			if backoff, ok = waitBackoff(backoff); !ok {
+				return
+			}
 		}
 	}()
+	return done
 }
 
 func parseFencePayload(payload string) (string, int64, bool) {

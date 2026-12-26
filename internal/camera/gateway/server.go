@@ -56,6 +56,9 @@ type Config struct {
 	SessionLease      time.Duration
 	MaxChildren       int
 	IdempotencyTTL    time.Duration
+	// ReconcileInterval bounds periodic reconciliation of local active sessions
+	// against the authoritative SessionRegistry (F01). Defaults to 15s.
+	ReconcileInterval time.Duration
 	// OnSessionMessage is an optional observer for sanitized session telemetry
 	// (gatewayID, sessionID, messageType). Never receives payloads or tokens.
 	OnSessionMessage func(gatewayID, sessionID, msgType string)
@@ -99,10 +102,11 @@ func (s *activeSession) leaseExpired(now time.Time) bool {
 
 // Server serves /gateway/v1/* (mTLS) and /gateway/admin/v1/* (admin auth).
 type Server struct {
-	cfg      Config
-	now      func() time.Time
-	mu       sync.Mutex
-	sessions map[string]*activeSession
+	cfg        Config
+	now        func() time.Time
+	mu         sync.Mutex
+	sessions   map[string]*activeSession
+	fenceEpoch map[string]int64 // monotonic per-gateway fence high-water mark (F02)
 
 	gwEnrollLimiters  map[string]*rate.Limiter
 	ipEnrollLimiters  map[string]*rate.Limiter
@@ -131,14 +135,138 @@ func NewServer(cfg Config) (*Server, error) {
 	if cfg.IdempotencyTTL <= 0 {
 		cfg.IdempotencyTTL = 24 * time.Hour
 	}
+	if cfg.ReconcileInterval <= 0 {
+		cfg.ReconcileInterval = 15 * time.Second
+	}
 	return &Server{
 		cfg:               cfg,
 		now:               cfg.Now,
 		sessions:          make(map[string]*activeSession),
+		fenceEpoch:        make(map[string]int64),
 		gwEnrollLimiters:  make(map[string]*rate.Limiter),
 		ipEnrollLimiters:  make(map[string]*rate.Limiter),
 		gwConnectLimiters: make(map[string]*rate.Limiter),
 	}, nil
+}
+
+// StartSessionAuthority starts cross-pod LISTEN/NOTIFY fencing (when backed by
+// PostgresStore) and bounded periodic reconciliation of local sessions against
+// the authoritative SessionRegistry (F01). The returned stop function cancels
+// background loops and waits boundedly for release.
+func (s *Server) StartSessionAuthority(ctx context.Context) func() {
+	reg, ok := s.cfg.Store.(SessionRegistry)
+	if !ok {
+		return func() {}
+	}
+	authCtx, cancel := context.WithCancel(ctx)
+	var listenerDone <-chan struct{}
+	if fl, ok := s.cfg.Store.(interface {
+		StartSessionFenceListenerWithReconnect(ctx context.Context, onFence func(gatewayID string, authEpoch int64), onReconnect func()) <-chan struct{}
+	}); ok {
+		listenerDone = fl.StartSessionFenceListenerWithReconnect(authCtx, s.HandleSessionFence, func() {
+			rCtx, rCancel := context.WithTimeout(authCtx, 3*time.Second)
+			s.ReconcileLocalSessions(rCtx)
+			rCancel()
+		})
+	}
+	reconcileDone := make(chan struct{})
+	go func() {
+		defer close(reconcileDone)
+		ticker := time.NewTicker(s.cfg.ReconcileInterval)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-authCtx.Done():
+				return
+			case <-ticker.C:
+				rCtx, rCancel := context.WithTimeout(authCtx, 3*time.Second)
+				s.ReconcileLocalSessions(rCtx)
+				rCancel()
+			}
+		}
+	}()
+	_ = reg
+	return func() {
+		cancel()
+		wait := func(ch <-chan struct{}) {
+			if ch == nil {
+				return
+			}
+			timer := time.NewTimer(3 * time.Second)
+			defer timer.Stop()
+			select {
+			case <-ch:
+			case <-timer.C:
+			}
+		}
+		wait(listenerDone)
+		wait(reconcileDone)
+	}
+}
+
+// ReconcileLocalSessions validates every locally registered WebSocket session
+// against the authoritative SessionRegistry and terminates any session that is
+// missing, tombstoned, superseded, expired, or unreachable (fail-closed; F01).
+func (s *Server) ReconcileLocalSessions(ctx context.Context) {
+	reg, ok := s.cfg.Store.(SessionRegistry)
+	if !ok {
+		return
+	}
+	s.mu.Lock()
+	snapshot := make([]*activeSession, 0, len(s.sessions))
+	for _, sess := range s.sessions {
+		snapshot = append(snapshot, sess)
+	}
+	s.mu.Unlock()
+
+	now := s.now().UTC()
+	for _, sess := range snapshot {
+		if ctx.Err() != nil {
+			return
+		}
+		cur, err := reg.GetActiveSession(ctx, sess.gatewayID)
+		stale := err != nil || cur.Tombstoned || cur.SessionID != sess.sessionID ||
+			cur.AuthEpoch != sess.authEpoch || !now.Before(cur.LeaseUntil) ||
+			!constantTimeEqualString(cur.CertFingerprintSHA256, sess.certFingerprint)
+		if !stale {
+			continue
+		}
+		s.mu.Lock()
+		if cur.AuthEpoch > s.fenceEpoch[sess.gatewayID] {
+			s.fenceEpoch[sess.gatewayID] = cur.AuthEpoch
+		}
+		if s.sessions[sess.gatewayID] == sess {
+			delete(s.sessions, sess.gatewayID)
+		} else {
+			sess = nil
+		}
+		s.mu.Unlock()
+		if sess != nil {
+			go func(old *activeSession) {
+				_ = old.conn.Close(websocket.StatusCode(CloseCodeFenced), "FENCED")
+				old.cancel()
+			}(sess)
+		}
+	}
+}
+
+// validateAuthoritativeSession verifies that sess is still the single current,
+// unexpired, non-tombstoned authoritative session (fail-closed; F01).
+func (s *Server) validateAuthoritativeSession(ctx context.Context, sess *activeSession) error {
+	reg, ok := s.cfg.Store.(SessionRegistry)
+	if !ok {
+		return nil
+	}
+	cur, err := reg.GetActiveSession(ctx, sess.gatewayID)
+	if err != nil {
+		return err
+	}
+	if cur.Tombstoned || cur.SessionID != sess.sessionID || cur.AuthEpoch != sess.authEpoch ||
+		!constantTimeEqualString(cur.CertFingerprintSHA256, sess.certFingerprint) ||
+		!s.now().UTC().Before(cur.LeaseUntil) {
+		return ErrUnauthorized
+	}
+	return nil
 }
 
 // Handler returns the HTTP mux for /gateway/v1/* and (if configured) /gateway/admin/v1/*.
@@ -407,14 +535,18 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		leaseUntil:        now.Add(s.cfg.SessionLease),
 	}
 
-	// Epoch-aware local socket installation (F02): never allow an older activation
-	// to overwrite or terminate a newer authorized session.
+	// Epoch- and watermark-aware local socket installation (F02): never allow an
+	// older activation to overwrite or terminate a newer authorized session, or to
+	// register after a higher-epoch fence notification arrived while the map was empty.
 	s.mu.Lock()
 	prior := s.sessions[peer.GatewayID]
-	if prior != nil && prior.authEpoch > sess.authEpoch {
+	if (hasSessionReg && s.fenceEpoch[peer.GatewayID] > sess.authEpoch) || (prior != nil && prior.authEpoch > sess.authEpoch) {
 		s.mu.Unlock()
 		_ = conn.Close(websocket.StatusCode(CloseCodeFenced), "FENCED")
 		return
+	}
+	if hasSessionReg && sess.authEpoch > s.fenceEpoch[peer.GatewayID] {
+		s.fenceEpoch[peer.GatewayID] = sess.authEpoch
 	}
 	s.sessions[peer.GatewayID] = sess
 	s.mu.Unlock()
@@ -550,6 +682,12 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, "heartbeat_ack")
 			}
 		case "snapshot_applied", "snapshot_rejected", "child_observation", "command_ack", "command_result":
+			if hasSessionReg {
+				if err := s.validateAuthoritativeSession(sessionCtx, sess); err != nil {
+					_ = conn.Close(websocket.StatusCode(CloseCodeFenced), "FENCED")
+					return
+				}
+			}
 			if s.cfg.OnSessionMessage != nil {
 				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, env.Type)
 			}
@@ -562,6 +700,9 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) sendBindingSnapshot(ctx context.Context, sess *activeSession, bindings []BindingRecord) error {
+	if err := s.validateAuthoritativeSession(ctx, sess); err != nil {
+		return err
+	}
 	snapshotID := newID("snap")
 	type entry struct {
 		LocalSourceID   string           `json:"local_source_id"`
@@ -641,7 +782,7 @@ func (s *Server) RevokeChildSession(ctx context.Context, gatewayID, childID stri
 	s.mu.Lock()
 	sess := s.sessions[gatewayID]
 	s.mu.Unlock()
-	if sess != nil {
+	if sess != nil && s.validateAuthoritativeSession(ctx, sess) == nil {
 		payload, _ := json.Marshal(map[string]string{"reason": reason})
 		_ = sess.writeJSON(ctx, MessageEnvelope{
 			Version:         ProtocolVersion,
@@ -924,7 +1065,7 @@ func (s *Server) handleRotateCredential(w http.ResponseWriter, r *http.Request) 
 		Outcome:               "succeeded",
 		ReasonCode:            req.Reason,
 	}
-	rec, err := s.cfg.Store.RotateCredential(r.Context(), gatewayID, req.ExpectedCredentialVersion, CredentialRecord{
+	nextCred := CredentialRecord{
 		GatewayID:             gatewayID,
 		TenantID:              actor.TenantID,
 		SiteID:                "site-default",
@@ -934,43 +1075,39 @@ func (s *Server) handleRotateCredential(w http.ResponseWriter, r *http.Request) 
 		State:                 "active",
 		NotBefore:             signed.NotBefore,
 		NotAfter:              signed.NotAfter,
-	}, req.RevokePreviousImmediately, audit)
+	}
+	var (
+		rec        CredentialRecord
+		revokedFPs []string
+	)
+	if rot, ok := s.cfg.Store.(RevokedFingerprintsRotator); ok {
+		rec, revokedFPs, err = rot.RotateCredentialWithRevoked(r.Context(), gatewayID, req.ExpectedCredentialVersion, nextCred, req.RevokePreviousImmediately, audit)
+	} else {
+		rec, err = s.cfg.Store.RotateCredential(r.Context(), gatewayID, req.ExpectedCredentialVersion, nextCred, req.RevokePreviousImmediately, audit)
+	}
 	if err != nil {
 		writeStoreError(w, err)
 		return
 	}
 	if req.RevokePreviousImmediately {
-		// DB session fencing for revoked credentials is now atomic inside RotateCredential (F03/F04).
-		// Best-effort local socket cleanup ONLY closes sockets matching the OLD fingerprint,
-		// never a newly authorized replacement session.
-		s.mu.Lock()
-		sess := s.sessions[gatewayID]
-		if sess != nil && sess.certFingerprint != signed.CertFingerprintSHA256 {
-			delete(s.sessions, gatewayID)
-		} else {
-			sess = nil
-		}
-		s.mu.Unlock()
-		if sess != nil {
-			go func(old *activeSession) {
-				payload, _ := json.Marshal(map[string]string{"reason": "rotated"})
-				_ = old.writeJSON(context.Background(), MessageEnvelope{
-					Version: ProtocolVersion, Type: "revoke_gateway",
-					GatewayID: gatewayID, SessionID: old.sessionID,
-					Timestamp: FormatUTC(s.now()), Payload: payload,
-				})
-				_ = old.conn.Close(websocket.StatusCode(CloseCodeRevoked), "REVOKED")
-				old.cancel()
-			}(sess)
+		// DB session fencing for revoked credentials is atomic inside RotateCredential (F03/F04).
+		// Local WS cleanup and media revocation target ONLY the exact fingerprints
+		// revoked by this committed transaction — never fingerprint inequality (F04, R01).
+		for _, rfp := range revokedFPs {
+			s.cleanupRevokedCredential(r.Context(), gatewayID, rfp, "rotated")
 		}
 	}
 	s.respondWithIdempotency(w, r, actor.ActorID, "rotate_credential", idem, body, http.StatusOK, rec.ToResponse(signed.CertPEM))
 }
 
-// HandleSessionFence terminates a local transport socket when a remote pod fences
-// gatewayID at authEpoch (PG LISTEN/NOTIFY handler; F01/F02).
+// HandleSessionFence records the monotonic per-gateway fence watermark and
+// terminates a local transport socket when a remote pod fences gatewayID at
+// authEpoch (PG LISTEN/NOTIFY handler; F01/F02).
 func (s *Server) HandleSessionFence(gatewayID string, authEpoch int64) {
 	s.mu.Lock()
+	if authEpoch > s.fenceEpoch[gatewayID] {
+		s.fenceEpoch[gatewayID] = authEpoch
+	}
 	sess := s.sessions[gatewayID]
 	if sess != nil && sess.authEpoch < authEpoch {
 		delete(s.sessions, gatewayID)
@@ -986,16 +1123,14 @@ func (s *Server) HandleSessionFence(gatewayID string, authEpoch int64) {
 	}
 }
 
-// RevokeGatewayCredentialSession closes the active WSS only if it matches the
-// revoked credential fingerprint (prevents disconnecting a healthy rotated session),
-// and revokes any unexpired media grants tied to the revoked fingerprint.
+// RevokeGatewayCredentialSession performs post-commit local transport cleanup
+// and scoped media revocation for a credential fingerprint that has already
+// been atomically revoked in Store (F03, F04, R01).
 func (s *Server) RevokeGatewayCredentialSession(ctx context.Context, gatewayID, fingerprint, reason string) {
-	if reg, ok := s.cfg.Store.(SessionRegistry); ok && fingerprint != "" {
-		if err := reg.FenceGatewayCredentialSession(ctx, gatewayID, fingerprint); err != nil {
-			// Best-effort log; authoritative credential revocation commits atomically in Store.
-			_ = err
-		}
-	}
+	s.cleanupRevokedCredential(ctx, gatewayID, fingerprint, reason)
+}
+
+func (s *Server) cleanupRevokedCredential(ctx context.Context, gatewayID, fingerprint, reason string) {
 	s.mu.Lock()
 	sess := s.sessions[gatewayID]
 	matchesSession := sess != nil && (fingerprint == "" || constantTimeEqualString(sess.certFingerprint, fingerprint))
@@ -1004,18 +1139,20 @@ func (s *Server) RevokeGatewayCredentialSession(ctx context.Context, gatewayID, 
 	}
 	s.mu.Unlock()
 	if matchesSession {
-		payload, _ := json.Marshal(map[string]string{"reason": reason})
-		_ = sess.writeJSON(ctx, MessageEnvelope{
-			Version:   ProtocolVersion,
-			Type:      "revoke_gateway",
-			GatewayID: gatewayID,
-			SessionID: sess.sessionID,
-			Timestamp: FormatUTC(s.now()),
-			Payload:   payload,
-		})
-		go func(s *activeSession) {
-			_ = s.conn.Close(websocket.StatusCode(CloseCodeRevoked), "REVOKED")
-			s.cancel()
+		go func(old *activeSession) {
+			payload, _ := json.Marshal(map[string]string{"reason": reason})
+			wCtx, wCancel := context.WithTimeout(context.Background(), 2*time.Second)
+			_ = old.writeJSON(wCtx, MessageEnvelope{
+				Version:   ProtocolVersion,
+				Type:      "revoke_gateway",
+				GatewayID: gatewayID,
+				SessionID: old.sessionID,
+				Timestamp: FormatUTC(s.now()),
+				Payload:   payload,
+			})
+			wCancel()
+			_ = old.conn.Close(websocket.StatusCode(CloseCodeRevoked), "REVOKED")
+			old.cancel()
 		}(sess)
 	}
 	if s.cfg.MediaRevoker != nil {

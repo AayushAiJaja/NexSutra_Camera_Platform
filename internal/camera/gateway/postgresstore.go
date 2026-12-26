@@ -94,40 +94,48 @@ func (s *PostgresStore) IssueCredential(ctx context.Context, rec CredentialRecor
 	return rec, nil
 }
 
+var _ RevokedFingerprintsRotator = (*PostgresStore)(nil)
+
 func (s *PostgresStore) RotateCredential(ctx context.Context, gatewayID string, expectedVersion int64, next CredentialRecord, revokePrevious bool, audit AuditEvent) (CredentialRecord, error) {
+	rec, _, err := s.RotateCredentialWithRevoked(ctx, gatewayID, expectedVersion, next, revokePrevious, audit)
+	return rec, err
+}
+
+func (s *PostgresStore) RotateCredentialWithRevoked(ctx context.Context, gatewayID string, expectedVersion int64, next CredentialRecord, revokePrevious bool, audit AuditEvent) (CredentialRecord, []string, error) {
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
-		return CredentialRecord{}, err
+		return CredentialRecord{}, nil, err
 	}
 	defer tx.Rollback(ctx)
 
 	if err := setBoundedTxTimeouts(ctx, tx); err != nil {
-		return CredentialRecord{}, err
+		return CredentialRecord{}, nil, err
 	}
 	if _, err := tx.Exec(ctx, sqlAdvisoryLockGateway, gatewayID); err != nil {
-		return CredentialRecord{}, err
+		return CredentialRecord{}, nil, err
 	}
 	var maxVer int64
 	if err := tx.QueryRow(ctx, `SELECT COALESCE(MAX(credential_version), 0) FROM gateway_credentials WHERE gateway_id = $1`, gatewayID).Scan(&maxVer); err != nil {
-		return CredentialRecord{}, err
+		return CredentialRecord{}, nil, err
 	}
 	if maxVer == 0 {
-		return CredentialRecord{}, ErrNotFound
+		return CredentialRecord{}, nil, ErrNotFound
 	}
 	if maxVer != expectedVersion {
-		return CredentialRecord{}, ErrStaleRevision
+		return CredentialRecord{}, nil, ErrStaleRevision
 	}
 	var existingTenant, existingSite string
 	if err := tx.QueryRow(ctx, `SELECT tenant_id, site_id FROM gateway_credentials WHERE gateway_id = $1 AND credential_version = $2`, gatewayID, maxVer).Scan(&existingTenant, &existingSite); err != nil {
-		return CredentialRecord{}, err
+		return CredentialRecord{}, nil, err
 	}
 	if audit.TenantID != "" && existingTenant != audit.TenantID {
-		return CredentialRecord{}, ErrNotFound
+		return CredentialRecord{}, nil, ErrNotFound
 	}
 	next.TenantID = existingTenant
 	next.SiteID = existingSite
 	audit.TenantID = existingTenant
 	audit.SiteID = existingSite
+	var revokedFPs []string
 	if revokePrevious {
 		// Rank 1: lock all active credentials for this gateway deterministically and capture revoked fingerprints (F04).
 		rows, err := tx.Query(ctx, `
@@ -138,20 +146,19 @@ func (s *PostgresStore) RotateCredential(ctx context.Context, gatewayID string, 
 			FOR UPDATE
 		`, gatewayID)
 		if err != nil {
-			return CredentialRecord{}, err
+			return CredentialRecord{}, nil, err
 		}
-		var revokedFPs []string
 		for rows.Next() {
 			var fp string
 			if err := rows.Scan(&fp); err != nil {
 				rows.Close()
-				return CredentialRecord{}, err
+				return CredentialRecord{}, nil, err
 			}
 			revokedFPs = append(revokedFPs, fp)
 		}
 		rows.Close()
 		if err := rows.Err(); err != nil {
-			return CredentialRecord{}, err
+			return CredentialRecord{}, nil, err
 		}
 		// Rank 2: lock tokens deterministically.
 		if _, err := tx.Exec(ctx, `
@@ -160,24 +167,24 @@ func (s *PostgresStore) RotateCredential(ctx context.Context, gatewayID string, 
 			ORDER BY token_hash ASC
 			FOR UPDATE
 		`, gatewayID); err != nil {
-			return CredentialRecord{}, err
+			return CredentialRecord{}, nil, err
 		}
 		// Rank 3: lock active session if present.
 		var activeFP string
 		sessErr := tx.QueryRow(ctx, `SELECT cert_fingerprint_sha256 FROM gateway_active_sessions WHERE gateway_id = $1 FOR UPDATE`, gatewayID).Scan(&activeFP)
 		if sessErr != nil && !errors.Is(sessErr, pgx.ErrNoRows) {
-			return CredentialRecord{}, sessErr
+			return CredentialRecord{}, nil, sessErr
 		}
 		// Sample decision timestamp AFTER acquiring all locks (F05).
 		ts, err := decisionTimestamp(ctx, tx)
 		if err != nil {
-			return CredentialRecord{}, err
+			return CredentialRecord{}, nil, err
 		}
 		if _, err := tx.Exec(ctx, `UPDATE gateway_credentials SET state = 'revoked', revoked_at = $2, updated_at = $2 WHERE gateway_id = $1 AND state = 'active'`, gatewayID, ts); err != nil {
-			return CredentialRecord{}, err
+			return CredentialRecord{}, nil, err
 		}
 		if _, err := tx.Exec(ctx, `UPDATE gateway_connection_tokens SET consumed_at = $2, reserved_at = NULL, reserved_by = NULL WHERE gateway_id = $1 AND consumed_at IS NULL`, gatewayID, ts); err != nil {
-			return CredentialRecord{}, err
+			return CredentialRecord{}, nil, err
 		}
 		// Atomically fence session ONLY if its fingerprint is in revokedFPs (never newly issued cred; F03/F04).
 		for _, rfp := range revokedFPs {
@@ -189,10 +196,10 @@ func (s *PostgresStore) RotateCredential(ctx context.Context, gatewayID string, 
 					WHERE gateway_id = $1
 					RETURNING auth_epoch
 				`, gatewayID, ts).Scan(&newEpoch); err != nil {
-					return CredentialRecord{}, err
+					return CredentialRecord{}, nil, err
 				}
 				if _, err := tx.Exec(ctx, `SELECT pg_notify($1, $2)`, SessionFenceNotifyChannel, fmt.Sprintf("%s:%d", gatewayID, newEpoch)); err != nil {
-					return CredentialRecord{}, err
+					return CredentialRecord{}, nil, err
 				}
 				break
 			}
@@ -210,19 +217,19 @@ func (s *PostgresStore) RotateCredential(ctx context.Context, gatewayID string, 
 	`, next.GatewayID, next.TenantID, next.SiteID, next.CredentialVersion, next.CertFingerprintSHA256,
 		next.SerialNumber, next.SANURI, next.NotBefore, next.NotAfter); err != nil {
 		if isUniqueViolation(err) {
-			return CredentialRecord{}, ErrConflict
+			return CredentialRecord{}, nil, ErrConflict
 		}
-		return CredentialRecord{}, err
+		return CredentialRecord{}, nil, err
 	}
 	audit.OldRevision = maxVer
 	audit.NewRevision = next.CredentialVersion
 	if err := insertAudit(ctx, tx, audit); err != nil {
-		return CredentialRecord{}, ErrAuditUnavailable
+		return CredentialRecord{}, nil, ErrAuditUnavailable
 	}
 	if err := tx.Commit(ctx); err != nil {
-		return CredentialRecord{}, err
+		return CredentialRecord{}, nil, err
 	}
-	return next, nil
+	return next, revokedFPs, nil
 }
 
 func (s *PostgresStore) RevokeCredential(ctx context.Context, gatewayID string, expectedVersion int64, fingerprint string, audit AuditEvent) (CredentialRecord, error) {
@@ -358,6 +365,13 @@ func (s *PostgresStore) CreateBinding(ctx context.Context, rec BindingRecord, au
 		return BindingRecord{}, err
 	}
 	defer tx.Rollback(ctx)
+	if err := setBoundedTxTimeouts(ctx, tx); err != nil {
+		return BindingRecord{}, err
+	}
+	// Rank 0: per-gateway advisory lock (F05).
+	if _, err := tx.Exec(ctx, sqlAdvisoryLockGateway, rec.GatewayID); err != nil {
+		return BindingRecord{}, err
+	}
 	if audit.TenantID != "" {
 		var existingTenant string
 		err := tx.QueryRow(ctx, `SELECT tenant_id FROM gateway_credentials WHERE gateway_id = $1 ORDER BY credential_version DESC LIMIT 1`, rec.GatewayID).Scan(&existingTenant)
@@ -372,16 +386,20 @@ func (s *PostgresStore) CreateBinding(ctx context.Context, rec BindingRecord, au
 	if err != nil {
 		return BindingRecord{}, err
 	}
+	ts, err := decisionTimestamp(ctx, tx)
+	if err != nil {
+		return BindingRecord{}, err
+	}
 	rec.BindingRevision = 1
 	rec.State = "active"
 	if err := tx.QueryRow(ctx, `
 		INSERT INTO gateway_bindings (
 			binding_id, gateway_id, tenant_id, site_id, local_source_id, child_id,
-			binding_revision, state, profiles, operator_confirmation_ref
-		) VALUES ($1,$2,$3,$4,$5,$6,1,'active',$7,$8)
+			binding_revision, state, profiles, operator_confirmation_ref, updated_at
+		) VALUES ($1,$2,$3,$4,$5,$6,1,'active',$7,$8,$9)
 		RETURNING updated_at
 	`, rec.BindingID, rec.GatewayID, rec.TenantID, rec.SiteID, rec.LocalSourceID, rec.ChildID,
-		profilesJSON, rec.OperatorConfirmationRef).Scan(&rec.UpdatedAt); err != nil {
+		profilesJSON, rec.OperatorConfirmationRef, ts).Scan(&rec.UpdatedAt); err != nil {
 		if isUniqueViolation(err) {
 			return BindingRecord{}, ErrDuplicateBinding
 		}
@@ -399,18 +417,35 @@ func (s *PostgresStore) CreateBinding(ctx context.Context, rec BindingRecord, au
 }
 
 func (s *PostgresStore) UpdateBinding(ctx context.Context, bindingID string, expectedRevision int64, profiles []ProfileBinding, confirmRef string, audit AuditEvent) (BindingRecord, error) {
+	// Resolve immutable gateway_id safely before starting canonical lock transaction (F05).
+	var gatewayID string
+	err := s.pool.QueryRow(ctx, `SELECT gateway_id FROM gateway_bindings WHERE binding_id = $1`, bindingID).Scan(&gatewayID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return BindingRecord{}, ErrNotFound
+	}
+	if err != nil {
+		return BindingRecord{}, err
+	}
+
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
 		return BindingRecord{}, err
 	}
 	defer tx.Rollback(ctx)
+	if err := setBoundedTxTimeouts(ctx, tx); err != nil {
+		return BindingRecord{}, err
+	}
+	// Rank 0: per-gateway advisory lock (F05).
+	if _, err := tx.Exec(ctx, sqlAdvisoryLockGateway, gatewayID); err != nil {
+		return BindingRecord{}, err
+	}
 	var rec BindingRecord
 	var profilesRaw []byte
 	err = tx.QueryRow(ctx, `
 		SELECT binding_id, gateway_id, tenant_id, site_id, local_source_id, child_id,
 		       binding_revision, state, profiles, operator_confirmation_ref, updated_at
-		FROM gateway_bindings WHERE binding_id = $1 FOR UPDATE
-	`, bindingID).Scan(&rec.BindingID, &rec.GatewayID, &rec.TenantID, &rec.SiteID, &rec.LocalSourceID, &rec.ChildID,
+		FROM gateway_bindings WHERE binding_id = $1 AND gateway_id = $2 FOR UPDATE
+	`, bindingID, gatewayID).Scan(&rec.BindingID, &rec.GatewayID, &rec.TenantID, &rec.SiteID, &rec.LocalSourceID, &rec.ChildID,
 		&rec.BindingRevision, &rec.State, &profilesRaw, &rec.OperatorConfirmationRef, &rec.UpdatedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return BindingRecord{}, ErrNotFound
@@ -431,16 +466,20 @@ func (s *PostgresStore) UpdateBinding(ctx context.Context, bindingID string, exp
 	if err != nil {
 		return BindingRecord{}, err
 	}
+	ts, err := decisionTimestamp(ctx, tx)
+	if err != nil {
+		return BindingRecord{}, err
+	}
 	oldRev := rec.BindingRevision
 	rec.BindingRevision = oldRev + 1
 	rec.Profiles = profiles
 	rec.OperatorConfirmationRef = confirmRef
 	if err := tx.QueryRow(ctx, `
 		UPDATE gateway_bindings
-		SET binding_revision = $2, profiles = $3, operator_confirmation_ref = $4, updated_at = now()
+		SET binding_revision = $2, profiles = $3, operator_confirmation_ref = $4, updated_at = $5
 		WHERE binding_id = $1
 		RETURNING updated_at
-	`, bindingID, rec.BindingRevision, profilesJSON, confirmRef).Scan(&rec.UpdatedAt); err != nil {
+	`, bindingID, rec.BindingRevision, profilesJSON, confirmRef, ts).Scan(&rec.UpdatedAt); err != nil {
 		return BindingRecord{}, err
 	}
 	audit.TenantID = rec.TenantID
@@ -459,18 +498,35 @@ func (s *PostgresStore) UpdateBinding(ctx context.Context, bindingID string, exp
 }
 
 func (s *PostgresStore) RevokeBinding(ctx context.Context, bindingID string, expectedRevision int64, reason string, audit AuditEvent) (BindingRecord, error) {
+	// Resolve immutable gateway_id safely before starting canonical lock transaction (F05).
+	var gatewayID string
+	err := s.pool.QueryRow(ctx, `SELECT gateway_id FROM gateway_bindings WHERE binding_id = $1`, bindingID).Scan(&gatewayID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return BindingRecord{}, ErrNotFound
+	}
+	if err != nil {
+		return BindingRecord{}, err
+	}
+
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
 		return BindingRecord{}, err
 	}
 	defer tx.Rollback(ctx)
+	if err := setBoundedTxTimeouts(ctx, tx); err != nil {
+		return BindingRecord{}, err
+	}
+	// Rank 0: per-gateway advisory lock (F05).
+	if _, err := tx.Exec(ctx, sqlAdvisoryLockGateway, gatewayID); err != nil {
+		return BindingRecord{}, err
+	}
 	var rec BindingRecord
 	var profilesRaw []byte
 	err = tx.QueryRow(ctx, `
 		SELECT binding_id, gateway_id, tenant_id, site_id, local_source_id, child_id,
 		       binding_revision, state, profiles, operator_confirmation_ref, updated_at
-		FROM gateway_bindings WHERE binding_id = $1 FOR UPDATE
-	`, bindingID).Scan(&rec.BindingID, &rec.GatewayID, &rec.TenantID, &rec.SiteID, &rec.LocalSourceID, &rec.ChildID,
+		FROM gateway_bindings WHERE binding_id = $1 AND gateway_id = $2 FOR UPDATE
+	`, bindingID, gatewayID).Scan(&rec.BindingID, &rec.GatewayID, &rec.TenantID, &rec.SiteID, &rec.LocalSourceID, &rec.ChildID,
 		&rec.BindingRevision, &rec.State, &profilesRaw, &rec.OperatorConfirmationRef, &rec.UpdatedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return BindingRecord{}, ErrNotFound
@@ -484,16 +540,20 @@ func (s *PostgresStore) RevokeBinding(ctx context.Context, bindingID string, exp
 	if rec.BindingRevision != expectedRevision {
 		return BindingRecord{}, ErrStaleRevision
 	}
+	ts, err := decisionTimestamp(ctx, tx)
+	if err != nil {
+		return BindingRecord{}, err
+	}
 	_ = json.Unmarshal(profilesRaw, &rec.Profiles)
 	oldRev := rec.BindingRevision
 	rec.BindingRevision = oldRev + 1
 	rec.State = "revoked"
 	if err := tx.QueryRow(ctx, `
 		UPDATE gateway_bindings
-		SET binding_revision = $2, state = 'revoked', updated_at = now()
+		SET binding_revision = $2, state = 'revoked', updated_at = $3
 		WHERE binding_id = $1
 		RETURNING updated_at
-	`, bindingID, rec.BindingRevision).Scan(&rec.UpdatedAt); err != nil {
+	`, bindingID, rec.BindingRevision, ts).Scan(&rec.UpdatedAt); err != nil {
 		return BindingRecord{}, err
 	}
 	audit.TenantID = rec.TenantID

@@ -371,6 +371,7 @@ func serveCamera(ctx context.Context, apiServer *http.Server, deviceServer *came
 	}
 	var gwHTTP *http.Server
 	if gwRuntime != nil {
+		gwRuntime.startSessionAuthority(ctx)
 		gwHTTP = gwRuntime.newHTTPServer()
 		go func() {
 			logger.Info("camera gateway mTLS endpoint listening", "address", gwRuntime.tlsAddr)
@@ -381,6 +382,9 @@ func serveCamera(ctx context.Context, apiServer *http.Server, deviceServer *came
 	}
 	select {
 	case err := <-serverErrors:
+		if gwRuntime != nil {
+			gwRuntime.stopSessionAuthority()
+		}
 		if deviceServer != nil {
 			deviceServer.Close()
 		}
@@ -393,6 +397,9 @@ func serveCamera(ctx context.Context, apiServer *http.Server, deviceServer *came
 			if err := gwHTTP.Shutdown(shutdownCtx); err != nil {
 				shutdownErr = err
 			}
+		}
+		if gwRuntime != nil {
+			gwRuntime.stopSessionAuthority()
 		}
 		if deviceHTTP != nil {
 			if err := deviceHTTP.Shutdown(shutdownCtx); err != nil && shutdownErr == nil {
