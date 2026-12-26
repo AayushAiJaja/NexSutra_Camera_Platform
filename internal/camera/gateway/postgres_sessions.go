@@ -47,6 +47,7 @@ func scanLeaseTimestamptz(ts pgtype.Timestamptz) (time.Time, bool) {
 }
 
 var _ SessionRegistry = (*PostgresStore)(nil)
+var _ AuthoritativeSessionValidator = (*PostgresStore)(nil)
 
 // ReserveConnectionToken locks Rank 0 -> 1 -> 2, samples post-lock clock_timestamp() (F05),
 // validates the credential & token, and places a short-lived reservation WITHOUT touching
@@ -351,6 +352,73 @@ func (s *PostgresStore) ExtendSessionLease(ctx context.Context, gatewayID, sessi
 	out.LeaseUntil, out.Tombstoned = scanLeaseTimestamptz(outLease)
 	if err := tx.Commit(ctx); err != nil {
 		return ActiveSessionRecord{}, err
+	}
+	return out, nil
+}
+
+// ValidateSession locks Rank 0 -> 1 -> 3, samples post-lock clock_timestamp(),
+// and validates BOTH credential validity (state, not_before, not_after) AND
+// session authority (session_id, cert_fingerprint, auth_epoch, not tombstoned,
+// unexpired lease) WITHOUT extending the session lease (F01).
+func (s *PostgresStore) ValidateSession(ctx context.Context, gatewayID, sessionID, fingerprint string, authEpoch int64) (ActiveSessionRecord, error) {
+	tx, err := s.pool.Begin(ctx)
+	if err != nil {
+		return ActiveSessionRecord{}, err
+	}
+	defer tx.Rollback(ctx)
+	if err := setBoundedTxTimeouts(ctx, tx); err != nil {
+		return ActiveSessionRecord{}, err
+	}
+	// Rank 0: per-gateway advisory lock.
+	if _, err := tx.Exec(ctx, sqlAdvisoryLockGateway, gatewayID); err != nil {
+		return ActiveSessionRecord{}, err
+	}
+	// Rank 1: credential row lock.
+	var credState string
+	var notBefore, notAfter time.Time
+	err = tx.QueryRow(ctx, `
+		SELECT state, not_before, not_after
+		FROM gateway_credentials
+		WHERE gateway_id = $1 AND cert_fingerprint_sha256 = $2
+		ORDER BY credential_version ASC
+		FOR UPDATE
+	`, gatewayID, fingerprint).Scan(&credState, &notBefore, &notAfter)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return ActiveSessionRecord{}, ErrUnauthorized
+	}
+	if err != nil {
+		return ActiveSessionRecord{}, err
+	}
+	// Rank 3: active session row lock.
+	var out ActiveSessionRecord
+	var curLease pgtype.Timestamptz
+	err = tx.QueryRow(ctx, `
+		SELECT gateway_id, session_id, cert_fingerprint_sha256, auth_epoch, subprotocol, lease_until, connected_at, updated_at
+		FROM gateway_active_sessions
+		WHERE gateway_id = $1
+		FOR UPDATE
+	`, gatewayID).Scan(
+		&out.GatewayID, &out.SessionID, &out.CertFingerprintSHA256, &out.AuthEpoch,
+		&out.Subprotocol, &curLease, &out.ConnectedAt, &out.UpdatedAt,
+	)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return ActiveSessionRecord{}, ErrUnauthorized
+	}
+	if err != nil {
+		return ActiveSessionRecord{}, err
+	}
+	// Sample authoritative decision timestamp AFTER acquiring ALL required locks (F01/F05).
+	ts, err := decisionTimestamp(ctx, tx)
+	if err != nil {
+		return ActiveSessionRecord{}, err
+	}
+	if credState != "active" || ts.Before(notBefore) || !ts.Before(notAfter) {
+		return ActiveSessionRecord{}, ErrUnauthorized
+	}
+	out.LeaseUntil, out.Tombstoned = scanLeaseTimestamptz(curLease)
+	if out.Tombstoned || out.SessionID != sessionID || out.AuthEpoch != authEpoch ||
+		out.CertFingerprintSHA256 != fingerprint || !ts.Before(out.LeaseUntil) {
+		return ActiveSessionRecord{}, ErrUnauthorized
 	}
 	return out, nil
 }

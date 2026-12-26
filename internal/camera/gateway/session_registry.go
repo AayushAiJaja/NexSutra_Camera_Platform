@@ -32,7 +32,16 @@ type SessionRegistry interface {
 	FenceGatewayCredentialSession(ctx context.Context, gatewayID, revokedFingerprint string) error
 }
 
+// AuthoritativeSessionValidator is an optional SessionRegistry extension that
+// validates credential validity (state, not_before, not_after) AND session
+// authority (session_id, cert_fingerprint, auth_epoch, not tombstoned, unexpired
+// lease) atomically against the authoritative clock WITHOUT extending the lease (F01).
+type AuthoritativeSessionValidator interface {
+	ValidateSession(ctx context.Context, gatewayID, sessionID, fingerprint string, authEpoch int64) (ActiveSessionRecord, error)
+}
+
 var _ SessionRegistry = (*MemoryStore)(nil)
+var _ AuthoritativeSessionValidator = (*MemoryStore)(nil)
 
 type memReservation struct {
 	by string
@@ -147,6 +156,23 @@ func (m *MemoryStore) ExtendSessionLease(_ context.Context, gatewayID, sessionID
 	cur.LeaseUntil = now.Add(leaseTTL)
 	cur.UpdatedAt = now
 	m.sessions[gatewayID] = cur
+	return cur, nil
+}
+
+func (m *MemoryStore) ValidateSession(_ context.Context, gatewayID, sessionID, fingerprint string, authEpoch int64) (ActiveSessionRecord, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.ensureSessionsLocked()
+	now := m.memNowLocked()
+
+	cred, ok := m.credentials[fingerprint]
+	if !ok || cred.GatewayID != gatewayID || cred.State != "active" || now.Before(cred.NotBefore) || !now.Before(cred.NotAfter) {
+		return ActiveSessionRecord{}, ErrUnauthorized
+	}
+	cur, ok := m.sessions[gatewayID]
+	if !ok || cur.Tombstoned || cur.SessionID != sessionID || cur.AuthEpoch != authEpoch || cur.CertFingerprintSHA256 != fingerprint || !now.Before(cur.LeaseUntil) {
+		return ActiveSessionRecord{}, ErrUnauthorized
+	}
 	return cur, nil
 }
 

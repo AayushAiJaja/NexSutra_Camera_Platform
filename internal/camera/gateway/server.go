@@ -108,6 +108,10 @@ type Server struct {
 	sessions   map[string]*activeSession
 	fenceEpoch map[string]int64 // monotonic per-gateway fence high-water mark (F02)
 
+	// beforeLocalInstall is a test-only synchronization barrier invoked after
+	// ActivateSession and before local socket registration (always nil in prod).
+	beforeLocalInstall func(gatewayID string, authEpoch int64)
+
 	gwEnrollLimiters  map[string]*rate.Limiter
 	ipEnrollLimiters  map[string]*rate.Limiter
 	gwConnectLimiters map[string]*rate.Limiter
@@ -219,21 +223,20 @@ func (s *Server) ReconcileLocalSessions(ctx context.Context) {
 	}
 	s.mu.Unlock()
 
-	now := s.now().UTC()
 	for _, sess := range snapshot {
 		if ctx.Err() != nil {
 			return
 		}
-		cur, err := reg.GetActiveSession(ctx, sess.gatewayID)
-		stale := err != nil || cur.Tombstoned || cur.SessionID != sess.sessionID ||
-			cur.AuthEpoch != sess.authEpoch || !now.Before(cur.LeaseUntil) ||
-			!constantTimeEqualString(cur.CertFingerprintSHA256, sess.certFingerprint)
-		if !stale {
+		if err := s.validateAuthoritativeSession(ctx, sess); err == nil {
 			continue
 		}
+		var observedEpoch int64
+		if cur, err := reg.GetActiveSession(ctx, sess.gatewayID); err == nil {
+			observedEpoch = cur.AuthEpoch
+		}
 		s.mu.Lock()
-		if cur.AuthEpoch > s.fenceEpoch[sess.gatewayID] {
-			s.fenceEpoch[sess.gatewayID] = cur.AuthEpoch
+		if observedEpoch > s.fenceEpoch[sess.gatewayID] {
+			s.fenceEpoch[sess.gatewayID] = observedEpoch
 		}
 		if s.sessions[sess.gatewayID] == sess {
 			delete(s.sessions, sess.gatewayID)
@@ -250,9 +253,15 @@ func (s *Server) ReconcileLocalSessions(ctx context.Context) {
 	}
 }
 
-// validateAuthoritativeSession verifies that sess is still the single current,
-// unexpired, non-tombstoned authoritative session (fail-closed; F01).
+// validateAuthoritativeSession verifies that sess AND its bound credential are
+// currently valid, unexpired, non-tombstoned, and match the single authoritative
+// epoch using AuthoritativeSessionValidator (no local-clock bypass; does NOT
+// extend the session lease; fail-closed; F01).
 func (s *Server) validateAuthoritativeSession(ctx context.Context, sess *activeSession) error {
+	if validator, ok := s.cfg.Store.(AuthoritativeSessionValidator); ok {
+		_, err := validator.ValidateSession(ctx, sess.gatewayID, sess.sessionID, sess.certFingerprint, sess.authEpoch)
+		return err
+	}
 	reg, ok := s.cfg.Store.(SessionRegistry)
 	if !ok {
 		return nil
@@ -535,6 +544,20 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		leaseUntil:        now.Add(s.cfg.SessionLease),
 	}
 
+	if s.beforeLocalInstall != nil {
+		s.beforeLocalInstall(peer.GatewayID, authEpoch)
+	}
+
+	// Authoritative pre-install revalidation (F02): even if a cross-pod fencing
+	// notification was delayed, missed, or unavailable, verify session + credential
+	// authority before installing the local socket or sending hello/snapshot.
+	if hasSessionReg {
+		if err := s.validateAuthoritativeSession(sessionCtx, sess); err != nil {
+			_ = conn.Close(websocket.StatusCode(CloseCodeFenced), "FENCED")
+			return
+		}
+	}
+
 	// Epoch- and watermark-aware local socket installation (F02): never allow an
 	// older activation to overwrite or terminate a newer authorized session, or to
 	// register after a higher-epoch fence notification arrived while the map was empty.
@@ -570,6 +593,14 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		s.mu.Unlock()
 		_ = conn.Close(websocket.StatusNormalClosure, "closed")
 	}()
+
+	// Re-check authority right before transmitting hello (F01/F02).
+	if hasSessionReg {
+		if err := s.validateAuthoritativeSession(sessionCtx, sess); err != nil {
+			_ = conn.Close(websocket.StatusCode(CloseCodeFenced), "FENCED")
+			return
+		}
+	}
 
 	// Send hello before any commands or snapshots.
 	helloPayload, _ := json.Marshal(map[string]any{
@@ -636,11 +667,9 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 				_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
 				return
 			}
-			if s.cfg.OnSessionMessage != nil {
-				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, "heartbeat")
-			}
 			// Authoritative lease extension via SessionRegistry (F01): NEVER fall back
-			// to local-only extension if DB rejects or is unavailable.
+			// to local-only extension if DB rejects or is unavailable. Emit heartbeat
+			// telemetry ONLY after authoritative validation succeeds.
 			var rem time.Duration
 			if hasSessionReg {
 				active, err := reg.ExtendSessionLease(sessionCtx, sess.gatewayID, sess.sessionID, sess.certFingerprint, s.cfg.SessionLease)
@@ -663,6 +692,9 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 				sess.mu.Unlock()
 			} else {
 				rem = sess.extendLease(s.now(), s.cfg.SessionLease)
+			}
+			if s.cfg.OnSessionMessage != nil {
+				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, "heartbeat")
 			}
 			ackPayload, _ := json.Marshal(map[string]any{
 				"seq":                hb.Seq,
