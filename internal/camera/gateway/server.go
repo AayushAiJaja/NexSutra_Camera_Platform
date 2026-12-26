@@ -328,23 +328,54 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUpgradeRequired, "UNSUPPORTED_VERSION")
 		return
 	}
-	if err := s.cfg.Store.ConsumeConnectionToken(r.Context(), hashToken(token), peer.GatewayID, peer.CertFingerprintSHA256, cred.CredentialVersion, now); err != nil {
-		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
-		return
+	tokHash := hashToken(token)
+	sessID := newID("sess")
+	reg, hasSessionReg := s.cfg.Store.(SessionRegistry)
+	if hasSessionReg {
+		// Step 1 (S04): Reserve token WITHOUT touching gateway_active_sessions or prior session.
+		if err := reg.ReserveConnectionToken(r.Context(), tokHash, peer.GatewayID, peer.CertFingerprintSHA256, cred.CredentialVersion, sessID, DefaultTokenReservationTTL); err != nil {
+			writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+			return
+		}
+	} else {
+		if err := s.cfg.Store.ConsumeConnectionToken(r.Context(), tokHash, peer.GatewayID, peer.CertFingerprintSHA256, cred.CredentialVersion, now); err != nil {
+			writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+			return
+		}
 	}
 
+	// Step 2 (S04): Upgrade BEFORE fencing any healthy prior session.
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{
 		Subprotocols: []string{Subprotocol},
 	})
 	if err != nil {
+		if hasSessionReg {
+			_ = reg.ReleaseConnectionTokenReservation(context.Background(), tokHash, sessID)
+		}
 		return
 	}
 	conn.SetReadLimit(MaxMessageBytes)
 
 	sessionCtx, cancel := context.WithCancel(r.Context())
 	defer cancel()
+	if hasSessionReg {
+		// Step 3 (S04): Atomically consume reserved token, bump monotonic auth_epoch,
+		// and activate session ONLY after websocket.Accept succeeded.
+		active, err := reg.ActivateSession(r.Context(), tokHash, ActiveSessionRecord{
+			GatewayID:             peer.GatewayID,
+			SessionID:             sessID,
+			CertFingerprintSHA256: peer.CertFingerprintSHA256,
+			Subprotocol:           Subprotocol,
+		}, s.cfg.SessionLease)
+		if err != nil {
+			_ = conn.Close(websocket.StatusCode(CloseCodeFenced), "FENCED")
+			return
+		}
+		now = active.ConnectedAt
+	}
+
 	sess := &activeSession{
-		sessionID:         newID("sess"),
+		sessionID:         sessID,
 		gatewayID:         peer.GatewayID,
 		credentialVersion: cred.CredentialVersion,
 		certFingerprint:   peer.CertFingerprintSHA256,
@@ -353,7 +384,7 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		leaseUntil:        now.Add(s.cfg.SessionLease),
 	}
 
-	// Atomically fence any prior active session for this gateway_id.
+	// Fence any prior local transport socket for this gateway_id.
 	s.mu.Lock()
 	prior := s.sessions[peer.GatewayID]
 	s.sessions[peer.GatewayID] = sess
@@ -366,6 +397,9 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 	}
 
 	defer func() {
+		if hasSessionReg {
+			_ = reg.FenceSession(context.Background(), peer.GatewayID, sess.sessionID)
+		}
 		s.mu.Lock()
 		if s.sessions[peer.GatewayID] == sess {
 			delete(s.sessions, peer.GatewayID)
@@ -860,6 +894,9 @@ func (s *Server) handleRotateCredential(w http.ResponseWriter, r *http.Request) 
 // revoked credential fingerprint (prevents disconnecting a healthy rotated session),
 // and revokes any unexpired media grants tied to the revoked fingerprint.
 func (s *Server) RevokeGatewayCredentialSession(ctx context.Context, gatewayID, fingerprint, reason string) {
+	if reg, ok := s.cfg.Store.(SessionRegistry); ok && fingerprint != "" {
+		_ = reg.FenceGatewayCredentialSession(ctx, gatewayID, fingerprint)
+	}
 	s.mu.Lock()
 	sess := s.sessions[gatewayID]
 	matchesSession := sess != nil && (fingerprint == "" || constantTimeEqualString(sess.certFingerprint, fingerprint))

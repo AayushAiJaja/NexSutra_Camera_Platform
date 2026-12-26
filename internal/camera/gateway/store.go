@@ -151,9 +151,11 @@ type MemoryStore struct {
 	gwVersions   map[string]int64            // latest credential_version per gateway
 	tokens       map[[32]byte]ConnectionTokenRecord
 	bindings     map[string]BindingRecord // keyed by binding_id
-	activeChild  map[string]string        // child_id -> binding_id
-	idempotency  map[string]IdempotencyRecord
-	auditEvents  []AuditEvent
+	activeChild   map[string]string        // child_id -> binding_id
+	idempotency   map[string]IdempotencyRecord
+	sessions      map[string]ActiveSessionRecord
+	reservations  map[[32]byte]memReservation
+	auditEvents   []AuditEvent
 	failNextAudit bool
 }
 

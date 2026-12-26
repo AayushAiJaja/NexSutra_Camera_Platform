@@ -48,7 +48,10 @@ func (s *PostgresStore) IssueCredential(ctx context.Context, rec CredentialRecor
 	}
 	defer tx.Rollback(ctx)
 
-	if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtext($1))`, rec.GatewayID); err != nil {
+	if err := setBoundedTxTimeouts(ctx, tx); err != nil {
+		return CredentialRecord{}, err
+	}
+	if _, err := tx.Exec(ctx, sqlAdvisoryLockGateway, rec.GatewayID); err != nil {
 		return CredentialRecord{}, err
 	}
 	var maxVer int64
@@ -97,7 +100,10 @@ func (s *PostgresStore) RotateCredential(ctx context.Context, gatewayID string, 
 	}
 	defer tx.Rollback(ctx)
 
-	if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtext($1))`, gatewayID); err != nil {
+	if err := setBoundedTxTimeouts(ctx, tx); err != nil {
+		return CredentialRecord{}, err
+	}
+	if _, err := tx.Exec(ctx, sqlAdvisoryLockGateway, gatewayID); err != nil {
 		return CredentialRecord{}, err
 	}
 	var maxVer int64
@@ -162,6 +168,13 @@ func (s *PostgresStore) RevokeCredential(ctx context.Context, gatewayID string, 
 		return CredentialRecord{}, err
 	}
 	defer tx.Rollback(ctx)
+
+	if err := setBoundedTxTimeouts(ctx, tx); err != nil {
+		return CredentialRecord{}, err
+	}
+	if _, err := tx.Exec(ctx, sqlAdvisoryLockGateway, gatewayID); err != nil {
+		return CredentialRecord{}, err
+	}
 
 	var rec CredentialRecord
 	err = tx.QueryRow(ctx, `
