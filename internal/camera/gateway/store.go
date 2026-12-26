@@ -134,6 +134,16 @@ type Store interface {
 	PutIdempotency(ctx context.Context, rec IdempotencyRecord) error
 }
 
+// RevokedFingerprintsRotator is an optional Store extension that returns the
+// exact certificate fingerprints revoked by an atomic RotateCredential
+// transaction so local WS cleanup and media revocation target only those
+// revoked credentials (F04, R01).
+type RevokedFingerprintsRotator interface {
+	RotateCredentialWithRevoked(ctx context.Context, gatewayID string, expectedVersion int64, next CredentialRecord, revokePrevious bool, audit AuditEvent) (CredentialRecord, []string, error)
+}
+
+var _ RevokedFingerprintsRotator = (*MemoryStore)(nil)
+
 func newID(prefix string) string {
 	var b [12]byte
 	_, _ = rand.Read(b[:])
@@ -151,9 +161,11 @@ type MemoryStore struct {
 	gwVersions   map[string]int64            // latest credential_version per gateway
 	tokens       map[[32]byte]ConnectionTokenRecord
 	bindings     map[string]BindingRecord // keyed by binding_id
-	activeChild  map[string]string        // child_id -> binding_id
-	idempotency  map[string]IdempotencyRecord
-	auditEvents  []AuditEvent
+	activeChild   map[string]string        // child_id -> binding_id
+	idempotency   map[string]IdempotencyRecord
+	sessions      map[string]ActiveSessionRecord
+	reservations  map[[32]byte]memReservation
+	auditEvents   []AuditEvent
 	failNextAudit bool
 }
 
@@ -231,15 +243,20 @@ func (m *MemoryStore) IssueCredential(_ context.Context, rec CredentialRecord, a
 	return rec, nil
 }
 
-func (m *MemoryStore) RotateCredential(_ context.Context, gatewayID string, expectedVersion int64, next CredentialRecord, revokePrevious bool, audit AuditEvent) (CredentialRecord, error) {
+func (m *MemoryStore) RotateCredential(ctx context.Context, gatewayID string, expectedVersion int64, next CredentialRecord, revokePrevious bool, audit AuditEvent) (CredentialRecord, error) {
+	rec, _, err := m.RotateCredentialWithRevoked(ctx, gatewayID, expectedVersion, next, revokePrevious, audit)
+	return rec, err
+}
+
+func (m *MemoryStore) RotateCredentialWithRevoked(_ context.Context, gatewayID string, expectedVersion int64, next CredentialRecord, revokePrevious bool, audit AuditEvent) (CredentialRecord, []string, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	curVer, ok := m.gwVersions[gatewayID]
 	if !ok {
-		return CredentialRecord{}, ErrNotFound
+		return CredentialRecord{}, nil, ErrNotFound
 	}
 	if curVer != expectedVersion {
-		return CredentialRecord{}, ErrStaleRevision
+		return CredentialRecord{}, nil, ErrStaleRevision
 	}
 	var existingTenant, existingSite string
 	for _, c := range m.credentials {
@@ -250,16 +267,17 @@ func (m *MemoryStore) RotateCredential(_ context.Context, gatewayID string, expe
 		}
 	}
 	if existingTenant != "" && audit.TenantID != "" && existingTenant != audit.TenantID {
-		return CredentialRecord{}, ErrNotFound
+		return CredentialRecord{}, nil, ErrNotFound
 	}
 	if _, exists := m.credentials[next.CertFingerprintSHA256]; exists {
-		return CredentialRecord{}, ErrConflict
+		return CredentialRecord{}, nil, ErrConflict
 	}
 	if m.failNextAudit {
 		m.failNextAudit = false
-		return CredentialRecord{}, ErrAuditUnavailable
+		return CredentialRecord{}, nil, ErrAuditUnavailable
 	}
 	now := time.Now().UTC()
+	var revokedFPs []string
 	if revokePrevious {
 		for fp, c := range m.credentials {
 			if c.GatewayID == gatewayID && c.State == "active" {
@@ -267,13 +285,27 @@ func (m *MemoryStore) RotateCredential(_ context.Context, gatewayID string, expe
 				t := now
 				c.RevokedAt = &t
 				m.credentials[fp] = c
+				revokedFPs = append(revokedFPs, fp)
 			}
 		}
+		sort.Strings(revokedFPs)
 		for h, tok := range m.tokens {
 			if tok.GatewayID == gatewayID && tok.ConsumedAt == nil {
 				t := now
 				tok.ConsumedAt = &t
 				m.tokens[h] = tok
+			}
+		}
+		if cur, ok := m.sessions[gatewayID]; ok {
+			for _, rfp := range revokedFPs {
+				if cur.CertFingerprintSHA256 == rfp {
+					cur.AuthEpoch++
+					cur.LeaseUntil = time.Time{}
+					cur.Tombstoned = true
+					cur.UpdatedAt = now
+					m.sessions[gatewayID] = cur
+					break
+				}
 			}
 		}
 	}
@@ -293,7 +325,7 @@ func (m *MemoryStore) RotateCredential(_ context.Context, gatewayID string, expe
 	audit.OldRevision = curVer
 	audit.NewRevision = next.CredentialVersion
 	m.auditEvents = append(m.auditEvents, audit)
-	return next, nil
+	return next, revokedFPs, nil
 }
 
 func (m *MemoryStore) RevokeCredential(_ context.Context, gatewayID string, expectedVersion int64, fingerprint string, audit AuditEvent) (CredentialRecord, error) {
@@ -320,6 +352,13 @@ func (m *MemoryStore) RevokeCredential(_ context.Context, gatewayID string, expe
 			tok.ConsumedAt = &t
 			m.tokens[h] = tok
 		}
+	}
+	if cur, ok := m.sessions[gatewayID]; ok && cur.CertFingerprintSHA256 == fingerprint {
+		cur.AuthEpoch++
+		cur.LeaseUntil = time.Time{}
+		cur.Tombstoned = true
+		cur.UpdatedAt = now
+		m.sessions[gatewayID] = cur
 	}
 	audit.TenantID = rec.TenantID
 	audit.SiteID = rec.SiteID

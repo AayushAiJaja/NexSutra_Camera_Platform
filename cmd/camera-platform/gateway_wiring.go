@@ -19,11 +19,12 @@ import (
 )
 
 type gatewayRuntime struct {
-	tlsAddr   string
-	tlsConfig *tls.Config
-	server    *gateway.Server
-	mediaAuth *gateway.MediaAuthAuthority
-	hasCtrl   bool
+	tlsAddr       string
+	tlsConfig     *tls.Config
+	server        *gateway.Server
+	mediaAuth     *gateway.MediaAuthAuthority
+	hasCtrl       bool
+	stopAuthority func()
 }
 
 type gatewayAdminAuthAdapter struct {
@@ -207,6 +208,21 @@ func (g *gatewayRuntime) reconcileOnStartup(ctx context.Context, logger *slog.Lo
 		logger.Info("gateway media orphan sessions reconciled", "kicked", kicked)
 	}
 	return nil
+}
+
+func (g *gatewayRuntime) startSessionAuthority(ctx context.Context) {
+	if g == nil || g.server == nil || g.stopAuthority != nil {
+		return
+	}
+	g.stopAuthority = g.server.StartSessionAuthority(ctx)
+}
+
+func (g *gatewayRuntime) stopSessionAuthority() {
+	if g == nil || g.stopAuthority == nil {
+		return
+	}
+	g.stopAuthority()
+	g.stopAuthority = nil
 }
 
 func (g *gatewayRuntime) newHTTPServer() *http.Server {
