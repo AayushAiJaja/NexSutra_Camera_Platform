@@ -16,7 +16,7 @@ This repository uses a vendor- and model-agnostic independent review workflow al
 3. **Paste the printed prompt** into your chosen second LLM model/session (or a separate read-only agent) with local access to the detached worktree path printed in the prompt.
 4. **Feed structured findings back** to the builder. Any fixes require a **new immutable commit SHA**.
 5. **Human owner acceptance** is required at the exact candidate SHA before merge or release.
-6. **Clean up** the temporary review worktree when finished:
+6. **Operator cleans up** the temporary review worktree after the review finishes (do not expect a sandboxed reviewer to write `.git/worktrees`):
    ```bash
    scripts/prepare-review.sh --cleanup /tmp/nex-review-<repo>-<short-sha>
    ```

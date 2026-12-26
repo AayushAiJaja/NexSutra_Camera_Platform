@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Generic, model-agnostic helper to prepare an isolated, read-only detached
-# Git worktree and print a NEAF-aligned independent review prompt ready to
-# paste into any second LLM model or human reviewer.
+# Generic, model-agnostic helper to prepare an isolated detached Git worktree
+# and print a NEAF-aligned independent review prompt ready to paste into any
+# second LLM model or human reviewer. (Read-only review is a procedural mandate
+# in the prompt; git worktree add --detach does not enforce OS read-only perms.)
 #
 # Usage:
 #   scripts/prepare-review.sh <base-sha> <candidate-sha> [options]
@@ -19,7 +20,7 @@
 set -euo pipefail
 
 usage() {
-  sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 die() {
@@ -208,7 +209,8 @@ Do NOT modify files, create commits, push branches, merge, or approve on behalf 
 
 === Review Subject ===
 - Repository: ${REPO_NAME}
-- Detached read-only worktree: ${WT_DIR}
+- Detached review worktree: ${WT_DIR} (procedural read-only mandate; writable on disk)
+- Primary repo root (for pinned submodules not checked out in worktree): ${REPO_ROOT}
 - Base SHA: ${BASE_FULL}
 - Expected Candidate SHA: ${CANDIDATE_FULL}
 - NEAF Pin: ${NEAF_SHA}
@@ -222,12 +224,13 @@ ${DIFF_STAT}
 === Boundary Path Check ===
 ${BOUNDARY_NOTES}
 
-=== Mandatory Context (Read Directly From Worktree) ===
-Read applicable governance files if present:
-- .neaf/neaf/AGENTS.md
-- .neaf/neaf/templates/evidence-report.md
-- AGENTS.md
-- .agents/project-context.md
+=== Mandatory Context (Read Directly) ===
+Read applicable governance files if present (submodules such as .neaf/neaf may
+only be populated under the primary repo root rather than the detached worktree):
+- ${REPO_ROOT}/.neaf/neaf/AGENTS.md
+- ${REPO_ROOT}/.neaf/neaf/templates/evidence-report.md
+- ${WT_DIR}/AGENTS.md
+- ${WT_DIR}/.agents/project-context.md
 
 === Required Review Procedure ===
 1. Verify exact state first:
@@ -249,6 +252,6 @@ Read applicable governance files if present:
    - Explicit distinction between candidate regressions, pre-existing baseline failures, and environment limits
    - Items requiring explicit human owner decision and residual risks (no pilot/production claims from synthetic tests)
 
-=== Cleanup When Review Completes ===
+=== Cleanup When Review Completes (Run By Operator, Not Sandboxed Reviewer) ===
 scripts/prepare-review.sh --cleanup "${WT_DIR}"
 EOF
