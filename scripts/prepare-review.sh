@@ -11,7 +11,7 @@
 #   scripts/prepare-review.sh <base-sha> <candidate-sha> [options]
 #   scripts/prepare-review.sh --attach-review <candidate-sha> [file|-]
 #   scripts/prepare-review.sh --show-review <candidate-sha>
-#   scripts/prepare-review.sh --cleanup <worktree-path>
+#   scripts/prepare-review.sh --cleanup <worktree-path> [--force]
 #
 # Options:
 #   --prev <sha>               Previously reviewed candidate SHA (prints incremental delta)
@@ -22,7 +22,7 @@
 #   --allow-dirty              Allow running when the current repo working tree has uncommitted changes
 #   --attach-review <sha> [f]  Attach a review report file (default .report.md or stdin) to refs/notes/reviews
 #   --show-review <sha>        Print the review stored in refs/notes/reviews for <sha> and exit
-#   --cleanup <path>           Remove the detached review worktree and associated /tmp prompt/report files
+#   --cleanup <path> [--force] Remove a generated detached review worktree and sidecars (refuses dirty unless --force)
 #   -h, --help                 Show this help text
 
 set -euo pipefail
@@ -48,46 +48,63 @@ default_prefix() {
 
 cleanup_worktree() {
   local wt_path="$1"
+  local force_remove="${2:-0}"
   [[ -n "$wt_path" ]] || die "--cleanup requires a worktree path"
-  local wt_real="$wt_path"
-  local allow_sidecar=0
+  local repo_root repo_name dir_name base_name expected_prefix wt_real
+  repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || die "Not inside a Git repository"
+  repo_name="$(repo_name_from_root "$repo_root")"
+
+  # Check directory/name identity against this repository's generated review paths.
+  local check_path="$wt_path"
   if [[ -e "$wt_path" ]]; then
     wt_real="$(cd "$wt_path" && pwd -P)"
+    check_path="$wt_real"
+  else
+    wt_real="$wt_path"
+  fi
+  dir_name="$(dirname "$check_path")"
+  base_name="$(basename "$check_path")"
+  if [[ ( "$dir_name" != "/tmp" && "$dir_name" != "/private/tmp" ) || ! "$base_name" =~ ^nex-review-${repo_name}-([0-9a-f]{7,40})$ ]]; then
+    die "Refusing to clean up path that does not match a generated review worktree for '$repo_name': $wt_path"
+  fi
+  expected_prefix="${BASH_REMATCH[1]}"
+
+  if [[ -e "$wt_real" ]]; then
     if ! git worktree list --porcelain | grep -Fqx "worktree $wt_real" && \
        ! git worktree list --porcelain | grep -Fqx "worktree $wt_path"; then
       die "Refusing to remove path not registered as a git worktree: $wt_path"
     fi
-    git worktree remove --force "$wt_real"
-    printf 'Removed review worktree: %s\n' "$wt_real"
-    allow_sidecar=1
-  else
-    # Only remove orphaned sidecars when the path unambiguously matches this
-    # repository's generated /tmp/nex-review-<repo>-<short-sha> naming format.
-    local repo_root repo_name base_name dir_name
-    repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || die "Not inside a Git repository"
-    repo_name="$(repo_name_from_root "$repo_root")"
-    dir_name="$(dirname "$wt_path")"
-    base_name="$(basename "$wt_path")"
-    if [[ ( "$dir_name" == "/tmp" || "$dir_name" == "/private/tmp" ) && "$base_name" =~ ^nex-review-${repo_name}-[0-9a-f]{7,40}$ ]]; then
-      printf 'Worktree path does not exist (matched generated review prefix for %s): %s\n' "$repo_name" "$wt_path" >&2
-      allow_sidecar=1
-    else
-      die "Worktree path does not exist and does not match a generated review path for '$repo_name': $wt_path"
+    if git -C "$wt_real" symbolic-ref -q HEAD >/dev/null 2>&1; then
+      die "Refusing to remove non-detached worktree (expected detached review HEAD): $wt_real"
     fi
+    local wt_head
+    wt_head="$(git -C "$wt_real" rev-parse HEAD)"
+    if [[ "$wt_head" != "${expected_prefix}"* ]]; then
+      die "Refusing to remove worktree whose HEAD ($wt_head) does not match path SHA prefix ($expected_prefix)"
+    fi
+    if [[ "$force_remove" -eq 0 && -n "$(git -C "$wt_real" status --short)" ]]; then
+      die "Refusing to remove dirty review worktree (pass --force to override): $wt_real"
+    fi
+    if [[ "$force_remove" -eq 1 ]]; then
+      git worktree remove --force "$wt_real"
+    else
+      git worktree remove "$wt_real"
+    fi
+    printf 'Removed review worktree: %s\n' "$wt_real"
+  else
+    printf 'Worktree path does not exist (matched generated review prefix for %s): %s\n' "$repo_name" "$wt_path" >&2
   fi
-  if [[ "$allow_sidecar" -eq 1 ]]; then
-    for suffix in ".prompt.md" ".report.md"; do
-      local sidecar="${wt_path}${suffix}"
-      local sidecar_real="${wt_real}${suffix}"
-      if [[ -f "$sidecar_real" ]]; then
-        rm -f "$sidecar_real"
-        printf 'Removed: %s\n' "$sidecar_real"
-      elif [[ -f "$sidecar" ]]; then
-        rm -f "$sidecar"
-        printf 'Removed: %s\n' "$sidecar"
-      fi
-    done
-  fi
+  for suffix in ".prompt.md" ".report.md"; do
+    local sidecar="${wt_path}${suffix}"
+    local sidecar_real="${wt_real}${suffix}"
+    if [[ -f "$sidecar_real" ]]; then
+      rm -f "$sidecar_real"
+      printf 'Removed: %s\n' "$sidecar_real"
+    elif [[ -f "$sidecar" ]]; then
+      rm -f "$sidecar"
+      printf 'Removed: %s\n' "$sidecar"
+    fi
+  done
 }
 
 if [[ $# -eq 0 ]]; then
@@ -138,8 +155,15 @@ if [[ "$1" == "--show-review" ]]; then
 fi
 
 if [[ "$1" == "--cleanup" ]]; then
-  [[ $# -eq 2 ]] || die "--cleanup expects exactly one worktree path"
-  cleanup_worktree "$2"
+  shift
+  [[ $# -ge 1 && $# -le 2 ]] || die "Usage: scripts/prepare-review.sh --cleanup <worktree-path> [--force]"
+  WT_TARGET="$1"
+  FORCE_CLEAN=0
+  if [[ $# -eq 2 ]]; then
+    [[ "$2" == "--force" ]] || die "Unknown --cleanup option: $2"
+    FORCE_CLEAN=1
+  fi
+  cleanup_worktree "$WT_TARGET" "$FORCE_CLEAN"
   exit 0
 fi
 
