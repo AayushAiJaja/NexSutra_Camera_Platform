@@ -1,30 +1,34 @@
 #!/usr/bin/env bash
-# Generic, model-agnostic helper to prepare an isolated detached Git worktree
-# and print a NEAF-aligned independent review prompt ready to paste into any
-# second LLM model or human reviewer. Reviews are stored locally in Git via
-# refs/notes/reviews without mutating the candidate commit SHA or working tree.
+# Generic, model-agnostic helper to prepare an isolated detached Git worktree,
+# save a NEAF-aligned independent review request prompt (to both a /tmp file
+# and refs/notes/review-requests), and print a one-line instruction for any
+# second LLM model or human reviewer. Review reports are stored locally in Git
+# via refs/notes/reviews without mutating the candidate commit SHA or tree.
 # (Read-only source/tree review is a procedural mandate; git worktree add
 # --detach does not enforce OS read-only perms.)
 #
 # Usage:
 #   scripts/prepare-review.sh <base-sha> <candidate-sha> [options]
+#   scripts/prepare-review.sh --attach-review <candidate-sha> [file|-]
 #   scripts/prepare-review.sh --show-review <candidate-sha>
 #   scripts/prepare-review.sh --cleanup <worktree-path>
 #
 # Options:
-#   --prev <sha>          Previously reviewed candidate SHA (prints incremental delta)
-#   --spec <path>         Authoritative specification / contract / PR scope path
-#   --risk <tier>         LOW | MEDIUM | HIGH (default: MEDIUM)
-#   --dir <path>          Custom detached worktree path (default: /tmp/nex-review-<repo>-<short-sha>)
-#   --allow-dirty         Allow running when the current repo working tree has uncommitted changes
-#   --show-review <sha>   Print the review stored in refs/notes/reviews for <sha> and exit
-#   --cleanup <path>      Remove a previously created detached review worktree and exit
-#   -h, --help            Show this help text
+#   --prev <sha>               Previously reviewed candidate SHA (prints incremental delta)
+#   --spec <path>              Authoritative specification / contract / PR scope path
+#   --risk <tier>              LOW | MEDIUM | HIGH (default: MEDIUM)
+#   --dir <path>               Custom detached worktree path (default: /tmp/nex-review-<repo>-<short-sha>)
+#   --print                    Also print the full generated prompt to stdout
+#   --allow-dirty              Allow running when the current repo working tree has uncommitted changes
+#   --attach-review <sha> [f]  Attach a review report file (default .report.md or stdin) to refs/notes/reviews
+#   --show-review <sha>        Print the review stored in refs/notes/reviews for <sha> and exit
+#   --cleanup <path>           Remove the detached review worktree and associated /tmp prompt/report files
+#   -h, --help                 Show this help text
 
 set -euo pipefail
 
 usage() {
-  sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 die() {
@@ -32,21 +36,42 @@ die() {
   exit 1
 }
 
+repo_name_from_root() {
+  basename "$1"
+}
+
+default_prefix() {
+  local repo_name="$1"
+  local short_sha="$2"
+  printf '/tmp/nex-review-%s-%s' "$repo_name" "$short_sha"
+}
+
 cleanup_worktree() {
   local wt_path="$1"
   [[ -n "$wt_path" ]] || die "--cleanup requires a worktree path"
-  if [[ ! -e "$wt_path" ]]; then
+  local wt_real="$wt_path"
+  if [[ -e "$wt_path" ]]; then
+    wt_real="$(cd "$wt_path" && pwd -P)"
+    if ! git worktree list --porcelain | grep -Fqx "worktree $wt_real" && \
+       ! git worktree list --porcelain | grep -Fqx "worktree $wt_path"; then
+      die "Refusing to remove path not registered as a git worktree: $wt_path"
+    fi
+    git worktree remove --force "$wt_real"
+    printf 'Removed review worktree: %s\n' "$wt_real"
+  else
     printf 'Worktree path does not exist: %s\n' "$wt_path" >&2
-    exit 0
   fi
-  local wt_real
-  wt_real="$(cd "$wt_path" && pwd -P)"
-  if ! git worktree list --porcelain | grep -Fqx "worktree $wt_real" && \
-     ! git worktree list --porcelain | grep -Fqx "worktree $wt_path"; then
-    die "Refusing to remove path not registered as a git worktree: $wt_path"
-  fi
-  git worktree remove --force "$wt_real"
-  printf 'Removed review worktree: %s\n' "$wt_real"
+  for suffix in ".prompt.md" ".report.md"; do
+    local sidecar="${wt_path}${suffix}"
+    local sidecar_real="${wt_real}${suffix}"
+    if [[ -f "$sidecar_real" ]]; then
+      rm -f "$sidecar_real"
+      printf 'Removed: %s\n' "$sidecar_real"
+    elif [[ -f "$sidecar" ]]; then
+      rm -f "$sidecar"
+      printf 'Removed: %s\n' "$sidecar"
+    fi
+  done
 }
 
 if [[ $# -eq 0 ]]; then
@@ -59,13 +84,41 @@ if [[ "$1" == "-h" || "$1" == "--help" ]]; then
   exit 0
 fi
 
+if [[ "$1" == "--attach-review" ]]; then
+  [[ $# -ge 2 && $# -le 3 ]] || die "Usage: scripts/prepare-review.sh --attach-review <candidate-sha> [file|-]"
+  REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || die "Not inside a Git repository"
+  REPO_NAME="$(repo_name_from_root "$REPO_ROOT")"
+  ATT_FULL="$(git rev-parse --verify "${2}^{commit}" 2>/dev/null)" || die "Invalid commit ref: $2"
+  ATT_SHORT="${ATT_FULL:0:7}"
+  DEFAULT_REPORT="$(default_prefix "$REPO_NAME" "$ATT_SHORT").report.md"
+  REPORT_SRC="${3:-$DEFAULT_REPORT}"
+  if [[ "$REPORT_SRC" == "-" ]]; then
+    git -C "$REPO_ROOT" notes --ref=reviews add -f -F - "$ATT_FULL"
+  else
+    [[ -f "$REPORT_SRC" ]] || die "Report file not found: $REPORT_SRC"
+    git -C "$REPO_ROOT" notes --ref=reviews add -f -F "$REPORT_SRC" "$ATT_FULL"
+  fi
+  printf 'Attached review note to refs/notes/reviews on %s\n' "$ATT_FULL"
+  exit 0
+fi
+
 if [[ "$1" == "--show-review" ]]; then
   [[ $# -eq 2 ]] || die "--show-review expects exactly one commit SHA/ref"
+  REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || die "Not inside a Git repository"
+  REPO_NAME="$(repo_name_from_root "$REPO_ROOT")"
   SHOW_FULL="$(git rev-parse --verify "${2}^{commit}" 2>/dev/null)" || die "Invalid commit ref: $2"
-  if ! git notes --ref=reviews show "$SHOW_FULL"; then
-    die "No review note found in refs/notes/reviews for $SHOW_FULL"
+  SHOW_SHORT="${SHOW_FULL:0:7}"
+  if git -C "$REPO_ROOT" notes --ref=reviews show "$SHOW_FULL" 2>/dev/null; then
+    exit 0
   fi
-  exit 0
+  FALLBACK_REPORT="$(default_prefix "$REPO_NAME" "$SHOW_SHORT").report.md"
+  if [[ -f "$FALLBACK_REPORT" ]]; then
+    printf 'INFO: No note in refs/notes/reviews for %s, but found pending report: %s\n' "$SHOW_FULL" "$FALLBACK_REPORT" >&2
+    printf 'INFO: Attach it with: scripts/prepare-review.sh --attach-review %s "%s"\n' "$SHOW_SHORT" "$FALLBACK_REPORT" >&2
+    cat "$FALLBACK_REPORT"
+    exit 0
+  fi
+  die "No review note found in refs/notes/reviews for $SHOW_FULL"
 fi
 
 if [[ "$1" == "--cleanup" ]]; then
@@ -84,6 +137,7 @@ PREV_REF=""
 SPEC_PATH=""
 RISK_TIER="MEDIUM"
 WT_DIR=""
+PRINT_FULL=0
 ALLOW_DIRTY=0
 
 while [[ $# -gt 0 ]]; do
@@ -108,6 +162,10 @@ while [[ $# -gt 0 ]]; do
       WT_DIR="$2"
       shift 2
       ;;
+    --print)
+      PRINT_FULL=1
+      shift
+      ;;
     --allow-dirty)
       ALLOW_DIRTY=1
       shift
@@ -129,7 +187,7 @@ esac
 
 # Ensure we are inside a git repository.
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || die "Not inside a Git repository"
-REPO_NAME="$(basename "$REPO_ROOT")"
+REPO_NAME="$(repo_name_from_root "$REPO_ROOT")"
 
 # Guard against reviewing from a dirty working tree unintentionally.
 if [[ "$ALLOW_DIRTY" -eq 0 ]]; then
@@ -153,7 +211,7 @@ fi
 
 CANDIDATE_SHORT="${CANDIDATE_FULL:0:7}"
 if [[ -z "$WT_DIR" ]]; then
-  WT_DIR="/tmp/nex-review-${REPO_NAME}-${CANDIDATE_SHORT}"
+  WT_DIR="$(default_prefix "$REPO_NAME" "$CANDIDATE_SHORT")"
 fi
 
 # Create or reuse detached review worktree safely.
@@ -173,6 +231,9 @@ else
   git worktree add --detach "$WT_DIR" "$CANDIDATE_FULL" >/dev/null
   WT_DIR="$(cd "$WT_DIR" && pwd -P)"
 fi
+
+PROMPT_FILE="${WT_DIR}.prompt.md"
+REPORT_FILE="${WT_DIR}.report.md"
 
 # Verify exact HEAD and clean state inside the detached worktree.
 WT_HEAD="$(git -C "$WT_DIR" rev-parse HEAD)"
@@ -216,7 +277,7 @@ fi
 
 SPEC_LINE="${SPEC_PATH:-NOT_SPECIFIED (inspect repo docs/PR scope directly)}"
 
-cat <<EOF
+cat > "$PROMPT_FILE" <<EOF
 You are an independent, strictly READ-ONLY reviewer (builder != reviewer).
 Do NOT modify source/test files, create commits, push branches, merge, or approve on behalf of the human owner.
 The ONLY permitted local Git write is attaching your review report via \`git notes --ref=reviews\` on the exact reviewed commit SHA (never modifying the branch or candidate SHA).
@@ -266,20 +327,41 @@ only be populated under the primary repo root rather than the detached worktree)
    - Explicit distinction between candidate regressions, pre-existing baseline failures, and environment limits
    - Items requiring explicit human owner decision and residual risks (no pilot/production claims from synthetic tests)
 
-=== Save Review Directly to Local Git (refs/notes/reviews) ===
-Attach your complete review report to the exact reviewed commit SHA so the
-builder agent and operator can read it directly from Git without changing HEAD:
+=== Save Review Output (Fallback Chain — Do NOT Bypass Sandbox Restrictions) ===
+1. First choice — attach directly to local Git (refs/notes/reviews):
+     git -C "${REPO_ROOT}" notes --ref=reviews add -f -F - ${CANDIDATE_FULL} <<'REVIEW_EOF'
+     <paste your complete review report here>
+     REVIEW_EOF
+2. Second choice (if sandbox blocks writing "${REPO_ROOT}/.git") — write the report file and note \`NOTE_WRITE_BLOCKED\`:
+     ${REPORT_FILE}
+3. Third choice (if sandbox also blocks writing /tmp) — print the full report to stdout and note \`NOTE_WRITE_BLOCKED\`.
+Do NOT edit any source, test, or tracked repository files.
 
-  git -C "${REPO_ROOT}" notes --ref=reviews add -f -F - ${CANDIDATE_FULL} <<'REVIEW_EOF'
-  <paste your complete review report here>
-  REVIEW_EOF
+=== Operator Read-Back & Cleanup ===
+- Read review (note or pending .report.md): scripts/prepare-review.sh --show-review ${CANDIDATE_FULL}
+- Attach pending .report.md to git notes:   scripts/prepare-review.sh --attach-review ${CANDIDATE_SHORT} "${REPORT_FILE}"
+- Clean up after review (operator only):     scripts/prepare-review.sh --cleanup "${WT_DIR}"
+EOF
 
-Fallback: if your sandbox cannot write to "${REPO_ROOT}/.git", print the full
-review report to stdout and note \`NOTE_WRITE_BLOCKED\`. Do NOT edit any files.
+# Store the exact prompt in refs/notes/review-requests without touching HEAD or tree.
+git -C "$REPO_ROOT" notes --ref=review-requests add -f -F "$PROMPT_FILE" "$CANDIDATE_FULL"
 
-=== Read Review Back From Local Git (Builder / Operator) ===
-scripts/prepare-review.sh --show-review ${CANDIDATE_FULL}
+if [[ "$PRINT_FULL" -eq 1 ]]; then
+  cat "$PROMPT_FILE"
+  printf '\n'
+fi
 
-=== Cleanup When Review Completes (Run By Operator, Not Sandboxed Reviewer) ===
-scripts/prepare-review.sh --cleanup "${WT_DIR}"
+cat <<EOF
+Review prepared cleanly (exact HEAD verified, zero tree changes):
+  Worktree:       ${WT_DIR}
+  Prompt file:    ${PROMPT_FILE}
+  Request note:   refs/notes/review-requests -> ${CANDIDATE_SHORT}
+
+Send this one-line prompt to your second LLM:
+  Perform the independent review in ${PROMPT_FILE}
+
+When finished:
+  Read review:    scripts/prepare-review.sh --show-review ${CANDIDATE_SHORT}
+  Attach (if needed): scripts/prepare-review.sh --attach-review ${CANDIDATE_SHORT}
+  Cleanup:        scripts/prepare-review.sh --cleanup "${WT_DIR}"
 EOF

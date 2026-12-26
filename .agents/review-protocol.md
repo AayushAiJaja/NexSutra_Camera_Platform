@@ -5,24 +5,33 @@ This repository uses a vendor- and model-agnostic independent review workflow al
 ## Quick Start
 
 1. **Commit the candidate** on a task branch (clean tracked working tree).
-2. **Prepare an isolated detached worktree & prompt:**
+2. **Prepare an isolated detached worktree & saved review prompt:**
    ```bash
    scripts/prepare-review.sh <base-sha> <candidate-sha> --spec <contract-path> --risk HIGH
    ```
+   This saves the prompt to `/tmp/nex-review-<repo>-<short-sha>.prompt.md` and `refs/notes/review-requests` (pass `--print` to also echo it to `stdout`).
    For a **re-review round**, include `--prev <prev-reviewed-sha>` so the reviewer also receives the exact incremental delta (`<prev>..<candidate>`):
    ```bash
    scripts/prepare-review.sh <base-sha> <new-sha> --prev <prev-reviewed-sha> --spec <contract-path> --risk HIGH
    ```
-3. **Paste the printed prompt** into your chosen second LLM model/session (or a separate read-only agent) with local access to the detached worktree path printed in the prompt.
-4. **Reviewer stores the report in local Git (`refs/notes/reviews`)** attached to the exact reviewed SHA (preserving the candidate commit SHA and working tree). If sandboxed from writing `.git`, the reviewer outputs the report to stdout with `NOTE_WRITE_BLOCKED`.
-5. **Read the review directly from Git** in the builder session or terminal:
+3. **Send the one-line instruction** printed by the script to your chosen second LLM model/session:
+   ```text
+   Perform the independent review in /tmp/nex-review-<repo>-<short-sha>.prompt.md
+   ```
+4. **Reviewer saves the report via fallback chain** (preserving the exact candidate SHA and tree):
+   - First choice: attach directly via `git notes --ref=reviews` on `<candidate-sha>`.
+   - Second choice (if sandbox blocks `.git/`): write `/tmp/nex-review-<repo>-<short-sha>.report.md` and report `NOTE_WRITE_BLOCKED`.
+   - Third choice (if sandbox also blocks `/tmp`): print to `stdout` and report `NOTE_WRITE_BLOCKED`.
+5. **Read (and if needed attach) the review directly from Git:**
    ```bash
    scripts/prepare-review.sh --show-review <candidate-sha>
+   # If the reviewer left a pending .report.md due to NOTE_WRITE_BLOCKED:
+   scripts/prepare-review.sh --attach-review <candidate-sha>
    ```
    (Equivalent raw command: `git notes --ref=reviews show <candidate-sha>`.)
 6. **Feed structured findings back** to the builder. Any fixes require a **new immutable commit SHA**.
 7. **Human owner acceptance** is required at the exact candidate SHA before merge or release.
-8. **Operator cleans up** the temporary review worktree after the review finishes (do not expect a sandboxed reviewer to write `.git/worktrees`):
+8. **Operator cleans up** the temporary review worktree and sidecar `.prompt.md`/`.report.md` files after the review finishes (do not expect a sandboxed reviewer to write `.git/worktrees`):
    ```bash
    scripts/prepare-review.sh --cleanup /tmp/nex-review-<repo>-<short-sha>
    ```
