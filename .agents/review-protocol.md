@@ -36,6 +36,22 @@ This repository uses a vendor- and model-agnostic independent review workflow al
    scripts/prepare-review.sh --cleanup /tmp/nex-review-<repo>-<short-sha>
    ```
 
+## Autonomous Codex Loop (No Copy-Paste)
+
+When `codex` CLI is installed locally, you can automate the request -> review -> attach -> cleanup round with `scripts/run-review.sh`:
+
+```bash
+scripts/run-review.sh <base-sha> <candidate-sha> [--prev <prev-sha>] --spec <contract-path> --risk HIGH
+```
+
+The wrapper prepares the detached worktree and `refs/notes/review-requests`, runs `codex exec --sandbox read-only`, attaches the report to `refs/notes/reviews` (handling `NOTE_WRITE_BLOCKED` automatically), prints a machine-parseable `VERDICT=ACCEPT|CONDITIONAL_ACCEPT|REJECT|BLOCKED|UNKNOWN` summary, and cleans up the temporary worktree on exit.
+
+### Autonomous Loop Guardrails
+- **Default `MAX_ROUNDS = 3`:** Stop and escalate to the human owner if the review has not reached `ACCEPT` after 3 rounds.
+- **Holistic fix rule:** On round 2+ in the same file/function, audit the full state machine and lock ordering before committing a new SHA.
+- **Human merge gate (mandatory):** Never auto-merge or auto-push on `ACCEPT`. Always stop and wait for explicit human owner approval.
+- **On `CONDITIONAL ACCEPT`:** Run the specified missing verification check locally, report the result, and stop for human merge approval.
+
 ## Design Rules
 
 - **No model/tool lock-in:** Works with any LLM CLI, IDE agent, local model, or human reviewer.
