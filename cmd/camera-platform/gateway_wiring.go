@@ -78,7 +78,7 @@ func (bffSubscriberAuthorizer) AuthorizeSubscriber(r *http.Request) (string, str
 			}
 		}
 		if !allowed {
-			return "", "", errors.New("subscriber not authorized for camera")
+			return "", "", gateway.ErrForbidden
 		}
 	}
 	return p.Tenant, p.ID, nil
@@ -221,16 +221,17 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 		subAuth = bffSubscriberAuthorizer{}
 	}
 	gwServer, err := gateway.NewServer(gateway.Config{
-		Store:                store,
-		EventStore:           eventStore,
-		SnapshotStore:        snapStore,
-		AnalyticsEnabled:     analyticsEnabled,
-		CertSigner:           signer,
-		AdminAuthorizer:      adminAuth,
-		SubscriberAuthorizer: subAuth,
-		MediaRevoker:         revoker,
-		MediaGrantIssuer:     issuer,
-		WHIPEndpointID:       strings.TrimSpace(getenv("CAMERA_GATEWAY_WHIP_ENDPOINT_ID")),
+		Store:                 store,
+		EventStore:            eventStore,
+		SnapshotStore:         snapStore,
+		AnalyticsEnabled:      analyticsEnabled,
+		CertSigner:            signer,
+		AdminAuthorizer:       adminAuth,
+		SubscriberAuthorizer:  subAuth,
+		SeparateSubscriberMux: subAuth != nil,
+		MediaRevoker:          revoker,
+		MediaGrantIssuer:      issuer,
+		WHIPEndpointID:        strings.TrimSpace(getenv("CAMERA_GATEWAY_WHIP_ENDPOINT_ID")),
 	})
 	if err != nil {
 		return nil, err

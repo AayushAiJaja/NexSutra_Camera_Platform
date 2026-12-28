@@ -250,7 +250,20 @@ func run() error {
 		return errors.New("configure camera authorization policy failed")
 	}
 	cameraHandler := cameraapi.NewHandlerWithOwnership(cameraService, mediaService, control, authorization, cameraapi.MediaMTXAuthConfig{CallbackSecret: cfg.MediaMTXAuthCallbackSecret, APIUsername: cfg.MediaMTXAPIUsername, APIPassword: cfg.MediaMTXAPIPassword, PublisherUsername: cfg.MediaMTXPublisherUsername, PublisherPassword: cfg.MediaMTXPublisherPassword}, ownershipStore)
+	gwRuntime, err := loadGatewayRuntime(credentialPool, logger, os.Getenv)
+	if err != nil {
+		return err
+	}
 	var apiHandler http.Handler = cameraHandler
+	if gwRuntime != nil && gwRuntime.server != nil && gwRuntime.eventStore != nil {
+		subMux := http.NewServeMux()
+		subHandler := gwRuntime.server.SubscriberHandler()
+		subMux.Handle("GET /api/v1/cameras/{child_id}/events", subHandler)
+		subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}", subHandler)
+		subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}/snapshot", subHandler)
+		subMux.Handle("/", cameraHandler)
+		apiHandler = subMux
+	}
 	if oidcProvider != nil {
 		apiHandler, err = identity.NewHandlerWithSessionLogout(cfg.CameraAuth, oidcProvider, bffSessionStore, apiHandler, func(ctx context.Context, _ identity.Principal, sessionID string) error {
 			return cameraHandler.RevokeSessionMedia(ctx, sessionID)
@@ -264,10 +277,6 @@ func run() error {
 		if err != nil {
 			return errors.New("configure isolated camera development fixtures failed")
 		}
-	}
-	gwRuntime, err := loadGatewayRuntime(credentialPool, logger, os.Getenv)
-	if err != nil {
-		return err
 	}
 	if cfg.MediaMTXAuthCallbackSecret != "" || (gwRuntime != nil && gwRuntime.mediaAuth != nil) {
 		outer := http.NewServeMux()

@@ -47,7 +47,8 @@ type Config struct {
 	Store                Store
 	EventStore           EventStore
 	SnapshotStore        EventSnapshotStore
-	SubscriberAuthorizer SubscriberAuthorizer
+	SubscriberAuthorizer       SubscriberAuthorizer
+	SeparateSubscriberMux      bool // When true, subscriber routes are served via SubscriberHandler() behind BFF middleware instead of Handler().
 	// AnalyticsEnabled gates WP1-C v0.5 (nexsutra.gateway.v2 / analytics_v1).
 	// Defaults to false so existing v0.4 behavior is 100% preserved.
 	AnalyticsEnabled  bool
@@ -295,6 +296,18 @@ func (s *Server) validateAuthoritativeSession(ctx context.Context, sess *activeS
 	return nil
 }
 
+// SubscriberHandler returns an http.Handler serving ONLY the subscriber event routes
+// so callers can mount them behind the production BFF/OIDC session middleware.
+func (s *Server) SubscriberHandler() http.Handler {
+	mux := http.NewServeMux()
+	if s.cfg.AnalyticsEnabled && s.cfg.EventStore != nil && s.cfg.SnapshotStore != nil && s.cfg.SubscriberAuthorizer != nil {
+		mux.HandleFunc("GET /api/v1/cameras/{child_id}/events", s.handleListSubscriberEvents)
+		mux.HandleFunc("GET /api/v1/cameras/{child_id}/events/{event_id}", s.handleGetSubscriberEvent)
+		mux.HandleFunc("GET /api/v1/cameras/{child_id}/events/{event_id}/snapshot", s.handleGetSubscriberSnapshot)
+	}
+	return mux
+}
+
 // Handler returns the HTTP mux for /gateway/v1/* and (if configured) /gateway/admin/v1/*.
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
@@ -302,7 +315,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /gateway/v1/connect", s.handleConnect)
 	if s.cfg.AnalyticsEnabled && s.cfg.EventStore != nil && s.cfg.SnapshotStore != nil {
 		mux.HandleFunc("POST "+SnapshotUploadRoute, s.handleSnapshotUpload)
-		if s.cfg.SubscriberAuthorizer != nil {
+		if s.cfg.SubscriberAuthorizer != nil && !s.cfg.SeparateSubscriberMux {
 			mux.HandleFunc("GET /api/v1/cameras/{child_id}/events", s.handleListSubscriberEvents)
 			mux.HandleFunc("GET /api/v1/cameras/{child_id}/events/{event_id}", s.handleGetSubscriberEvent)
 			mux.HandleFunc("GET /api/v1/cameras/{child_id}/events/{event_id}/snapshot", s.handleGetSubscriberSnapshot)

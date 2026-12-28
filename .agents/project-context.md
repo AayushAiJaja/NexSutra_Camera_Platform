@@ -5,7 +5,7 @@
 ## 1. Repository & Pinned Baselines
 
 - **Repository:** `rupesh007/NexSutra_Camera_Platform`
-- **Tier-1 NEAF pin (`.neaf/neaf`):** `v1.0.0_simple_neaf_adoption` (`b230b7f`)
+- **Tier-1 NEAF pin (`.neaf/neaf`):** `v0.3.0` (`f01db22`) — owner-approved pin update
 - **Tier-2 Agent Kits pin (`.agent_kits/nexsutra-agent-kits`):** `v1.0.0_iot_camera_kits` (`1f2bc93`)
 - **Accountable owner:** Rupesh Basnet (`rupesh007`)
 

@@ -8,6 +8,10 @@ import (
 	"strings"
 )
 
+// ErrForbidden indicates an authenticated caller is denied access to a resource.
+// Subscriber event endpoints map this to an opaque 404 NOT_FOUND per P2-SEC-08/P2-SEC-16.
+var ErrForbidden = errors.New("forbidden")
+
 // SubscriberAuthorizer authenticates subscriber requests to /api/v1/cameras/{child_id}/events*.
 // Returns the authoritative (tenantID, subscriberID) pair; never trusts caller-supplied tenant IDs.
 type SubscriberAuthorizer interface {
@@ -206,6 +210,10 @@ func (s *Server) handlePutAnalyticsPolicy(w http.ResponseWriter, r *http.Request
 func (s *Server) handleListSubscriberEvents(w http.ResponseWriter, r *http.Request) {
 	tenantID, subscriberID, err := s.cfg.SubscriberAuthorizer.AuthorizeSubscriber(r)
 	if err != nil {
+		if errors.Is(err, ErrForbidden) {
+			writeError(w, http.StatusNotFound, "NOT_FOUND")
+			return
+		}
 		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
 		return
 	}
@@ -228,6 +236,10 @@ func (s *Server) handleListSubscriberEvents(w http.ResponseWriter, r *http.Reque
 func (s *Server) handleGetSubscriberEvent(w http.ResponseWriter, r *http.Request) {
 	tenantID, subscriberID, err := s.cfg.SubscriberAuthorizer.AuthorizeSubscriber(r)
 	if err != nil {
+		if errors.Is(err, ErrForbidden) {
+			writeError(w, http.StatusNotFound, "NOT_FOUND")
+			return
+		}
 		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
 		return
 	}
@@ -248,6 +260,10 @@ func (s *Server) handleGetSubscriberEvent(w http.ResponseWriter, r *http.Request
 func (s *Server) handleGetSubscriberSnapshot(w http.ResponseWriter, r *http.Request) {
 	tenantID, subscriberID, err := s.cfg.SubscriberAuthorizer.AuthorizeSubscriber(r)
 	if err != nil {
+		if errors.Is(err, ErrForbidden) {
+			writeError(w, http.StatusNotFound, "NOT_FOUND")
+			return
+		}
 		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
 		return
 	}
