@@ -49,8 +49,17 @@ The wrapper prepares the detached worktree and `refs/notes/review-requests`, run
 ### Autonomous Loop Guardrails
 - **Default `MAX_ROUNDS = 3`:** Stop and escalate to the human owner if the review has not reached `ACCEPT` after 3 rounds.
 - **Holistic fix rule:** On round 2+ in the same file/function, audit the full state machine and lock ordering before committing a new SHA.
-- **Human merge gate (mandatory):** Never auto-merge or auto-push on `ACCEPT`. Always stop and wait for explicit human owner approval.
+- **Trusted harness & untrusted input:** `scripts/run-review.sh` extracts `scripts/prepare-review.sh` from `<base-sha>`, frames candidate diffs/docs/PR text as untrusted *data*, and invokes `codex exec` with `--sandbox read-only --ignore-user-config --ignore-rules --ephemeral -c 'mcp_servers={}'`. Run `run-review.sh` from the trusted base branch checkout (never from an unvetted candidate branch).
+- **State & adjacent-branch tests:** Maintain a compact state-transition matrix for stateful/protocol changes, test neighboring invalid/empty/revoked/mismatch branches in the same pass, and prefer shared contract tests when dual stores exist.
+- **Human merge gate (mandatory):** Never auto-merge or auto-push on `ACCEPT`. Human owns merge, schema changes, and any pilot/production-readiness claim.
 - **On `CONDITIONAL ACCEPT`:** Run the specified missing verification check locally, report the result, and stop for human merge approval.
+
+### Repo-Specific Go SQL Check (Not Global NEAF)
+- Before requesting review on Go SQL changes, check for swallowed `rows.Scan()` errors and missing `rows.Err()` after `for rows.Next()` loops:
+  ```bash
+  grep -rnE "rows\.Scan\(.*\); err == nil|for rows\.Next\(\)" internal/ cmd/
+  ```
+  Verify every `rows.Next()` loop propagates both `rows.Scan()` errors and `rows.Err()` before closing/returning.
 
 ## Design Rules
 
