@@ -1147,6 +1147,24 @@ func (s *PostgresEventStore) ListSubscriberEvents(ctx context.Context, tenantID,
 	if limit <= 0 || limit > 100 {
 		limit = 50
 	}
+	// P2-SEC-16: Distinguish revoked/missing entitlement (opaque 404) from an
+	// authorized camera that currently has zero events (200 empty list).
+	var entitled int
+	if err := s.pool.QueryRow(ctx, `
+		SELECT 1
+		FROM gateway_camera_entitlements ent
+		JOIN gateway_bindings b ON b.binding_id = ent.binding_id
+		WHERE ent.subscriber_id = $1
+		  AND ent.tenant_id = $2
+		  AND ent.revoked_at IS NULL
+		  AND b.child_id = $3
+		  AND b.state = 'active'
+		LIMIT 1`, subscriberID, tenantID, childID).Scan(&entitled); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, ErrNotFound
+		}
+		return nil, err
+	}
 	rows, err := s.pool.Query(ctx, `
 		SELECT s.event_pk, e.event_id, e.child_id, e.motion_score, COALESCE(s.width,0), COALESCE(s.height,0), e.captured_at, s.expires_at
 		FROM gateway_snapshot_objects s

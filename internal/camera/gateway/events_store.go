@@ -982,6 +982,20 @@ func (m *MemoryEventStore) ListSubscriberEvents(_ context.Context, tenantID, sub
 	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	// P2-SEC-16: Distinguish revoked/missing entitlement (opaque 404) from an
+	// authorized camera that currently has zero events (200 empty list).
+	hasEntitlement := false
+	for _, ent := range m.entitlements {
+		if ent.SubscriberID == subscriberID && ent.TenantID == tenantID && ent.RevokedAt == nil {
+			if b, ok := m.getActiveBindingLocked(ent.BindingID); ok && b.ChildID == childID && b.TenantID == tenantID {
+				hasEntitlement = true
+				break
+			}
+		}
+	}
+	if !hasEntitlement {
+		return nil, ErrNotFound
+	}
 	now := m.now()
 	var out []SubscriberEventView
 	for pk, snap := range m.snapshots {

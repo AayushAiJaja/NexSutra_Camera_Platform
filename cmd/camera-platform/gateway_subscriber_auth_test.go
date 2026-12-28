@@ -123,9 +123,10 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 	subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}", subHandler)
 	subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}/snapshot", subHandler)
 	apiHandler, err := identity.NewDevelopmentFixtureMiddleware(map[string]identity.Principal{
-		"sub-1":        {ID: "sub-1", Tenant: tenantA, Subject: "oidc-sub-1", CameraIDs: []string{"cam-1"}},
-		"sub-other":    {ID: "sub-other", Tenant: tenantA, Subject: "oidc-sub-2", CameraIDs: []string{"cam-2"}},
-		"cross-tenant": {ID: "sub-1", Tenant: "tenant-b", Subject: "oidc-sub-b", CameraIDs: []string{"cam-1"}},
+		"sub-1":              {ID: "sub-1", Tenant: tenantA, Subject: "oidc-sub-1", CameraIDs: []string{"cam-1"}},
+		"sub-other":          {ID: "sub-other", Tenant: tenantA, Subject: "oidc-sub-2", CameraIDs: []string{"cam-2"}},
+		"sub-revoked-member": {ID: "sub-revoked-member", Tenant: tenantA, Subject: "oidc-sub-3", CameraIDs: []string{"cam-1"}},
+		"cross-tenant":       {ID: "sub-1", Tenant: "tenant-b", Subject: "oidc-sub-b", CameraIDs: []string{"cam-1"}},
 	}, subMux)
 	if err != nil {
 		t.Fatal(err)
@@ -162,32 +163,25 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 		t.Fatalf("spoofed unauthenticated request: expected 401, got %d", spoofRec.Code)
 	}
 
-	// 3. R2: Same-tenant unauthorized camera returns opaque 404 across all three endpoints.
-	for _, p := range []string{
-		"/api/v1/cameras/cam-1/events",
-		"/api/v1/cameras/cam-1/events/evt-d06-1",
-		"/api/v1/cameras/cam-1/events/evt-d06-1/snapshot",
-	} {
-		if code := do("sub-other", p); code != http.StatusNotFound {
-			t.Fatalf("same-tenant unauthorized GET %s: expected opaque 404, got %d", p, code)
+	// 3. R2: Same-tenant unauthorized camera AND camera-member without entitlement return opaque 404 on ALL 3 endpoints.
+	for _, fx := range []string{"sub-other", "sub-revoked-member", "cross-tenant"} {
+		for _, p := range []string{
+			"/api/v1/cameras/cam-1/events",
+			"/api/v1/cameras/cam-1/events/evt-d06-1",
+			"/api/v1/cameras/cam-1/events/evt-d06-1/snapshot",
+		} {
+			if code := do(fx, p); code != http.StatusNotFound {
+				t.Fatalf("%s GET %s: expected opaque 404, got %d", fx, p, code)
+			}
 		}
 	}
 
-	// 4. R2: Cross-tenant access returns opaque 404 on detail & snapshot (and empty list isolated).
-	for _, p := range []string{
-		"/api/v1/cameras/cam-1/events/evt-d06-1",
-		"/api/v1/cameras/cam-1/events/evt-d06-1/snapshot",
-	} {
-		if code := do("cross-tenant", p); code != http.StatusNotFound {
-			t.Fatalf("cross-tenant GET %s: expected opaque 404, got %d", p, code)
-		}
-	}
-
-	// 5. R2: Revoked entitlement immediately denies detail & snapshot with opaque 404.
+	// 4. R1 / P2-SEC-16: Revoked entitlement immediately denies ALL 3 endpoints (including list!) with opaque 404.
 	if err := events.RevokeCameraEntitlement(context.Background(), "sub-1", bindingID); err != nil {
 		t.Fatal(err)
 	}
 	for _, p := range []string{
+		"/api/v1/cameras/cam-1/events",
 		"/api/v1/cameras/cam-1/events/evt-d06-1",
 		"/api/v1/cameras/cam-1/events/evt-d06-1/snapshot",
 	} {
