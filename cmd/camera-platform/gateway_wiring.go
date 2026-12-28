@@ -27,6 +27,7 @@ type gatewayRuntime struct {
 	stopAuthority   func()
 	inferenceWorker *gateway.InferenceWorker
 	stopInference   context.CancelFunc
+	logger          *slog.Logger
 }
 
 type gatewayAdminAuthAdapter struct {
@@ -196,6 +197,7 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 		mediaAuth:       mediaAuth,
 		hasCtrl:         hasCtrl,
 		inferenceWorker: infWorker,
+		logger:          logger,
 	}, nil
 }
 
@@ -245,7 +247,12 @@ func (g *gatewayRuntime) startSessionAuthority(ctx context.Context) {
 	if g.inferenceWorker != nil && g.stopInference == nil {
 		wCtx, wCancel := context.WithCancel(ctx)
 		g.stopInference = wCancel
-		go g.inferenceWorker.Run(wCtx, time.Second, nil, nil)
+		log := g.logger
+		go g.inferenceWorker.Run(wCtx, time.Second, nil, func(err error) {
+			if log != nil {
+				log.Warn("gateway inference worker error", "error", err.Error())
+			}
+		})
 	}
 }
 
