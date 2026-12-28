@@ -1,27 +1,55 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
+	cameraapi "isp_management_abstraction/internal/camera/api"
 	"isp_management_abstraction/internal/camera/gateway"
 	"isp_management_abstraction/internal/camera/identity"
+	"isp_management_abstraction/internal/domain"
 )
 
-// R1 + R2 + R3: Verify subscriber event routes are mounted through BFF middleware
-// (NOT the gateway mTLS listener), return 401 when unauthenticated, and return
-// opaque 404 on same-tenant unauthorized camera, cross-tenant access, and revoked access.
+type toggleAuthPolicy struct {
+	allow map[string]bool // key: tenant + ":" + sub + ":" + cameraID
+}
+
+func (p *toggleAuthPolicy) AllowsCamera(_ context.Context, principal identity.Principal, cam domain.CameraID) (bool, error) {
+	return p.allow[principal.Tenant+":"+principal.ID+":"+string(cam)], nil
+}
+
+var _ cameraapi.AuthorizationPolicy = (*toggleAuthPolicy)(nil)
+
+type hookingSnapshotStore struct {
+	gateway.EventSnapshotStore
+	onGet func()
+}
+
+func (h *hookingSnapshotStore) Get(ctx context.Context, key string) ([]byte, error) {
+	data, err := h.EventSnapshotStore.Get(ctx, key)
+	if h.onGet != nil {
+		h.onGet()
+	}
+	return data, err
+}
+
+// Decision A + Decision B + P2-SEC-16: Verify live AllowsCamera + gateway_camera_entitlements
+// (never Principal.CameraIDs), consistent historical visibility across revoked bindings,
+// and opaque 404 with zero JPEG bytes when revoked during snapshot retrieval.
 func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 	now := time.Now().UTC().Truncate(time.Second)
 	base := gateway.NewMemoryStore()
 	events := gateway.NewMemoryEventStore(base)
 	events.SetClock(func() time.Time { return now })
-	snaps := gateway.NewMemorySnapshotStore()
+	rawSnaps := gateway.NewMemorySnapshotStore()
+	snaps := &hookingSnapshotStore{EventSnapshotStore: rawSnaps}
 
 	const (
 		gwID      = "gw-d06"
@@ -96,19 +124,23 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	policy := &toggleAuthPolicy{allow: map[string]bool{
+		tenantA + ":sub-1:" + childID:          true,
+		tenantA + ":sub-unentitled:" + childID: true,
+	}}
 	gwSrv, err := gateway.NewServer(gateway.Config{
 		Store:                 base,
 		EventStore:            events,
 		SnapshotStore:         snaps,
 		AnalyticsEnabled:      true,
-		SubscriberAuthorizer:  bffSubscriberAuthorizer{},
+		SubscriberAuthorizer:  bffSubscriberAuthorizer{authPolicy: policy},
 		SeparateSubscriberMux: true,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	// R1: Separate gateway mTLS listener MUST NOT expose subscriber routes.
+	// Gateway mTLS listener MUST NOT expose subscriber routes.
 	gwReq := httptest.NewRequest(http.MethodGet, "/api/v1/cameras/cam-1/events", nil)
 	gwRec := httptest.NewRecorder()
 	gwSrv.Handler().ServeHTTP(gwRec, gwReq)
@@ -116,71 +148,65 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 		t.Fatalf("expected gateway listener to NOT serve subscriber routes (404), got %d", gwRec.Code)
 	}
 
-	if err := events.GrantCameraEntitlement(context.Background(), gateway.CameraEntitlementRecord{
-		TenantID: tenantA, SubscriberID: "sub-entitled-nonmember", BindingID: bindingID,
-	}); err != nil {
-		t.Fatal(err)
-	}
-	// Mount SubscriberHandler() using the shared production helper (mirrors main.go).
 	subMux := mountSubscriberEventRoutes(nil, &gatewayRuntime{server: gwSrv, eventStore: events})
 	apiHandler, err := identity.NewDevelopmentFixtureMiddleware(map[string]identity.Principal{
-		"sub-1":                  {ID: "sub-1", Tenant: tenantA, Subject: "oidc-sub-1", CameraIDs: []string{"cam-1"}},
-		"sub-other":              {ID: "sub-other", Tenant: tenantA, Subject: "oidc-sub-2", CameraIDs: []string{"cam-2"}},
-		"sub-revoked-member":     {ID: "sub-revoked-member", Tenant: tenantA, Subject: "oidc-sub-3", CameraIDs: []string{"cam-1"}},
-		"sub-entitled-nonmember": {ID: "sub-entitled-nonmember", Tenant: tenantA, Subject: "oidc-sub-4", CameraIDs: nil},
-		"cross-tenant":           {ID: "sub-1", Tenant: "tenant-b", Subject: "oidc-sub-b", CameraIDs: []string{"cam-1"}},
+		// Decision A: sub-1 has NO CameraIDs, yet live AllowsCamera grants access!
+		"sub-1":          {ID: "sub-1", Tenant: tenantA, Subject: "oidc-sub-1", CameraIDs: nil},
+		"sub-unentitled": {ID: "sub-unentitled", Tenant: tenantA, Subject: "oidc-sub-2", CameraIDs: []string{"cam-1"}},
+		// Decision A: stale CameraIDs without live AllowsCamera is denied!
+		"sub-stale-mem":  {ID: "sub-stale-mem", Tenant: tenantA, Subject: "oidc-sub-3", CameraIDs: []string{"cam-1"}},
+		"cross-tenant":   {ID: "sub-1", Tenant: "tenant-b", Subject: "oidc-sub-b", CameraIDs: []string{"cam-1"}},
 	}, subMux)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	do := func(fixture, path string) int {
+	do := func(fixture, path string) *httptest.ResponseRecorder {
 		r := httptest.NewRequest(http.MethodGet, path, nil)
 		if fixture != "" {
 			r.Header.Set("X-Camera-Dev-Fixture", fixture)
 		}
 		w := httptest.NewRecorder()
 		apiHandler.ServeHTTP(w, r)
-		return w.Code
+		return w
 	}
 
-	// 1. Authorized subscriber succeeds on all three endpoints.
-	for _, p := range []string{
-		"/api/v1/cameras/cam-1/events",
-		"/api/v1/cameras/cam-1/events/evt-d06-1",
-		"/api/v1/cameras/cam-1/events/evt-d06-1/snapshot",
-	} {
-		if code := do("sub-1", p); code != http.StatusOK {
-			t.Fatalf("authorized GET %s: expected 200, got %d", p, code)
-		}
+	// 1. Authorized principal (even with empty CameraIDs) reads list, detail, snapshot with exact bodies.
+	if w := do("sub-1", "/api/v1/cameras/cam-1/events"); w.Code != http.StatusOK || !strings.Contains(w.Body.String(), "evt-d06-1") {
+		t.Fatalf("list: expected 200 with evt-d06-1, got %d %s", w.Code, w.Body.String())
+	}
+	if w := do("sub-1", "/api/v1/cameras/cam-1/events/evt-d06-1"); w.Code != http.StatusOK || !strings.Contains(w.Body.String(), "evt-d06-1") {
+		t.Fatalf("detail: expected 200 with evt-d06-1, got %d %s", w.Code, w.Body.String())
+	}
+	if w := do("sub-1", "/api/v1/cameras/cam-1/events/evt-d06-1/snapshot"); w.Code != http.StatusOK || !bytes.Equal(w.Body.Bytes(), jpeg) {
+		t.Fatalf("snapshot: expected 200 with exact JPEG, got %d len=%d", w.Code, w.Body.Len())
 	}
 
-	// 2. Unauthenticated request with spoofed headers/query returns 401.
+	// 2. Spoofed unauthenticated request returns 401.
 	spoof := httptest.NewRequest(http.MethodGet, "/api/v1/cameras/cam-1/events?tenant_id=tenant-a&subscriber_id=sub-1", nil)
 	spoof.Header.Set("X-Tenant-ID", tenantA)
 	spoof.Header.Set("X-Subscriber-ID", "sub-1")
 	spoofRec := httptest.NewRecorder()
 	apiHandler.ServeHTTP(spoofRec, spoof)
 	if spoofRec.Code != http.StatusUnauthorized {
-		t.Fatalf("spoofed unauthenticated request: expected 401, got %d", spoofRec.Code)
+		t.Fatalf("spoofed unauthenticated: expected 401, got %d", spoofRec.Code)
 	}
 
-	// 3. R2/R3: Same-tenant unauthorized, camera-member without entitlement, entitled nonmember,
-	// and cross-tenant ALL return opaque 404 on ALL 3 endpoints.
-	for _, fx := range []string{"sub-other", "sub-revoked-member", "sub-entitled-nonmember", "cross-tenant"} {
+	// 3. Decision A: stale CameraIDs denied by AllowsCamera, AllowsCamera without entitlement, and cross-tenant -> ALL opaque 404.
+	for _, fx := range []string{"sub-stale-mem", "sub-unentitled", "cross-tenant"} {
 		for _, p := range []string{
 			"/api/v1/cameras/cam-1/events",
 			"/api/v1/cameras/cam-1/events/evt-d06-1",
 			"/api/v1/cameras/cam-1/events/evt-d06-1/snapshot",
 		} {
-			if code := do(fx, p); code != http.StatusNotFound {
-				t.Fatalf("%s GET %s: expected opaque 404, got %d", fx, p, code)
+			if w := do(fx, p); w.Code != http.StatusNotFound {
+				t.Fatalf("%s GET %s: expected opaque 404, got %d", fx, p, w.Code)
 			}
 		}
 	}
 
-	// 4. R1 / P2-SEC-16: Revoked entitlement immediately denies ALL 3 endpoints (including list!) with opaque 404.
-	if err := events.RevokeCameraEntitlement(context.Background(), "sub-1", bindingID); err != nil {
+	// 4. Decision B: Revoking the binding while keeping entitlement remains consistently visible across ALL 3 endpoints.
+	if _, err := base.RevokeBinding(context.Background(), bindingID, 1, "replaced", gateway.AuditEvent{ActorID: "admin-1", EventType: "binding.revoked"}); err != nil {
 		t.Fatal(err)
 	}
 	for _, p := range []string{
@@ -188,8 +214,18 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 		"/api/v1/cameras/cam-1/events/evt-d06-1",
 		"/api/v1/cameras/cam-1/events/evt-d06-1/snapshot",
 	} {
-		if code := do("sub-1", p); code != http.StatusNotFound {
-			t.Fatalf("revoked entitlement GET %s: expected opaque 404, got %d", p, code)
+		if w := do("sub-1", p); w.Code != http.StatusOK {
+			t.Fatalf("Decision B revoked binding with active entitlement GET %s: expected 200, got %d", p, w.Code)
 		}
+	}
+
+	// 5. Revocation during paused snapshot retrieval returns opaque 404 with ZERO image bytes.
+	snaps.onGet = func() {
+		policy.allow[tenantA+":sub-1:"+childID] = false
+	}
+	wRev := do("sub-1", "/api/v1/cameras/cam-1/events/evt-d06-1/snapshot")
+	snaps.onGet = nil
+	if wRev.Code != http.StatusNotFound || bytes.Contains(wRev.Body.Bytes(), jpeg) {
+		t.Fatalf("in-flight ownership revocation: expected opaque 404 with zero JPEG bytes, got %d len=%d", wRev.Code, wRev.Body.Len())
 	}
 }

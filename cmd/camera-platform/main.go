@@ -250,7 +250,7 @@ func run() error {
 		return errors.New("configure camera authorization policy failed")
 	}
 	cameraHandler := cameraapi.NewHandlerWithOwnership(cameraService, mediaService, control, authorization, cameraapi.MediaMTXAuthConfig{CallbackSecret: cfg.MediaMTXAuthCallbackSecret, APIUsername: cfg.MediaMTXAPIUsername, APIPassword: cfg.MediaMTXAPIPassword, PublisherUsername: cfg.MediaMTXPublisherUsername, PublisherPassword: cfg.MediaMTXPublisherPassword}, ownershipStore)
-	gwRuntime, err := loadGatewayRuntime(credentialPool, logger, os.Getenv)
+	gwRuntime, err := loadGatewayRuntime(credentialPool, logger, os.Getenv, authorization)
 	if err != nil {
 		return err
 	}

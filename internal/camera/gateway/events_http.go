@@ -283,8 +283,17 @@ func (s *Server) handleGetSubscriberSnapshot(w http.ResponseWriter, r *http.Requ
 		writeError(w, http.StatusNotFound, "NOT_FOUND")
 		return
 	}
-	// R1 / P2-SEC-16: Re-authorize the exact event and object key immediately before
-	// committing 200 JPEG headers so revocation during blocking storage read fails closed.
+	// R1 / P2-SEC-16: Re-authorize live ownership AND the exact event/object key immediately
+	// before committing 200 JPEG headers so revocation during blocking storage read fails closed.
+	t2, s2, authErr := s.cfg.SubscriberAuthorizer.AuthorizeSubscriber(r)
+	if authErr != nil || t2 != tenantID || s2 != subscriberID {
+		if errors.Is(authErr, ErrForbidden) || (t2 != tenantID || s2 != subscriberID) {
+			writeError(w, http.StatusNotFound, "NOT_FOUND")
+			return
+		}
+		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		return
+	}
 	key2, err := s.cfg.EventStore.GetSubscriberSnapshotKey(r.Context(), tenantID, subscriberID, childID, eventID)
 	if err != nil || key2 != key {
 		writeError(w, http.StatusNotFound, "NOT_FOUND")

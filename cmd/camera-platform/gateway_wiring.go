@@ -16,6 +16,8 @@ import (
 
 	"isp_management_abstraction/internal/camera/gateway"
 	"isp_management_abstraction/internal/camera/identity"
+	cameraapi "isp_management_abstraction/internal/camera/api"
+	"isp_management_abstraction/internal/domain"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -58,24 +60,26 @@ func (a gatewayAdminAuthAdapter) Authorize(r *http.Request) (gateway.AdminActor,
 	}, nil
 }
 
-// bffSubscriberAuthorizer enforces D06 subscriber identity, tenant extraction,
-// and camera-level authorization solely from the verified server-side BFF/OIDC
-// session principal in request context. It never trusts caller-supplied headers
-// or query parameters, and fails closed when no verified principal is present.
-type bffSubscriberAuthorizer struct{}
+// bffSubscriberAuthorizer enforces Decision A & D06 subscriber identity, tenant
+// extraction, and live camera authorization solely from the verified server-side
+// BFF/OIDC session principal and the configured cameraapi.AuthorizationPolicy.
+// It never checks Principal.CameraIDs or caller-supplied headers/query params.
+type bffSubscriberAuthorizer struct {
+	authPolicy cameraapi.AuthorizationPolicy
+}
 
-func (bffSubscriberAuthorizer) AuthorizeSubscriber(r *http.Request) (string, string, error) {
+func (a bffSubscriberAuthorizer) AuthorizeSubscriber(r *http.Request) (string, string, error) {
 	p, ok := identity.PrincipalFromContext(r.Context())
 	if !ok || strings.TrimSpace(p.Tenant) == "" || strings.TrimSpace(p.ID) == "" {
 		return "", "", errors.New("unauthorized subscriber session")
 	}
 	if childID := r.PathValue("child_id"); childID != "" {
-		allowed := false
-		for _, id := range p.CameraIDs {
-			if id == childID {
-				allowed = true
-				break
-			}
+		if a.authPolicy == nil {
+			return "", "", errors.New("camera authorization unavailable")
+		}
+		allowed, err := a.authPolicy.AllowsCamera(r.Context(), p, domain.CameraID(childID))
+		if err != nil {
+			return "", "", err
 		}
 		if !allowed {
 			return "", "", gateway.ErrForbidden
@@ -104,7 +108,7 @@ func mountSubscriberEventRoutes(base http.Handler, gw *gatewayRuntime) http.Hand
 // loadGatewayRuntime initializes the optional WP1-C v0.4 Legacy Gateway runtime
 // only when CAMERA_GATEWAY_ENABLED=true. When disabled, it returns (nil, nil) so
 // native /device/v1/* behavior remains completely unchanged (LG-SR10).
-func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(string) string) (*gatewayRuntime, error) {
+func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(string) string, authPolicies ...cameraapi.AuthorizationPolicy) (*gatewayRuntime, error) {
 	if !strings.EqualFold(strings.TrimSpace(getenv("CAMERA_GATEWAY_ENABLED")), "true") {
 		return nil, nil
 	}
@@ -235,7 +239,11 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 	}
 	var subAuth gateway.SubscriberAuthorizer
 	if analyticsEnabled {
-		subAuth = bffSubscriberAuthorizer{}
+		var authPol cameraapi.AuthorizationPolicy
+		if len(authPolicies) > 0 {
+			authPol = authPolicies[0]
+		}
+		subAuth = bffSubscriberAuthorizer{authPolicy: authPol}
 	}
 	gwServer, err := gateway.NewServer(gateway.Config{
 		Store:                 store,

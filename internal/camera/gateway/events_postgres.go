@@ -1147,8 +1147,8 @@ func (s *PostgresEventStore) ListSubscriberEvents(ctx context.Context, tenantID,
 	if limit <= 0 || limit > 100 {
 		limit = 50
 	}
-	// R2 / P2-SEC-16: Evaluate entitlement and event rows in a single PostgreSQL
-	// statement snapshot so concurrent revocation cannot return 200 empty list.
+	// Decision B + R2: Evaluate active entitlement on the binding (regardless of
+	// binding state, matching detail/snapshot) and event rows in one SQL snapshot.
 	rows, err := s.pool.Query(ctx, `
 		WITH auth AS (
 			SELECT 1 AS ok
@@ -1158,7 +1158,6 @@ func (s *PostgresEventStore) ListSubscriberEvents(ctx context.Context, tenantID,
 			  AND ent.subscriber_id = $2
 			  AND ent.revoked_at IS NULL
 			  AND b.child_id = $3
-			  AND b.state = 'active'
 			LIMIT 1
 		)
 		SELECT

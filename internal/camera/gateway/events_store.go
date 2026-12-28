@@ -982,12 +982,15 @@ func (m *MemoryEventStore) ListSubscriberEvents(_ context.Context, tenantID, sub
 	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	// P2-SEC-16: Distinguish revoked/missing entitlement (opaque 404) from an
-	// authorized camera that currently has zero events (200 empty list).
+	// Decision B + P2-SEC-16: Match PostgresEventStore — authorize by active
+	// entitlement on the binding (regardless of binding state, matching detail/snapshot).
 	hasEntitlement := false
 	for _, ent := range m.entitlements {
 		if ent.SubscriberID == subscriberID && ent.TenantID == tenantID && ent.RevokedAt == nil {
-			if b, ok := m.getActiveBindingLocked(ent.BindingID); ok && b.ChildID == childID && b.TenantID == tenantID {
+			m.base.mu.Lock()
+			b, ok := m.base.bindings[ent.BindingID]
+			m.base.mu.Unlock()
+			if ok && b.ChildID == childID && b.TenantID == tenantID {
 				hasEntitlement = true
 				break
 			}
