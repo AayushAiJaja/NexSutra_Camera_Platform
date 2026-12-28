@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"isp_management_abstraction/internal/camera/gateway"
+	"isp_management_abstraction/internal/camera/identity"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -55,6 +56,32 @@ func (a gatewayAdminAuthAdapter) Authorize(r *http.Request) (gateway.AdminActor,
 		Role:     "platform_admin",
 		TenantID: a.tenantID,
 	}, nil
+}
+
+// bffSubscriberAuthorizer enforces D06 subscriber identity, tenant extraction,
+// and camera-level authorization solely from the verified server-side BFF/OIDC
+// session principal in request context. It never trusts caller-supplied headers
+// or query parameters, and fails closed when no verified principal is present.
+type bffSubscriberAuthorizer struct{}
+
+func (bffSubscriberAuthorizer) AuthorizeSubscriber(r *http.Request) (string, string, error) {
+	p, ok := identity.PrincipalFromContext(r.Context())
+	if !ok || strings.TrimSpace(p.Tenant) == "" || strings.TrimSpace(p.ID) == "" {
+		return "", "", errors.New("unauthorized subscriber session")
+	}
+	if childID := r.PathValue("child_id"); childID != "" {
+		allowed := false
+		for _, id := range p.CameraIDs {
+			if id == childID {
+				allowed = true
+				break
+			}
+		}
+		if !allowed {
+			return "", "", errors.New("subscriber not authorized for camera")
+		}
+	}
+	return p.Tenant, p.ID, nil
 }
 
 // loadGatewayRuntime initializes the optional WP1-C v0.4 Legacy Gateway runtime
@@ -189,16 +216,21 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 			infWorker = w
 		}
 	}
+	var subAuth gateway.SubscriberAuthorizer
+	if analyticsEnabled {
+		subAuth = bffSubscriberAuthorizer{}
+	}
 	gwServer, err := gateway.NewServer(gateway.Config{
-		Store:            store,
-		EventStore:       eventStore,
-		SnapshotStore:    snapStore,
-		AnalyticsEnabled: analyticsEnabled,
-		CertSigner:       signer,
-		AdminAuthorizer:  adminAuth,
-		MediaRevoker:     revoker,
-		MediaGrantIssuer: issuer,
-		WHIPEndpointID:   strings.TrimSpace(getenv("CAMERA_GATEWAY_WHIP_ENDPOINT_ID")),
+		Store:                store,
+		EventStore:           eventStore,
+		SnapshotStore:        snapStore,
+		AnalyticsEnabled:     analyticsEnabled,
+		CertSigner:           signer,
+		AdminAuthorizer:      adminAuth,
+		SubscriberAuthorizer: subAuth,
+		MediaRevoker:         revoker,
+		MediaGrantIssuer:     issuer,
+		WHIPEndpointID:       strings.TrimSpace(getenv("CAMERA_GATEWAY_WHIP_ENDPOINT_ID")),
 	})
 	if err != nil {
 		return nil, err
