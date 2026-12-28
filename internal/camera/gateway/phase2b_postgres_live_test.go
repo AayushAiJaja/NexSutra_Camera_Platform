@@ -88,7 +88,7 @@ func TestPhase2BPostgresLiveIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, e := range entries {
-		if e.IsDir() || e.Name() == "007_gateway_events.sql" {
+		if e.IsDir() || e.Name() == "007_gateway_events.sql" || e.Name() == "008_gateway_detections.sql" {
 			continue
 		}
 		raw, err := os.ReadFile(filepath.Join(migDir, e.Name()))

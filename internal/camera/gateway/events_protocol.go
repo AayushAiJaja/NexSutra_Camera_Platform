@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"strings"
 	"time"
 )
@@ -87,6 +88,12 @@ type NormalizedRect struct {
 }
 
 func (r NormalizedRect) Valid() bool {
+	if math.IsNaN(r.X) || math.IsInf(r.X, 0) ||
+		math.IsNaN(r.Y) || math.IsInf(r.Y, 0) ||
+		math.IsNaN(r.W) || math.IsInf(r.W, 0) ||
+		math.IsNaN(r.H) || math.IsInf(r.H, 0) {
+		return false
+	}
 	if r.X < 0 || r.X > 1 || r.Y < 0 || r.Y > 1 {
 		return false
 	}

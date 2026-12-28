@@ -175,14 +175,15 @@ type AnalyticsAuditRecord struct {
 
 // SubscriberEventView is the safe external projection returned to entitled subscribers.
 type SubscriberEventView struct {
-	EventPK     int64     `json:"event_pk"`
-	EventID     string    `json:"event_id"`
-	ChildID     string    `json:"child_id"`
-	MotionScore float64   `json:"motion_score"`
-	Width       int       `json:"width"`
-	Height      int       `json:"height"`
-	CapturedAt  time.Time `json:"captured_at"`
-	ExpiresAt   time.Time `json:"expires_at"`
+	EventPK     int64       `json:"event_pk"`
+	EventID     string      `json:"event_id"`
+	ChildID     string      `json:"child_id"`
+	MotionScore float64     `json:"motion_score"`
+	Width       int         `json:"width"`
+	Height      int         `json:"height"`
+	CapturedAt  time.Time   `json:"captured_at"`
+	ExpiresAt   time.Time   `json:"expires_at"`
+	Detections  []Detection `json:"detections,omitempty"`
 }
 
 // UploadAdmission is returned by BeginUploadAttempt (Step 1).
@@ -269,6 +270,7 @@ type MemoryEventStore struct {
 	attempts     map[string]UploadAttemptRecord     // attempt_id -> attempt
 	snapshots    map[int64]SnapshotObjectRecord     // event_pk -> snapshot
 	outbox       map[int64]InferenceOutboxRecord    // event_pk -> outbox
+	detections   map[int64][]Detection              // event_pk -> detections (inherit expires_at)
 	audits       []AnalyticsAuditRecord
 }
 
@@ -287,6 +289,7 @@ func NewMemoryEventStore(base *MemoryStore) *MemoryEventStore {
 		attempts:     make(map[string]UploadAttemptRecord),
 		snapshots:    make(map[int64]SnapshotObjectRecord),
 		outbox:       make(map[int64]InferenceOutboxRecord),
+		detections:   make(map[int64][]Detection),
 	}
 }
 
@@ -979,49 +982,83 @@ func (m *MemoryEventStore) GetSubscriberEvent(_ context.Context, tenantID, subsc
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	now := m.now()
+	// R-001: Match PostgresEventStore semantics — filter eligibility & entitlement first,
+	// then deterministically pick the newest event (binding_revision DESC, captured_at DESC, event_pk DESC).
+	var bestPK int64
+	var bestEv MotionEventRecord
+	var bestSnap SnapshotObjectRecord
+	found := false
 	for pk, snap := range m.snapshots {
 		ev := m.events[pk]
 		if ev.ChildID != childID || ev.EventID != eventID || ev.TenantID != tenantID {
 			continue
 		}
 		if snap.State != EventStateAvailable || ev.State != EventStateAvailable || snap.DeletedAt != nil || !now.Before(snap.ExpiresAt) {
-			return SubscriberEventView{}, ErrNotFound
+			continue
 		}
 		if !m.subscriberEntitledLocked(tenantID, subscriberID, ev.BindingID) {
-			return SubscriberEventView{}, ErrNotFound
+			continue
 		}
-		return SubscriberEventView{
-			EventPK:     ev.EventPK,
-			EventID:     ev.EventID,
-			ChildID:     ev.ChildID,
-			MotionScore: ev.MotionScore,
-			Width:       ev.Width,
-			Height:      ev.Height,
-			CapturedAt:  ev.CapturedAt,
-			ExpiresAt:   snap.ExpiresAt,
-		}, nil
+		if !found ||
+			ev.BindingRevision > bestEv.BindingRevision ||
+			(ev.BindingRevision == bestEv.BindingRevision && ev.CapturedAt.After(bestEv.CapturedAt)) ||
+			(ev.BindingRevision == bestEv.BindingRevision && ev.CapturedAt.Equal(bestEv.CapturedAt) && ev.EventPK > bestPK) {
+			bestPK = pk
+			bestEv = ev
+			bestSnap = snap
+			found = true
+		}
 	}
-	return SubscriberEventView{}, ErrNotFound
+	if !found {
+		return SubscriberEventView{}, ErrNotFound
+	}
+	return SubscriberEventView{
+		EventPK:     bestEv.EventPK,
+		EventID:     bestEv.EventID,
+		ChildID:     bestEv.ChildID,
+		MotionScore: bestEv.MotionScore,
+		Width:       bestEv.Width,
+		Height:      bestEv.Height,
+		CapturedAt:  bestEv.CapturedAt,
+		ExpiresAt:   bestSnap.ExpiresAt,
+		Detections:  append([]Detection(nil), m.detections[bestPK]...),
+	}, nil
 }
 
 func (m *MemoryEventStore) GetSubscriberSnapshotKey(_ context.Context, tenantID, subscriberID, childID, eventID string) (string, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	now := m.now()
+	// R03: Match GetSubscriberEvent and PostgresEventStore deterministic selection.
+	var bestPK int64
+	var bestEv MotionEventRecord
+	var bestKey string
+	found := false
 	for pk, snap := range m.snapshots {
 		ev := m.events[pk]
 		if ev.ChildID != childID || ev.EventID != eventID || ev.TenantID != tenantID {
 			continue
 		}
-		if snap.State != EventStateAvailable || ev.State != EventStateAvailable || snap.DeletedAt != nil || !now.Before(snap.ExpiresAt) {
-			return "", ErrNotFound
+		if snap.State != EventStateAvailable || ev.State != EventStateAvailable || snap.DeletedAt != nil || snap.FinalKey == "" || !now.Before(snap.ExpiresAt) {
+			continue
 		}
 		if !m.subscriberEntitledLocked(tenantID, subscriberID, ev.BindingID) {
-			return "", ErrNotFound
+			continue
 		}
-		return snap.FinalKey, nil
+		if !found ||
+			ev.BindingRevision > bestEv.BindingRevision ||
+			(ev.BindingRevision == bestEv.BindingRevision && ev.CapturedAt.After(bestEv.CapturedAt)) ||
+			(ev.BindingRevision == bestEv.BindingRevision && ev.CapturedAt.Equal(bestEv.CapturedAt) && ev.EventPK > bestPK) {
+			bestPK = pk
+			bestEv = ev
+			bestKey = snap.FinalKey
+			found = true
+		}
 	}
-	return "", ErrNotFound
+	if !found {
+		return "", ErrNotFound
+	}
+	return bestKey, nil
 }
 
 func (m *MemoryEventStore) SweepExpiredAndOrphans(ctx context.Context, store EventSnapshotStore) (SweepResult, error) {
@@ -1145,6 +1182,8 @@ func (m *MemoryEventStore) SweepExpiredAndOrphans(ctx context.Context, store Eve
 				ev.UpdatedAt = m.now()
 				m.events[s.pk] = ev
 			}
+			// F01: Physically remove expired detections from memory store as well.
+			delete(m.detections, s.pk)
 			m.appendAuditLocked(AnalyticsAuditRecord{
 				EventType: AuditAnalyticsSnapshotDeleted,
 				GatewayID: s.gwID,

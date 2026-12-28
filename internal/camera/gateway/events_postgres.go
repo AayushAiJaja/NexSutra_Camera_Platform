@@ -16,18 +16,20 @@ import (
 // following the canonical lock ordering (Ranks 0–10) and post-lock clock_timestamp()
 // linearization defined in NEX-LG-PHASE2-SECURITY-PROTOCOL-CONTRACT.md §2.
 type PostgresEventStore struct {
-	pool         *pgxpool.Pool
-	grantTTL     time.Duration
-	retentionTTL time.Duration
+	pool                   *pgxpool.Pool
+	grantTTL               time.Duration
+	retentionTTL           time.Duration
+	maxInferenceAttempts   int
 }
 
 var _ EventStore = (*PostgresEventStore)(nil)
 
 func NewPostgresEventStore(pool *pgxpool.Pool) *PostgresEventStore {
 	return &PostgresEventStore{
-		pool:         pool,
-		grantTTL:     DefaultUploadGrantTTL,
-		retentionTTL: DefaultEventRetentionTTL,
+		pool:                 pool,
+		grantTTL:             DefaultUploadGrantTTL,
+		retentionTTL:         DefaultEventRetentionTTL,
+		maxInferenceAttempts: defaultMaxInferenceAttempts,
 	}
 }
 
@@ -1106,33 +1108,85 @@ func (s *PostgresEventStore) ListSubscriberEvents(ctx context.Context, tenantID,
 }
 
 func (s *PostgresEventStore) GetSubscriberEvent(ctx context.Context, tenantID, subscriberID, childID, eventID string) (SubscriberEventView, error) {
-	var v SubscriberEventView
-	err := s.pool.QueryRow(ctx, `
-		SELECT s.event_pk, e.event_id, e.child_id, e.motion_score, COALESCE(s.width,0), COALESCE(s.height,0), e.captured_at, s.expires_at
-		FROM gateway_snapshot_objects s
-		JOIN gateway_motion_events e ON e.event_pk = s.event_pk
-		JOIN gateway_camera_entitlements ent ON ent.binding_id = e.binding_id
-		WHERE s.state = 'AVAILABLE'
-		  AND e.state = 'AVAILABLE'
-		  AND s.expires_at > clock_timestamp()
-		  AND s.deleted_at IS NULL
-		  AND e.tenant_id = $1
-		  AND ent.subscriber_id = $2
-		  AND ent.revoked_at IS NULL
-		  AND e.child_id = $3
-		  AND e.event_id = $4`, tenantID, subscriberID, childID, eventID).Scan(
-		&v.EventPK, &v.EventID, &v.ChildID, &v.MotionScore, &v.Width, &v.Height, &v.CapturedAt, &v.ExpiresAt,
-	)
+	// F03 + R03: Authorize entitlement/tenant/availability/expiry, pick a single newest
+	// matching parent event (unique key includes gateway_id and binding_revision), and
+	// load only that parent's detections in one query.
+	rows, err := s.pool.Query(ctx, `
+		WITH target AS (
+			SELECT s.event_pk, e.event_id, e.child_id, e.motion_score,
+			       COALESCE(s.width,0) AS width, COALESCE(s.height,0) AS height,
+			       e.captured_at, s.expires_at
+			FROM gateway_snapshot_objects s
+			JOIN gateway_motion_events e ON e.event_pk = s.event_pk
+			JOIN gateway_camera_entitlements ent ON ent.binding_id = e.binding_id
+			WHERE s.state = 'AVAILABLE'
+			  AND e.state = 'AVAILABLE'
+			  AND s.expires_at > clock_timestamp()
+			  AND s.deleted_at IS NULL
+			  AND e.tenant_id = $1
+			  AND ent.subscriber_id = $2
+			  AND ent.revoked_at IS NULL
+			  AND e.child_id = $3
+			  AND e.event_id = $4
+			ORDER BY e.binding_revision DESC, e.captured_at DESC, e.event_pk DESC
+			LIMIT 1
+		)
+		SELECT t.event_pk, t.event_id, t.child_id, t.motion_score,
+		       t.width, t.height, t.captured_at, t.expires_at,
+		       d.label, d.confidence, d.bbox_x, d.bbox_y, d.bbox_w, d.bbox_h,
+		       d.reference_width, d.reference_height, d.coordinate_space, d.expires_at
+		FROM target t
+		LEFT JOIN gateway_inference_outbox o ON o.event_pk = t.event_pk
+		LEFT JOIN gateway_event_detections d
+		       ON d.event_pk = t.event_pk
+		      AND d.expires_at > clock_timestamp()
+		      AND (o.state IS NULL OR o.state NOT IN ('CANCELLED_REVOKED', 'EXPIRED'))
+		ORDER BY d.detection_id ASC`, tenantID, subscriberID, childID, eventID)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return SubscriberEventView{}, ErrNotFound
-		}
 		return SubscriberEventView{}, err
+	}
+	defer rows.Close()
+
+	var v SubscriberEventView
+	found := false
+	for rows.Next() {
+		var label, coordSpace pgtype.Text
+		var conf, bx, by, bw, bh pgtype.Float8
+		var refW, refH pgtype.Int4
+		var detExp pgtype.Timestamptz
+		if err := rows.Scan(
+			&v.EventPK, &v.EventID, &v.ChildID, &v.MotionScore,
+			&v.Width, &v.Height, &v.CapturedAt, &v.ExpiresAt,
+			&label, &conf, &bx, &by, &bw, &bh,
+			&refW, &refH, &coordSpace, &detExp,
+		); err != nil {
+			return SubscriberEventView{}, err
+		}
+		found = true
+		if label.Valid {
+			v.Detections = append(v.Detections, Detection{
+				Label:           label.String,
+				Confidence:      conf.Float64,
+				BBox:            NormalizedRect{X: bx.Float64, Y: by.Float64, W: bw.Float64, H: bh.Float64},
+				ReferenceWidth:  int(refW.Int32),
+				ReferenceHeight: int(refH.Int32),
+				CoordinateSpace: coordSpace.String,
+				ExpiresAt:       detExp.Time,
+			})
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return SubscriberEventView{}, err
+	}
+	if !found {
+		return SubscriberEventView{}, ErrNotFound
 	}
 	return v, nil
 }
 
 func (s *PostgresEventStore) GetSubscriberSnapshotKey(ctx context.Context, tenantID, subscriberID, childID, eventID string) (string, error) {
+	// R03: Match GetSubscriberEvent deterministic newest-eligible parent selection so
+	// metadata, detections, and snapshot image always resolve to the same event.
 	var key string
 	err := s.pool.QueryRow(ctx, `
 		SELECT s.final_key
@@ -1148,7 +1202,9 @@ func (s *PostgresEventStore) GetSubscriberSnapshotKey(ctx context.Context, tenan
 		  AND ent.subscriber_id = $2
 		  AND ent.revoked_at IS NULL
 		  AND e.child_id = $3
-		  AND e.event_id = $4`, tenantID, subscriberID, childID, eventID).Scan(&key)
+		  AND e.event_id = $4
+		ORDER BY e.binding_revision DESC, e.captured_at DESC, e.event_pk DESC
+		LIMIT 1`, tenantID, subscriberID, childID, eventID).Scan(&key)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return "", ErrNotFound
@@ -1282,10 +1338,56 @@ func (s *PostgresEventStore) SweepExpiredAndOrphans(ctx context.Context, store E
 				continue
 			}
 		}
-		_, _ = s.pool.Exec(ctx, `UPDATE gateway_snapshot_objects SET state = 'DELETED', deleted_at = clock_timestamp(), updated_at = clock_timestamp() WHERE event_pk = $1`, x.pk)
-		_, _ = s.pool.Exec(ctx, `UPDATE gateway_motion_events SET state = 'DELETED', updated_at = clock_timestamp() WHERE event_pk = $1`, x.pk)
-		_, _ = s.pool.Exec(ctx, `INSERT INTO gateway_analytics_audit_events (event_type, gateway_id, child_id, tenant_id, event_pk, created_at) VALUES ($1,$2,$3,$4,$5,clock_timestamp())`,
-			AuditAnalyticsSnapshotDeleted, x.gwID, x.childID, x.tenantID, x.pk)
+		// F01 + R01: Acquire Rank 0 and lock parent event + snapshot rows BEFORE deleting
+		// detections so concurrent CompleteInferenceJob cannot insert surviving detections
+		// after the DELETE runs under READ COMMITTED.
+		tx, err := s.pool.Begin(ctx)
+		if err != nil {
+			return res, err
+		}
+		if err := setBoundedTxTimeouts(ctx, tx); err != nil {
+			_ = tx.Rollback(ctx)
+			return res, err
+		}
+		// Rank 0: per-gateway advisory lock (matches CompleteInferenceJob).
+		if _, err := tx.Exec(ctx, sqlAdvisoryLockGateway, x.gwID); err != nil {
+			_ = tx.Rollback(ctx)
+			return res, err
+		}
+		// Rank 7: lock parent event and snapshot rows before deleting child detections.
+		var lockedPK int64
+		if err := tx.QueryRow(ctx, `
+			SELECT e.event_pk
+			FROM gateway_motion_events e
+			JOIN gateway_snapshot_objects s ON s.event_pk = e.event_pk
+			WHERE e.event_pk = $1
+			ORDER BY e.event_pk ASC FOR UPDATE`, x.pk).Scan(&lockedPK); err != nil {
+			_ = tx.Rollback(ctx)
+			if errors.Is(err, pgx.ErrNoRows) {
+				continue
+			}
+			return res, err
+		}
+		if _, err := tx.Exec(ctx, `DELETE FROM gateway_event_detections WHERE event_pk = $1`, x.pk); err != nil {
+			_ = tx.Rollback(ctx)
+			return res, err
+		}
+		if _, err := tx.Exec(ctx, `UPDATE gateway_snapshot_objects SET state = 'DELETED', deleted_at = clock_timestamp(), updated_at = clock_timestamp() WHERE event_pk = $1`, x.pk); err != nil {
+			_ = tx.Rollback(ctx)
+			return res, err
+		}
+		if _, err := tx.Exec(ctx, `UPDATE gateway_motion_events SET state = 'DELETED', updated_at = clock_timestamp() WHERE event_pk = $1`, x.pk); err != nil {
+			_ = tx.Rollback(ctx)
+			return res, err
+		}
+		if _, err := tx.Exec(ctx, `INSERT INTO gateway_analytics_audit_events (event_type, gateway_id, child_id, tenant_id, event_pk, created_at) VALUES ($1,$2,$3,$4,$5,clock_timestamp())`,
+			AuditAnalyticsSnapshotDeleted, x.gwID, x.childID, x.tenantID, x.pk); err != nil {
+			_ = tx.Rollback(ctx)
+			return res, err
+		}
+		if err := tx.Commit(ctx); err != nil {
+			return res, err
+		}
 		res.DeletedObjects++
 	}
 	return res, nil
