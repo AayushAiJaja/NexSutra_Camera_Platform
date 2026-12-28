@@ -621,17 +621,8 @@ func (m *MemoryEventStore) GetEventStatus(_ context.Context, gwID, fp, sessionID
 	}
 	ev := m.events[pk]
 	resp := EventStatusResponsePayload{EventID: ev.EventID, State: ev.State, ReasonCode: ev.ReasonCode}
-	if !req.RequestReplacementGrant || ev.State != EventStateGrantIssued {
+	if ev.State != EventStateGrantIssued {
 		return resp, nil
-	}
-	// Replacement grant allowed ONLY when prior grant is unconsumed, expired, and event age < 60s.
-	if now.Sub(ev.CreatedAt) >= MaxEventAge {
-		return resp, nil
-	}
-	for _, g := range m.grants {
-		if g.EventPK == pk && g.ConsumedAt != nil {
-			return resp, nil
-		}
 	}
 	b, ok := m.getActiveBindingLocked(ev.BindingID)
 	if !ok || b.BindingRevision != ev.BindingRevision {
@@ -639,18 +630,61 @@ func (m *MemoryEventStore) GetEventStatus(_ context.Context, gwID, fp, sessionID
 		return resp, nil
 	}
 	pol, ok := m.policies[ev.BindingID]
-	if !ok || !pol.AnalyticsEnabled || pol.MaskPolicyVersion != ev.MaskPolicyVersion {
+	if !ok || !pol.AnalyticsEnabled {
+		resp.ReasonCode = CodeAnalyticsDisabled
+		return resp, nil
+	}
+	if pol.MaskPolicyVersion != ev.MaskPolicyVersion {
 		resp.ReasonCode = CodeMaskPolicyStale
 		return resp, nil
 	}
-	// Revoke all superseded unconsumed grants for this event.
+	if now.Sub(ev.CreatedAt) >= MaxEventAge {
+		resp.ReasonCode = CodeGrantExpired
+		return resp, nil
+	}
+	var validGrantID string
+	var validGrantExp time.Time
+	var expiredUnrevokedIDs []string
 	for id, g := range m.grants {
-		if g.EventPK == pk && g.ConsumedAt == nil && g.RevokedAt == nil {
-			t := now
-			g.RevokedAt = &t
-			g.RevokeReason = CodeGrantRevoked
-			m.grants[id] = g
+		if g.EventPK != pk {
+			continue
 		}
+		if g.ConsumedAt != nil {
+			resp.ReasonCode = CodeGrantUsed
+			return resp, nil
+		}
+		if g.RevokedAt == nil {
+			if now.Before(g.ExpiresAt) {
+				validGrantID = id
+				validGrantExp = g.ExpiresAt
+			} else {
+				expiredUnrevokedIDs = append(expiredUnrevokedIDs, id)
+			}
+		}
+	}
+	// GR01 / GR02: Return still-valid unconsumed grant metadata without replacing it.
+	if validGrantID != "" {
+		resp.GrantID = validGrantID
+		resp.ExpiresAt = FormatUTC(validGrantExp)
+		return resp, nil
+	}
+	// F02: Do not classify missing or all-revoked grants as ordinary expiration,
+	// and never mint a replacement grant without an eligible expired predecessor.
+	if len(expiredUnrevokedIDs) == 0 {
+		resp.ReasonCode = CodeGrantRevoked
+		return resp, nil
+	}
+	if !req.RequestReplacementGrant {
+		resp.ReasonCode = CodeGrantExpired
+		return resp, nil
+	}
+	// Revoke only expired unconsumed grants before issuing replacement (GR03).
+	for _, id := range expiredUnrevokedIDs {
+		g := m.grants[id]
+		t := now
+		g.RevokedAt = &t
+		g.RevokeReason = CodeGrantExpired
+		m.grants[id] = g
 	}
 	grantTok, tokHash, err := generateUploadGrantToken()
 	if err != nil {

@@ -217,9 +217,15 @@ func (s *PostgresEventStore) UpdateAnalyticsPolicy(ctx context.Context, req Anal
 	var grantIDs []string
 	for rows.Next() {
 		var gid string
-		if err := rows.Scan(&gid); err == nil {
-			grantIDs = append(grantIDs, gid)
+		if err := rows.Scan(&gid); err != nil {
+			rows.Close()
+			return AnalyticsPolicyRecord{}, err
 		}
+		grantIDs = append(grantIDs, gid)
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return AnalyticsPolicyRecord{}, err
 	}
 	rows.Close()
 
@@ -574,11 +580,16 @@ func (s *PostgresEventStore) GetEventStatus(ctx context.Context, gwID, fp, sessi
 		return EventStatusResponsePayload{}, evErr
 	}
 	// Rank 8: Lock all grants for this event in ascending grant_id order
-	var consumedCount int
-	var activeGrantIDs []string
+	type lockedGrantInfo struct {
+		id        string
+		consumed  bool
+		unrevoked bool
+		expiresAt time.Time
+	}
+	var lockedGrants []lockedGrantInfo
 	if evErr == nil {
 		rows, err := tx.Query(ctx, `
-			SELECT grant_id, consumed_at IS NOT NULL, revoked_at IS NULL
+			SELECT grant_id, consumed_at IS NOT NULL, revoked_at IS NULL, expires_at
 			FROM gateway_snapshot_upload_grants
 			WHERE event_pk = $1
 			ORDER BY grant_id ASC FOR UPDATE`, eventPK)
@@ -586,15 +597,16 @@ func (s *PostgresEventStore) GetEventStatus(ctx context.Context, gwID, fp, sessi
 			return EventStatusResponsePayload{}, err
 		}
 		for rows.Next() {
-			var gid string
-			var consumed, unrevoked bool
-			if err := rows.Scan(&gid, &consumed, &unrevoked); err == nil {
-				if consumed {
-					consumedCount++
-				} else if unrevoked {
-					activeGrantIDs = append(activeGrantIDs, gid)
-				}
+			var g lockedGrantInfo
+			if err := rows.Scan(&g.id, &g.consumed, &g.unrevoked, &g.expiresAt); err != nil {
+				rows.Close()
+				return EventStatusResponsePayload{}, err
 			}
+			lockedGrants = append(lockedGrants, g)
+		}
+		if err := rows.Err(); err != nil {
+			rows.Close()
+			return EventStatusResponsePayload{}, err
 		}
 		rows.Close()
 	}
@@ -613,18 +625,72 @@ func (s *PostgresEventStore) GetEventStatus(ctx context.Context, gwID, fp, sessi
 		return EventStatusResponsePayload{}, ErrNotFound
 	}
 	resp := EventStatusResponsePayload{EventID: req.EventID, State: state, ReasonCode: reason.String}
-	if !req.RequestReplacementGrant || state != EventStateGrantIssued || decisionTS.Sub(createdAt) >= MaxEventAge || consumedCount > 0 {
+	if state != EventStateGrantIssued {
 		return resp, nil
 	}
-	if !bOK || bState != "active" || bRev != req.BindingRevision || !pOK || !pEnabled || pRev != bRev || pMaskVer != maskVer {
+	// Recheck current binding, policy, mask version, and event age even when not replacing.
+	if !bOK || bState != "active" || bRev != req.BindingRevision {
+		resp.ReasonCode = CodeStaleBinding
+		return resp, nil
+	}
+	if !pOK || !pEnabled || pRev != bRev {
+		resp.ReasonCode = CodeAnalyticsDisabled
+		return resp, nil
+	}
+	if pMaskVer != maskVer {
 		resp.ReasonCode = CodeMaskPolicyStale
 		return resp, nil
 	}
-	if len(activeGrantIDs) > 0 {
+	if decisionTS.Sub(createdAt) >= MaxEventAge {
+		resp.ReasonCode = CodeGrantExpired
+		return resp, nil
+	}
+
+	consumedCount := 0
+	var validGrantID string
+	var validGrantExp time.Time
+	var unrevokedExpiredIDs []string
+	for _, g := range lockedGrants {
+		if g.consumed {
+			consumedCount++
+			continue
+		}
+		if g.unrevoked {
+			if decisionTS.Before(g.expiresAt) {
+				validGrantID = g.id
+				validGrantExp = g.expiresAt
+			} else {
+				unrevokedExpiredIDs = append(unrevokedExpiredIDs, g.id)
+			}
+		}
+	}
+	if consumedCount > 0 {
+		resp.ReasonCode = CodeGrantUsed
+		return resp, nil
+	}
+	// GR01 / GR02: If a valid unconsumed grant still exists, return its metadata for reuse
+	// and NEVER revoke or replace it prematurely.
+	if validGrantID != "" {
+		resp.GrantID = validGrantID
+		resp.ExpiresAt = FormatUTC(validGrantExp)
+		return resp, nil
+	}
+	// F02: Do not classify missing or all-revoked grants as ordinary expiration,
+	// and never mint a replacement grant without an eligible expired predecessor.
+	if len(unrevokedExpiredIDs) == 0 {
+		resp.ReasonCode = CodeGrantRevoked
+		return resp, nil
+	}
+	// Eligible expired unconsumed grant exists; report expired unless caller requested replacement.
+	if !req.RequestReplacementGrant {
+		resp.ReasonCode = CodeGrantExpired
+		return resp, nil
+	}
+	if len(unrevokedExpiredIDs) > 0 {
 		if _, err := tx.Exec(ctx, `
 			UPDATE gateway_snapshot_upload_grants
 			SET revoked_at = $1, revoke_reason = $2
-			WHERE grant_id = ANY($3)`, decisionTS, CodeGrantRevoked, activeGrantIDs); err != nil {
+			WHERE grant_id = ANY($3)`, decisionTS, CodeGrantExpired, unrevokedExpiredIDs); err != nil {
 			return EventStatusResponsePayload{}, err
 		}
 	}
@@ -720,6 +786,10 @@ func (s *PostgresEventStore) BeginUploadAttempt(ctx context.Context, tokenHash [
 	activeCount := 0
 	for rows.Next() {
 		activeCount++
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return UploadAdmission{}, err
 	}
 	rows.Close()
 
