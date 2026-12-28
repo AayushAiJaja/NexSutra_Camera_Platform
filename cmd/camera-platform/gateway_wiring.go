@@ -19,12 +19,14 @@ import (
 )
 
 type gatewayRuntime struct {
-	tlsAddr       string
-	tlsConfig     *tls.Config
-	server        *gateway.Server
-	mediaAuth     *gateway.MediaAuthAuthority
-	hasCtrl       bool
-	stopAuthority func()
+	tlsAddr         string
+	tlsConfig       *tls.Config
+	server          *gateway.Server
+	mediaAuth       *gateway.MediaAuthAuthority
+	hasCtrl         bool
+	stopAuthority   func()
+	inferenceWorker *gateway.InferenceWorker
+	stopInference   context.CancelFunc
 }
 
 type gatewayAdminAuthAdapter struct {
@@ -152,8 +154,32 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 		revoker = mediaAuth
 		issuer = mediaAuth
 	}
+	analyticsEnabled := strings.EqualFold(strings.TrimSpace(getenv("CAMERA_ANALYTICS_ENABLED")), "true")
+	var eventStore gateway.EventStore
+	var snapStore gateway.EventSnapshotStore
+	var infWorker *gateway.InferenceWorker
+	if analyticsEnabled {
+		pgEvents := gateway.NewPostgresEventStore(pool)
+		eventStore = pgEvents
+		snapStore = gateway.NewMemorySnapshotStore()
+		// Synthetic dev worker loop is strictly opt-in via CAMERA_ANALYTICS_SYNTHETIC_BACKEND=true.
+		if strings.EqualFold(strings.TrimSpace(getenv("CAMERA_ANALYTICS_SYNTHETIC_BACKEND")), "true") {
+			w, wErr := gateway.NewInferenceWorker(gateway.InferenceWorkerConfig{
+				Store:     pgEvents,
+				Snapshots: snapStore,
+				Backend:   &gateway.SyntheticInferenceBackend{},
+			})
+			if wErr != nil {
+				return nil, wErr
+			}
+			infWorker = w
+		}
+	}
 	gwServer, err := gateway.NewServer(gateway.Config{
 		Store:            store,
+		EventStore:       eventStore,
+		SnapshotStore:    snapStore,
+		AnalyticsEnabled: analyticsEnabled,
 		CertSigner:       signer,
 		AdminAuthorizer:  adminAuth,
 		MediaRevoker:     revoker,
@@ -164,11 +190,12 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 		return nil, err
 	}
 	return &gatewayRuntime{
-		tlsAddr:   tlsAddr,
-		tlsConfig: tlsCfg,
-		server:    gwServer,
-		mediaAuth: mediaAuth,
-		hasCtrl:   hasCtrl,
+		tlsAddr:         tlsAddr,
+		tlsConfig:       tlsCfg,
+		server:          gwServer,
+		mediaAuth:       mediaAuth,
+		hasCtrl:         hasCtrl,
+		inferenceWorker: infWorker,
 	}, nil
 }
 
@@ -215,10 +242,22 @@ func (g *gatewayRuntime) startSessionAuthority(ctx context.Context) {
 		return
 	}
 	g.stopAuthority = g.server.StartSessionAuthority(ctx)
+	if g.inferenceWorker != nil && g.stopInference == nil {
+		wCtx, wCancel := context.WithCancel(ctx)
+		g.stopInference = wCancel
+		go g.inferenceWorker.Run(wCtx, time.Second, nil, nil)
+	}
 }
 
 func (g *gatewayRuntime) stopSessionAuthority() {
-	if g == nil || g.stopAuthority == nil {
+	if g == nil {
+		return
+	}
+	if g.stopInference != nil {
+		g.stopInference()
+		g.stopInference = nil
+	}
+	if g.stopAuthority == nil {
 		return
 	}
 	g.stopAuthority()

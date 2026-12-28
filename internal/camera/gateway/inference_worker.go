@@ -276,3 +276,27 @@ func (w *InferenceWorker) ProcessOnce(ctx context.Context) (ProcessResult, error
 	}
 	return res, errors.Join(errs...)
 }
+
+// Run executes ProcessOnce on the configured poll interval until ctx is cancelled.
+// Optional onResult and onErr callbacks observe outcomes without crashing the host process.
+func (w *InferenceWorker) Run(ctx context.Context, interval time.Duration, onResult func(ProcessResult), onErr func(error)) {
+	if interval <= 0 {
+		interval = time.Second
+	}
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			res, err := w.ProcessOnce(ctx)
+			if err != nil && onErr != nil {
+				onErr(err)
+			}
+			if onResult != nil && (res.Claimed > 0 || res.Completed > 0 || res.Cancelled > 0 || res.Failed > 0) {
+				onResult(res)
+			}
+		}
+	}
+}
