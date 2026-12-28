@@ -254,16 +254,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	var apiHandler http.Handler = cameraHandler
-	if gwRuntime != nil && gwRuntime.server != nil && gwRuntime.eventStore != nil {
-		subMux := http.NewServeMux()
-		subHandler := gwRuntime.server.SubscriberHandler()
-		subMux.Handle("GET /api/v1/cameras/{child_id}/events", subHandler)
-		subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}", subHandler)
-		subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}/snapshot", subHandler)
-		subMux.Handle("/", cameraHandler)
-		apiHandler = subMux
-	}
+	apiHandler := mountSubscriberEventRoutes(cameraHandler, gwRuntime)
 	if oidcProvider != nil {
 		apiHandler, err = identity.NewHandlerWithSessionLogout(cfg.CameraAuth, oidcProvider, bffSessionStore, apiHandler, func(ctx context.Context, _ identity.Principal, sessionID string) error {
 			return cameraHandler.RevokeSessionMedia(ctx, sessionID)

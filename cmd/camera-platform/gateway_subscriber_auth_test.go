@@ -116,17 +116,19 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 		t.Fatalf("expected gateway listener to NOT serve subscriber routes (404), got %d", gwRec.Code)
 	}
 
-	// Mount SubscriberHandler() behind identity middleware (mirrors main.go).
-	subMux := http.NewServeMux()
-	subHandler := gwSrv.SubscriberHandler()
-	subMux.Handle("GET /api/v1/cameras/{child_id}/events", subHandler)
-	subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}", subHandler)
-	subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}/snapshot", subHandler)
+	if err := events.GrantCameraEntitlement(context.Background(), gateway.CameraEntitlementRecord{
+		TenantID: tenantA, SubscriberID: "sub-entitled-nonmember", BindingID: bindingID,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	// Mount SubscriberHandler() using the shared production helper (mirrors main.go).
+	subMux := mountSubscriberEventRoutes(nil, &gatewayRuntime{server: gwSrv, eventStore: events})
 	apiHandler, err := identity.NewDevelopmentFixtureMiddleware(map[string]identity.Principal{
-		"sub-1":              {ID: "sub-1", Tenant: tenantA, Subject: "oidc-sub-1", CameraIDs: []string{"cam-1"}},
-		"sub-other":          {ID: "sub-other", Tenant: tenantA, Subject: "oidc-sub-2", CameraIDs: []string{"cam-2"}},
-		"sub-revoked-member": {ID: "sub-revoked-member", Tenant: tenantA, Subject: "oidc-sub-3", CameraIDs: []string{"cam-1"}},
-		"cross-tenant":       {ID: "sub-1", Tenant: "tenant-b", Subject: "oidc-sub-b", CameraIDs: []string{"cam-1"}},
+		"sub-1":                  {ID: "sub-1", Tenant: tenantA, Subject: "oidc-sub-1", CameraIDs: []string{"cam-1"}},
+		"sub-other":              {ID: "sub-other", Tenant: tenantA, Subject: "oidc-sub-2", CameraIDs: []string{"cam-2"}},
+		"sub-revoked-member":     {ID: "sub-revoked-member", Tenant: tenantA, Subject: "oidc-sub-3", CameraIDs: []string{"cam-1"}},
+		"sub-entitled-nonmember": {ID: "sub-entitled-nonmember", Tenant: tenantA, Subject: "oidc-sub-4", CameraIDs: nil},
+		"cross-tenant":           {ID: "sub-1", Tenant: "tenant-b", Subject: "oidc-sub-b", CameraIDs: []string{"cam-1"}},
 	}, subMux)
 	if err != nil {
 		t.Fatal(err)
@@ -163,8 +165,9 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 		t.Fatalf("spoofed unauthenticated request: expected 401, got %d", spoofRec.Code)
 	}
 
-	// 3. R2: Same-tenant unauthorized camera AND camera-member without entitlement return opaque 404 on ALL 3 endpoints.
-	for _, fx := range []string{"sub-other", "sub-revoked-member", "cross-tenant"} {
+	// 3. R2/R3: Same-tenant unauthorized, camera-member without entitlement, entitled nonmember,
+	// and cross-tenant ALL return opaque 404 on ALL 3 endpoints.
+	for _, fx := range []string{"sub-other", "sub-revoked-member", "sub-entitled-nonmember", "cross-tenant"} {
 		for _, p := range []string{
 			"/api/v1/cameras/cam-1/events",
 			"/api/v1/cameras/cam-1/events/evt-d06-1",

@@ -1147,52 +1147,83 @@ func (s *PostgresEventStore) ListSubscriberEvents(ctx context.Context, tenantID,
 	if limit <= 0 || limit > 100 {
 		limit = 50
 	}
-	// P2-SEC-16: Distinguish revoked/missing entitlement (opaque 404) from an
-	// authorized camera that currently has zero events (200 empty list).
-	var entitled int
-	if err := s.pool.QueryRow(ctx, `
-		SELECT 1
-		FROM gateway_camera_entitlements ent
-		JOIN gateway_bindings b ON b.binding_id = ent.binding_id
-		WHERE ent.subscriber_id = $1
-		  AND ent.tenant_id = $2
-		  AND ent.revoked_at IS NULL
-		  AND b.child_id = $3
-		  AND b.state = 'active'
-		LIMIT 1`, subscriberID, tenantID, childID).Scan(&entitled); err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return nil, ErrNotFound
-		}
-		return nil, err
-	}
+	// R2 / P2-SEC-16: Evaluate entitlement and event rows in a single PostgreSQL
+	// statement snapshot so concurrent revocation cannot return 200 empty list.
 	rows, err := s.pool.Query(ctx, `
-		SELECT s.event_pk, e.event_id, e.child_id, e.motion_score, COALESCE(s.width,0), COALESCE(s.height,0), e.captured_at, s.expires_at
-		FROM gateway_snapshot_objects s
-		JOIN gateway_motion_events e ON e.event_pk = s.event_pk
-		JOIN gateway_camera_entitlements ent ON ent.binding_id = e.binding_id
-		WHERE s.state = 'AVAILABLE'
-		  AND e.state = 'AVAILABLE'
-		  AND s.expires_at > clock_timestamp()
-		  AND s.deleted_at IS NULL
-		  AND e.tenant_id = $1
-		  AND ent.subscriber_id = $2
-		  AND ent.revoked_at IS NULL
-		  AND e.child_id = $3
-		ORDER BY e.captured_at DESC
-		LIMIT $4`, tenantID, subscriberID, childID, limit)
+		WITH auth AS (
+			SELECT 1 AS ok
+			FROM gateway_camera_entitlements ent
+			JOIN gateway_bindings b ON b.binding_id = ent.binding_id
+			WHERE ent.tenant_id = $1
+			  AND ent.subscriber_id = $2
+			  AND ent.revoked_at IS NULL
+			  AND b.child_id = $3
+			  AND b.state = 'active'
+			LIMIT 1
+		)
+		SELECT
+			ev.event_pk, ev.event_id, ev.child_id, ev.motion_score,
+			ev.width, ev.height, ev.captured_at, ev.expires_at
+		FROM auth
+		LEFT JOIN LATERAL (
+			SELECT s.event_pk, e.event_id, e.child_id, e.motion_score,
+			       COALESCE(s.width,0) AS width, COALESCE(s.height,0) AS height,
+			       e.captured_at, s.expires_at
+			FROM gateway_snapshot_objects s
+			JOIN gateway_motion_events e ON e.event_pk = s.event_pk
+			JOIN gateway_camera_entitlements ent ON ent.binding_id = e.binding_id
+			WHERE s.state = 'AVAILABLE'
+			  AND e.state = 'AVAILABLE'
+			  AND s.expires_at > clock_timestamp()
+			  AND s.deleted_at IS NULL
+			  AND e.tenant_id = $1
+			  AND ent.subscriber_id = $2
+			  AND ent.revoked_at IS NULL
+			  AND e.child_id = $3
+			ORDER BY e.captured_at DESC
+			LIMIT $4
+		) ev ON true`, tenantID, subscriberID, childID, limit)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
+	sawAuth := false
 	var out []SubscriberEventView
 	for rows.Next() {
-		var v SubscriberEventView
-		if err := rows.Scan(&v.EventPK, &v.EventID, &v.ChildID, &v.MotionScore, &v.Width, &v.Height, &v.CapturedAt, &v.ExpiresAt); err != nil {
+		sawAuth = true
+		var (
+			eventPK    pgtype.Int8
+			eventID    pgtype.Text
+			evChildID  pgtype.Text
+			motion     pgtype.Float8
+			width      pgtype.Int4
+			height     pgtype.Int4
+			capturedAt pgtype.Timestamptz
+			expiresAt  pgtype.Timestamptz
+		)
+		if err := rows.Scan(&eventPK, &eventID, &evChildID, &motion, &width, &height, &capturedAt, &expiresAt); err != nil {
 			return nil, err
 		}
-		out = append(out, v)
+		if eventPK.Valid {
+			out = append(out, SubscriberEventView{
+				EventPK:     eventPK.Int64,
+				EventID:     eventID.String,
+				ChildID:     evChildID.String,
+				MotionScore: motion.Float64,
+				Width:       int(width.Int32),
+				Height:      int(height.Int32),
+				CapturedAt:  capturedAt.Time,
+				ExpiresAt:   expiresAt.Time,
+			})
+		}
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if !sawAuth {
+		return nil, ErrNotFound
+	}
+	return out, nil
 }
 
 func (s *PostgresEventStore) GetSubscriberEvent(ctx context.Context, tenantID, subscriberID, childID, eventID string) (SubscriberEventView, error) {

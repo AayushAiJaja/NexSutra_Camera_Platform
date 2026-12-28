@@ -84,6 +84,23 @@ func (bffSubscriberAuthorizer) AuthorizeSubscriber(r *http.Request) (string, str
 	return p.Tenant, p.ID, nil
 }
 
+// mountSubscriberEventRoutes mounts subscriber event endpoints behind the BFF
+// identity middleware (shared by main.go and production-routing tests).
+func mountSubscriberEventRoutes(base http.Handler, gw *gatewayRuntime) http.Handler {
+	if gw == nil || gw.server == nil || gw.eventStore == nil {
+		return base
+	}
+	subMux := http.NewServeMux()
+	subHandler := gw.server.SubscriberHandler()
+	subMux.Handle("GET /api/v1/cameras/{child_id}/events", subHandler)
+	subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}", subHandler)
+	subMux.Handle("GET /api/v1/cameras/{child_id}/events/{event_id}/snapshot", subHandler)
+	if base != nil {
+		subMux.Handle("/", base)
+	}
+	return subMux
+}
+
 // loadGatewayRuntime initializes the optional WP1-C v0.4 Legacy Gateway runtime
 // only when CAMERA_GATEWAY_ENABLED=true. When disabled, it returns (nil, nil) so
 // native /device/v1/* behavior remains completely unchanged (LG-SR10).
