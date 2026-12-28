@@ -42,9 +42,15 @@ type MediaGrantIssuer interface {
 	IssueReadGrant(gatewayID, childID string, bindingRevision int64, profileID, streamID string, ttl time.Duration) (MediaGrant, string, error)
 }
 
-// Config configures the WP1-C v0.4 Gateway HTTP/WSS Server.
+// Config configures the WP1-C v0.4/v0.5 Gateway HTTP/WSS Server.
 type Config struct {
-	Store             Store
+	Store                Store
+	EventStore           EventStore
+	SnapshotStore        EventSnapshotStore
+	SubscriberAuthorizer SubscriberAuthorizer
+	// AnalyticsEnabled gates WP1-C v0.5 (nexsutra.gateway.v2 / analytics_v1).
+	// Defaults to false so existing v0.4 behavior is 100% preserved.
+	AnalyticsEnabled  bool
 	CertSigner        *CertSigner
 	AdminAuthorizer   AdminAuthorizer
 	MediaRevoker      MediaRevoker
@@ -67,6 +73,7 @@ type Config struct {
 type activeSession struct {
 	sessionID         string
 	gatewayID         string
+	subprotocol       string
 	authEpoch         int64
 	credentialVersion int64
 	certFingerprint   string
@@ -78,6 +85,16 @@ type activeSession struct {
 }
 
 func (s *activeSession) writeJSON(ctx context.Context, env MessageEnvelope) error {
+	raw, err := json.Marshal(env)
+	if err != nil {
+		return err
+	}
+	s.writeMu.Lock()
+	defer s.writeMu.Unlock()
+	return s.conn.Write(ctx, websocket.MessageText, raw)
+}
+
+func (s *activeSession) writeJSONV2(ctx context.Context, env MessageEnvelopeV2) error {
 	raw, err := json.Marshal(env)
 	if err != nil {
 		return err
@@ -283,10 +300,22 @@ func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /gateway/v1/enroll", s.handleEnroll)
 	mux.HandleFunc("GET /gateway/v1/connect", s.handleConnect)
+	if s.cfg.AnalyticsEnabled && s.cfg.EventStore != nil && s.cfg.SnapshotStore != nil {
+		mux.HandleFunc("POST "+SnapshotUploadRoute, s.handleSnapshotUpload)
+		if s.cfg.SubscriberAuthorizer != nil {
+			mux.HandleFunc("GET /api/v1/cameras/{child_id}/events", s.handleListSubscriberEvents)
+			mux.HandleFunc("GET /api/v1/cameras/{child_id}/events/{event_id}", s.handleGetSubscriberEvent)
+			mux.HandleFunc("GET /api/v1/cameras/{child_id}/events/{event_id}/snapshot", s.handleGetSubscriberSnapshot)
+		}
+	}
 	if s.cfg.AdminAuthorizer != nil {
 		mux.HandleFunc("POST /gateway/admin/v1/bindings", s.handleCreateBinding)
 		mux.HandleFunc("PUT /gateway/admin/v1/bindings/{binding_id}", s.handleUpdateBinding)
 		mux.HandleFunc("DELETE /gateway/admin/v1/bindings/{binding_id}", s.handleRevokeBinding)
+		if s.cfg.EventStore != nil {
+			mux.HandleFunc("GET /gateway/admin/v1/bindings/{binding_id}/analytics-policy", s.handleGetAnalyticsPolicy)
+			mux.HandleFunc("PUT /gateway/admin/v1/bindings/{binding_id}/analytics-policy", s.handlePutAnalyticsPolicy)
+		}
 		mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/credentials/issue", s.handleIssueCredential)
 		mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/credentials/rotate", s.handleRotateCredential)
 		mux.HandleFunc("POST /gateway/admin/v1/gateways/{gateway_id}/credentials/revoke", s.handleRevokeCredential)
@@ -403,7 +432,8 @@ func (s *Server) handleEnroll(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusTooManyRequests, "RATE_LIMITED")
 		return
 	}
-	if !req.SupportsV1() {
+	selectedVersion, ok := req.NegotiatedEnrollmentVersion(s.cfg.AnalyticsEnabled)
+	if !ok {
 		writeError(w, http.StatusUpgradeRequired, "UNSUPPORTED_VERSION")
 		return
 	}
@@ -426,7 +456,7 @@ func (s *Server) handleEnroll(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusCreated, EnrollmentSuccess{
 		GatewayID:       cred.GatewayID,
-		SelectedVersion: Subprotocol,
+		SelectedVersion: selectedVersion,
 		ConnectionToken: token,
 		ExpiresAt:       FormatUTC(expiresAt),
 	})
@@ -471,7 +501,12 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusTooManyRequests, "RATE_LIMITED")
 		return
 	}
-	if !hasSubprotocol(r, Subprotocol) {
+	negotiatedSubproto := ""
+	if s.cfg.AnalyticsEnabled && hasSubprotocol(r, SubprotocolV2) {
+		negotiatedSubproto = SubprotocolV2
+	} else if hasSubprotocol(r, Subprotocol) {
+		negotiatedSubproto = Subprotocol
+	} else {
 		writeError(w, http.StatusUpgradeRequired, "UNSUPPORTED_VERSION")
 		return
 	}
@@ -501,7 +536,7 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 
 	// Step 2 (S04): Upgrade BEFORE fencing any healthy prior session.
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{
-		Subprotocols: []string{Subprotocol},
+		Subprotocols: []string{negotiatedSubproto},
 	})
 	if err != nil {
 		if hasSessionReg {
@@ -523,7 +558,7 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 			GatewayID:             peer.GatewayID,
 			SessionID:             sessID,
 			CertFingerprintSHA256: peer.CertFingerprintSHA256,
-			Subprotocol:           Subprotocol,
+			Subprotocol:           negotiatedSubproto,
 		}, s.cfg.SessionLease)
 		if err != nil {
 			_ = conn.Close(websocket.StatusCode(CloseCodeFenced), "FENCED")
@@ -536,6 +571,7 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 	sess := &activeSession{
 		sessionID:         sessID,
 		gatewayID:         peer.GatewayID,
+		subprotocol:       negotiatedSubproto,
 		authEpoch:         authEpoch,
 		credentialVersion: cred.CredentialVersion,
 		certFingerprint:   peer.CertFingerprintSHA256,
@@ -627,6 +663,14 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 	if err := s.sendBindingSnapshot(sessionCtx, sess, bindings); err != nil {
 		return
 	}
+	// R5: Reconcile current analytics policies to newly connected v2 sessions.
+	if sess.subprotocol == SubprotocolV2 && s.cfg.AnalyticsEnabled && s.cfg.EventStore != nil {
+		for _, b := range bindings {
+			if pol, pErr := s.cfg.EventStore.GetAnalyticsPolicy(sessionCtx, b.BindingID); pErr == nil {
+				_ = s.sendAnalyticsPolicyToSession(sessionCtx, sess, pol)
+			}
+		}
+	}
 
 	// Inbound control frame limiter: 32 msg/s sustained, 64 burst.
 	msgLimiter := rate.NewLimiter(rate.Limit(32), 64)
@@ -647,6 +691,80 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		if msgType != websocket.MessageText || !msgLimiter.Allow() {
 			_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
 			return
+		}
+		// For nexsutra.gateway.v2 sessions, dispatch v2 envelopes ("version": "v2")
+		// for analytics_v1 messages while keeping v1 control messages unchanged (§5.1).
+		if sess.subprotocol == SubprotocolV2 && s.cfg.AnalyticsEnabled && s.cfg.EventStore != nil {
+			var probe struct {
+				Version json.RawMessage `json:"version"`
+				Type    string          `json:"type"`
+			}
+			if json.Unmarshal(raw, &probe) == nil && string(probe.Version) == `"v2"` {
+				var envV2 MessageEnvelopeV2
+				if err := DecodeStrictJSON(raw, MaxMessageBytes, &envV2); err != nil || !envV2.ValidateCommon() || envV2.GatewayID != sess.gatewayID || envV2.SessionID != sess.sessionID {
+					_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+					return
+				}
+				switch envV2.Type {
+				case "child_motion_event":
+					var payload ChildMotionEventPayload
+					if err := DecodeStrictJSON(envV2.Payload, MaxMessageBytes, &payload); err != nil {
+						_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+						return
+					}
+					ack, err := s.cfg.EventStore.IssueMotionEventGrant(sessionCtx, sess.gatewayID, sess.certFingerprint, sess.sessionID, sess.authEpoch, payload)
+					if err != nil {
+						ack = ChildMotionEventAckPayload{EventID: payload.EventID, Status: "REJECTED", ReasonCode: CodeServiceUnavailable}
+					}
+					ackRaw, _ := json.Marshal(ack)
+					if err := sess.writeJSONV2(sessionCtx, MessageEnvelopeV2{
+						Version:   EnrollmentVersionV2,
+						Type:      "child_motion_event_ack",
+						GatewayID: sess.gatewayID,
+						SessionID: sess.sessionID,
+						Timestamp: FormatUTC(s.now()),
+						Payload:   ackRaw,
+					}); err != nil {
+						return
+					}
+					continue
+				case "event_status_request":
+					var payload EventStatusRequestPayload
+					if err := DecodeStrictJSON(envV2.Payload, MaxMessageBytes, &payload); err != nil {
+						_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+						return
+					}
+					resp, err := s.cfg.EventStore.GetEventStatus(sessionCtx, sess.gatewayID, sess.certFingerprint, sess.sessionID, sess.authEpoch, payload)
+					if err != nil {
+						resp = EventStatusResponsePayload{EventID: payload.EventID, State: EventStateRejected, ReasonCode: CodeServiceUnavailable}
+					}
+					respRaw, _ := json.Marshal(resp)
+					if err := sess.writeJSONV2(sessionCtx, MessageEnvelopeV2{
+						Version:   EnrollmentVersionV2,
+						Type:      "event_status_response",
+						GatewayID: sess.gatewayID,
+						SessionID: sess.sessionID,
+						Timestamp: FormatUTC(s.now()),
+						Payload:   respRaw,
+					}); err != nil {
+						return
+					}
+					continue
+				case "analytics_policy_ack":
+					var payload AnalyticsPolicyAckPayload
+					if err := DecodeStrictJSON(envV2.Payload, MaxMessageBytes, &payload); err != nil || !payload.Validate() {
+						_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+						return
+					}
+					if s.cfg.OnSessionMessage != nil {
+						s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, envV2.Type)
+					}
+					continue
+				default:
+					_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+					return
+				}
+			}
 		}
 		var env MessageEnvelope
 		if err := DecodeStrictJSON(raw, MaxMessageBytes, &env); err != nil || !env.ValidateCommon() {
@@ -723,12 +841,111 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 			if s.cfg.OnSessionMessage != nil {
 				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, env.Type)
 			}
+		case "child_motion_event":
+			if sess.subprotocol != SubprotocolV2 || !s.cfg.AnalyticsEnabled || s.cfg.EventStore == nil {
+				_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+				return
+			}
+			var payload ChildMotionEventPayload
+			if err := DecodeStrictJSON(env.Payload, MaxMessageBytes, &payload); err != nil {
+				_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+				return
+			}
+			ack, err := s.cfg.EventStore.IssueMotionEventGrant(sessionCtx, sess.gatewayID, sess.certFingerprint, sess.sessionID, sess.authEpoch, payload)
+			if err != nil {
+				ack = ChildMotionEventAckPayload{EventID: payload.EventID, Status: "REJECTED", ReasonCode: CodeServiceUnavailable}
+			}
+			ackRaw, _ := json.Marshal(ack)
+			if err := sess.writeJSON(sessionCtx, MessageEnvelope{
+				Version:   ProtocolVersion,
+				Type:      "child_motion_event_ack",
+				GatewayID: sess.gatewayID,
+				SessionID: sess.sessionID,
+				Timestamp: FormatUTC(s.now()),
+				Payload:   ackRaw,
+			}); err != nil {
+				return
+			}
+		case "event_status_request":
+			if sess.subprotocol != SubprotocolV2 || !s.cfg.AnalyticsEnabled || s.cfg.EventStore == nil {
+				_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+				return
+			}
+			var payload EventStatusRequestPayload
+			if err := DecodeStrictJSON(env.Payload, MaxMessageBytes, &payload); err != nil {
+				_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+				return
+			}
+			resp, err := s.cfg.EventStore.GetEventStatus(sessionCtx, sess.gatewayID, sess.certFingerprint, sess.sessionID, sess.authEpoch, payload)
+			if err != nil {
+				resp = EventStatusResponsePayload{EventID: payload.EventID, State: EventStateRejected, ReasonCode: CodeServiceUnavailable}
+			}
+			respRaw, _ := json.Marshal(resp)
+			if err := sess.writeJSON(sessionCtx, MessageEnvelope{
+				Version:   ProtocolVersion,
+				Type:      "event_status_response",
+				GatewayID: sess.gatewayID,
+				SessionID: sess.sessionID,
+				Timestamp: FormatUTC(s.now()),
+				Payload:   respRaw,
+			}); err != nil {
+				return
+			}
+		case "analytics_policy_ack":
+			if sess.subprotocol != SubprotocolV2 || !s.cfg.AnalyticsEnabled || s.cfg.EventStore == nil {
+				_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+				return
+			}
+			var payload AnalyticsPolicyAckPayload
+			if err := DecodeStrictJSON(env.Payload, MaxMessageBytes, &payload); err != nil || !payload.Validate() {
+				_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
+				return
+			}
+			if s.cfg.OnSessionMessage != nil {
+				s.cfg.OnSessionMessage(sess.gatewayID, sess.sessionID, env.Type)
+			}
 		default:
 			// Server->gateway types received from gateway are protocol violations.
 			_ = conn.Close(websocket.StatusCode(CloseCodeProtocolError), "PROTOCOL_ERROR")
 			return
 		}
 	}
+}
+
+func (s *Server) sendAnalyticsPolicyToSession(ctx context.Context, sess *activeSession, pol AnalyticsPolicyRecord) error {
+	if sess == nil || sess.subprotocol != SubprotocolV2 {
+		return nil
+	}
+	payload, err := json.Marshal(AnalyticsPolicyUpdatePayload{
+		ChildID:           pol.ChildID,
+		BindingRevision:   pol.BindingRevision,
+		AnalyticsEnabled:  pol.AnalyticsEnabled,
+		MaskPolicyVersion: pol.MaskPolicyVersion,
+		CooldownSeconds:   pol.CooldownSeconds,
+		MaskRegions:       nonNilRects(pol.MaskRegions),
+		ExclusionRegions:  nonNilRects(pol.ExclusionRegions),
+	})
+	if err != nil {
+		return err
+	}
+	return sess.writeJSONV2(ctx, MessageEnvelopeV2{
+		Version:   EnrollmentVersionV2,
+		Type:      "analytics_policy_update",
+		GatewayID: sess.gatewayID,
+		SessionID: sess.sessionID,
+		Timestamp: FormatUTC(s.now()),
+		Payload:   payload,
+	})
+}
+
+func (s *Server) pushAnalyticsPolicyUpdate(ctx context.Context, pol AnalyticsPolicyRecord) {
+	s.mu.Lock()
+	sess := s.sessions[pol.GatewayID]
+	s.mu.Unlock()
+	if sess == nil || sess.subprotocol != SubprotocolV2 {
+		return
+	}
+	_ = s.sendAnalyticsPolicyToSession(ctx, sess, pol)
 }
 
 func (s *Server) sendBindingSnapshot(ctx context.Context, sess *activeSession, bindings []BindingRecord) error {
