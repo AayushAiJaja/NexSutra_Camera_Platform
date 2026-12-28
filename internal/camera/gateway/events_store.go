@@ -668,6 +668,12 @@ func (m *MemoryEventStore) GetEventStatus(_ context.Context, gwID, fp, sessionID
 		resp.ExpiresAt = FormatUTC(validGrantExp)
 		return resp, nil
 	}
+	// F02: Do not classify missing or all-revoked grants as ordinary expiration,
+	// and never mint a replacement grant without an eligible expired predecessor.
+	if len(expiredUnrevokedIDs) == 0 {
+		resp.ReasonCode = CodeGrantRevoked
+		return resp, nil
+	}
 	if !req.RequestReplacementGrant {
 		resp.ReasonCode = CodeGrantExpired
 		return resp, nil

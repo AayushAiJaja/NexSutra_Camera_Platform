@@ -217,9 +217,15 @@ func (s *PostgresEventStore) UpdateAnalyticsPolicy(ctx context.Context, req Anal
 	var grantIDs []string
 	for rows.Next() {
 		var gid string
-		if err := rows.Scan(&gid); err == nil {
-			grantIDs = append(grantIDs, gid)
+		if err := rows.Scan(&gid); err != nil {
+			rows.Close()
+			return AnalyticsPolicyRecord{}, err
 		}
+		grantIDs = append(grantIDs, gid)
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return AnalyticsPolicyRecord{}, err
 	}
 	rows.Close()
 
@@ -592,9 +598,15 @@ func (s *PostgresEventStore) GetEventStatus(ctx context.Context, gwID, fp, sessi
 		}
 		for rows.Next() {
 			var g lockedGrantInfo
-			if err := rows.Scan(&g.id, &g.consumed, &g.unrevoked, &g.expiresAt); err == nil {
-				lockedGrants = append(lockedGrants, g)
+			if err := rows.Scan(&g.id, &g.consumed, &g.unrevoked, &g.expiresAt); err != nil {
+				rows.Close()
+				return EventStatusResponsePayload{}, err
 			}
+			lockedGrants = append(lockedGrants, g)
+		}
+		if err := rows.Err(); err != nil {
+			rows.Close()
+			return EventStatusResponsePayload{}, err
 		}
 		rows.Close()
 	}
@@ -663,7 +675,13 @@ func (s *PostgresEventStore) GetEventStatus(ctx context.Context, gwID, fp, sessi
 		resp.ExpiresAt = FormatUTC(validGrantExp)
 		return resp, nil
 	}
-	// No valid unconsumed grant remains; report expired unless caller requested a replacement.
+	// F02: Do not classify missing or all-revoked grants as ordinary expiration,
+	// and never mint a replacement grant without an eligible expired predecessor.
+	if len(unrevokedExpiredIDs) == 0 {
+		resp.ReasonCode = CodeGrantRevoked
+		return resp, nil
+	}
+	// Eligible expired unconsumed grant exists; report expired unless caller requested replacement.
 	if !req.RequestReplacementGrant {
 		resp.ReasonCode = CodeGrantExpired
 		return resp, nil
@@ -768,6 +786,10 @@ func (s *PostgresEventStore) BeginUploadAttempt(ctx context.Context, tokenHash [
 	activeCount := 0
 	for rows.Next() {
 		activeCount++
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return UploadAdmission{}, err
 	}
 	rows.Close()
 

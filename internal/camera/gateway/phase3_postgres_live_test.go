@@ -549,4 +549,33 @@ func TestPhase3PostgresInferenceLiveIntegration(t *testing.T) {
 	if err != nil || stRep.State != EventStateGrantIssued || stRep.UploadGrant == "" || stRep.GrantID == ackGR.GrantID {
 		t.Fatalf("GR03 expected fresh replacement grant after expiry, got %+v err=%v", stRep, err)
 	}
+
+	// F02: All grants revoked -> must return GRANT_REVOKED and NEVER mint a replacement.
+	if _, err := sPool.Exec(ctx, `
+		UPDATE gateway_snapshot_upload_grants SET revoked_at = clock_timestamp(), revoke_reason = 'GRANT_REVOKED'
+		WHERE grant_id = $1`, stRep.GrantID); err != nil {
+		t.Fatal(err)
+	}
+	for _, wantRep := range []bool{false, true} {
+		stAllRev, err := es.GetEventStatus(ctx, gwID, fp, sessID, 1, EventStatusRequestPayload{
+			EventID: "evt-pg-gr01", ChildID: childID, BindingRevision: 1, RequestReplacementGrant: wantRep,
+		})
+		if err != nil || stAllRev.ReasonCode != CodeGrantRevoked || stAllRev.UploadGrant != "" {
+			t.Fatalf("F02 all-revoked (replace=%v): expected GRANT_REVOKED with no grant, got %+v err=%v", wantRep, stAllRev, err)
+		}
+	}
+
+	// F02: GRANT_ISSUED event with zero grant records -> must return GRANT_REVOKED and NEVER mint a replacement.
+	if _, err := sPool.Exec(ctx, `
+		DELETE FROM gateway_snapshot_upload_grants WHERE grant_id IN ($1, $2)`, ackGR.GrantID, stRep.GrantID); err != nil {
+		t.Fatal(err)
+	}
+	for _, wantRep := range []bool{false, true} {
+		stNoGrant, err := es.GetEventStatus(ctx, gwID, fp, sessID, 1, EventStatusRequestPayload{
+			EventID: "evt-pg-gr01", ChildID: childID, BindingRevision: 1, RequestReplacementGrant: wantRep,
+		})
+		if err != nil || stNoGrant.ReasonCode != CodeGrantRevoked || stNoGrant.UploadGrant != "" {
+			t.Fatalf("F02 zero-grants (replace=%v): expected GRANT_REVOKED with no grant, got %+v err=%v", wantRep, stNoGrant, err)
+		}
+	}
 }
