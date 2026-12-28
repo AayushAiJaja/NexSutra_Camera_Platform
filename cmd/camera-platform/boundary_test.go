@@ -51,16 +51,19 @@ func TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI(t *testing.T) {
 		w.WriteHeader(http.StatusNoContent)
 	})
 	server := &http.Server{Addr: address, Handler: startupGateHandler{next: api, ready: &ready}}
+	transport := &http.Transport{DisableKeepAlives: true}
+	defer transport.CloseIdleConnections()
+	client := &http.Client{Timeout: time.Second, Transport: transport}
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
 	startupComplete := make(chan struct{})
 	go func() {
 		done <- serveCamera(ctx, server, nil, cameraconnectivity.ListenerConfig{}, nil, slog.New(slog.NewTextHandler(io.Discard, nil)), config.Config{HTTPAddress: address}, func() error {
-			client := &http.Client{Timeout: time.Second}
 			callback, err := client.Post("http://"+address+"/internal/media/authorize", "application/json", nil)
 			if err != nil {
 				return err
 			}
+			_, _ = io.Copy(io.Discard, callback.Body)
 			callback.Body.Close()
 			if callback.StatusCode != http.StatusNoContent {
 				return errors.New("MediaMTX callback was not served during recovery")
@@ -69,6 +72,7 @@ func TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI(t *testing.T) {
 			if err != nil {
 				return err
 			}
+			_, _ = io.Copy(io.Discard, protected.Body)
 			protected.Body.Close()
 			if protected.StatusCode != http.StatusServiceUnavailable {
 				return errors.New("camera API opened before recovery completed")
@@ -87,12 +91,12 @@ func TestServeCameraStartsAuthenticatedCallbackBeforeOpeningAPI(t *testing.T) {
 		cancel()
 		t.Fatal("serveCamera did not run startup recovery")
 	}
-	client := &http.Client{Timeout: time.Second}
 	response, err := client.Get("http://" + address + "/api/v1/cameras")
 	if err != nil {
 		cancel()
 		t.Fatal(err)
 	}
+	_, _ = io.Copy(io.Discard, response.Body)
 	response.Body.Close()
 	if response.StatusCode != http.StatusNoContent {
 		cancel()

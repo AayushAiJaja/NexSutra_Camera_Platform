@@ -7,7 +7,10 @@ import (
 )
 
 func TestValidateMediaFileConfinesReadableRegularFiles(t *testing.T) {
-	root := t.TempDir()
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
 	inside := filepath.Join(root, "video with spaces.mov")
 	if err := os.WriteFile(inside, []byte("test"), 0600); err != nil {
 		t.Fatal(err)

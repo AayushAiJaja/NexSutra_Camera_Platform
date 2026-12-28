@@ -80,6 +80,10 @@ func LoadConfig(path, mediaRoot, rtspBase, mediaAPI, token, environment string, 
 	if err != nil {
 		return Config{}, errors.New("virtual camera media root is invalid")
 	}
+	root, err = filepath.EvalSymlinks(root)
+	if err != nil {
+		return Config{}, errors.New("virtual camera media root is unavailable")
+	}
 	seenIDs, seenPaths := map[string]bool{}, map[string]bool{}
 	for i := range cameras {
 		c := &cameras[i]
