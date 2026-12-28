@@ -75,11 +75,11 @@ func (a bffSubscriberAuthorizer) AuthorizeSubscriber(r *http.Request) (string, s
 	}
 	if childID := r.PathValue("child_id"); childID != "" {
 		if a.authPolicy == nil {
-			return "", "", errors.New("camera authorization unavailable")
+			return "", "", gateway.ErrUnavailable
 		}
 		allowed, err := a.authPolicy.AllowsCamera(r.Context(), p, domain.CameraID(childID))
 		if err != nil {
-			return "", "", err
+			return "", "", gateway.ErrUnavailable
 		}
 		if !allowed {
 			return "", "", gateway.ErrForbidden

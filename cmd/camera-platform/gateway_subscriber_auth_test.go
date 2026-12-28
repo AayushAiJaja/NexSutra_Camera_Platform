@@ -19,9 +19,13 @@ import (
 
 type toggleAuthPolicy struct {
 	allow map[string]bool // key: tenant + ":" + sub + ":" + cameraID
+	err   error
 }
 
 func (p *toggleAuthPolicy) AllowsCamera(_ context.Context, principal identity.Principal, cam domain.CameraID) (bool, error) {
+	if p.err != nil {
+		return false, p.err
+	}
 	return p.allow[principal.Tenant+":"+principal.ID+":"+string(cam)], nil
 }
 
@@ -205,7 +209,36 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 		}
 	}
 
-	// 4. Decision B: Revoking the binding while keeping entitlement remains consistently visible across ALL 3 endpoints.
+	// 4. R1: Revoking entitlement during paused snapshot retrieval (while ownership remains allowed)
+	// returns opaque 404 with ZERO image bytes.
+	snaps.onGet = func() {
+		_ = events.RevokeCameraEntitlement(context.Background(), "sub-1", bindingID)
+	}
+	wEntRev := do("sub-1", "/api/v1/cameras/cam-1/events/evt-d06-1/snapshot")
+	snaps.onGet = nil
+	if wEntRev.Code != http.StatusNotFound || bytes.Contains(wEntRev.Body.Bytes(), jpeg) {
+		t.Fatalf("in-flight entitlement revocation: expected opaque 404 with zero JPEG bytes, got %d len=%d", wEntRev.Code, wEntRev.Body.Len())
+	}
+
+	// 5. R1: Revoked entitlement denies ALL 3 routes with opaque 404.
+	for _, p := range []string{
+		"/api/v1/cameras/cam-1/events",
+		"/api/v1/cameras/cam-1/events/evt-d06-1",
+		"/api/v1/cameras/cam-1/events/evt-d06-1/snapshot",
+	} {
+		if w := do("sub-1", p); w.Code != http.StatusNotFound {
+			t.Fatalf("revoked entitlement GET %s: expected opaque 404, got %d", p, w.Code)
+		}
+	}
+
+	// 6. Re-grant entitlement while binding is still active.
+	if err := events.GrantCameraEntitlement(context.Background(), gateway.CameraEntitlementRecord{
+		TenantID: tenantA, SubscriberID: "sub-1", BindingID: bindingID,
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	// 7. Decision B: Revoking the binding while keeping entitlement remains consistently visible across ALL 3 endpoints.
 	if _, err := base.RevokeBinding(context.Background(), bindingID, 1, "replaced", gateway.AuditEvent{ActorID: "admin-1", EventType: "binding.revoked"}); err != nil {
 		t.Fatal(err)
 	}
@@ -219,7 +252,7 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 		}
 	}
 
-	// 5. Revocation during paused snapshot retrieval returns opaque 404 with ZERO image bytes.
+	// 8. Ownership revocation during paused snapshot retrieval returns opaque 404 with ZERO image bytes.
 	snaps.onGet = func() {
 		policy.allow[tenantA+":sub-1:"+childID] = false
 	}
@@ -228,4 +261,11 @@ func TestBFFSubscriberAuthorizerProductionRoutingD06(t *testing.T) {
 	if wRev.Code != http.StatusNotFound || bytes.Contains(wRev.Body.Bytes(), jpeg) {
 		t.Fatalf("in-flight ownership revocation: expected opaque 404 with zero JPEG bytes, got %d len=%d", wRev.Code, wRev.Body.Len())
 	}
+
+	// 9. R3: Ownership backend failure returns sanitized 503 SERVICE_UNAVAILABLE (not 401/404).
+	policy.err = context.DeadlineExceeded
+	if w := do("sub-1", "/api/v1/cameras/cam-1/events"); w.Code != http.StatusServiceUnavailable {
+		t.Fatalf("R3 backend failure: expected 503, got %d %s", w.Code, w.Body.String())
+	}
+	policy.err = nil
 }

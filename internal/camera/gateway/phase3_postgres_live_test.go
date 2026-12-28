@@ -578,4 +578,24 @@ func TestPhase3PostgresInferenceLiveIntegration(t *testing.T) {
 			t.Fatalf("F02 zero-grants (replace=%v): expected GRANT_REVOKED with no grant, got %+v err=%v", wantRep, stNoGrant, err)
 		}
 	}
+
+	// R2: Live PG 16 single-statement ListSubscriberEvents distinguishes authorized-empty (nil err, len 0)
+	// from missing/revoked entitlement (ErrNotFound -> opaque 404).
+	if _, err := es.ListSubscriberEvents(ctx, tenantID, "sub-no-ent-r2", childID, 10); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("R2 unentitled PG list: expected ErrNotFound, got %v", err)
+	}
+	if _, err := sPool.Exec(ctx, `
+		INSERT INTO gateway_camera_entitlements (subscriber_id, binding_id, tenant_id, site_id, child_id, scope)
+		VALUES ('sub-empty-r2', $1, $2, $3, $4, 'viewer')`, bindingID, tenantID, siteID, childID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sPool.Exec(ctx, `
+		UPDATE gateway_snapshot_objects SET state = 'DELETED', deleted_at = clock_timestamp()
+		WHERE event_pk IN (SELECT event_pk FROM gateway_motion_events WHERE binding_id = $1)`, bindingID); err != nil {
+		t.Fatal(err)
+	}
+	emptyList, err := es.ListSubscriberEvents(ctx, tenantID, "sub-empty-r2", childID, 10)
+	if err != nil || len(emptyList) != 0 {
+		t.Fatalf("R2 authorized-empty PG list: expected 0 events nil err, got %d err=%v", len(emptyList), err)
+	}
 }

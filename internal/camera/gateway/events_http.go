@@ -12,6 +12,21 @@ import (
 // Subscriber event endpoints map this to an opaque 404 NOT_FOUND per P2-SEC-08/P2-SEC-16.
 var ErrForbidden = errors.New("forbidden")
 
+// ErrUnavailable indicates an authorization backend dependency failure.
+// Subscriber event endpoints map this to a sanitized 503 SERVICE_UNAVAILABLE.
+var ErrUnavailable = errors.New("authorization unavailable")
+
+func writeSubscriberAuthErr(w http.ResponseWriter, err error) {
+	switch {
+	case errors.Is(err, ErrForbidden):
+		writeError(w, http.StatusNotFound, "NOT_FOUND")
+	case errors.Is(err, ErrUnavailable):
+		writeError(w, http.StatusServiceUnavailable, CodeServiceUnavailable)
+	default:
+		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+	}
+}
+
 // SubscriberAuthorizer authenticates subscriber requests to /api/v1/cameras/{child_id}/events*.
 // Returns the authoritative (tenantID, subscriberID) pair; never trusts caller-supplied tenant IDs.
 type SubscriberAuthorizer interface {
@@ -210,11 +225,7 @@ func (s *Server) handlePutAnalyticsPolicy(w http.ResponseWriter, r *http.Request
 func (s *Server) handleListSubscriberEvents(w http.ResponseWriter, r *http.Request) {
 	tenantID, subscriberID, err := s.cfg.SubscriberAuthorizer.AuthorizeSubscriber(r)
 	if err != nil {
-		if errors.Is(err, ErrForbidden) {
-			writeError(w, http.StatusNotFound, "NOT_FOUND")
-			return
-		}
-		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		writeSubscriberAuthErr(w, err)
 		return
 	}
 	childID := r.PathValue("child_id")
@@ -236,11 +247,7 @@ func (s *Server) handleListSubscriberEvents(w http.ResponseWriter, r *http.Reque
 func (s *Server) handleGetSubscriberEvent(w http.ResponseWriter, r *http.Request) {
 	tenantID, subscriberID, err := s.cfg.SubscriberAuthorizer.AuthorizeSubscriber(r)
 	if err != nil {
-		if errors.Is(err, ErrForbidden) {
-			writeError(w, http.StatusNotFound, "NOT_FOUND")
-			return
-		}
-		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		writeSubscriberAuthErr(w, err)
 		return
 	}
 	childID := r.PathValue("child_id")
@@ -260,11 +267,7 @@ func (s *Server) handleGetSubscriberEvent(w http.ResponseWriter, r *http.Request
 func (s *Server) handleGetSubscriberSnapshot(w http.ResponseWriter, r *http.Request) {
 	tenantID, subscriberID, err := s.cfg.SubscriberAuthorizer.AuthorizeSubscriber(r)
 	if err != nil {
-		if errors.Is(err, ErrForbidden) {
-			writeError(w, http.StatusNotFound, "NOT_FOUND")
-			return
-		}
-		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+		writeSubscriberAuthErr(w, err)
 		return
 	}
 	childID := r.PathValue("child_id")
@@ -286,16 +289,20 @@ func (s *Server) handleGetSubscriberSnapshot(w http.ResponseWriter, r *http.Requ
 	// R1 / P2-SEC-16: Re-authorize live ownership AND the exact event/object key immediately
 	// before committing 200 JPEG headers so revocation during blocking storage read fails closed.
 	t2, s2, authErr := s.cfg.SubscriberAuthorizer.AuthorizeSubscriber(r)
-	if authErr != nil || t2 != tenantID || s2 != subscriberID {
-		if errors.Is(authErr, ErrForbidden) || (t2 != tenantID || s2 != subscriberID) {
-			writeError(w, http.StatusNotFound, "NOT_FOUND")
-			return
-		}
-		writeError(w, http.StatusUnauthorized, "UNAUTHORIZED")
+	if authErr != nil {
+		writeSubscriberAuthErr(w, authErr)
+		return
+	}
+	if t2 != tenantID || s2 != subscriberID {
+		writeError(w, http.StatusNotFound, "NOT_FOUND")
 		return
 	}
 	key2, err := s.cfg.EventStore.GetSubscriberSnapshotKey(r.Context(), tenantID, subscriberID, childID, eventID)
-	if err != nil || key2 != key {
+	if err != nil {
+		writeEventErr(w, err)
+		return
+	}
+	if key2 != key {
 		writeError(w, http.StatusNotFound, "NOT_FOUND")
 		return
 	}
