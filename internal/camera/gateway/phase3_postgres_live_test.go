@@ -516,4 +516,37 @@ func TestPhase3PostgresInferenceLiveIntegration(t *testing.T) {
 	if err := sPool.QueryRow(ctx, `SELECT count(*) FROM gateway_event_detections WHERE event_pk = $1`, evPKR01).Scan(&r01Count); err != nil || r01Count != 0 {
 		t.Fatalf("R01: expected 0 surviving detections after concurrent commit+sweep, got %d err=%v", r01Count, err)
 	}
+
+	// GR01 / GR02 / GR03: Valid unconsumed grant is NEVER replaced prematurely;
+	// expired unconsumed grant IS replaced when requested within event max age.
+	ackGR, err := es.IssueMotionEventGrant(ctx, gwID, fp, sessID, 1, ChildMotionEventPayload{
+		EventID: "evt-pg-gr01", ChildID: childID, BindingRevision: 1, MaskPolicyVersion: 3,
+		CapturedAt: FormatUTC(now), MotionScore: 0.7, SnapshotBytes: len(jpeg),
+		SnapshotSHA256: shaHex, Width: 640, Height: 360,
+	})
+	if err != nil || ackGR.Status != EventStateGrantIssued {
+		t.Fatalf("GR01 issue grant: ack=%+v err=%v", ackGR, err)
+	}
+	stValid, err := es.GetEventStatus(ctx, gwID, fp, sessID, 1, EventStatusRequestPayload{
+		EventID: "evt-pg-gr01", ChildID: childID, BindingRevision: 1, RequestReplacementGrant: true,
+	})
+	if err != nil || stValid.State != EventStateGrantIssued || stValid.ReasonCode != "" || stValid.UploadGrant != "" || stValid.GrantID != ackGR.GrantID || stValid.ExpiresAt == "" {
+		t.Fatalf("GR02 expected no premature replacement (same grant_id=%s, empty upload_grant), got %+v err=%v", ackGR.GrantID, stValid, err)
+	}
+	// Expire the grant while event remains within 60s max age.
+	if _, err := sPool.Exec(ctx, `UPDATE gateway_snapshot_upload_grants SET expires_at = clock_timestamp() - interval '1 second' WHERE grant_id = $1`, ackGR.GrantID); err != nil {
+		t.Fatal(err)
+	}
+	stExp, err := es.GetEventStatus(ctx, gwID, fp, sessID, 1, EventStatusRequestPayload{
+		EventID: "evt-pg-gr01", ChildID: childID, BindingRevision: 1, RequestReplacementGrant: false,
+	})
+	if err != nil || stExp.State != EventStateGrantIssued || stExp.ReasonCode != CodeGrantExpired || stExp.UploadGrant != "" {
+		t.Fatalf("GR03 expected GRANT_EXPIRED when not requesting replacement, got %+v err=%v", stExp, err)
+	}
+	stRep, err := es.GetEventStatus(ctx, gwID, fp, sessID, 1, EventStatusRequestPayload{
+		EventID: "evt-pg-gr01", ChildID: childID, BindingRevision: 1, RequestReplacementGrant: true,
+	})
+	if err != nil || stRep.State != EventStateGrantIssued || stRep.UploadGrant == "" || stRep.GrantID == ackGR.GrantID {
+		t.Fatalf("GR03 expected fresh replacement grant after expiry, got %+v err=%v", stRep, err)
+	}
 }
