@@ -11,11 +11,17 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"sync"
 	"time"
 
 	"isp_management_abstraction/internal/camera/gateway"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+const (
+	defaultAnalyticsSweepInterval = 30 * time.Second
+	defaultWorkerShutdownTimeout  = 5 * time.Second
 )
 
 type gatewayRuntime struct {
@@ -25,8 +31,12 @@ type gatewayRuntime struct {
 	mediaAuth       *gateway.MediaAuthAuthority
 	hasCtrl         bool
 	stopAuthority   func()
+	eventStore      gateway.EventStore
+	snapStore       gateway.EventSnapshotStore
+	sweepInterval   time.Duration
 	inferenceWorker *gateway.InferenceWorker
 	stopInference   context.CancelFunc
+	bgWG            sync.WaitGroup
 	logger          *slog.Logger
 }
 
@@ -162,7 +172,10 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 	if analyticsEnabled {
 		pgEvents := gateway.NewPostgresEventStore(pool)
 		eventStore = pgEvents
+		// CP02: MemorySnapshotStore is restricted to single-instance synthetic dev mode.
+		// Production multi-instance / restart-durable deployments require a durable EventSnapshotStore.
 		snapStore = gateway.NewMemorySnapshotStore()
+		logger.Warn("gateway analytics enabled with single-instance in-memory snapshot store (synthetic dev mode only)")
 		// Synthetic dev worker loop is strictly opt-in via CAMERA_ANALYTICS_SYNTHETIC_BACKEND=true.
 		if strings.EqualFold(strings.TrimSpace(getenv("CAMERA_ANALYTICS_SYNTHETIC_BACKEND")), "true") {
 			w, wErr := gateway.NewInferenceWorker(gateway.InferenceWorkerConfig{
@@ -196,6 +209,9 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 		server:          gwServer,
 		mediaAuth:       mediaAuth,
 		hasCtrl:         hasCtrl,
+		eventStore:      eventStore,
+		snapStore:       snapStore,
+		sweepInterval:   defaultAnalyticsSweepInterval,
 		inferenceWorker: infWorker,
 		logger:          logger,
 	}, nil
@@ -239,20 +255,104 @@ func (g *gatewayRuntime) reconcileOnStartup(ctx context.Context, logger *slog.Lo
 	return nil
 }
 
+func sanitizedWorkerErrorClass(err error) string {
+	switch {
+	case err == nil:
+		return "none"
+	case errors.Is(err, context.Canceled):
+		return "context_canceled"
+	case errors.Is(err, context.DeadlineExceeded):
+		return "deadline_exceeded"
+	case errors.Is(err, gateway.ErrStaleClaim):
+		return "stale_claim"
+	case errors.Is(err, gateway.ErrNotFound):
+		return "not_found"
+	default:
+		return "store_error"
+	}
+}
+
+func (g *gatewayRuntime) runAnalyticsSweeper(ctx context.Context) {
+	defer g.bgWG.Done()
+	interval := g.sweepInterval
+	if interval <= 0 {
+		interval = defaultAnalyticsSweepInterval
+	}
+	runSweep := func() {
+		sCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+		res, err := g.eventStore.SweepExpiredAndOrphans(sCtx, g.snapStore)
+		cancel()
+		if err != nil {
+			if g.logger != nil && ctx.Err() == nil {
+				g.logger.Warn("gateway analytics sweeper error", "error_class", sanitizedWorkerErrorClass(err))
+			}
+			return
+		}
+		if g.logger != nil && (res.OrphanedAttempts > 0 || res.RecoveredObjects > 0 || res.DeletedObjects > 0) {
+			g.logger.Info("gateway analytics sweep complete",
+				"orphaned_attempts", res.OrphanedAttempts,
+				"recovered_objects", res.RecoveredObjects,
+				"deleted_objects", res.DeletedObjects,
+			)
+		}
+	}
+	// CP01: Immediate startup recovery pass before entering periodic ticker.
+	runSweep()
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			runSweep()
+		}
+	}
+}
+
 func (g *gatewayRuntime) startSessionAuthority(ctx context.Context) {
 	if g == nil || g.server == nil || g.stopAuthority != nil {
 		return
 	}
 	g.stopAuthority = g.server.StartSessionAuthority(ctx)
-	if g.inferenceWorker != nil && g.stopInference == nil {
-		wCtx, wCancel := context.WithCancel(ctx)
-		g.stopInference = wCancel
+	if g.stopInference != nil {
+		return
+	}
+	bgCtx, bgCancel := context.WithCancel(ctx)
+	started := false
+	// CP01: Run periodic retention/orphan sweeper whenever analytics is enabled
+	// (independent of synthetic inference worker activation).
+	if g.eventStore != nil && g.snapStore != nil {
+		started = true
+		g.bgWG.Add(1)
+		go g.runAnalyticsSweeper(bgCtx)
+	}
+	if g.inferenceWorker != nil {
+		started = true
 		log := g.logger
-		go g.inferenceWorker.Run(wCtx, time.Second, nil, func(err error) {
-			if log != nil {
-				log.Warn("gateway inference worker error", "error", err.Error())
-			}
-		})
+		g.bgWG.Add(1)
+		go func() {
+			defer g.bgWG.Done()
+			g.inferenceWorker.Run(bgCtx, time.Second, func(res gateway.ProcessResult) {
+				if log != nil {
+					log.Info("gateway inference batch",
+						"claimed", res.Claimed,
+						"completed", res.Completed,
+						"cancelled", res.Cancelled,
+						"failed", res.Failed,
+					)
+				}
+			}, func(err error) {
+				if log != nil && bgCtx.Err() == nil {
+					log.Warn("gateway inference worker error", "error_class", sanitizedWorkerErrorClass(err))
+				}
+			})
+		}()
+	}
+	if started {
+		g.stopInference = bgCancel
+	} else {
+		bgCancel()
 	}
 }
 
@@ -263,6 +363,19 @@ func (g *gatewayRuntime) stopSessionAuthority() {
 	if g.stopInference != nil {
 		g.stopInference()
 		g.stopInference = nil
+		// CP03: Bounded wait so background worker/sweeper goroutines exit before return.
+		done := make(chan struct{})
+		go func() {
+			g.bgWG.Wait()
+			close(done)
+		}()
+		select {
+		case <-done:
+		case <-time.After(defaultWorkerShutdownTimeout):
+			if g.logger != nil {
+				g.logger.Warn("gateway analytics background shutdown timed out")
+			}
+		}
 	}
 	if g.stopAuthority == nil {
 		return
