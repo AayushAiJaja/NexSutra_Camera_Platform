@@ -1,0 +1,151 @@
+# Isolated physical-camera integration lab for D-Link DCS-8350LH -> Raspberry Pi
+# Legacy Gateway -> NexSutra Camera Platform -> MediaMTX -> gateway-viewer.
+#
+# Preserves all existing containers (nexsutra-camera-postgres on 55432,
+# nexsutra-mediamtx-integrated on 8189/8554/8889) and uses a separate project
+# name (nex-dlink-lab), networks, volume (dlink_lab_pgdata), and ports.
+#
+# Operator/lab integration only — NOT production-qualified or pilot-ready.
+
+services:
+  dlink-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DLINK_POSTGRES_DB:-nexsutra_dlink_lab}
+      POSTGRES_USER: ${DLINK_POSTGRES_USER:-nexsutra}
+      POSTGRES_PASSWORD: ${DLINK_POSTGRES_PASSWORD:?set DLINK_POSTGRES_PASSWORD}
+    volumes:
+      - dlink_lab_pgdata:/var/lib/postgresql/data
+    networks: [dlink-db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  dlink-mediamtx:
+    image: bluenviron/mediamtx:1.12.2
+    restart: unless-stopped
+    environment:
+      CAMERA_GATEWAY_MEDIAMTX_API_USER: ${CAMERA_GATEWAY_MEDIAMTX_API_USER:?set CAMERA_GATEWAY_MEDIAMTX_API_USER}
+      CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD: ${CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD:?set CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD}
+    volumes:
+      - ./mediamtx.dlink-lab.yml:/mediamtx.yml:ro
+    networks: [dlink-control, dlink-media]
+    ports:
+      - "192.168.100.56:18189:18189/udp"
+      - "192.168.100.56:18189:18189/tcp"
+
+  dlink-mediamtx-sidecar:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    network_mode: "service:dlink-mediamtx"
+    depends_on:
+      dlink-mediamtx:
+        condition: service_started
+    environment:
+      NGINX_ENVSUBST_FILTER: "^(CAMERA_GATEWAY_MEDIA_AUTH_SECRET|CAMERA_PLATFORM_INTERNAL_HOST)$"
+      CAMERA_GATEWAY_MEDIA_AUTH_SECRET: ${CAMERA_GATEWAY_MEDIA_AUTH_SECRET:?set >=32-char hex/base64url secret}
+      CAMERA_PLATFORM_INTERNAL_HOST: dlink-camera-platform:8080
+    volumes:
+      - ../../docs/camera-platform/gateway-reference-stack/nginx-mediamtx-sidecar.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${DLINK_TLS_HOST_DIR:?set DLINK_TLS_HOST_DIR}:/run/gateway-tls:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -S -O /dev/null http://127.0.0.1:9997/v3/paths/list 2>&1 | grep -Eq 'HTTP/[0-9.]+ (401|403)'"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  dlink-camera-platform:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.camera-platform
+    restart: unless-stopped
+    depends_on:
+      dlink-postgres:
+        condition: service_healthy
+      dlink-mediamtx-sidecar:
+        condition: service_healthy
+    environment:
+      APP_ENV: development
+      CAMERA_DEVICE_ALLOW_INSECURE: "true"
+      CAMERA_DEVICE_OPERATOR_TOKEN: ${CAMERA_DEVICE_OPERATOR_TOKEN:?set >=32-byte token}
+      DATABASE_URL: postgres://${DLINK_POSTGRES_USER:-nexsutra}:${DLINK_POSTGRES_PASSWORD:?set DLINK_POSTGRES_PASSWORD}@dlink-postgres:5432/${DLINK_POSTGRES_DB:-nexsutra_dlink_lab}?sslmode=disable
+      MIGRATIONS_DIR: /migrations
+      HTTP_ADDR: :8080
+      LOG_LEVEL: info
+      SSL_CERT_FILE: /run/gateway-tls/internal-ca.crt
+      CAMERA_GATEWAY_ENABLED: "true"
+      CAMERA_GATEWAY_TLS_ADDR: :8443
+      CAMERA_GATEWAY_SERVER_CERT_FILE: /run/gateway-tls/platform-server.crt
+      CAMERA_GATEWAY_SERVER_KEY_FILE: /run/gateway-tls/platform-server.key
+      CAMERA_GATEWAY_CLIENT_CA_FILE: /run/gateway-tls/internal-ca.crt
+      CAMERA_GATEWAY_SIGNER_CA_CERT_FILE: /run/gateway-tls/internal-ca.crt
+      CAMERA_GATEWAY_SIGNER_CA_KEY_FILE: /run/gateway-tls/internal-ca.key
+      CAMERA_GATEWAY_ADMIN_TOKEN: ${CAMERA_GATEWAY_ADMIN_TOKEN:?set >=32-byte admin token}
+      CAMERA_GATEWAY_ADMIN_ALLOWED_CIDRS: "127.0.0.1/32,192.168.100.56/32,172.30.10.0/24"
+      CAMERA_GATEWAY_ADMIN_TENANT_ID: "tenant-dlink-lab"
+      CAMERA_GATEWAY_MEDIAMTX_API_URL: https://dlink-mediamtx:9443
+      CAMERA_GATEWAY_MEDIAMTX_API_USER: ${CAMERA_GATEWAY_MEDIAMTX_API_USER:?set MediaMTX API user}
+      CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD: ${CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD:?set MediaMTX API password}
+      CAMERA_GATEWAY_MEDIA_AUTH_SECRET: ${CAMERA_GATEWAY_MEDIA_AUTH_SECRET:?set >=32-char secret}
+      CAMERA_GATEWAY_WHIP_ENDPOINT_ID: "whip-dlink-edge"
+    volumes:
+      - ${DLINK_TLS_HOST_DIR:?set DLINK_TLS_HOST_DIR}:/run/gateway-tls:ro
+    ports:
+      - "192.168.100.56:18443:8443"
+      - "127.0.0.1:28080:8080"
+    networks:
+      dlink-db:
+      dlink-control:
+        ipv4_address: 172.30.10.10
+      dlink-ingress:
+    healthcheck:
+      test: ["CMD", "/camera-platform", "healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  dlink-edge-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      dlink-mediamtx-sidecar:
+        condition: service_started
+    volumes:
+      - ./nginx-edge-proxy.dlink-lab.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${DLINK_TLS_HOST_DIR:?set DLINK_TLS_HOST_DIR}:/run/gateway-tls:ro
+    ports:
+      - "192.168.100.56:28443:8443"
+    networks: [dlink-media]
+
+  dlink-adm-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      dlink-camera-platform:
+        condition: service_healthy
+    volumes:
+      - ./adm-proxy.dlink-lab.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${DLINK_TLS_HOST_DIR:?set DLINK_TLS_HOST_DIR}:/run/gateway-tls:ro
+    ports:
+      - "127.0.0.1:18444:8080"
+    networks: [dlink-control, dlink-ingress]
+
+volumes:
+  dlink_lab_pgdata:
+
+networks:
+  dlink-db:
+    internal: true
+  dlink-control:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.10.0/24
+  dlink-ingress: {}
+  dlink-media: {}

@@ -1,0 +1,34 @@
+{
+  "allowed_cidrs": ["192.168.100.31/32"],
+  "allowed_ports": [554],
+  "allowed_interfaces": ["eth0"],
+  "allow_hostname_resolution": false,
+  "authorized_endpoints": [
+    {
+      "principal": "gateway-cloud",
+      "local_source_id": "src-dlink-1",
+      "scheme": "rtsp",
+      "destination_address": "192.168.100.31",
+      "port": 554,
+      "selected_interface": "eth0",
+      "authority_revision": 1
+    },
+    {
+      "principal": "uid:1000",
+      "local_source_id": "src-dlink-1",
+      "scheme": "rtsp",
+      "destination_address": "192.168.100.31",
+      "port": 554,
+      "selected_interface": "eth0",
+      "authority_revision": 1
+    }
+  ],
+  "authorized_operators": [
+    {
+      "principal": "uid:1000",
+      "operations": ["confirm_source", "start_local_source", "stop_local_source", "list_sources"],
+      "local_resources": ["src-dlink-1"],
+      "authority_revision": 1
+    }
+  ]
+}
