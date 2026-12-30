@@ -26,7 +26,7 @@
   "authorized_operators": [
     {
       "principal": "uid:1000",
-      "operations": ["confirm_source", "stop_local_source", "list_sources"],
+      "operations": ["confirm_source", "start_local_source", "stop_local_source", "list_sources"],
       "local_resources": ["src-dlink-1"],
       "authority_revision": 1
     }

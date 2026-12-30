@@ -49,7 +49,31 @@ Click **Add Camera Tile** → **Start** → **Watch**.
 ## Recovery After Mac or Pi Restart
 
 1. **After Mac restart**: Re-run `./labs/dlink-physical-lab/demo.sh start`. Persistent config, TLS bundle, and Docker volumes are reused automatically. If `MAC_LAN_IP` changed (DHCP), update `MAC_LAN_IP` in `~/.config/nexsutra/dlink-demo.env` and re-issue `platform-server.crt` / `edge-proxy.crt` with the new IP SAN (keep `internal-ca.crt` unchanged).
-2. **After Pi restart**: Re-run `./labs/dlink-physical-lab/demo.sh start` (starts `legacy-gateway-arm64`), then re-enter the camera PIN once via restricted Unix IPC (`confirm_source` using Python `getpass` + `s.shutdown(socket.SHUT_WR)`) because `CredentialVault` is strictly in-memory.
+2. **After Pi or gateway restart**: Re-run `./labs/dlink-physical-lab/demo.sh start` (starts `legacy-gateway-arm64`), then reload the camera PIN into the gateway's in-memory `CredentialVault` via restricted Unix IPC (`start_local_source`, never persisted to disk). Make sure `"start_local_source"` is included in `authorized_operators[].operations` in `<PI_LAB_DIR>/policy/endpoint-policy.json`:
+
+   ```sh
+   ssh -t rbasnet@192.168.100.59 'python3 - <<PY
+   import getpass, json, os, socket
+   sock_path = "<PI_LAB_DIR>/run/control.sock"
+   pin = getpass.getpass("D-Link camera PIN (admin): ")
+   payload = json.dumps({
+       "operation": "start_local_source",
+       "local_source_id": "src-dlink-1",
+       "principal": f"uid:{os.getuid()}",
+       "operator_scope": "op:start_local_source",
+       "endpoint_scope": "ep:src-dlink-1",
+       "username": "admin",
+       "password": pin,
+   }) + "\n"
+   with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+       s.connect(sock_path)
+       s.sendall(payload.encode())
+       s.shutdown(socket.SHUT_WR)
+       print(s.recv(4096).decode())
+   PY'
+   ```
+
+   > **Known lab-branch quirk**: `start_local_source` loads the camera PIN into memory (`g.Vault.Set`) before the local supervisor starter calls `OpenAndAwaitKeyframe` without a `Principal`, so the response may report `UNAUTHORIZED: incomplete endpoint authorization request` even though the PIN is now loaded in memory. Proceed to click **Start** → **Watch** in `gateway-viewer` (cloud `start_stream` uses `principal: "gateway-cloud"`).
 
 ## Troubleshooting
 
