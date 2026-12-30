@@ -1,39 +1,73 @@
-# Physical D-Link demo launcher
+# Physical D-Link DCS-8350LH Demo Launcher
 
-This launcher starts and stops the Mac Compose stack, the Raspberry Pi gateway and the loopback-only gateway viewer. It is for an existing, privately provisioned lab. The viewer is an operator tool and does not validate subscriber login or authorization.
+Repeatable operator launcher for the isolated physical D-Link DCS-8350LH lab:
+Mac Compose stack (`dlink-postgres`, `dlink-mediamtx`, `dlink-mediamtx-sidecar`, `dlink-camera-platform`, `dlink-edge-proxy`, `dlink-adm-proxy`) + Raspberry Pi `legacy-gateway-arm64` + loopback-only `cmd/gateway-viewer`.
 
-## Prerequisites
+> **Scope**: Operator viewer only (`127.0.0.1:28090`). Subscriber Web UI login/authorization is a separate milestone and is **NOT** validated by this launcher.
 
-- macOS with Bash, Docker Desktop and Compose v2, Go, Python 3, OpenSSL, curl and SSH.
-- A working physical-lab Compose bundle, including its proxy and MediaMTX configuration files. This bundle was not present on the repository baseline. Supply the existing bundle with DLINK_COMPOSE_FILE, or place it alongside this launcher as docker-compose.dlink-lab.yml. The synthetic reference stack is a different deployment.
-- Existing lab TLS files, matching server IP SANs, gateway credentials and a provisioned gateway policy. Keep keys outside Git. The Pi must have Bash, the executable legacy-gateway-arm64, its policy and certificates under PI_LAB_DIR.
-- SSH key or agent authentication to the Pi. The launcher uses noninteractive SSH and does not copy credentials or provision the camera.
+## One-Time Setup
 
-## Configure
-
-Copy demo.env.example to ~/.config/nexsutra/dlink-demo.env, restrict it with chmod 600, and populate it with the existing lab values. The file is sourced as Bash, so only use a trusted file. Set DLINK_DEMO_CONFIG to use another path. Supply all additional variables required by your Compose bundle. Do not generate replacement tokens for an existing deployment without coordinating the change.
-
-Set DLINK_PROJECT to the exact project name you intend to manage. For a resumed lab, use its original project name. The launcher checks explicitly configured subnets for overlaps with other Docker networks. It does not remove conflicting networks.
-
-Confirm PLATFORM_ADMIN_URL points to the lab admin proxy and EDGE_WHEP_BASE_URL, if overridden, points to the TLS edge endpoint. The default edge address is https://MAC_LAN_IP:28443. Verify the proxy configuration and TLS trust before use.
-
-## Run
-
-From the repository root
-
-~~~sh
+```sh
 chmod +x labs/dlink-physical-lab/demo.sh
+./labs/dlink-physical-lab/demo.sh setup
+```
+
+`setup`:
+- Auto-detects `MAC_LAN_IP` from the route to the Pi (`PI_SSH`, default `rbasnet@192.168.100.59`).
+- Discovers any active lab run (`/tmp/nex-dlink-active-run-id` and `/tmp/nex-dlink-active-tls-dir`), reuses its exact Compose project name (`DLINK_PROJECT`), secrets, and certificates, and copies the TLS bundle into the persistent private directory `~/.config/nexsutra/dlink-lab-tls/` (`0700` dir, `0600` keys).
+- Writes private config to `~/.config/nexsutra/dlink-demo.env` (mode `0600`, outside Git).
+- Generates new random secrets **only** when initializing a brand-new lab. Never silently replaces an existing CA, gateway cert, or secrets.
+- Validates certificate files, expiry, SANs (`MAC_LAN_IP`, `dlink-camera-platform`, `dlink-mediamtx`), and trust chain against `internal-ca.crt`.
+
+## Daily Commands
+
+```sh
 ./labs/dlink-physical-lab/demo.sh start
 ./labs/dlink-physical-lab/demo.sh status
 ./labs/dlink-physical-lab/demo.sh stop
-~~~
+```
 
-Open http://127.0.0.1:28090/ (or your configured viewer address). Enter the provisioned gateway, child, profile and stream identifiers, then click Start and Watch. Viewer readiness only confirms the local HTTP page. Check gateway connectivity and actual video separately.
+Open **`http://127.0.0.1:28090/`** and use:
+- `gateway_id`: `gw-dlink-1`
+- `child_id`: `child-dlink-1`
+- `profile_id`: `main`
+- `stream_id`: `st-dlink-1`
 
-The launcher keeps logs and a viewer PID under ~/.local/state/nexsutra/DLINK_PROJECT by default. The Pi gateway log and PID are under PI_LAB_DIR/run/demo-launcher. The remote process is started with the physical lab flags and persisted state directory. Existing manually started gateways are not adopted. Stop a manually started gateway separately before launching another instance.
+Click **Add Camera Tile** → **Start** → **Watch**.
 
-Stop sends termination to verified launcher-owned processes and runs Compose stop for the selected project. It preserves volumes and certificates. A failed start can leave services running; inspect status and logs before retrying. Do not point the project at unrelated services. The launcher does not restart an already running launcher-owned process when configuration changes. Stop and start after changing its configuration.
+`status` reports readiness separately for **Backend** (`/readyz`), **Pi gateway** (SSH-verified PID), **Stream publication** (never inferred from viewer HTTP 200), and **Operator viewer** (`127.0.0.1:28090`).
 
-## Limitations
+## Where Private State & Logs Live (Never Committed)
 
-This launcher has not been validated against the physical Pi or the private Compose bundle. It assumes the gateway CLI flags and file layout from the D-Link lab session. Check them against the installed gateway version. It does not establish subscriber playback, verify stream publication, rotate secrets, or run sustained and revocation tests. Keep the physical validation evidence separate from launcher status.
+| Item | Path | Mode |
+|---|---|---|
+| Private env config | `~/.config/nexsutra/dlink-demo.env` | `0600` |
+| Persistent TLS bundle | `~/.config/nexsutra/dlink-lab-tls/` | `0700` (keys `0600`) |
+| Viewer binary, PID & log | `~/.local/state/nexsutra/<DLINK_PROJECT>/` | `0700` |
+| Pi gateway PID & log | `<PI_LAB_DIR>/run/demo-launcher/` | `0700` |
+
+## Recovery After Mac or Pi Restart
+
+1. **After Mac restart**: Re-run `./labs/dlink-physical-lab/demo.sh start`. Persistent config, TLS bundle, and Docker volumes are reused automatically. If `MAC_LAN_IP` changed (DHCP), update `MAC_LAN_IP` in `~/.config/nexsutra/dlink-demo.env` and re-issue `platform-server.crt` / `edge-proxy.crt` with the new IP SAN (keep `internal-ca.crt` unchanged).
+2. **After Pi restart**: Re-run `./labs/dlink-physical-lab/demo.sh start` (starts `legacy-gateway-arm64`), then re-enter the camera PIN once via restricted Unix IPC (`confirm_source` using Python `getpass` + `s.shutdown(socket.SHUT_WR)`) because `CredentialVault` is strictly in-memory.
+
+## Troubleshooting
+
+- **Missing config**: Run `./labs/dlink-physical-lab/demo.sh setup`.
+- **Missing or expired TLS dir**: Restore `~/.config/nexsutra/dlink-lab-tls/`. Do not silently regenerate `internal-ca.crt` without also reprovisioning `gw.crt` and `internal-ca.crt` on the Pi.
+- **Missing `CAMERA_GATEWAY_ADMIN_TOKEN` or other secrets**: Restore the original values from the existing lab deployment (or run `setup` when `/tmp/nex-dlink-active-tls-dir` still exists).
+- **Subnet collision (`172.30.10.0/24`)**: Another Docker network already owns `172.30.10.0/24` (typically an earlier `nex-dlink-*` deployment). Set `DLINK_PROJECT` in `~/.config/nexsutra/dlink-demo.env` to that existing project's name so `demo.sh` manages it instead of colliding. Never run `docker network prune`.
+- **Duplicate Pi gateway process**: `demo.sh start` checks for existing `legacy-gateway-arm64` PIDs and refuses to spawn a duplicate. Inspect `ps -ef | grep legacy-gateway` on the Pi before restarting.
+- **SSH host key error**: `demo.sh` enforces `StrictHostKeyChecking=yes` and `BatchMode=yes`. Verify the Pi's host key in `~/.ssh/known_hosts` and ensure SSH key/agent auth works.
+- **Viewer shows `WHEP HTTP 404`**: Ensure you clicked **Start** first and that the Pi has loaded camera credentials via Unix IPC. Streams expire after the `120s` publish grant TTL by design; click **Start** → **Watch** again to issue a fresh grant.
+
+## Files Included in This Lab
+
+- `demo.sh` — `setup`, `start`, `status`, `stop` launcher
+- `demo.env.example` — template for `~/.config/nexsutra/dlink-demo.env`
+- `test_demo.sh` — offline automated tests for config/cert/idempotency/overlap checks
+- `docker-compose.dlink-lab.yml` — isolated Compose stack (fixed `172.30.10.0/24` / `172.30.10.10` internal control network)
+- `adm-proxy.dlink-lab.conf` — loopback mTLS proxy for `cmd/gateway-viewer`
+- `mediamtx.dlink-lab.yml` — MediaMTX v1.12.2 config (`authHTTPExclude: []`, ICE `:18189`)
+- `nginx-edge-proxy.dlink-lab.conf` — TLS edge proxy (rejects raw `?`, blocks `/v3/` and `/internal/`, redacts Auth logs)
+- `endpoint-policy.dlink-lab.example.json` — fail-closed policy template scoped to `192.168.100.31/32:554`

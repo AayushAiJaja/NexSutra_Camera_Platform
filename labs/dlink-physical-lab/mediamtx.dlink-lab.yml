@@ -1,0 +1,30 @@
+# MediaMTX v1.12.2 config for isolated D-Link DCS-8350LH physical-camera lab.
+# Uses non-conflicting WebRTC ICE port 18189 so nexsutra-mediamtx-integrated
+# (8189/8554/8889) remains untouched.
+
+logLevel: info
+api: true
+apiAddress: 127.0.0.1:9997
+
+authMethod: http
+authHTTPAddress: http://127.0.0.1:18080/internal/gateway/media/authorize
+authHTTPExclude: []
+
+rtsp: false
+rtmp: false
+hls: false
+srt: false
+
+webrtc: true
+webrtcAddress: 127.0.0.1:8889
+webrtcLocalUDPAddress: :18189
+webrtcLocalTCPAddress: :18189
+webrtcIPsFromInterfaces: false
+webrtcAdditionalHosts:
+  - 192.168.100.56
+  - 127.0.0.1
+webrtcICEServers2: []
+
+paths:
+  "~^gw/[A-Za-z0-9._-]+/child/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$":
+    source: publisher
