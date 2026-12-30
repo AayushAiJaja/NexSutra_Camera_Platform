@@ -1,0 +1,152 @@
+# Isolated Authentik OIDC overlay for the physical D-Link lab.
+# Layers onto docker-compose.dlink-lab.yml without modifying existing containers,
+# volumes, or the 172.30.10.0/24 control network.
+#
+# Supply secrets via an ignored mode-0600 env file (never commit values):
+#   DLINK_AUTHENTIK_DATABASE_PASSWORD
+#   DLINK_AUTHENTIK_SECRET_KEY
+#   DLINK_AUTHENTIK_BOOTSTRAP_PASSWORD
+#   DLINK_AUTHENTIK_BOOTSTRAP_TOKEN
+#   DLINK_OIDC_CLIENT_SECRET
+#   DLINK_BFF_SESSION_ENCRYPTION_KEY   (openssl rand -base64 32)
+#   DLINK_AUTH_PRINCIPALS_JSON
+
+services:
+  dlink-authentik-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: authentik
+      POSTGRES_USER: authentik
+      POSTGRES_PASSWORD: ${DLINK_AUTHENTIK_DATABASE_PASSWORD:?set DLINK_AUTHENTIK_DATABASE_PASSWORD}
+    volumes:
+      - dlink_authentik_pgdata:/var/lib/postgresql/data
+    networks: [dlink-authentik-db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U authentik -d authentik"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  dlink-authentik-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    volumes:
+      - dlink_authentik_redisdata:/data
+    networks: [dlink-authentik-db]
+
+  dlink-authentik-server:
+    image: ghcr.io/goauthentik/server:2026.8.4
+    restart: unless-stopped
+    command: ["server"]
+    environment: &dlink-authentik-env
+      AUTHENTIK_SECRET_KEY: ${DLINK_AUTHENTIK_SECRET_KEY:?set DLINK_AUTHENTIK_SECRET_KEY}
+      AUTHENTIK_POSTGRESQL__HOST: dlink-authentik-postgres
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${DLINK_AUTHENTIK_DATABASE_PASSWORD:?set DLINK_AUTHENTIK_DATABASE_PASSWORD}
+      AUTHENTIK_REDIS__HOST: dlink-authentik-redis
+      AUTHENTIK_WEB__BASE_URL: ${DLINK_AUTHENTIK_PUBLIC_ORIGIN:-http://127.0.0.1:29000}
+      AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+      AUTHENTIK_DISABLE_UPDATE_CHECK: "true"
+      AUTHENTIK_DISABLE_STARTUP_ANALYTICS: "true"
+      AUTHENTIK_WEB__WORKERS: "1"
+      AUTHENTIK_WEB__THREADS: "1"
+      AUTHENTIK_WORKER__PROCESSES: "1"
+      AUTHENTIK_WORKER__THREADS: "1"
+      DLINK_OIDC_REDIRECT_URI: ${DLINK_OIDC_REDIRECT_URI:-http://127.0.0.1:28091/auth/callback}
+      DLINK_OIDC_CLIENT_SECRET: ${DLINK_OIDC_CLIENT_SECRET:?set DLINK_OIDC_CLIENT_SECRET}
+      DLINK_SUBSCRIBER_ORIGIN: ${DLINK_SUBSCRIBER_ORIGIN:-http://127.0.0.1:28091/subscriber}
+    volumes:
+      - ./authentik:/blueprints/custom:ro
+    depends_on:
+      dlink-authentik-postgres:
+        condition: service_healthy
+      dlink-authentik-redis:
+        condition: service_started
+    ports:
+      - "127.0.0.1:29000:9000"
+    networks: [dlink-authentik-db, dlink-ingress]
+    healthcheck:
+      test: ["CMD-SHELL", "ak healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  dlink-authentik-worker:
+    image: ghcr.io/goauthentik/server:2026.8.4
+    restart: unless-stopped
+    command: ["worker"]
+    environment:
+      <<: *dlink-authentik-env
+      AUTHENTIK_BOOTSTRAP_PASSWORD: ${DLINK_AUTHENTIK_BOOTSTRAP_PASSWORD:?set DLINK_AUTHENTIK_BOOTSTRAP_PASSWORD}
+      AUTHENTIK_BOOTSTRAP_TOKEN: ${DLINK_AUTHENTIK_BOOTSTRAP_TOKEN:?set DLINK_AUTHENTIK_BOOTSTRAP_TOKEN}
+    volumes:
+      - ./authentik:/blueprints/custom:ro
+    depends_on:
+      dlink-authentik-postgres:
+        condition: service_healthy
+      dlink-authentik-redis:
+        condition: service_started
+    networks: [dlink-authentik-db, dlink-ingress]
+
+  dlink-authentik-loopback:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      dlink-authentik-server:
+        condition: service_healthy
+    volumes:
+      - ./authentik/loopback-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "192.168.100.56:18443:8443"
+      - "127.0.0.1:28080:8080"
+    networks:
+      dlink-db:
+      dlink-control:
+        ipv4_address: 172.30.10.10
+        aliases:
+          - dlink-camera-platform
+      dlink-ingress:
+        aliases:
+          - dlink-camera-platform
+
+  dlink-camera-platform:
+    network_mode: "service:dlink-authentik-loopback"
+    ports: !override []
+    networks: !override {}
+    depends_on:
+      dlink-authentik-loopback:
+        condition: service_started
+      dlink-authentik-server:
+        condition: service_healthy
+    environment:
+      CAMERA_AUTH_PROFILE: secure
+      CAMERA_AUTH_PUBLIC_ORIGIN: ${DLINK_AUTH_PUBLIC_ORIGIN:-http://127.0.0.1:28091}
+      CAMERA_OIDC_ISSUER: ${DLINK_OIDC_ISSUER:-http://127.0.0.1:29000/application/o/dlink-lab/}
+      CAMERA_OIDC_REDIRECT_URI: ${DLINK_OIDC_REDIRECT_URI:-http://127.0.0.1:28091/auth/callback}
+      CAMERA_OIDC_CLIENT_ID: ${DLINK_OIDC_CLIENT_ID:-dlink-lab-bff}
+      CAMERA_OIDC_CLIENT_SECRET: ${DLINK_OIDC_CLIENT_SECRET:?set DLINK_OIDC_CLIENT_SECRET}
+      CAMERA_AUTH_PRINCIPALS_JSON: ${DLINK_AUTH_PRINCIPALS_JSON:?set DLINK_AUTH_PRINCIPALS_JSON}
+      CAMERA_BFF_SESSION_ENCRYPTION_KEY: ${DLINK_BFF_SESSION_ENCRYPTION_KEY:?set base64 32-byte key}
+      CORS_ALLOWED_ORIGINS: ${DLINK_SUBSCRIBER_ORIGIN:-http://127.0.0.1:28091}
+      MEDIAMTX_AUTH_CALLBACK_SECRET: ${DLINK_MEDIAMTX_AUTH_CALLBACK_SECRET:?set DLINK_MEDIAMTX_AUTH_CALLBACK_SECRET}
+      MEDIAMTX_API_USERNAME: ${CAMERA_GATEWAY_MEDIAMTX_API_USER:?set CAMERA_GATEWAY_MEDIAMTX_API_USER}
+      MEDIAMTX_API_PASSWORD: ${CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD:?set CAMERA_GATEWAY_MEDIAMTX_API_PASSWORD}
+      MEDIAMTX_PUBLISHER_USERNAME: ${DLINK_MEDIAMTX_PUBLISHER_USERNAME:-dlink-oidc-pub}
+      MEDIAMTX_PUBLISHER_PASSWORD: ${DLINK_MEDIAMTX_PUBLISHER_PASSWORD:?set DLINK_MEDIAMTX_PUBLISHER_PASSWORD}
+      CAMERA_DEVICE_ADMIN_TOKEN: ${DLINK_DEVICE_ADMIN_TOKEN:?set DLINK_DEVICE_ADMIN_TOKEN}
+      CAMERA_DEVICE_ADMIN_ALLOWED_CIDRS: "127.0.0.1/32"
+      CAMERA_DEVICE_TLS_CERT_FILE: /run/gateway-tls/platform-server.crt
+      CAMERA_DEVICE_TLS_KEY_FILE: /run/gateway-tls/platform-server.key
+      CAMERA_DEVICE_ALLOW_INSECURE: "false"
+
+volumes:
+  dlink_authentik_pgdata:
+  dlink_authentik_redisdata:
+
+networks:
+  dlink-authentik-db:
+    internal: true

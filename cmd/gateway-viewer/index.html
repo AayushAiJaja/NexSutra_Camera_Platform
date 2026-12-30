@@ -120,11 +120,11 @@
         } catch (err) { setState(String(err), 'status-err'); }
       };
 
-      card.querySelector('[data-act="watch"]').onclick = async () => {
+      async function watchWithGrant(grantUrl, grantPayload, label) {
         try {
           disconnectPeer();
-          setState('issuing read grant...');
-          const grant = await apiPost('/api/read-grants', { gateway_id: gw, child_id: child, profile_id: prof, stream_id: stream, ttl_seconds: 120 });
+          setState(label);
+          const grant = await apiPost(grantUrl, grantPayload);
           const pc = new RTCPeerConnection();
           entry.pc = pc;
           pc.addTransceiver('video', { direction: 'recvonly' });
@@ -148,7 +148,10 @@
           await pc.setRemoteDescription({ type: 'answer', sdp: await whepResp.text() });
           setState('connecting...');
         } catch (err) { setState(String(err), 'status-err'); }
-      };
+      }
+
+      card.querySelector('[data-act="watch"]').onclick = () =>
+        watchWithGrant('/api/read-grants', { gateway_id: gw, child_id: child, profile_id: prof, stream_id: stream, ttl_seconds: 120 }, 'issuing read grant...');
 
       function disconnectPeer() {
         if (entry.pc) { entry.pc.close(); entry.pc = null; }

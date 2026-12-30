@@ -8,6 +8,8 @@ umask 077
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 CONFIG="${DLINK_DEMO_CONFIG:-$HOME/.config/nexsutra/dlink-demo.env}"
+OIDC_CONFIG="${DLINK_OIDC_CONFIG:-$HOME/.config/nexsutra/dlink-oidc.env}"
+OIDC_COMPOSE_FILE="$SCRIPT_DIR/docker-compose.dlink-oidc.yml"
 DEFAULT_TLS_DIR="${DLINK_PERSISTENT_TLS_DIR:-$HOME/.config/nexsutra/dlink-lab-tls}"
 ACTION="${1:-}"
 
@@ -18,20 +20,25 @@ need() { command -v "$1" >/dev/null 2>&1 || die "Missing required command: $1"; 
 
 usage() {
   cat >&2 <<EOF
-Usage: $0 {setup|start|status|stop}
+Usage: $0 {setup|oidc-setup|start|status|stop|load-pin}
 
 Commands:
-  setup   One-time private configuration setup (outside repo, mode 0600).
-          Discovers existing lab files/secrets when available and reuses them.
-  start   Preflight checks, start Mac Compose stack, Pi gateway, and viewer.
-  status  Report separate readiness for backend, gateway, stream, and viewer.
-  stop    Stop only launcher-owned processes and this project's containers.
-          Preserves database volumes and certificates.
+  setup       One-time private configuration setup (outside repo, mode 0600).
+              Discovers existing lab files/secrets when available and reuses them.
+  oidc-setup  One-time private Authentik OIDC env setup (mode 0600, outside repo)
+              for optional DLINK_OIDC=1 subscriber login testing at /subscriber.
+  start       Preflight checks, start Mac Compose stack, Pi gateway, and viewer.
+              Set DLINK_OIDC=1 to layer the isolated Authentik OIDC overlay.
+  status      Report separate readiness for backend, gateway, stream, and viewer.
+  stop        Stop only launcher-owned processes and this project's containers.
+              Preserves database volumes and certificates.
+  load-pin    Interactively load the camera PIN into the Pi gateway's in-memory
+              CredentialVault via restricted Unix IPC (never saved to disk).
 EOF
   exit 2
 }
 
-case "$ACTION" in setup|start|status|stop) ;; *) usage ;; esac
+case "$ACTION" in setup|oidc-setup|start|status|stop|load-pin) ;; *) usage ;; esac
 
 # Extract host/IP from user@host or host.
 ssh_host() {
@@ -174,11 +181,60 @@ validate_config() {
   [[ -z "$missing" ]] || die "Missing required credential variable(s) in $CONFIG: $missing. Run '$0 setup' to restore from an existing lab or initialize a new one."
 }
 
+do_oidc_setup() {
+  need openssl
+  local cfg_dir
+  cfg_dir="$(dirname "$OIDC_CONFIG")"
+  mkdir -p -m 0700 "$cfg_dir"
+  if [[ -f "$OIDC_CONFIG" && "${DLINK_FORCE_SETUP:-0}" != "1" ]]; then
+    info "Private OIDC config already exists at $OIDC_CONFIG (preserving existing values; set DLINK_FORCE_SETUP=1 to rewrite)."
+    return 0
+  fi
+  local issuer="${DLINK_OIDC_ISSUER:-http://127.0.0.1:29000/application/o/dlink-lab/}"
+  local principals_json
+  principals_json='[{"issuer":"'"$issuer"'","subject":"dlink-sub-owner","principal_id":"dlink-sub-owner","tenant_id":"tenant-dlink-lab"},{"issuer":"'"$issuer"'","subject":"dlink-sub-denied","principal_id":"dlink-sub-denied","tenant_id":"tenant-dlink-lab"}]'
+  cat > "$OIDC_CONFIG" <<EOF
+# Private NexSutra D-Link OIDC overlay config (mode 0600 — NEVER commit).
+DLINK_AUTHENTIK_DATABASE_PASSWORD=$(rand_hex 24)
+DLINK_AUTHENTIK_SECRET_KEY=$(rand_hex 32)
+DLINK_AUTHENTIK_BOOTSTRAP_PASSWORD=$(rand_hex 18)
+DLINK_AUTHENTIK_BOOTSTRAP_TOKEN=$(rand_hex 24)
+DLINK_OIDC_CLIENT_SECRET=$(rand_hex 24)
+DLINK_BFF_SESSION_ENCRYPTION_KEY=$(openssl rand -base64 32)
+DLINK_MEDIAMTX_AUTH_CALLBACK_SECRET=$(rand_hex 24)
+DLINK_MEDIAMTX_API_USERNAME=dlink-oidc-api
+DLINK_MEDIAMTX_API_PASSWORD=$(rand_hex 24)
+DLINK_MEDIAMTX_PUBLISHER_USERNAME=dlink-oidc-pub
+DLINK_MEDIAMTX_PUBLISHER_PASSWORD=$(rand_hex 24)
+DLINK_DEVICE_ADMIN_TOKEN=$(rand_hex 24)
+DLINK_AUTH_PRINCIPALS_JSON='$principals_json'
+EOF
+  chmod 0600 "$OIDC_CONFIG"
+  info "Wrote private OIDC config: $OIDC_CONFIG (mode 0600)"
+  info "Next: run 'DLINK_OIDC=1 $0 start', then set passwords for dlink-sub-owner and dlink-sub-denied in http://127.0.0.1:29000/"
+}
+
 compose() {
+  local extra_files=""
+  local extra_env=""
+  if [[ "${DLINK_OIDC:-0}" == "1" ]]; then
+    [[ -r "$OIDC_CONFIG" ]] || die "Missing OIDC config: $OIDC_CONFIG. Run '$0 oidc-setup' first."
+    [[ -r "$OIDC_COMPOSE_FILE" ]] || die "Missing OIDC Compose overlay: $OIDC_COMPOSE_FILE."
+    extra_files="1"
+    extra_env="$OIDC_CONFIG"
+  fi
   if docker compose version >/dev/null 2>&1; then
-    docker compose -p "$DLINK_PROJECT" -f "$DLINK_COMPOSE_FILE" "$@"
+    if [[ -n "$extra_files" ]]; then
+      docker compose -p "$DLINK_PROJECT" --env-file "$CONFIG" --env-file "$extra_env" -f "$DLINK_COMPOSE_FILE" -f "$OIDC_COMPOSE_FILE" "$@"
+    else
+      docker compose -p "$DLINK_PROJECT" -f "$DLINK_COMPOSE_FILE" "$@"
+    fi
   else
-    docker-compose -p "$DLINK_PROJECT" -f "$DLINK_COMPOSE_FILE" "$@"
+    if [[ -n "$extra_files" ]]; then
+      docker-compose -p "$DLINK_PROJECT" --env-file "$CONFIG" --env-file "$extra_env" -f "$DLINK_COMPOSE_FILE" -f "$OIDC_COMPOSE_FILE" "$@"
+    else
+      docker-compose -p "$DLINK_PROJECT" -f "$DLINK_COMPOSE_FILE" "$@"
+    fi
   fi
 }
 
@@ -291,6 +347,18 @@ case "$action" in
       echo "Pi gateway: STOPPED"
     fi
     ;;
+  load-pin)
+    load_config
+    validate_config
+    need ssh
+    local_source_id="${PI_LOCAL_SOURCE_ID:-src-dlink-1}"
+    camera_user="${CAMERA_USERNAME:-admin}"
+    sock_path="${PI_LAB_DIR}/run/control.sock"
+    info "Loading camera PIN into in-memory CredentialVault on $PI_SSH ($local_source_id)..."
+    ssh -t -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 "$PI_SSH" \
+      python3 -c "'import getpass,json,os,socket,sys; sock,src,user=sys.argv[1:4]; pin=getpass.getpass(\"D-Link camera PIN (\"+user+\"): \"); payload=json.dumps({\"operation\":\"start_local_source\",\"local_source_id\":src,\"principal\":f\"uid:{os.getuid()}\",\"operator_scope\":\"op:start_local_source\",\"endpoint_scope\":f\"ep:{src}\",\"username\":user,\"password\":pin})+\"\\n\"; s=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM); s.connect(sock); s.sendall(payload.encode()); s.shutdown(socket.SHUT_WR); resp=s.recv(4096).decode(); s.close(); print(resp.strip()); sys.exit(0 if json.loads(resp).get(\"ok\") else 1)'" \
+      "$(printf '%q' "$sock_path")" "$(printf '%q' "$local_source_id")" "$(printf '%q' "$camera_user")"
+    ;;
   stop)
     if running; then
       pid="$(cat "$pidfile")"
@@ -311,6 +379,9 @@ case "$action" in
       fi
       echo "Pi gateway: no launcher-owned process to stop (existing/manual processes preserved)"
     fi
+    ;;
+  oidc-setup)
+    do_oidc_setup
     ;;
   start)
     if running; then
@@ -492,6 +563,9 @@ case "$ACTION" in
   setup)
     do_setup
     ;;
+  oidc-setup)
+    do_oidc_setup
+    ;;
   start)
     load_config
     validate_config
@@ -531,6 +605,7 @@ case "$ACTION" in
     if ! viewer_running; then
       VIEWER_LISTEN_ADDR="$VIEWER_LISTEN_ADDR" PLATFORM_ADMIN_URL="$PLATFORM_ADMIN_URL" \
       PLATFORM_ADMIN_TOKEN="$CAMERA_GATEWAY_ADMIN_TOKEN" PLATFORM_CA_FILE="$PLATFORM_CA_FILE" \
+      PLATFORM_BFF_URL="${PLATFORM_BFF_URL:-http://127.0.0.1:28080}" \
       EDGE_WHEP_BASE_URL="$EDGE_WHEP_BASE_URL" EDGE_CA_FILE="$DLINK_TLS_HOST_DIR/internal-ca.crt" \
         nohup "$DEMO_STATE_DIR/gateway-viewer" >"$DEMO_STATE_DIR/viewer.log" 2>&1 </dev/null &
       echo "$!" >"$DEMO_STATE_DIR/viewer.pid"
@@ -547,6 +622,9 @@ case "$ACTION" in
     [[ "$viewer_ready" == "1" ]] || die "Viewer failed to start; inspect $DEMO_STATE_DIR/viewer.log"
 
     report_readiness
+    if [[ "${DLINK_OIDC:-0}" == "1" ]]; then
+      info "Subscriber login:   start separately with VIEWER_MODE=subscriber VIEWER_LISTEN_ADDR=127.0.0.1:28091 -> http://127.0.0.1:28091/subscriber (Authentik: http://127.0.0.1:29000/)"
+    fi
     ;;
   status)
     load_config
@@ -556,6 +634,21 @@ case "$ACTION" in
     need ssh
     compose ps
     report_readiness
+    if [[ "${DLINK_OIDC:-0}" == "1" ]]; then
+      info "Subscriber login:   start separately with VIEWER_MODE=subscriber VIEWER_LISTEN_ADDR=127.0.0.1:28091 -> http://127.0.0.1:28091/subscriber (Authentik: http://127.0.0.1:29000/)"
+    fi
+    ;;
+  load-pin)
+    load_config
+    validate_config
+    need ssh
+    local_source_id="${PI_LOCAL_SOURCE_ID:-src-dlink-1}"
+    camera_user="${CAMERA_USERNAME:-admin}"
+    sock_path="${PI_LAB_DIR}/run/control.sock"
+    info "Loading camera PIN into in-memory CredentialVault on $PI_SSH ($local_source_id)..."
+    ssh -t -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 "$PI_SSH" \
+      python3 -c "'import getpass,json,os,socket,sys; sock,src,user=sys.argv[1:4]; pin=getpass.getpass(\"D-Link camera PIN (\"+user+\"): \"); payload=json.dumps({\"operation\":\"start_local_source\",\"local_source_id\":src,\"principal\":f\"uid:{os.getuid()}\",\"operator_scope\":\"op:start_local_source\",\"endpoint_scope\":f\"ep:{src}\",\"username\":user,\"password\":pin})+\"\\n\"; s=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM); s.connect(sock); s.sendall(payload.encode()); s.shutdown(socket.SHUT_WR); resp=s.recv(4096).decode(); s.close(); print(resp.strip()); sys.exit(0 if json.loads(resp).get(\"ok\") else 1)'" \
+      "$(printf '%q' "$sock_path")" "$(printf '%q' "$local_source_id")" "$(printf '%q' "$camera_user")"
     ;;
   stop)
     load_config

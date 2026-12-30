@@ -269,6 +269,17 @@ func run() error {
 	if err != nil {
 		return err
 	}
+	if gwRuntime != nil && gwRuntime.server != nil && gwRuntime.mediaAuth != nil {
+		if activeChecker, ok := bffSessionStore.(interface {
+			IsActive(context.Context, string, time.Time) (bool, error)
+		}); ok {
+			gwRuntime.mediaAuth.SetSessionValidator(func(checkCtx context.Context, bffSessionID string, now time.Time) bool {
+				active, err := activeChecker.IsActive(checkCtx, bffSessionID, now)
+				return err == nil && active
+			})
+		}
+		cameraHandler.SetGatewayReadGrantIssuer(gwRuntime.subscriberReadGrantIssuer())
+	}
 	if cfg.MediaMTXAuthCallbackSecret != "" || (gwRuntime != nil && gwRuntime.mediaAuth != nil) {
 		outer := http.NewServeMux()
 		if cfg.MediaMTXAuthCallbackSecret != "" {

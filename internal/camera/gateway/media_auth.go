@@ -9,9 +9,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"regexp"
+	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -79,11 +82,16 @@ type MediaGrant struct {
 	CertFingerprintSHA256 string
 	SessionID             string
 	ChildID               string
+	BindingID             string
 	BindingRevision       int64
 	ProfileID             string
 	StreamID              string
 	Path                  string
 	ExpiresAt             time.Time
+	SubscriberPrincipal   string
+	SubscriberTenant      string
+	SubscriberCameraID    string
+	SubscriberSessionID   string
 
 	tokenHash       [32]byte
 	consumed        bool
@@ -137,27 +145,107 @@ func isLoopbackHost(host string) bool {
 	return host == "127.0.0.1" || host == "::1" || strings.EqualFold(host, "localhost")
 }
 
+const (
+	mediaMTXListPageSize = 100
+	mediaMTXMaxPages     = 10000
+	maxListResponseBytes = 4 << 20
+)
+
+type mediaMTXWebRTCSessionPage struct {
+	ItemCount *int                    `json:"itemCount"`
+	PageCount *int                    `json:"pageCount"`
+	Items     []MediaMTXWebRTCSession `json:"items"`
+}
+
 func (c *HTTPControlClient) ListWebRTCSessions(ctx context.Context) ([]MediaMTXWebRTCSession, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.baseURL+"/v3/webrtcsessions/list", nil)
+	var allItems []MediaMTXWebRTCSession
+	expectedItemCount := -1
+	pageCount := -1
+	for page := 0; page < mediaMTXMaxPages; page++ {
+		payload, err := c.listWebRTCSessionPage(ctx, page)
+		if err != nil {
+			return nil, err
+		}
+		pc := *payload.PageCount
+		ic := *payload.ItemCount
+		if pc < 0 || pc > mediaMTXMaxPages || page >= max(1, pc) {
+			return nil, fmt.Errorf("invalid mediamtx session pagination: page %d of %d", page, pc)
+		}
+		if page == 0 {
+			pageCount = pc
+			expectedItemCount = ic
+		} else if pc != pageCount || ic != expectedItemCount {
+			return nil, errors.New("mediamtx session pagination changed during enumeration")
+		}
+		for _, item := range payload.Items {
+			if !mediaUUIDPattern.MatchString(item.ID) || item.Path == "" || item.State == "" {
+				return nil, errors.New("mediamtx returned an invalid session record")
+			}
+			allItems = append(allItems, item)
+		}
+		if page+1 >= max(1, pageCount) {
+			break
+		}
+	}
+	if pageCount < 0 || len(allItems) != expectedItemCount {
+		return nil, fmt.Errorf("mediamtx session item count mismatch: reported %d, enumerated %d", expectedItemCount, len(allItems))
+	}
+	expectedPages := 0
+	if expectedItemCount > 0 {
+		expectedPages = (expectedItemCount + mediaMTXListPageSize - 1) / mediaMTXListPageSize
+	}
+	if pageCount != expectedPages && !(expectedItemCount == 0 && pageCount == 1) {
+		return nil, fmt.Errorf("mediamtx session page count mismatch: reported %d, expected %d", pageCount, expectedPages)
+	}
+	seen := make(map[string]struct{}, len(allItems))
+	for _, item := range allItems {
+		if _, dup := seen[item.ID]; dup {
+			return nil, errors.New("mediamtx returned a duplicate session ID")
+		}
+		seen[item.ID] = struct{}{}
+	}
+	return allItems, nil
+}
+
+func (c *HTTPControlClient) listWebRTCSessionPage(ctx context.Context, page int) (mediaMTXWebRTCSessionPage, error) {
+	u, err := url.Parse(c.baseURL + "/v3/webrtcsessions/list")
 	if err != nil {
-		return nil, err
+		return mediaMTXWebRTCSessionPage{}, err
+	}
+	q := u.Query()
+	q.Set("page", strconv.Itoa(page))
+	q.Set("itemsPerPage", strconv.Itoa(mediaMTXListPageSize))
+	u.RawQuery = q.Encode()
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
+	if err != nil {
+		return mediaMTXWebRTCSessionPage{}, err
 	}
 	req.SetBasicAuth(c.username, c.password)
 	resp, err := c.client.Do(req)
 	if err != nil {
-		return nil, err
+		return mediaMTXWebRTCSessionPage{}, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("mediamtx list sessions returned %d", resp.StatusCode)
+		return mediaMTXWebRTCSessionPage{}, fmt.Errorf("mediamtx list sessions returned %d", resp.StatusCode)
 	}
-	var payload struct {
-		Items []MediaMTXWebRTCSession `json:"items"`
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxListResponseBytes+1))
+	if err != nil {
+		return mediaMTXWebRTCSessionPage{}, err
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&payload); err != nil {
-		return nil, err
+	if len(body) > maxListResponseBytes {
+		return mediaMTXWebRTCSessionPage{}, errors.New("mediamtx session list response exceeds size limit")
 	}
-	return payload.Items, nil
+	var payload mediaMTXWebRTCSessionPage
+	if err := json.Unmarshal(body, &payload); err != nil {
+		return mediaMTXWebRTCSessionPage{}, err
+	}
+	if payload.ItemCount == nil || payload.PageCount == nil || payload.Items == nil ||
+		*payload.ItemCount < 0 || *payload.PageCount < 0 || len(payload.Items) > mediaMTXListPageSize || *payload.ItemCount < len(payload.Items) {
+		return mediaMTXWebRTCSessionPage{}, errors.New("invalid mediamtx session list metadata")
+	}
+	return payload, nil
 }
 
 func (c *HTTPControlClient) KickWebRTCSession(ctx context.Context, sessionID string) error {
@@ -202,10 +290,39 @@ type MediaAuthAuthority struct {
 	now            func() time.Time
 	callbackSecret []byte
 
-	mu          sync.Mutex
-	grants      map[string]*MediaGrant   // grant_id -> grant
-	grantByHash map[[32]byte]string      // sha256(token) -> grant_id
-	quarantined map[string]string        // path -> reason
+	mu                   sync.Mutex
+	grants               map[string]*MediaGrant       // grant_id -> grant
+	grantByHash          map[[32]byte]string          // sha256(token) -> grant_id
+	quarantineReasons    map[string]map[string]string // path -> (sessionKey -> reason)
+	bindingCheck         func(gatewayID, childID string, revision int64) bool
+	bindingIdentityCheck func(gatewayID, childID, bindingID string, revision int64) bool
+	sessionCheck         func(ctx context.Context, bffSessionID string, now time.Time) bool
+	valCursor            int
+}
+
+// SetBindingValidator installs an optional check invoked during grant
+// redemption to reject stale or revoked binding revisions fail-closed (R1).
+func (a *MediaAuthAuthority) SetBindingValidator(fn func(gatewayID, childID string, revision int64) bool) {
+	a.mu.Lock()
+	a.bindingCheck = fn
+	a.mu.Unlock()
+}
+
+// SetBindingIdentityValidator installs an optional check that validates the
+// immutable BindingID in addition to (gatewayID, childID, revision) so a
+// replacement binding reusing revision 1 cannot authorize old grants (R1).
+func (a *MediaAuthAuthority) SetBindingIdentityValidator(fn func(gatewayID, childID, bindingID string, revision int64) bool) {
+	a.mu.Lock()
+	a.bindingIdentityCheck = fn
+	a.mu.Unlock()
+}
+
+// SetSessionValidator installs an optional check verifying that a subscriber
+// grant's authenticated BFF session is still active (R2).
+func (a *MediaAuthAuthority) SetSessionValidator(fn func(ctx context.Context, bffSessionID string, now time.Time) bool) {
+	a.mu.Lock()
+	a.sessionCheck = fn
+	a.mu.Unlock()
 }
 
 func NewMediaAuthAuthority(cfg MediaAuthConfig) (*MediaAuthAuthority, error) {
@@ -229,9 +346,9 @@ func NewMediaAuthAuthority(cfg MediaAuthConfig) (*MediaAuthAuthority, error) {
 		cfg:            cfg,
 		now:            cfg.Now,
 		callbackSecret: secret,
-		grants:         make(map[string]*MediaGrant),
-		grantByHash:    make(map[[32]byte]string),
-		quarantined:    make(map[string]string),
+		grants:            make(map[string]*MediaGrant),
+		grantByHash:       make(map[[32]byte]string),
+		quarantineReasons: make(map[string]map[string]string),
 	}, nil
 }
 
@@ -265,6 +382,363 @@ func (a *MediaAuthAuthority) IssueReadGrant(gatewayID, childID string, bindingRe
 	return a.issueGrant("read", gatewayID, "", "", childID, bindingRevision, profileID, streamID, ttl)
 }
 
+// IssueSubscriberReadGrant creates a short-lived read grant bound to the
+// authenticated subscriber principal, tenant, camera, and BFF session ID so
+// logout and ownership release can revoke unredeemed tokens and active sessions.
+func (a *MediaAuthAuthority) IssueSubscriberReadGrant(
+	gatewayID, childID string,
+	bindingRevision int64,
+	profileID, streamID string,
+	principalID, tenantID, cameraID, bffSessionID string,
+	ttl time.Duration,
+) (MediaGrant, string, error) {
+	return a.IssueSubscriberReadGrantWithBinding(
+		gatewayID, childID, "", bindingRevision, profileID, streamID,
+		principalID, tenantID, cameraID, bffSessionID, ttl,
+	)
+}
+
+// IssueSubscriberReadGrantWithBinding creates a short-lived read grant bound
+// atomically to the immutable bindingID as well as the subscriber principal,
+// tenant, camera, and BFF session ID.
+func (a *MediaAuthAuthority) IssueSubscriberReadGrantWithBinding(
+	gatewayID, childID, bindingID string,
+	bindingRevision int64,
+	profileID, streamID string,
+	principalID, tenantID, cameraID, bffSessionID string,
+	ttl time.Duration,
+) (MediaGrant, string, error) {
+	if strings.TrimSpace(principalID) == "" || strings.TrimSpace(tenantID) == "" || strings.TrimSpace(cameraID) == "" || strings.TrimSpace(bffSessionID) == "" {
+		return MediaGrant{}, "", errors.New("subscriber binding fields are required")
+	}
+	if ttl <= 0 || ttl > 5*time.Minute {
+		ttl = 5 * time.Minute
+	}
+	g, tok, err := a.issueGrant("read", gatewayID, "", "", childID, bindingRevision, profileID, streamID, ttl)
+	if err != nil {
+		return MediaGrant{}, "", err
+	}
+	a.mu.Lock()
+	if stored := a.grants[g.GrantID]; stored != nil {
+		stored.BindingID = bindingID
+		stored.SubscriberPrincipal = principalID
+		stored.SubscriberTenant = tenantID
+		stored.SubscriberCameraID = cameraID
+		stored.SubscriberSessionID = bffSessionID
+		g = *stored
+	}
+	a.mu.Unlock()
+	return g, tok, nil
+}
+
+// HasControlClient reports whether active WebRTC session termination is wired.
+func (a *MediaAuthAuthority) HasControlClient() bool {
+	return a != nil && a.cfg.ControlClient != nil
+}
+
+// RevokeByBFFSession invalidates all subscriber grants bound to bffSessionID
+// and kicks any active WebRTC sessions opened with them.
+func (a *MediaAuthAuthority) RevokeByBFFSession(ctx context.Context, bffSessionID string) error {
+	if strings.TrimSpace(bffSessionID) == "" {
+		return nil
+	}
+	return a.revokeMatching(ctx, func(g *MediaGrant) bool {
+		return g.SubscriberSessionID == bffSessionID
+	})
+}
+
+// RevokeByPrincipalCamera invalidates all subscriber grants bound to
+// (principalID, tenantID, cameraID) and kicks any active WebRTC sessions.
+func (a *MediaAuthAuthority) RevokeByPrincipalCamera(ctx context.Context, principalID, tenantID, cameraID string) error {
+	return a.revokeMatching(ctx, func(g *MediaGrant) bool {
+		return g.SubscriberPrincipal == principalID &&
+			g.SubscriberTenant == tenantID &&
+			g.SubscriberCameraID == cameraID
+	})
+}
+
+// SweepExpired actively kicks WebRTC sessions bound to expired grants,
+// quarantines paths whose kick fails, and prunes expired/revoked grants whose
+// active sessions are gone to bound in-memory retention (R2, R5).
+// clearQuarantineEntryLocked removes a single session's quarantine entry on path
+// and deletes the path map when no unresolved quarantine entries remain.
+func (a *MediaAuthAuthority) clearQuarantineEntryLocked(path, sessionKey string) {
+	reasons := a.quarantineReasons[path]
+	if reasons == nil {
+		return
+	}
+	delete(reasons, sessionKey)
+	if len(reasons) == 0 {
+		delete(a.quarantineReasons, path)
+	}
+}
+
+func (a *MediaAuthAuthority) quarantineReasonLocked(path string) (string, bool) {
+	reasons := a.quarantineReasons[path]
+	if len(reasons) == 0 {
+		return "", false
+	}
+	best := ""
+	for _, r := range reasons {
+		if best == "" || r < best {
+			best = r
+		}
+	}
+	return best, true
+}
+
+type sweepKickTarget struct {
+	grantID   string
+	path      string
+	sessionID string
+}
+
+func (a *MediaAuthAuthority) kickSubscriberTargets(ctx context.Context, targets []sweepKickTarget, perKickTimeout, passBudget time.Duration) error {
+	if len(targets) == 0 {
+		return nil
+	}
+	if a.cfg.ControlClient == nil {
+		return errors.New("mediamtx control client unavailable for expired subscriber termination")
+	}
+	passCtx, passCancel := context.WithTimeout(ctx, passBudget)
+	defer passCancel()
+	var errs []error
+	for i, tgt := range targets {
+		if passCtx.Err() != nil {
+			errs = append(errs, fmt.Errorf("subscriber expiry kick budget exceeded (%d remaining)", len(targets)-i))
+			break
+		}
+		kickCtx, cancel := context.WithTimeout(passCtx, perKickTimeout)
+		err := a.cfg.ControlClient.KickWebRTCSession(kickCtx, tgt.sessionID)
+		cancel()
+		if err != nil {
+			a.quarantineIfSessionActive(tgt.grantID, tgt.path, tgt.sessionID, "expiry_kick_failed")
+			errs = append(errs, err)
+			continue
+		}
+		a.mu.Lock()
+		if g := a.grants[tgt.grantID]; g != nil {
+			delete(g.mediaSessionIDs, tgt.sessionID)
+			if len(g.mediaSessionIDs) == 0 && !a.now().UTC().Before(g.ExpiresAt) {
+				delete(a.grantByHash, g.tokenHash)
+				delete(a.grants, tgt.grantID)
+			}
+		}
+		// Remove only this session's quarantine entry; independent unresolved
+		// failures on the same path keep the path quarantined.
+		a.clearQuarantineEntryLocked(tgt.path, tgt.sessionID)
+		a.mu.Unlock()
+	}
+	return errors.Join(errs...)
+}
+
+func (a *MediaAuthAuthority) SweepExpired(ctx context.Context) error {
+	const (
+		perKickTimeout   = 2 * time.Second
+		kickPassBudget   = 5 * time.Second
+		validationBudget = 2 * time.Second
+		reconcileTimeout = 2 * time.Second
+	)
+	now := a.now().UTC()
+	var errs []error
+
+	// Phase 1: Revoke and kick already-expired/already-revoked subscriber grants
+	// FIRST so slow BFF validation or publisher reconciliation can never starve
+	// established-playback termination (R2, R3).
+	var immediateTargets []sweepKickTarget
+	var reconcileSnapshot []sweepKickTarget
+	var sessionIDs []string
+	a.mu.Lock()
+	sessionCheck := a.sessionCheck
+	seenSessions := make(map[string]struct{})
+	for id, g := range a.grants {
+		if g == nil {
+			delete(a.grants, id)
+			continue
+		}
+		expired := !now.Before(g.ExpiresAt)
+		if expired && !g.revoked {
+			g.revoked = true
+		}
+		if !g.revoked {
+			if sessionCheck != nil && g.SubscriberSessionID != "" {
+				if _, ok := seenSessions[g.SubscriberSessionID]; !ok {
+					seenSessions[g.SubscriberSessionID] = struct{}{}
+					sessionIDs = append(sessionIDs, g.SubscriberSessionID)
+				}
+			}
+			continue
+		}
+		// Keep explicitly revoked unexpired token hashes until original expiry
+		// so replay denials continue emitting grant_revoked evidence (R4).
+		if expired {
+			delete(a.grantByHash, g.tokenHash)
+		}
+		if len(g.mediaSessionIDs) == 0 {
+			if expired {
+				delete(a.grants, id)
+			}
+			continue
+		}
+		// Scope active expiry kicks to subscriber grants so expired publisher or
+		// operator grants do not abruptly interrupt shared playback, while keeping
+		// active publisher/operator records in a.grants for explicit revocation (F2).
+		if g.SubscriberSessionID == "" {
+			for sid := range g.mediaSessionIDs {
+				reconcileSnapshot = append(reconcileSnapshot, sweepKickTarget{grantID: id, path: g.Path, sessionID: sid})
+			}
+			continue
+		}
+		for sid := range g.mediaSessionIDs {
+			immediateTargets = append(immediateTargets, sweepKickTarget{grantID: id, path: g.Path, sessionID: sid})
+		}
+	}
+	a.mu.Unlock()
+
+	if err := a.kickSubscriberTargets(ctx, immediateTargets, perKickTimeout, kickPassBudget); err != nil {
+		errs = append(errs, err)
+	}
+
+	// Phase 2: Validate active subscriber BFF sessions in deterministic order
+	// within a bounded budget using a rotating cursor that advances past
+	// timed-out sessions so later sessions cannot starve (R1).
+	if sessionCheck != nil && len(sessionIDs) > 0 {
+		sort.Strings(sessionIDs)
+		a.mu.Lock()
+		start := a.valCursor % len(sessionIDs)
+		a.mu.Unlock()
+
+		valCtx, cancel := context.WithTimeout(ctx, validationBudget)
+		invalidSessions := make(map[string]struct{})
+		checked := 0
+		timedOut := false
+		for checked < len(sessionIDs) {
+			if valCtx.Err() != nil {
+				timedOut = true
+				errs = append(errs, fmt.Errorf("bff session validation budget exceeded (%d remaining)", len(sessionIDs)-checked))
+				break
+			}
+			bffID := sessionIDs[(start+checked)%len(sessionIDs)]
+			valid := sessionCheck(valCtx, bffID, now)
+			if valCtx.Err() != nil {
+				timedOut = true
+				errs = append(errs, fmt.Errorf("bff session validation budget exceeded (%d remaining)", len(sessionIDs)-checked))
+				break
+			}
+			if !valid {
+				invalidSessions[bffID] = struct{}{}
+			}
+			checked++
+		}
+		cancel()
+
+		advance := checked
+		if timedOut && checked == 0 {
+			// Skip past a session only when it exhausted a fresh budget on its own;
+			// partial-budget timeouts resume on that same session next sweep (R1).
+			advance = 1
+		}
+		a.mu.Lock()
+		a.valCursor = (start + advance) % len(sessionIDs)
+		a.mu.Unlock()
+
+		if len(invalidSessions) > 0 {
+			var sessionTargets []sweepKickTarget
+			a.mu.Lock()
+			for id, g := range a.grants {
+				if g == nil || g.SubscriberSessionID == "" {
+					continue
+				}
+				if _, invalid := invalidSessions[g.SubscriberSessionID]; !invalid {
+					continue
+				}
+				g.revoked = true
+				if !now.Before(g.ExpiresAt) {
+					delete(a.grantByHash, g.tokenHash)
+					if len(g.mediaSessionIDs) == 0 {
+						delete(a.grants, id)
+						continue
+					}
+				} else if len(g.mediaSessionIDs) == 0 {
+					continue
+				}
+				for sid := range g.mediaSessionIDs {
+					sessionTargets = append(sessionTargets, sweepKickTarget{grantID: id, path: g.Path, sessionID: sid})
+				}
+			}
+			a.mu.Unlock()
+
+			if err := a.kickSubscriberTargets(ctx, sessionTargets, perKickTimeout, kickPassBudget); err != nil {
+				errs = append(errs, err)
+			}
+		}
+	}
+
+	// Phase 3: Reconcile only the snapshotted (grantID, sessionID) pairs against
+	// the complete paginated session list so publishers connecting concurrently
+	// after the snapshot can never be pruned or lose quarantine (R1, R2, R3).
+	if len(reconcileSnapshot) > 0 && a.cfg.ControlClient != nil {
+		listCtx, cancel := context.WithTimeout(ctx, reconcileTimeout)
+		activeList, err := a.cfg.ControlClient.ListWebRTCSessions(listCtx)
+		cancel()
+		if err != nil {
+			errs = append(errs, err)
+		} else {
+			live := make(map[string]struct{}, len(activeList))
+			for _, sess := range activeList {
+				live[sess.ID] = struct{}{}
+			}
+			a.mu.Lock()
+			for _, snap := range reconcileSnapshot {
+				if _, stillLive := live[snap.sessionID]; stillLive {
+					continue
+				}
+				g := a.grants[snap.grantID]
+				if g == nil || !g.revoked || g.SubscriberSessionID != "" {
+					continue
+				}
+				if _, present := g.mediaSessionIDs[snap.sessionID]; !present {
+					continue
+				}
+				delete(g.mediaSessionIDs, snap.sessionID)
+				a.clearQuarantineEntryLocked(snap.path, snap.sessionID)
+				if len(g.mediaSessionIDs) == 0 && !now.Before(g.ExpiresAt) {
+					delete(a.grants, snap.grantID)
+				}
+			}
+			a.mu.Unlock()
+		}
+	}
+
+	return errors.Join(errs...)
+}
+
+// RunExpirySweeper periodically calls SweepExpired until ctx is cancelled.
+func (a *MediaAuthAuthority) RunExpirySweeper(ctx context.Context, interval time.Duration) {
+	if a == nil {
+		return
+	}
+	if interval <= 0 {
+		interval = 15 * time.Second
+	}
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			if err := a.SweepExpired(ctx); err != nil && a.cfg.OnEvent != nil {
+				a.cfg.OnEvent(SanitizedAuthEvent{
+					Action:  "sweep_expired",
+					Allowed: false,
+					Reason:  "sweep_error",
+				})
+			}
+		}
+	}
+}
+
 func (a *MediaAuthAuthority) issueGrant(action, gatewayID, certFingerprint, sessionID, childID string, bindingRevision int64, profileID, streamID string, ttl time.Duration) (MediaGrant, string, error) {
 	if !SafeIdentifier(gatewayID) || !SafeIdentifier(childID) || !SafeIdentifier(profileID) || !SafeIdentifier(streamID) || bindingRevision < 1 {
 		return MediaGrant{}, "", errors.New("invalid media grant parameters")
@@ -279,7 +753,7 @@ func (a *MediaAuthAuthority) issueGrant(action, gatewayID, certFingerprint, sess
 
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	if reason, q := a.quarantined[path]; q {
+	if reason, q := a.quarantineReasonLocked(path); q {
 		return MediaGrant{}, "", fmt.Errorf("media path is quarantined: %s", reason)
 	}
 	g := &MediaGrant{
@@ -381,7 +855,7 @@ func (a *MediaAuthAuthority) evaluate(req MediaMTXAuthRequest) (bool, string) {
 
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	if _, q := a.quarantined[req.Path]; q {
+	if _, q := a.quarantineReasonLocked(req.Path); q {
 		return false, "path_quarantined"
 	}
 	grantID, ok := a.grantByHash[hash]
@@ -403,6 +877,60 @@ func (a *MediaAuthAuthority) evaluate(req MediaMTXAuthRequest) (bool, string) {
 	}
 	if req.Action == "publish" && g.consumed {
 		return false, "grant_replayed"
+	}
+	// Atomically bind subscriber read grants to a single WebRTC session ID (R2).
+	if g.SubscriberSessionID != "" && len(g.mediaSessionIDs) > 0 {
+		if _, sameSession := g.mediaSessionIDs[req.ID]; !sameSession {
+			return false, "subscriber_grant_replayed"
+		}
+	}
+	needBindingCheck := (a.bindingIdentityCheck != nil && g.BindingID != "") || a.bindingCheck != nil
+	needSessionCheck := a.sessionCheck != nil && g.SubscriberSessionID != ""
+	if needBindingCheck || needSessionCheck {
+		gwID, childID, bindingID, rev := g.GatewayID, g.ChildID, g.BindingID, g.BindingRevision
+		bffSessionID := g.SubscriberSessionID
+		idCheck, revCheck, sessCheck := a.bindingIdentityCheck, a.bindingCheck, a.sessionCheck
+		a.mu.Unlock()
+		bindingValid := true
+		if idCheck != nil && bindingID != "" {
+			bindingValid = idCheck(gwID, childID, bindingID, rev)
+		} else if revCheck != nil {
+			bindingValid = revCheck(gwID, childID, rev)
+		}
+		sessionValid := true
+		if bindingValid && sessCheck != nil && bffSessionID != "" {
+			checkCtx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+			sessionValid = sessCheck(checkCtx, bffSessionID, time.Now().UTC())
+			cancel()
+		}
+		a.mu.Lock()
+		if !bindingValid {
+			return false, "binding_revoked_or_stale"
+		}
+		if !sessionValid {
+			return false, "session_expired"
+		}
+		// Re-check quarantine, revocation, expiry, and single-use consumption
+		// after releasing the lock during external lookups (F1).
+		if _, q := a.quarantineReasonLocked(req.Path); q {
+			return false, "path_quarantined"
+		}
+		cur := a.grants[grantID]
+		if cur == nil || cur.revoked {
+			return false, "grant_revoked"
+		}
+		if !a.now().UTC().Before(cur.ExpiresAt) {
+			return false, "grant_expired"
+		}
+		if req.Action == "publish" && cur.consumed {
+			return false, "grant_replayed"
+		}
+		if cur.SubscriberSessionID != "" && len(cur.mediaSessionIDs) > 0 {
+			if _, sameSession := cur.mediaSessionIDs[req.ID]; !sameSession {
+				return false, "subscriber_grant_replayed"
+			}
+		}
+		g = cur
 	}
 	g.consumed = true
 	if g.mediaSessionIDs == nil {
@@ -456,9 +984,16 @@ func (a *MediaAuthAuthority) RevokeGrant(ctx context.Context, grantID string) er
 		var errs []error
 		for _, sid := range sessionIDs {
 			if err := a.cfg.ControlClient.KickWebRTCSession(ctx, sid); err != nil {
-				a.quarantine(path, sid, "kick_failed")
+				a.quarantineIfSessionActive(grantID, path, sid, "kick_failed")
 				errs = append(errs, err)
+				continue
 			}
+			a.mu.Lock()
+			if cur := a.grants[grantID]; cur != nil {
+				delete(cur.mediaSessionIDs, sid)
+			}
+			a.clearQuarantineEntryLocked(path, sid)
+			a.mu.Unlock()
 		}
 		if len(errs) > 0 {
 			return errors.Join(errs...)
@@ -494,16 +1029,17 @@ func (a *MediaAuthAuthority) RevokeCredentialMedia(ctx context.Context, gatewayI
 
 func (a *MediaAuthAuthority) revokeMatching(ctx context.Context, match func(*MediaGrant) bool) error {
 	type kickTarget struct {
+		grantID   string
 		path      string
 		sessionID string
 	}
 	var targets []kickTarget
 	a.mu.Lock()
-	for _, g := range a.grants {
-		if match(g) && !g.revoked {
+	for id, g := range a.grants {
+		if match(g) && (!g.revoked || len(g.mediaSessionIDs) > 0) {
 			g.revoked = true
 			for sid := range g.mediaSessionIDs {
-				targets = append(targets, kickTarget{path: g.Path, sessionID: sid})
+				targets = append(targets, kickTarget{grantID: id, path: g.Path, sessionID: sid})
 			}
 		}
 	}
@@ -515,9 +1051,16 @@ func (a *MediaAuthAuthority) revokeMatching(ctx context.Context, match func(*Med
 	var errs []error
 	for _, t := range targets {
 		if err := a.cfg.ControlClient.KickWebRTCSession(ctx, t.sessionID); err != nil {
-			a.quarantine(t.path, t.sessionID, "kick_failed")
+			a.quarantineIfSessionActive(t.grantID, t.path, t.sessionID, "kick_failed")
 			errs = append(errs, err)
+			continue
 		}
+		a.mu.Lock()
+		if g := a.grants[t.grantID]; g != nil {
+			delete(g.mediaSessionIDs, t.sessionID)
+		}
+		a.clearQuarantineEntryLocked(t.path, t.sessionID)
+		a.mu.Unlock()
 	}
 	if len(errs) > 0 {
 		return errors.Join(errs...)
@@ -557,10 +1100,13 @@ func (a *MediaAuthAuthority) ReconcileOrphans(ctx context.Context) (int, error) 
 			continue
 		}
 		if err := a.cfg.ControlClient.KickWebRTCSession(ctx, sess.ID); err != nil {
-			a.quarantine(sess.Path, sess.ID, "orphan_kick_failed")
+			a.quarantine(sess.Path, "orphan:"+sess.ID, sess.ID, "orphan_kick_failed")
 			errs = append(errs, err)
 			continue
 		}
+		a.mu.Lock()
+		a.clearQuarantineEntryLocked(sess.Path, "orphan:"+sess.ID)
+		a.mu.Unlock()
 		kicked++
 	}
 	if len(errs) > 0 {
@@ -573,20 +1119,49 @@ func (a *MediaAuthAuthority) ReconcileOrphans(ctx context.Context) (int, error) 
 func (a *MediaAuthAuthority) ClearQuarantine(path string) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	delete(a.quarantined, path)
+	delete(a.quarantineReasons, path)
 }
 
 // IsQuarantined reports whether a path is currently quarantined.
 func (a *MediaAuthAuthority) IsQuarantined(path string) bool {
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	_, ok := a.quarantined[path]
-	return ok
+	return len(a.quarantineReasons[path]) > 0
 }
 
-func (a *MediaAuthAuthority) quarantine(path, sessionID, reason string) {
+func (a *MediaAuthAuthority) quarantineIfSessionActive(grantID, path, sessionID, reason string) {
 	a.mu.Lock()
-	a.quarantined[path] = reason
+	g := a.grants[grantID]
+	stillActive := false
+	if g != nil {
+		_, stillActive = g.mediaSessionIDs[sessionID]
+	}
+	recorded := false
+	if stillActive {
+		reasons := a.quarantineReasons[path]
+		if reasons == nil {
+			reasons = make(map[string]string)
+			a.quarantineReasons[path] = reasons
+		}
+		if _, exists := reasons[sessionID]; !exists {
+			reasons[sessionID] = reason
+			recorded = true
+		}
+	}
+	a.mu.Unlock()
+	if recorded && a.cfg.OnQuarantine != nil {
+		a.cfg.OnQuarantine(path, sessionID, reason)
+	}
+}
+
+func (a *MediaAuthAuthority) quarantine(path, sessionKey, sessionID, reason string) {
+	a.mu.Lock()
+	reasons := a.quarantineReasons[path]
+	if reasons == nil {
+		reasons = make(map[string]string)
+		a.quarantineReasons[path] = reasons
+	}
+	reasons[sessionKey] = reason
 	a.mu.Unlock()
 	if a.cfg.OnQuarantine != nil {
 		a.cfg.OnQuarantine(path, sessionID, reason)

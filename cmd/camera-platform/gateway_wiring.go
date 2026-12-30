@@ -14,6 +14,7 @@ import (
 	"sync"
 	"time"
 
+	cameraapi "isp_management_abstraction/internal/camera/api"
 	"isp_management_abstraction/internal/camera/gateway"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -189,6 +190,36 @@ func loadGatewayRuntime(pool *pgxpool.Pool, logger *slog.Logger, getenv func(str
 			infWorker = w
 		}
 	}
+	if mediaAuth != nil {
+		mediaAuth.SetBindingIdentityValidator(func(gatewayID, childID, bindingID string, revision int64) bool {
+			checkCtx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+			defer cancel()
+			bindings, err := store.ListActiveBindings(checkCtx, gatewayID)
+			if err != nil {
+				return false
+			}
+			for _, b := range bindings {
+				if b.ChildID == childID && b.BindingID == bindingID && b.BindingRevision == revision {
+					return true
+				}
+			}
+			return false
+		})
+		mediaAuth.SetBindingValidator(func(gatewayID, childID string, revision int64) bool {
+			checkCtx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+			defer cancel()
+			bindings, err := store.ListActiveBindings(checkCtx, gatewayID)
+			if err != nil {
+				return false
+			}
+			for _, b := range bindings {
+				if b.ChildID == childID && b.BindingRevision == revision {
+					return true
+				}
+			}
+			return false
+		})
+	}
 	gwServer, err := gateway.NewServer(gateway.Config{
 		Store:            store,
 		EventStore:       eventStore,
@@ -349,6 +380,14 @@ func (g *gatewayRuntime) startSessionAuthority(ctx context.Context) {
 			})
 		}()
 	}
+	if g.mediaAuth != nil {
+		started = true
+		g.bgWG.Add(1)
+		go func() {
+			defer g.bgWG.Done()
+			g.mediaAuth.RunExpirySweeper(bgCtx, 15*time.Second)
+		}()
+	}
 	if started {
 		g.stopInference = bgCancel
 	} else {
@@ -382,6 +421,59 @@ func (g *gatewayRuntime) stopSessionAuthority() {
 	}
 	g.stopAuthority()
 	g.stopAuthority = nil
+}
+
+type gatewaySubscriberReadGrantAdapter struct {
+	server    *gateway.Server
+	mediaAuth *gateway.MediaAuthAuthority
+}
+
+func (a gatewaySubscriberReadGrantAdapter) IssueSubscriberReadGrant(ctx context.Context, tenantID, cameraID, principalID, bffSessionID string, req cameraapi.GatewayReadGrantRequest) (cameraapi.GatewayReadGrantResponse, error) {
+	grant, err := a.server.IssueReadGrantForTenant(ctx, tenantID, cameraID, req.GatewayID, req.ChildID, req.ProfileID, req.StreamID, principalID, bffSessionID, req.TTLSeconds)
+	if err != nil {
+		var grantErr gateway.ReadGrantError
+		if errors.As(err, &grantErr) {
+			return cameraapi.GatewayReadGrantResponse{}, cameraapi.GatewayReadGrantError{
+				Status: grantErr.Status,
+				Code:   grantErr.Code,
+			}
+		}
+		return cameraapi.GatewayReadGrantResponse{}, err
+	}
+	return cameraapi.GatewayReadGrantResponse{
+		GrantID:   grant.GrantID,
+		Token:     grant.Token,
+		Path:      grant.Path,
+		ExpiresAt: grant.ExpiresAt,
+	}, nil
+}
+
+func (a gatewaySubscriberReadGrantAdapter) RevokeGrant(ctx context.Context, grantID string) error {
+	if a.mediaAuth == nil {
+		return nil
+	}
+	return a.mediaAuth.RevokeGrant(ctx, grantID)
+}
+
+func (a gatewaySubscriberReadGrantAdapter) RevokeByBFFSession(ctx context.Context, bffSessionID string) error {
+	if a.mediaAuth == nil {
+		return nil
+	}
+	return a.mediaAuth.RevokeByBFFSession(ctx, bffSessionID)
+}
+
+func (a gatewaySubscriberReadGrantAdapter) RevokeByPrincipalCamera(ctx context.Context, principalID, tenantID, cameraID string) error {
+	if a.mediaAuth == nil {
+		return nil
+	}
+	return a.mediaAuth.RevokeByPrincipalCamera(ctx, principalID, tenantID, cameraID)
+}
+
+func (g *gatewayRuntime) subscriberReadGrantIssuer() cameraapi.GatewayReadGrantIssuer {
+	if g == nil || g.server == nil || g.mediaAuth == nil || !g.mediaAuth.HasControlClient() {
+		return nil
+	}
+	return gatewaySubscriberReadGrantAdapter{server: g.server, mediaAuth: g.mediaAuth}
 }
 
 func (g *gatewayRuntime) newHTTPServer() *http.Server {

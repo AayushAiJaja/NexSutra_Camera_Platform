@@ -143,8 +143,9 @@ type Handler struct {
 	ownership       OwnershipService
 	claimMu         sync.Mutex
 	claimAttempts   map[string]claimAttemptWindow
-	ownershipAccess sync.RWMutex
-	routes          http.Handler
+	ownershipAccess   sync.RWMutex
+	gatewayReadGrants GatewayReadGrantIssuer
+	routes            http.Handler
 }
 
 type claimAttemptWindow struct {
@@ -199,6 +200,7 @@ func NewHandlerWithOwnership(cameras CameraService, mediaService MediaService, c
 	if ownershipService != nil {
 		h.registerOwnership(mux)
 	}
+	mux.HandleFunc("POST /api/v1/cameras/{cameraId}/gateway-read-grants", h.handleCreateGatewayReadGrant)
 	if mediaService != nil {
 		h.registerMedia(mux)
 		if authConfig.CallbackSecret != "" {
@@ -226,10 +228,18 @@ func (h *Handler) RevokePrincipalMedia(ctx context.Context, principalID, tenantI
 // RevokeSessionMedia terminates grants bound to one authenticated browser
 // session, without disrupting another session for the same subscriber.
 func (h *Handler) RevokeSessionMedia(ctx context.Context, bffSessionID string) error {
-	if h.media == nil {
-		return nil
+	var firstErr error
+	if h.media != nil {
+		if err := h.media.RevokeBFFSession(ctx, bffSessionID); err != nil {
+			firstErr = err
+		}
 	}
-	return h.media.RevokeBFFSession(ctx, bffSessionID)
+	if h.gatewayReadGrants != nil {
+		if err := h.gatewayReadGrants.RevokeByBFFSession(ctx, bffSessionID); err != nil && firstErr == nil {
+			firstErr = err
+		}
+	}
+	return firstErr
 }
 
 // RevokeCameraMedia is the lifecycle seam for ownership revocation or camera
@@ -251,10 +261,18 @@ func (h *Handler) RevokeCameraAccess(ctx context.Context, principalID, tenantID 
 	if err := policy.RevokeCameraAccess(ctx, principalID, tenantID, cameraID); err != nil {
 		return err
 	}
-	if h.media == nil {
-		return nil
+	var errs []error
+	if h.media != nil {
+		if err := h.media.RevokePrincipalCamera(ctx, principalID, tenantID, cameraID); err != nil {
+			errs = append(errs, err)
+		}
 	}
-	return h.media.RevokePrincipalCamera(ctx, principalID, tenantID, cameraID)
+	if h.gatewayReadGrants != nil {
+		if err := h.gatewayReadGrants.RevokeByPrincipalCamera(ctx, principalID, tenantID, string(cameraID)); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	return errors.Join(errs...)
 }
 
 func (h *Handler) authorizeMediaMTX(w http.ResponseWriter, r *http.Request) {
@@ -519,11 +537,20 @@ func (h *Handler) registerOwnership(mux *http.ServeMux) {
 			apiError(w, http.StatusServiceUnavailable, "OWNERSHIP_UNAVAILABLE", "camera ownership could not be released")
 			return
 		}
+		var revokeErr error
 		if h.media != nil {
 			if err := h.media.RevokeCamera(r.Context(), cameraID); err != nil {
-				apiError(w, http.StatusServiceUnavailable, "MEDIA_TERMINATION_PENDING", "ownership is revoked but active playback termination is pending")
-				return
+				revokeErr = err
 			}
+		}
+		if h.gatewayReadGrants != nil {
+			if err := h.gatewayReadGrants.RevokeByPrincipalCamera(r.Context(), principal.ID, principal.Tenant, string(cameraID)); err != nil && revokeErr == nil {
+				revokeErr = err
+			}
+		}
+		if revokeErr != nil {
+			apiError(w, http.StatusServiceUnavailable, "MEDIA_TERMINATION_PENDING", "ownership is revoked but active playback termination is pending")
+			return
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})

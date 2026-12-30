@@ -52,28 +52,12 @@ Click **Add Camera Tile** → **Start** → **Watch**.
 2. **After Pi or gateway restart**: Re-run `./labs/dlink-physical-lab/demo.sh start` (starts `legacy-gateway-arm64`), then reload the camera PIN into the gateway's in-memory `CredentialVault` via restricted Unix IPC (`start_local_source`, never persisted to disk). Make sure `"start_local_source"` is included in `authorized_operators[].operations` in `<PI_LAB_DIR>/policy/endpoint-policy.json`:
 
    ```sh
-   ssh -t rbasnet@192.168.100.59 'python3 - <<PY
-   import getpass, json, os, socket
-   sock_path = "<PI_LAB_DIR>/run/control.sock"
-   pin = getpass.getpass("D-Link camera PIN (admin): ")
-   payload = json.dumps({
-       "operation": "start_local_source",
-       "local_source_id": "src-dlink-1",
-       "principal": f"uid:{os.getuid()}",
-       "operator_scope": "op:start_local_source",
-       "endpoint_scope": "ep:src-dlink-1",
-       "username": "admin",
-       "password": pin,
-   }) + "\n"
-   with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
-       s.connect(sock_path)
-       s.sendall(payload.encode())
-       s.shutdown(socket.SHUT_WR)
-       print(s.recv(4096).decode())
-   PY'
+   ./labs/dlink-physical-lab/demo.sh load-pin
    ```
 
-   > **Known lab-branch quirk**: `start_local_source` loads the camera PIN into memory (`g.Vault.Set`) before the local supervisor starter calls `OpenAndAwaitKeyframe` without a `Principal`, so the response may report `UNAUTHORIZED: incomplete endpoint authorization request` even though the PIN is now loaded in memory. Proceed to click **Start** → **Watch** in `gateway-viewer` (cloud `start_stream` uses `principal: "gateway-cloud"`).
+   *(Optional overrides: `PI_LOCAL_SOURCE_ID=src-dlink-1` and `CAMERA_USERNAME=admin`.)*
+
+   With `NexSutra_Legacy_Gateway` commit `1e3b5ab` (or newer) deployed on the Pi, this returns `{"ok":true}`. Then click **Start** → **Watch** in `gateway-viewer`.
 
 ## Troubleshooting
 
@@ -84,6 +68,30 @@ Click **Add Camera Tile** → **Start** → **Watch**.
 - **Duplicate Pi gateway process**: `demo.sh start` checks for existing `legacy-gateway-arm64` PIDs and refuses to spawn a duplicate. Inspect `ps -ef | grep legacy-gateway` on the Pi before restarting.
 - **SSH host key error**: `demo.sh` enforces `StrictHostKeyChecking=yes` and `BatchMode=yes`. Verify the Pi's host key in `~/.ssh/known_hosts` and ensure SSH key/agent auth works.
 - **Viewer shows `WHEP HTTP 404`**: Ensure you clicked **Start** first and that the Pi has loaded camera credentials via Unix IPC. Streams expire after the `120s` publish grant TTL by design; click **Start** → **Watch** again to issue a fresh grant.
+
+## Optional: Authentik OIDC Subscriber Login View (`/subscriber`)
+
+To test authenticated subscriber login (`dlink-sub-owner` allowed vs. `dlink-sub-denied` rejected with `403`) without modifying the default operator demo:
+
+1. Generate the private OIDC config once (mode `0600`, outside Git):
+   ```sh
+   ./labs/dlink-physical-lab/demo.sh oidc-setup
+   ```
+2. Start the stack with the isolated Authentik overlay:
+   ```sh
+   DLINK_OIDC=1 ./labs/dlink-physical-lab/demo.sh start
+   ```
+3. Set passwords for `dlink-sub-owner` and `dlink-sub-denied` inside Authentik (`http://127.0.0.1:29000/`).
+4. Provision a persistent camera ownership record for `dlink-sub-owner` in secure mode (leaving `dlink-sub-denied` without ownership so it is rejected with `403`).
+   - Run the subscriber listener isolated from operator admin credentials:
+     ```sh
+     VIEWER_MODE=subscriber VIEWER_LISTEN_ADDR=127.0.0.1:28091 \
+     PLATFORM_BFF_URL=http://127.0.0.1:28080 \
+     EDGE_WHEP_BASE_URL=https://192.168.100.56:28443 \
+     EDGE_CA_FILE=~/.config/nexsutra/dlink-lab-tls/internal-ca.crt \
+     go run ./cmd/gateway-viewer
+     ```
+5. Open **`http://127.0.0.1:28091/subscriber`** and sign in with Authentik (`dlink-sub-owner` allowed vs. `dlink-sub-denied` rejected with `403`).
 
 ## Files Included in This Lab
 

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NexSutra — Subscriber Live View</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 24px; background: #0f1117; color: #e5e7eb; max-width: 960px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    h1 { font-size: 20px; margin: 0; font-weight: 600; }
+    .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #1f2937; color: #93c5fd; border: 1px solid #374151; }
+    .panel { background: #161a24; border: 1px solid #282e3f; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input { background: #181c26; color: #f3f4f6; border: 1px solid #303647; border-radius: 6px; padding: 6px 10px; font-size: 13px; width: 150px; }
+    button { background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 7px 14px; font-size: 13px; cursor: pointer; }
+    button.secondary { background: #374151; }
+    button.danger { background: #dc2626; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; border-radius: 8px; margin-top: 12px; }
+    .stats { margin-top: 8px; font-size: 12px; color: #9ca3af; font-family: ui-monospace, monospace; }
+    .ok { color: #34d399; }
+    .err { color: #f87171; }
+    .muted { color: #9ca3af; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Subscriber Camera Portal</h1>
+      <div class="muted" id="sessionInfo">Checking BFF session…</div>
+    </div>
+    <div class="row">
+      <span class="badge">BFF + OIDC (LAB)</span>
+      <button id="loginBtn">Sign in with Authentik</button>
+      <button id="logoutBtn" class="secondary" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <section id="loginPanel" class="panel">
+    <h2 style="font-size:16px;margin:0 0 8px;">Sign in required</h2>
+    <p class="muted" style="margin:0 0 12px;">Sign in with your subscriber account via Authentik to access authorized cameras.</p>
+    <button id="loginCardBtn">Sign in with Authentik</button>
+    <div id="loginStatus" class="muted" style="margin-top:10px;"></div>
+  </section>
+
+  <section id="cameraPanel" class="panel" hidden>
+    <div class="row">
+      <input id="cameraId" placeholder="camera_id" value="child-dlink-1" />
+      <input id="gwId" placeholder="gateway_id" value="gw-dlink-1" />
+      <input id="childId" placeholder="child_id" value="child-dlink-1" />
+      <input id="profId" placeholder="profile_id" value="main" />
+      <input id="streamId" placeholder="stream_id" value="st-dlink-1" />
+      <button id="watchBtn">Watch Live</button>
+      <button id="stopBtn" class="secondary">Disconnect</button>
+    </div>
+    <div id="status" class="muted" style="margin-top:10px;">Idle.</div>
+    <video id="video" autoplay muted playsinline></video>
+    <div id="stats" class="stats">resolution: - | frames: 0 | dropped: 0</div>
+  </section>
+
+  <script>
+    const sessionInfo = document.getElementById('sessionInfo');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginCardBtn = document.getElementById('loginCardBtn');
+    const loginPanel = document.getElementById('loginPanel');
+    const loginStatusEl = document.getElementById('loginStatus');
+    const cameraPanel = document.getElementById('cameraPanel');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const watchBtn = document.getElementById('watchBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const statusEl = document.getElementById('status');
+    const video = document.getElementById('video');
+    const statsEl = document.getElementById('stats');
+
+    let csrfToken = '';
+    let activePC = null;
+    let activeAbort = null;
+    let playbackGen = 0;
+
+    function setStatus(msg, cls) {
+      statusEl.textContent = msg;
+      statusEl.className = cls || 'muted';
+    }
+
+    function setLoginStatus(msg, cls) {
+      loginStatusEl.textContent = msg;
+      loginStatusEl.className = cls || 'muted';
+    }
+
+    function showSignedOut(msg) {
+      disconnectPeer();
+      csrfToken = '';
+      sessionInfo.textContent = msg || 'Not signed in.';
+      loginBtn.hidden = false;
+      logoutBtn.hidden = true;
+      loginPanel.hidden = false;
+      cameraPanel.hidden = true;
+    }
+
+    function disconnectPeer() {
+      playbackGen += 1;
+      if (activeAbort) { activeAbort.abort(); activeAbort = null; }
+      if (activePC) { activePC.close(); activePC = null; }
+      video.srcObject = null;
+    }
+
+    setInterval(() => {
+      const q = video.getVideoPlaybackQuality ? video.getVideoPlaybackQuality() : { totalVideoFrames: 0, droppedVideoFrames: 0 };
+      const res = video.videoWidth > 0 ? `${video.videoWidth}x${video.videoHeight}` : '-';
+      statsEl.textContent = `resolution: ${res} | frames: ${q.totalVideoFrames} | dropped: ${q.droppedVideoFrames}`;
+    }, 500);
+
+    async function refreshSession() {
+      try {
+        const resp = await fetch('/api/v1/auth/session', { credentials: 'include' });
+        if (!resp.ok) {
+          showSignedOut('Not signed in.');
+          return;
+        }
+        const data = await resp.json();
+        csrfToken = data.csrf_token || '';
+        const who = data.principal_id || (data.principal && (data.principal.subject || data.principal.id)) || data.subject || 'authenticated';
+        const tenant = data.tenant_id || (data.principal && data.principal.tenant) || data.tenant || '';
+        sessionInfo.textContent = tenant ? `Signed in as ${who} (${tenant})` : `Signed in as ${who}`;
+        loginBtn.hidden = true;
+        logoutBtn.hidden = false;
+        loginPanel.hidden = true;
+        cameraPanel.hidden = false;
+        setLoginStatus('');
+      } catch (err) {
+        showSignedOut('BFF session endpoint unavailable.');
+      }
+    }
+
+    async function startLogin() {
+      try {
+        setLoginStatus('Starting OIDC sign-in flow…');
+        const resp = await fetch('/api/v1/auth/sessions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ return_uri: window.location.origin + window.location.pathname }),
+        });
+        if (!resp.ok) {
+          setLoginStatus(`Sign-in unavailable (HTTP ${resp.status}). Ensure Authentik OIDC overlay is running.`, 'err');
+          return;
+        }
+        const data = await resp.json();
+        const url = data.authorization_url || data.redirect_url;
+        if (!url) {
+          setLoginStatus('Auth session response did not include authorization_url.', 'err');
+          return;
+        }
+        window.location.href = url;
+      } catch (err) {
+        setLoginStatus(String(err), 'err');
+      }
+    }
+
+    loginBtn.onclick = startLogin;
+    loginCardBtn.onclick = startLogin;
+
+    logoutBtn.onclick = async () => {
+      disconnectPeer();
+      try {
+        const headers = csrfToken ? { 'X-CSRF-Token': csrfToken } : {};
+        const resp = await fetch('/api/v1/auth/logout', { method: 'POST', headers, credentials: 'include' });
+        if (resp.status === 204 || resp.status === 200) {
+          await refreshSession();
+          setLoginStatus('Signed out.');
+          return;
+        }
+        if (resp.status === 503) {
+          let code = '';
+          try {
+            const body = await resp.json();
+            code = (body && typeof body.error === 'string' && body.error) || (body && body.error && body.error.code) || (body && body.code) || '';
+          } catch (_) {}
+          if (code === 'MEDIA_TERMINATION_PENDING') {
+            await refreshSession();
+            setLoginStatus('Signed out; active media termination is still pending (HTTP 503).', 'err');
+            setStatus('Signed out; active media termination is still pending (HTTP 503).', 'err');
+            return;
+          }
+          setStatus('Logout pending: session deletion unavailable (HTTP 503). Retry Sign Out.', 'err');
+          setLoginStatus('Sign-out incomplete (HTTP 503 — session deletion unavailable).', 'err');
+          return;
+        }
+        setStatus(`Sign-out failed (HTTP ${resp.status}). Session may still be active — retry Sign Out.`, 'err');
+        setLoginStatus(`Sign-out failed (HTTP ${resp.status}).`, 'err');
+      } catch (err) {
+        setStatus(`Sign-out failed: ${String(err)}. Session may still be active — retry Sign Out.`, 'err');
+        setLoginStatus(`Sign-out failed: ${String(err)}`, 'err');
+      }
+    };
+
+    stopBtn.onclick = () => {
+      disconnectPeer();
+      setStatus('Disconnected.');
+    };
+
+    watchBtn.onclick = async () => {
+      disconnectPeer();
+      const gen = playbackGen;
+      const controller = new AbortController();
+      activeAbort = controller;
+      const isStale = () => gen !== playbackGen;
+
+      const cameraId = document.getElementById('cameraId').value.trim();
+      const gw = document.getElementById('gwId').value.trim();
+      const child = document.getElementById('childId').value.trim();
+      const prof = document.getElementById('profId').value.trim() || 'main';
+      const stream = document.getElementById('streamId').value.trim() || 'st-dlink-1';
+      if (!cameraId || !gw || !child) {
+        setStatus('camera_id, gateway_id, and child_id are required.', 'err');
+        return;
+      }
+      try {
+        setStatus('Requesting BFF-authenticated WHEP read grant…');
+        const headers = { 'Content-Type': 'application/json' };
+        if (csrfToken) headers['X-CSRF-Token'] = csrfToken;
+        const grantResp = await fetch('/api/subscriber-read-grants', {
+          method: 'POST',
+          headers,
+          credentials: 'include',
+          signal: controller.signal,
+          body: JSON.stringify({ camera_id: cameraId, gateway_id: gw, child_id: child, profile_id: prof, stream_id: stream, ttl_seconds: 120 }),
+        });
+        if (isStale()) return;
+        if (grantResp.status === 401) {
+          showSignedOut('Session expired. Please sign in again.');
+          setLoginStatus('HTTP 401 — Please sign in with Authentik first.', 'err');
+          return;
+        }
+        if (grantResp.status === 403) {
+          setStatus('HTTP 403 — Your account is not authorized to view this camera.', 'err');
+          return;
+        }
+        if (!grantResp.ok) {
+          setStatus(`Read grant failed (HTTP ${grantResp.status}).`, 'err');
+          return;
+        }
+        const grant = await grantResp.json();
+        if (isStale()) return;
+        const pc = new RTCPeerConnection();
+        activePC = pc;
+        pc.addTransceiver('video', { direction: 'recvonly' });
+        pc.ontrack = (e) => {
+          if (isStale()) return;
+          video.srcObject = e.streams[0] || new MediaStream([e.track]);
+        };
+        pc.onconnectionstatechange = () => {
+          if (isStale()) return;
+          if (pc.connectionState === 'connected') setStatus('Live (authenticated subscriber WHEP).', 'ok');
+          else if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') setStatus(`WebRTC ${pc.connectionState}.`, 'err');
+        };
+        const offer = await pc.createOffer();
+        if (isStale()) { pc.close(); return; }
+        await pc.setLocalDescription(offer);
+        if (isStale()) { pc.close(); return; }
+        await new Promise(res => {
+          if (pc.iceGatheringState === 'complete' || isStale()) return res();
+          const done = () => { if (pc.iceGatheringState === 'complete' || isStale()) res(); };
+          pc.onicegatheringstatechange = done;
+          controller.signal.addEventListener('abort', done, { once: true });
+        });
+        if (isStale()) { pc.close(); return; }
+        const whepResp = await fetch(`/api/whep/${encodeURIComponent(gw)}/${encodeURIComponent(child)}/${encodeURIComponent(prof)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/sdp', 'Authorization': 'Bearer ' + grant.token },
+          signal: controller.signal,
+          body: pc.localDescription.sdp,
+        });
+        if (isStale()) { pc.close(); return; }
+        if (!whepResp.ok) {
+          pc.close();
+          if (activePC === pc) activePC = null;
+          setStatus(`WHEP HTTP ${whepResp.status} (ensure stream is started on the gateway).`, 'err');
+          return;
+        }
+        const answerSDP = await whepResp.text();
+        if (isStale()) { pc.close(); return; }
+        await pc.setRemoteDescription({ type: 'answer', sdp: answerSDP });
+        if (!isStale()) setStatus('Connecting WebRTC…');
+      } catch (err) {
+        if (isStale() || (err && err.name === 'AbortError')) return;
+        setStatus(String(err), 'err');
+      }
+    };
+
+    refreshSession();
+  </script>
+</body>
+</html>

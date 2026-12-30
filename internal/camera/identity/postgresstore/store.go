@@ -124,6 +124,20 @@ func (s *Store) Get(ctx context.Context, id string, now time.Time) (identity.Ses
 	return identity.Session{Principal: identity.Principal{ID: principalID, Tenant: tenantID, Subject: subject, CameraIDs: cameraIDs}, CSRF: string(csrf), IDToken: string(idToken), Created: created, LastSeen: now.UTC()}, true, nil
 }
 
+// IsActive checks whether a BFF session exists and has not reached its idle or
+// absolute expiration without mutating last_seen_at or taking a row lock.
+func (s *Store) IsActive(ctx context.Context, id string, now time.Time) (bool, error) {
+	var lastSeen, absoluteExpires time.Time
+	err := s.pool.QueryRow(ctx, `SELECT last_seen_at, absolute_expires_at FROM camera_bff_sessions WHERE session_id_hash=$1`, sessionHash(id)).Scan(&lastSeen, &absoluteExpires)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return false, nil
+	}
+	if err != nil {
+		return false, errors.New("read BFF session failed")
+	}
+	return now.Before(absoluteExpires) && now.Before(lastSeen.Add(identity.SessionIdleLifetime)), nil
+}
+
 func (s *Store) Delete(ctx context.Context, id string) error {
 	if _, err := s.pool.Exec(ctx, `DELETE FROM camera_bff_sessions WHERE session_id_hash=$1`, sessionHash(id)); err != nil {
 		return errors.New("delete BFF session failed")

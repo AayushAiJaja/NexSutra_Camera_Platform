@@ -247,6 +247,101 @@ func (s *Server) handleStopStream(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// ReadGrantError carries a safe HTTP status and machine code for callers
+// outside the gateway package (such as subscriber BFF handlers).
+type ReadGrantError struct {
+	Status int
+	Code   string
+}
+
+func (e ReadGrantError) Error() string {
+	return e.Code
+}
+
+// IssueReadGrantForTenant validates identifiers, enforces authoritative
+// camera-to-child binding equivalence (cameraID == childID), verifies an active
+// tenant-scoped gateway binding, and issues a short-lived WHEP read grant bound
+// to the verified subscriber principal, tenant, camera, and BFF session ID.
+// Callers MUST authenticate and authorize the requesting principal first.
+func (s *Server) IssueReadGrantForTenant(
+	ctx context.Context,
+	tenantID, cameraID, gatewayID, childID, profileID, streamID, principalID, bffSessionID string,
+	ttlSeconds int,
+) (ReadGrantResponse, error) {
+	if s == nil || s.cfg.MediaGrantIssuer == nil || s.cfg.Store == nil {
+		return ReadGrantResponse{}, ReadGrantError{Status: http.StatusServiceUnavailable, Code: "UNAVAILABLE"}
+	}
+	if strings.TrimSpace(tenantID) == "" || strings.TrimSpace(cameraID) == "" || !SafeIdentifier(gatewayID) || !SafeIdentifier(childID) {
+		return ReadGrantResponse{}, ReadGrantError{Status: http.StatusBadRequest, Code: "INVALID"}
+	}
+	// Fail closed: prevent caller from requesting a grant for a different child
+	// stream than the authorized camera identifier in the URL.
+	if cameraID != childID {
+		return ReadGrantResponse{}, ReadGrantError{Status: http.StatusForbidden, Code: "FORBIDDEN"}
+	}
+	req := StreamControlRequest{
+		ProfileID:  profileID,
+		StreamID:   streamID,
+		TTLSeconds: ttlSeconds,
+	}
+	ttl, valid := req.validate()
+	if !valid {
+		return ReadGrantResponse{}, ReadGrantError{Status: http.StatusBadRequest, Code: "INVALID"}
+	}
+	binding, errStatus, errCode := s.findActiveBinding(ctx, tenantID, gatewayID, childID, req.ProfileID)
+	if errStatus != 0 {
+		return ReadGrantResponse{}, ReadGrantError{Status: errStatus, Code: errCode}
+	}
+	type subscriberBindingIssuer interface {
+		IssueSubscriberReadGrantWithBinding(gatewayID, childID, bindingID string, bindingRevision int64, profileID, streamID, principalID, tenantID, cameraID, bffSessionID string, ttl time.Duration) (MediaGrant, string, error)
+	}
+	type subscriberIssuer interface {
+		IssueSubscriberReadGrant(gatewayID, childID string, bindingRevision int64, profileID, streamID, principalID, tenantID, cameraID, bffSessionID string, ttl time.Duration) (MediaGrant, string, error)
+	}
+	var (
+		grant   MediaGrant
+		readTok string
+		err     error
+	)
+	if bindIssuer, ok := s.cfg.MediaGrantIssuer.(subscriberBindingIssuer); ok {
+		grant, readTok, err = bindIssuer.IssueSubscriberReadGrantWithBinding(
+			gatewayID, childID, binding.BindingID, binding.BindingRevision, req.ProfileID, req.StreamID,
+			principalID, tenantID, cameraID, bffSessionID, ttl,
+		)
+	} else if subIssuer, ok := s.cfg.MediaGrantIssuer.(subscriberIssuer); ok {
+		grant, readTok, err = subIssuer.IssueSubscriberReadGrant(
+			gatewayID, childID, binding.BindingRevision, req.ProfileID, req.StreamID,
+			principalID, tenantID, cameraID, bffSessionID, ttl,
+		)
+	} else {
+		return ReadGrantResponse{}, ReadGrantError{Status: http.StatusServiceUnavailable, Code: "UNAVAILABLE"}
+	}
+	if err != nil {
+		return ReadGrantResponse{}, ReadGrantError{Status: http.StatusInternalServerError, Code: "INTERNAL"}
+	}
+	// Re-verify the binding is still active with the same immutable BindingID and
+	// revision to close the lookup-to-insert revocation/replacement race (R1).
+	recheck, errStatus, errCode := s.findActiveBinding(ctx, tenantID, gatewayID, childID, req.ProfileID)
+	if errStatus != 0 || recheck.BindingID != binding.BindingID || recheck.BindingRevision != binding.BindingRevision {
+		type revoker interface {
+			RevokeGrant(ctx context.Context, grantID string) error
+		}
+		if rv, ok := s.cfg.MediaGrantIssuer.(revoker); ok {
+			_ = rv.RevokeGrant(ctx, grant.GrantID)
+		}
+		if errStatus != 0 {
+			return ReadGrantResponse{}, ReadGrantError{Status: errStatus, Code: errCode}
+		}
+		return ReadGrantResponse{}, ReadGrantError{Status: http.StatusConflict, Code: "BINDING_CHANGED"}
+	}
+	return ReadGrantResponse{
+		GrantID:   grant.GrantID,
+		Token:     readTok,
+		Path:      grant.Path,
+		ExpiresAt: FormatUTC(grant.ExpiresAt),
+	}, nil
+}
+
 func (s *Server) handleIssueReadGrant(w http.ResponseWriter, r *http.Request) {
 	actor, _, ok := s.authAdmin(w, r)
 	if !ok {
