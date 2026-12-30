@@ -248,6 +248,16 @@ viewer_running() {
   [[ "$cmd" == "$DEMO_STATE_DIR/gateway-viewer" || "$cmd" == "$DEMO_STATE_DIR/gateway-viewer "* ]]
 }
 
+subscriber_viewer_running() {
+  local pid cmd
+  [[ -f "$DEMO_STATE_DIR/subscriber-viewer.pid" ]] || return 1
+  pid="$(cat "$DEMO_STATE_DIR/subscriber-viewer.pid")"
+  [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+  kill -0 "$pid" 2>/dev/null || return 1
+  cmd="$(ps -p "$pid" -o command= 2>/dev/null || true)"
+  [[ "$cmd" == "$DEMO_STATE_DIR/gateway-viewer" || "$cmd" == "$DEMO_STATE_DIR/gateway-viewer "* ]]
+}
+
 check_networks() {
   need python3
   python3 - "$DLINK_PROJECT" "$DLINK_COMPOSE_FILE" <<'PY'
@@ -579,7 +589,7 @@ case "$ACTION" in
     ssh_run true || die "Cannot connect to Pi via SSH with verified host keys ($PI_SSH). Check SSH key/agent and known_hosts."
 
     mkdir -p -m 0700 "$DEMO_STATE_DIR"
-    if ! viewer_running; then
+    if ! viewer_running && ! subscriber_viewer_running; then
       (cd "$ROOT" && go build -o "$DEMO_STATE_DIR/gateway-viewer" ./cmd/gateway-viewer)
     fi
 
@@ -623,7 +633,26 @@ case "$ACTION" in
 
     report_readiness
     if [[ "${DLINK_OIDC:-0}" == "1" ]]; then
-      info "Subscriber login:   start separately with VIEWER_MODE=subscriber VIEWER_LISTEN_ADDR=127.0.0.1:28091 -> http://127.0.0.1:28091/subscriber (Authentik: http://127.0.0.1:29000/)"
+      sub_addr="${SUBSCRIBER_LISTEN_ADDR:-127.0.0.1:28091}"
+      if ! subscriber_viewer_running; then
+        VIEWER_MODE=subscriber \
+        VIEWER_LISTEN_ADDR="$sub_addr" \
+        PLATFORM_BFF_URL="${PLATFORM_BFF_URL:-http://127.0.0.1:28080}" \
+        EDGE_WHEP_BASE_URL="$EDGE_WHEP_BASE_URL" \
+        EDGE_CA_FILE="$DLINK_TLS_HOST_DIR/internal-ca.crt" \
+          nohup "$DEMO_STATE_DIR/gateway-viewer" >"$DEMO_STATE_DIR/subscriber-viewer.log" 2>&1 </dev/null &
+        echo "$!" >"$DEMO_STATE_DIR/subscriber-viewer.pid"
+      fi
+      sub_ready=0
+      for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+        if subscriber_viewer_running && curl -fsS --max-time 2 "http://$sub_addr/subscriber" >/dev/null 2>&1; then
+          sub_ready=1
+          break
+        fi
+        sleep 0.5
+      done
+      [[ "$sub_ready" == "1" ]] || die "Subscriber viewer failed to start; inspect $DEMO_STATE_DIR/subscriber-viewer.log"
+      info "Subscriber viewer:  READY (http://$sub_addr/subscriber, Authentik: http://127.0.0.1:29000/)"
     fi
     ;;
   status)
@@ -635,7 +664,12 @@ case "$ACTION" in
     compose ps
     report_readiness
     if [[ "${DLINK_OIDC:-0}" == "1" ]]; then
-      info "Subscriber login:   start separately with VIEWER_MODE=subscriber VIEWER_LISTEN_ADDR=127.0.0.1:28091 -> http://127.0.0.1:28091/subscriber (Authentik: http://127.0.0.1:29000/)"
+      sub_addr="${SUBSCRIBER_LISTEN_ADDR:-127.0.0.1:28091}"
+      sub_ok="STOPPED"
+      if subscriber_viewer_running && curl -fsS --max-time 2 "http://$sub_addr/subscriber" >/dev/null 2>&1; then
+        sub_ok="READY (http://$sub_addr/subscriber)"
+      fi
+      info "Subscriber viewer:  $sub_ok (Authentik: http://127.0.0.1:29000/)"
     fi
     ;;
   load-pin)
@@ -661,6 +695,13 @@ case "$ACTION" in
       info "Operator viewer stopped"
     else
       info "Operator viewer: not running"
+    fi
+    if subscriber_viewer_running; then
+      kill "$(cat "$DEMO_STATE_DIR/subscriber-viewer.pid")"
+      rm -f "$DEMO_STATE_DIR/subscriber-viewer.pid"
+      info "Subscriber viewer stopped"
+    else
+      info "Subscriber viewer: not running"
     fi
     # Stop Compose first so the WSS control session closes and unblocks gateway shutdown promptly.
     compose stop
